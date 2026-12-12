@@ -4,7 +4,7 @@ import { ResearchContributionSchema } from './schema.ts';
 import { reviewResearch } from './review.ts';
 
 /** Deterministic research planning; the supplied date is a reproducible UTC evaluation cutoff. */
-export function buildResearchQueue(raw: unknown, asOf: string, rawAttempts: unknown[] = []) {
+export function buildResearchQueue(raw: unknown, asOf: string, rawAttempts: unknown[] = [], rawContributions: unknown[] = []) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(asOf) || new Date(`${asOf}T00:00:00Z`).toISOString().slice(0, 10) !== asOf) throw new Error('Invalid evaluation date');
   const dataset = CanonicalDatasetSchema.parse(raw); const snapshot = fingerprintDataset(dataset);
   const orgs = new Map(dataset.organisations.map(item => [item.id, item]));
@@ -22,6 +22,15 @@ export function buildResearchQueue(raw: unknown, asOf: string, rawAttempts: unkn
     if (Date.parse(attempt.researchedAt) >= cutoff + 86_400_000) throw new Error('Research attempt is after the evaluation date');
     return { ...attempt, stale: result.stale };
   });
+  const contributions = rawContributions.map(raw => {
+    const contribution = ResearchContributionSchema.parse(raw);
+    if (contribution.outcome === 'no_material_found') throw new Error('Unsuccessful searches belong in attempts');
+    const result = reviewResearch(contribution, dataset, taskIds, [...attemptIds], [...attemptContent]);
+    attemptIds.add(contribution.contributionId);
+    attemptContent.add(result.contentFingerprint);
+    if (Date.parse(contribution.researchedAt) >= cutoff + 86_400_000) throw new Error('Research contribution is after the evaluation date');
+    return { ...contribution, stale: result.stale };
+  });
   const contexts = dataset.incidents.map(incident => {
     const date = incident.disclosure?.latest ?? null;
     const age = date && date <= asOf ? Math.floor((cutoff - Date.parse(`${date}T00:00:00Z`)) / 86_400_000) : null;
@@ -32,18 +41,23 @@ export function buildResearchQueue(raw: unknown, asOf: string, rawAttempts: unkn
     const history = allHistory.filter(item => !item.stale);
     const baseDays = age !== null && age <= 7 ? 1 : age !== null && age <= 30 ? 3 : age !== null && age <= 90 ? 7 : 30;
     const delay = Math.min(180, baseDays * 2 ** Math.min(Math.max(history.length - 1, 0), 3));
-    const nextEligible = history.length ? new Date(Date.parse(history[0].researchedAt) + delay * 86_400_000).toISOString().slice(0, 10) : asOf;
+    const pending = contributions.filter(item => item.incidentId === incident.id).sort((a, b) => Date.parse(b.researchedAt) - Date.parse(a.researchedAt) || a.contributionId.localeCompare(b.contributionId));
+    const reviewDate = (timestamp: string) => new Date(Date.parse(timestamp)).toISOString().slice(0, 10);
+    const active = pending.filter(item => !item.stale && item.observations.length > 0 && Date.parse(`${reviewDate(item.researchedAt)}T00:00:00Z`) + 30 * 86_400_000 > cutoff);
+    const attemptEligible = history.length ? new Date(Date.parse(history[0].researchedAt) + delay * 86_400_000).toISOString().slice(0, 10) : asOf;
+    const reviewEligible = active.length ? new Date(Date.parse(`${reviewDate(active[0].researchedAt)}T00:00:00Z`) + 30 * 86_400_000).toISOString().slice(0, 10) : asOf;
+    const nextEligible = attemptEligible > reviewEligible ? attemptEligible : reviewEligible;
     const evidenceRefs = [...new Set([...incident.evidenceIds, ...incident.parties.flatMap(item => item.evidenceIds), ...incident.claims.flatMap(item => item.evidenceIds), ...incident.impacts.flatMap(item => item.evidenceIds), ...incident.geographies.flatMap(item => item.evidenceIds)])];
-    return { schemaVersion: 1, taskId: `research-${incident.id}`, incidentId: incident.id, baseSnapshot: snapshot, priority, priorityReasons: [age === null ? 'Disclosure date is unknown' : `Disclosure upper bound is ${age} days before the evaluation date`, 'Research remains unapproved'], questions, attemptCount: history.length, lastAttempt: history[0]?.researchedAt ?? null, nextEligible, lifecycle: nextEligible > asOf ? 'temporarily_exhausted' : history.length ? 'due' : 'pending', organisations: incident.parties.map(party => ({ id: party.organisationId, name: orgs.get(party.organisationId)!.name, aliases: orgs.get(party.organisationId)!.aliases, role: party.role, evidenceIds: party.evidenceIds, sector: party.sector?.category ?? null, sectorEvidenceIds: party.sector?.evidenceIds ?? [] })), dates: { disclosure: incident.disclosure, occurrence: incident.occurrence, detection: incident.detection, evidence: incident.dateEvidence ?? {} }, claims: incident.claims, classifications: incident.classifications ?? [], impacts: incident.impacts, geographies: incident.geographies, previousAttempts: allHistory.slice(0, 5).map(item => ({ contributionId: item.contributionId, researchedAt: item.researchedAt, sourceCategoriesChecked: item.sourceCategoriesChecked, questionsUnresolved: item.questionsUnresolved, stale: item.stale })), evidence: evidenceRefs.map(id => { const item = evidence.get(id)!; return { id, sourceId: item.sourceId, url: item.url, published: item.published }; }), limitations: ['Research draft only; facts, rights and identity are not approved.', 'Use the contribution schema; do not change canonical or public data.', 'Previous attempts are limited to the five most recent; stale attempts do not affect scheduling.'] };
+    return { schemaVersion: 1, taskId: `research-${incident.id}`, incidentId: incident.id, baseSnapshot: snapshot, priority, priorityReasons: [age === null ? 'Disclosure date is unknown' : `Disclosure upper bound is ${age} days before the evaluation date`, 'Research remains unapproved'], questions, attemptCount: history.length, lastAttempt: history[0]?.researchedAt ?? null, nextEligible, lifecycle: active.length ? 'requires_maintainer_review' : nextEligible > asOf ? 'temporarily_exhausted' : history.length ? 'due' : 'pending', organisations: incident.parties.map(party => ({ id: party.organisationId, name: orgs.get(party.organisationId)!.name, aliases: orgs.get(party.organisationId)!.aliases, role: party.role, evidenceIds: party.evidenceIds, sector: party.sector?.category ?? null, sectorEvidenceIds: party.sector?.evidenceIds ?? [] })), dates: { disclosure: incident.disclosure, occurrence: incident.occurrence, detection: incident.detection, evidence: incident.dateEvidence ?? {} }, claims: incident.claims, classifications: incident.classifications ?? [], impacts: incident.impacts, geographies: incident.geographies, pendingContributions: pending.slice(0, 5).map(item => ({ contributionId: item.contributionId, researchedAt: item.researchedAt, stale: item.stale, observations: item.observations.length, reviewStatus: 'unreviewed' })), previousAttempts: allHistory.slice(0, 5).map(item => ({ contributionId: item.contributionId, researchedAt: item.researchedAt, sourceCategoriesChecked: item.sourceCategoriesChecked, questionsUnresolved: item.questionsUnresolved, stale: item.stale })), evidence: evidenceRefs.map(id => { const item = evidence.get(id)!; return { id, sourceId: item.sourceId, url: item.url, published: item.published }; }), limitations: ['Research draft only; facts, rights and identity are not approved.', 'Use the contribution schema; do not change canonical or public data.', 'Previous attempts are limited to the five most recent; stale attempts do not affect scheduling.'] };
   }).sort((a, b) => a.taskId.localeCompare(b.taskId));
   const rank = { recent: 0, follow_up: 1, historical: 2 } as const;
   // Rotate a contiguous historical window by the reserved daily allocation. This
   // avoids permanently selecting the same IDs when the backlog exceeds 15.
-  const historical = contexts.filter(item => item.lifecycle !== 'temporarily_exhausted' && item.priority === 'historical');
+  const historical = contexts.filter(item => (item.lifecycle === 'pending' || item.lifecycle === 'due') && item.priority === 'historical');
   const offset = historical.length ? (Math.floor(cutoff / 86_400_000) * 3) % historical.length : 0;
   const historicalRank = new Map([...historical.slice(offset), ...historical.slice(0, offset)].map((item, index) => [item.taskId, index]));
   const disclosureDates = new Map(contexts.map(item => [item.taskId, item.dates.disclosure?.latest ?? '']));
-  const candidates = contexts.filter(item => item.lifecycle !== 'temporarily_exhausted').map(item => ({ taskId: item.taskId, incidentId: item.incidentId, priority: item.priority, priorityReasons: item.priorityReasons, lifecycle: item.lifecycle, attemptCount: item.attemptCount, nextEligible: item.nextEligible, contextPath: `data/generated/research-context/${item.taskId}.json` })).sort((a, b) => rank[a.priority] - rank[b.priority] || (a.priority === 'historical' ? historicalRank.get(a.taskId)! - historicalRank.get(b.taskId)! : disclosureDates.get(b.taskId)!.localeCompare(disclosureDates.get(a.taskId)!)) || a.taskId.localeCompare(b.taskId));
+  const candidates = contexts.filter(item => item.lifecycle === 'pending' || item.lifecycle === 'due').map(item => ({ taskId: item.taskId, incidentId: item.incidentId, priority: item.priority, priorityReasons: item.priorityReasons, lifecycle: item.lifecycle, attemptCount: item.attemptCount, nextEligible: item.nextEligible, contextPath: `data/generated/research-context/${item.taskId}.json` })).sort((a, b) => rank[a.priority] - rank[b.priority] || (a.priority === 'historical' ? historicalRank.get(a.taskId)! - historicalRank.get(b.taskId)! : disclosureDates.get(b.taskId)!.localeCompare(disclosureDates.get(a.taskId)!)) || a.taskId.localeCompare(b.taskId));
   const tasks = (['recent', 'follow_up', 'historical'] as const).flatMap((priority, i) => candidates.filter(task => task.priority === priority).slice(0, [8, 4, 3][i]));
   const selected = new Set(tasks.map(task => task.taskId));
   for (const task of candidates) if (tasks.length < 15 && !selected.has(task.taskId)) { tasks.push(task); selected.add(task.taskId); }

@@ -2,11 +2,37 @@
   "schemaVersion": 1,
   "asOf": "2026-12-12",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
-  "generationId": "da10cdc12acd14812b7fd29fc5b08c1130b4b690620907fff61d8debf890184e",
+  "generationId": "490278bca2153d2c84c1451d0a3b1bd6a084cd02db5ba8249815b6d01ca89964",
   "status": "research_draft_only",
   "totalTasks": 14,
-  "dueTasks": 14,
+  "dueTasks": 12,
   "tasks": [
+    {
+      "taskId": "research-incident-uber-2016",
+      "incidentId": "incident-uber-2016",
+      "priority": "historical",
+      "priorityReasons": [
+        "Disclosure upper bound is 3299 days before the evaluation date",
+        "Research remains unapproved"
+      ],
+      "lifecycle": "pending",
+      "attemptCount": 0,
+      "nextEligible": "2026-12-12",
+      "contextPath": "data/generated/research-context/research-incident-uber-2016.json"
+    },
+    {
+      "taskId": "research-incident-vinomofo-2022",
+      "incidentId": "incident-vinomofo-2022",
+      "priority": "historical",
+      "priorityReasons": [
+        "Disclosure upper bound is 1516 days before the evaluation date",
+        "Research remains unapproved"
+      ],
+      "lifecycle": "pending",
+      "attemptCount": 0,
+      "nextEligible": "2026-12-12",
+      "contextPath": "data/generated/research-context/research-incident-vinomofo-2022.json"
+    },
     {
       "taskId": "research-incident-waikato-dhb-2021",
       "incidentId": "incident-waikato-dhb-2021",
@@ -60,19 +86,6 @@
       "contextPath": "data/generated/research-context/research-incident-medibank-2022.json"
     },
     {
-      "taskId": "research-incident-medisecure-2024",
-      "incidentId": "incident-medisecure-2024",
-      "priority": "historical",
-      "priorityReasons": [
-        "Disclosure upper bound is 936 days before the evaluation date",
-        "Research remains unapproved"
-      ],
-      "lifecycle": "pending",
-      "attemptCount": 0,
-      "nextEligible": "2026-12-12",
-      "contextPath": "data/generated/research-context/research-incident-medisecure-2024.json"
-    },
-    {
       "taskId": "research-incident-medlab-2022",
       "incidentId": "incident-medlab-2022",
       "priority": "historical",
@@ -84,19 +97,6 @@
       "attemptCount": 0,
       "nextEligible": "2026-12-12",
       "contextPath": "data/generated/research-context/research-incident-medlab-2022.json"
-    },
-    {
-      "taskId": "research-incident-mercury-it-2022",
-      "incidentId": "incident-mercury-it-2022",
-      "priority": "historical",
-      "priorityReasons": [
-        "Disclosure upper bound is 1467 days before the evaluation date",
-        "Research remains unapproved"
-      ],
-      "lifecycle": "pending",
-      "attemptCount": 0,
-      "nextEligible": "2026-12-12",
-      "contextPath": "data/generated/research-context/research-incident-mercury-it-2022.json"
     },
     {
       "taskId": "research-incident-optus-2022",
@@ -162,32 +162,6 @@
       "attemptCount": 0,
       "nextEligible": "2026-12-12",
       "contextPath": "data/generated/research-context/research-incident-tu-ora-web-2019.json"
-    },
-    {
-      "taskId": "research-incident-uber-2016",
-      "incidentId": "incident-uber-2016",
-      "priority": "historical",
-      "priorityReasons": [
-        "Disclosure upper bound is 3299 days before the evaluation date",
-        "Research remains unapproved"
-      ],
-      "lifecycle": "pending",
-      "attemptCount": 0,
-      "nextEligible": "2026-12-12",
-      "contextPath": "data/generated/research-context/research-incident-uber-2016.json"
-    },
-    {
-      "taskId": "research-incident-vinomofo-2022",
-      "incidentId": "incident-vinomofo-2022",
-      "priority": "historical",
-      "priorityReasons": [
-        "Disclosure upper bound is 1516 days before the evaluation date",
-        "Research remains unapproved"
-      ],
-      "lifecycle": "pending",
-      "attemptCount": 0,
-      "nextEligible": "2026-12-12",
-      "contextPath": "data/generated/research-context/research-incident-vinomofo-2022.json"
     }
   ]
 }

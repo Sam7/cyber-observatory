@@ -66,6 +66,15 @@ describe('research proposal boundary', () => {
     expect(() => buildResearchQueue(dataset, '2026-12-12', [attempt, { ...attempt, contributionId: 'copy', runId: 'other-run' }])).toThrow('Duplicate contribution content');
     expect(buildResearchQueue(dataset, '2026-12-12', [attempt, { ...attempt, contributionId: 'second', runId: 'other-run', researchedAt: '2026-12-12T00:00:00Z' }]).contexts.find(item => item.taskId === attempt.taskId)?.attemptCount).toBe(2);
   });
+  it('holds current proposals for review without suppressing old or stale work indefinitely', () => {
+    const proposal = input();
+    const current = buildResearchQueue(dataset, '2026-12-12', [], [proposal]);
+    expect(current.contexts.find(item => item.taskId === proposal.taskId)).toMatchObject({ lifecycle: 'requires_maintainer_review', nextEligible: '2027-01-11', pendingContributions: [{ contributionId: proposal.contributionId, reviewStatus: 'unreviewed' }] });
+    expect(current.queue.tasks.some(item => item.taskId === proposal.taskId)).toBe(false);
+    expect(buildResearchQueue(dataset, '2027-01-11', [], [proposal]).queue.tasks.some(item => item.taskId === proposal.taskId)).toBe(true);
+    expect(buildResearchQueue(dataset, '2026-12-12', [], [{ ...proposal, baseSnapshot: '0'.repeat(64) }]).queue.tasks.some(item => item.taskId === proposal.taskId)).toBe(true);
+    expect(() => verifyResearchGeneration(dataset, '2026-12-12', [], buildResearchQueue(dataset, '2026-12-12').queue, buildResearchQueue(dataset, '2026-12-12').contexts, [proposal])).toThrow('queue differs');
+  });
   it('rejects missing, mixed or stale generated packets', () => {
     const date = '2026-12-12';
     const first = buildResearchQueue(dataset, date);

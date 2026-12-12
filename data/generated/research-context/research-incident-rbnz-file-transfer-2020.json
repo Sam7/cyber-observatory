@@ -66,6 +66,7 @@
   "classifications": [],
   "impacts": [],
   "geographies": [],
+  "pendingContributions": [],
   "previousAttempts": [],
   "evidence": [
     {
@@ -92,5 +93,5 @@
     "Use the contribution schema; do not change canonical or public data.",
     "Previous attempts are limited to the five most recent; stale attempts do not affect scheduling."
   ],
-  "generationId": "da10cdc12acd14812b7fd29fc5b08c1130b4b690620907fff61d8debf890184e"
+  "generationId": "490278bca2153d2c84c1451d0a3b1bd6a084cd02db5ba8249815b6d01ca89964"
 }
