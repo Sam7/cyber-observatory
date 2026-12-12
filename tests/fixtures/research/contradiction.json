@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "contributionId": "example-contradiction",
+  "taskId": "research-incident-optus-2022",
+  "incidentId": "incident-optus-2022",
+  "baseSnapshot": "be6d32cf5d4cb1e758a0443f31e295f4c7078d7cd2e8e2405432ee51395c4d98",
+  "runId": "example-run",
+  "researchedAt": "2026-12-12T00:00:00Z",
+  "method": "human",
+  "outcome": "partial",
+  "sources": [],
+  "evidence": [],
+  "observations": [
+    {
+      "id": "example-date",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2022-09-22"
+      },
+      "status": "disputed",
+      "evidenceIds": [
+        "oaic-optus-2025"
+      ]
+    }
+  ],
+  "questionsResolved": [],
+  "questionsUnresolved": [
+    "Find the earliest public disclosure."
+  ],
+  "sourceCategoriesChecked": [
+    "regulator"
+  ],
+  "concerns": [
+    "Conflicting reports need maintainer review."
+  ]
+}

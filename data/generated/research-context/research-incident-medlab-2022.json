@@ -11,6 +11,10 @@
   "questions": [
     "Establish the earliest supported public disclosure date."
   ],
+  "attemptCount": 0,
+  "lastAttempt": null,
+  "nextEligible": "2026-12-12",
+  "lifecycle": "pending",
   "organisations": [
     {
       "id": "org-australian-clinical-labs",

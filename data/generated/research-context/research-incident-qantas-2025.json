@@ -12,6 +12,10 @@
     "Establish the earliest supported public disclosure date.",
     "Determine whether the occurrence date or interval is documented."
   ],
+  "attemptCount": 0,
+  "lastAttempt": null,
+  "nextEligible": "2026-12-12",
+  "lifecycle": "pending",
   "organisations": [
     {
       "id": "org-qantas-airways",

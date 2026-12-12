@@ -3,6 +3,8 @@
   "asOf": "2026-12-12",
   "baseSnapshot": "be6d32cf5d4cb1e758a0443f31e295f4c7078d7cd2e8e2405432ee51395c4d98",
   "status": "research_draft_only",
+  "totalTasks": 14,
+  "dueTasks": 14,
   "tasks": [
     {
       "taskId": "research-incident-latitude-2023",
@@ -12,6 +14,9 @@
         "Disclosure upper bound is 1367 days before the evaluation date",
         "Research remains unapproved"
       ],
+      "lifecycle": "pending",
+      "attemptCount": 0,
+      "nextEligible": "2026-12-12",
       "contextPath": "data/generated/research-context/research-incident-latitude-2023.json"
     },
     {
@@ -22,6 +27,9 @@
         "Disclosure upper bound is 341 days before the evaluation date",
         "Research remains unapproved"
       ],
+      "lifecycle": "pending",
+      "attemptCount": 0,
+      "nextEligible": "2026-12-12",
       "contextPath": "data/generated/research-context/research-incident-manage-my-health-2025.json"
     },
     {
@@ -32,6 +40,9 @@
         "Disclosure upper bound is 1521 days before the evaluation date",
         "Research remains unapproved"
       ],
+      "lifecycle": "pending",
+      "attemptCount": 0,
+      "nextEligible": "2026-12-12",
       "contextPath": "data/generated/research-context/research-incident-medibank-2022.json"
     },
     {
@@ -42,6 +53,9 @@
         "Disclosure upper bound is 936 days before the evaluation date",
         "Research remains unapproved"
       ],
+      "lifecycle": "pending",
+      "attemptCount": 0,
+      "nextEligible": "2026-12-12",
       "contextPath": "data/generated/research-context/research-incident-medisecure-2024.json"
     },
     {
@@ -52,6 +66,9 @@
         "Disclosure upper bound is 1507 days before the evaluation date",
         "Research remains unapproved"
       ],
+      "lifecycle": "pending",
+      "attemptCount": 0,
+      "nextEligible": "2026-12-12",
       "contextPath": "data/generated/research-context/research-incident-medlab-2022.json"
     },
     {
@@ -62,6 +79,9 @@
         "Disclosure upper bound is 1467 days before the evaluation date",
         "Research remains unapproved"
       ],
+      "lifecycle": "pending",
+      "attemptCount": 0,
+      "nextEligible": "2026-12-12",
       "contextPath": "data/generated/research-context/research-incident-mercury-it-2022.json"
     },
     {
@@ -72,6 +92,9 @@
         "Disclosure upper bound is 1542 days before the evaluation date",
         "Research remains unapproved"
       ],
+      "lifecycle": "pending",
+      "attemptCount": 0,
+      "nextEligible": "2026-12-12",
       "contextPath": "data/generated/research-context/research-incident-optus-2022.json"
     },
     {
@@ -82,6 +105,9 @@
         "Disclosure upper bound is 2112 days before the evaluation date",
         "Research remains unapproved"
       ],
+      "lifecycle": "pending",
+      "attemptCount": 0,
+      "nextEligible": "2026-12-12",
       "contextPath": "data/generated/research-context/research-incident-oxfam-au-2021.json"
     },
     {
@@ -92,6 +118,9 @@
         "Disclosure upper bound is 528 days before the evaluation date",
         "Research remains unapproved"
       ],
+      "lifecycle": "pending",
+      "attemptCount": 0,
+      "nextEligible": "2026-12-12",
       "contextPath": "data/generated/research-context/research-incident-qantas-2025.json"
     },
     {
@@ -102,6 +131,9 @@
         "Disclosure upper bound is 2150 days before the evaluation date",
         "Research remains unapproved"
       ],
+      "lifecycle": "pending",
+      "attemptCount": 0,
+      "nextEligible": "2026-12-12",
       "contextPath": "data/generated/research-context/research-incident-rbnz-file-transfer-2020.json"
     },
     {
@@ -112,6 +144,9 @@
         "Disclosure upper bound is 2674 days before the evaluation date",
         "Research remains unapproved"
       ],
+      "lifecycle": "pending",
+      "attemptCount": 0,
+      "nextEligible": "2026-12-12",
       "contextPath": "data/generated/research-context/research-incident-tu-ora-web-2019.json"
     },
     {
@@ -122,6 +157,9 @@
         "Disclosure upper bound is 3299 days before the evaluation date",
         "Research remains unapproved"
       ],
+      "lifecycle": "pending",
+      "attemptCount": 0,
+      "nextEligible": "2026-12-12",
       "contextPath": "data/generated/research-context/research-incident-uber-2016.json"
     },
     {
@@ -132,6 +170,9 @@
         "Disclosure upper bound is 1516 days before the evaluation date",
         "Research remains unapproved"
       ],
+      "lifecycle": "pending",
+      "attemptCount": 0,
+      "nextEligible": "2026-12-12",
       "contextPath": "data/generated/research-context/research-incident-vinomofo-2022.json"
     },
     {
@@ -142,6 +183,9 @@
         "Disclosure date is unknown",
         "Research remains unapproved"
       ],
+      "lifecycle": "pending",
+      "attemptCount": 0,
+      "nextEligible": "2026-12-12",
       "contextPath": "data/generated/research-context/research-incident-waikato-dhb-2021.json"
     }
   ]

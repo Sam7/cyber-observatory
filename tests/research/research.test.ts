@@ -25,7 +25,23 @@ describe('research proposal boundary', () => {
     expect(() => reviewResearch({ ...proposal, outcome: 'no_material_found' }, dataset, tasks)).toThrow('Unsuccessful search');
     expect(() => reviewResearch({ ...proposal, unexpected: true }, dataset, tasks)).toThrow();
   });
+  it('backs off unsuccessful searches without treating them as negative facts', () => {
+    const proposal = input();
+    const attempt = { ...proposal, outcome: 'no_material_found', observations: [], researchedAt: '2026-12-11T00:00:00Z' };
+    const result = buildResearchQueue(dataset, '2026-12-12', [attempt]);
+    expect(result.contexts.find(item => item.taskId === attempt.taskId)).toMatchObject({ attemptCount: 1, lifecycle: 'temporarily_exhausted', nextEligible: '2027-01-10' });
+    expect(result.queue.tasks.some(item => item.taskId === attempt.taskId)).toBe(false);
+    expect(buildResearchQueue(dataset, '2026-12-12', [{ ...attempt, baseSnapshot: '0'.repeat(64) }]).queue.tasks.find(item => item.taskId === attempt.taskId)?.attemptCount).toBe(0);
+    expect(() => buildResearchQueue(dataset, '2026-12-12', [attempt, attempt])).toThrow('Duplicate contribution');
+  });
   it('keeps the published JSON Schema in sync with the runtime contract', () => {
     expect(JSON.parse(readFileSync('schemas/research-contribution.schema.json', 'utf8'))).toEqual(z.toJSONSchema(ResearchContributionSchema));
+  });
+  it('accepts the example proposal forms and rejects the invalid example', () => {
+    for (const name of ['complete', 'partial', 'unsuccessful', 'correction', 'contradiction']) {
+      const example = JSON.parse(readFileSync(`tests/fixtures/research/${name}.json`, 'utf8'));
+      expect(reviewResearch(example, dataset, [example.taskId]).status).toBe('maintainer_review_required');
+    }
+    expect(ResearchContributionSchema.safeParse(JSON.parse(readFileSync('tests/fixtures/research/invalid.json', 'utf8'))).success).toBe(false);
   });
 });

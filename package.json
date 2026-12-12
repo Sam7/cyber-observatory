@@ -12,7 +12,7 @@
     "test:e2e": "playwright test",
     "dev": "vite",
     "test": "vitest run",
-    "check": "npm run lint && npm run typecheck && npm run test && npm run data:validate && npm run build",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run data:validate && npm run research:validate && npm run build",
     "preview": "vite preview",
     "predev": "node scripts/sync-pilot.mjs",
     "prebuild": "node scripts/sync-pilot.mjs",
@@ -27,7 +27,8 @@
     "data:reconcile:vcdb": "node scripts/reconcile-vcdb.mjs",
     "data:discover:vcdb": "node scripts/discover-vcdb.mjs",
     "research:queue": "node scripts/research-queue.mjs",
-    "research:schema": "node scripts/research-schema.mjs"
+    "research:schema": "node scripts/research-schema.mjs",
+    "research:validate": "node scripts/research-validate.mjs"
   },
   "keywords": [],
   "author": "",

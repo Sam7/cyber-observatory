@@ -13,6 +13,10 @@
     "Find evidence of impact, preserving scope and uncertainty.",
     "Check whether an affected organisation sector can be supported."
   ],
+  "attemptCount": 0,
+  "lastAttempt": null,
+  "nextEligible": "2026-12-12",
+  "lifecycle": "pending",
   "organisations": [
     {
       "id": "org-manage-my-health",
