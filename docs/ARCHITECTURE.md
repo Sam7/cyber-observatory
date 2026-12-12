@@ -10,6 +10,8 @@ Host static build output on Vercel. Verify Git integration and author requiremen
 
 A React/Vite preview is now present alongside the retained prototype. It reads a separately loaded pilot JSON copy and uses a runtime schema for the preview shape. `scripts/sync-pilot.mjs` regenerates both the data copy and the linked historical prototype from the original sources. This is a transitional preview, not the versioned canonical publication pipeline; the legacy prototype, pilot data and new preview must not be treated as production-ready. The React view includes snapshot-relative time and sector filters, a monthly count and URL-addressable selection. It has a lazy-loaded MapLibre globe with global country selection and preliminary NZ regional navigation. Country-only records are not assigned to regions. Preliminary Australian state boundaries are available; incident markers, clusters and production geometry verification remain. Pilot and canonical schemas can be checked locally; an offline VCDB review indexer and a dry-run-first local publication command exist. Automated retrieval, authenticated review, scheduled publication and deployment remain unimplemented.
 
+A manual, fixed-endpoint NCSC news RSS discovery command extracts bounded metadata only, without following article links or creating incidents. It is not scheduled and is not a publication source. See [source inventory](SOURCES.md#ncsc-news-rss-probe-12-december-2026) for rights and operational limitations.
+
 
 
 

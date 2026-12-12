@@ -26,6 +26,7 @@
     "data:evidence:check": "node scripts/audit-evidence.mjs",
     "data:reconcile:vcdb": "node scripts/reconcile-vcdb.mjs",
     "data:discover:vcdb": "node scripts/discover-vcdb.mjs",
+    "data:discover:ncsc": "node scripts/discover-ncsc.mjs",
     "research:queue": "node scripts/research-queue.mjs",
     "research:schema": "node scripts/research-schema.mjs",
     "research:validate": "node scripts/research-validate.mjs",
@@ -39,6 +40,7 @@
     "maplibre-gl": "^6.22.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "saxes": "^6.0.0",
     "yauzl": "^3.4.0",
     "zod": "^4.6.7"
   },
