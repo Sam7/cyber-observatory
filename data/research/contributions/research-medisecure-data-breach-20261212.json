@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "codex-official-classifications-20261212",
+  "researchedAt": "2026-12-12T09:36:25Z",
+  "method": "codex",
+  "outcome": "partial",
+  "sources": [],
+  "evidence": [],
+  "sourceCategoriesChecked": [
+    "official government statement"
+  ],
+  "questionsUnresolved": [
+    "Confirm incident identity and scope through independent review."
+  ],
+  "questionsResolved": [],
+  "contributionId": "research-medisecure-data-breach-20261212",
+  "taskId": "research-incident-medisecure-2024",
+  "incidentId": "incident-medisecure-2024",
+  "observations": [
+    {
+      "id": "medisecure-data-breach-proposal",
+      "field": "classification",
+      "value": "data_breach",
+      "status": "reported",
+      "evidenceIds": [
+        "nsw-medisecure-2024"
+      ]
+    }
+  ],
+  "concerns": [
+    "The NSW statement describes compromised personal and health information but does not establish that every potentially affected person suffered harm. Scope, source rights, incident identity and factual review are pending."
+  ]
+}

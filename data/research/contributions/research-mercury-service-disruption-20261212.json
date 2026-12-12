@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "codex-official-classifications-20261212",
+  "researchedAt": "2026-12-12T09:36:25Z",
+  "method": "codex",
+  "outcome": "partial",
+  "sources": [],
+  "evidence": [],
+  "sourceCategoriesChecked": [
+    "official government statement"
+  ],
+  "questionsUnresolved": [
+    "Confirm incident identity and scope through independent review."
+  ],
+  "questionsResolved": [],
+  "contributionId": "research-mercury-service-disruption-20261212",
+  "taskId": "research-incident-mercury-it-2022",
+  "incidentId": "incident-mercury-it-2022",
+  "observations": [
+    {
+      "id": "mercury-service-disruption-proposal",
+      "field": "classification",
+      "value": "service_disruption",
+      "status": "reported",
+      "evidenceIds": [
+        "nz-justice-mercury-2022"
+      ]
+    }
+  ],
+  "concerns": [
+    "The Ministry statement describes affected access through an external supplier but does not itself name Mercury IT; independently reconcile identity using other sources. It does not establish data theft or the duration of an outage. Source rights and factual review are pending."
+  ]
+}
