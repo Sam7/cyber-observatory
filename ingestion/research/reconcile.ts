@@ -63,6 +63,10 @@ export function reconcileReviewedResearch(rawDataset: unknown, rawContribution: 
     } else if (item.field === 'claim') {
       if (incident.claims.some(old => old.id === item.id || (old.subject === item.value.subject && old.statement === item.value.statement))) throw new Error('Duplicate claim requires reconciliation review');
       incident.claims.push({ id: item.id, subject: item.value.subject, statement: item.value.statement, status: 'confirmed', evidenceIds: item.evidenceIds, supersedesClaimId: null });
+    } else if (item.field === 'classification') {
+      if (incident.classifications?.some(old => old.category === item.value)) throw new Error('Existing classification requires reconciliation review');
+      incident.classifications ??= [];
+      incident.classifications.push({ category: item.value, evidenceIds: item.evidenceIds });
     }
   }
   const validated = CanonicalDatasetSchema.parse(candidate);

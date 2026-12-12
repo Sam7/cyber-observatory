@@ -42,6 +42,7 @@ test('loads a verified published index and fetches evidence only on selection', 
   await expect(detail.getByRole('link', { name: 'Understand common threats ↓' })).toHaveAttribute('href', '#threat-briefings');
   await expect(detail).toContainText('Affected geography: AU-NSW');
   await expect(detail).toContainText('Headquarters: NZ');
+  await expect(detail).toContainText('Service disruption');
   await expect(detail).toContainText('100–200 records · estimated');
   await expect(detail).toContainText('Not established · unknown');
   await expect(detail.getByRole('link', { name: 'View evidence source 1', exact: true }).first()).toHaveAttribute('href', '#evidence-evidence');

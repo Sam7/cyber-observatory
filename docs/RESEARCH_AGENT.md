@@ -21,4 +21,6 @@ The current local queue generator reads `data/review/canonical-draft.json` and u
 
 Validation rejects an exact copy of a contribution with only its contribution and run IDs changed. It does not identify paraphrases, changed timestamps or similar work in another open PR. Check pending work before researching; record a new timestamp for an actual later attempt.
 
+For an explicitly documented incident type, use an observation with `field: "classification"`, a schema-listed value and supporting evidence IDs. Do not infer ransomware from extortion or a group's claim, or infer technique, motive, attribution or location from an incident type. Disputed and consequential assertions require maintainer review and are not automatically published.
+
 After an attempt is accepted, a maintainer regenerates the queue and packets before the local aggregate check. Research contributors must not include generated files in their data-only PR.

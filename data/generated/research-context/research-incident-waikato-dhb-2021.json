@@ -11,6 +11,7 @@
   "questions": [
     "Establish the earliest supported public disclosure date.",
     "Find evidence of impact, preserving scope and uncertainty.",
+    "Identify incident types supported by direct evidence.",
     "Check whether an affected organisation sector can be supported."
   ],
   "attemptCount": 0,
@@ -57,6 +58,7 @@
       "supersedesClaimId": null
     }
   ],
+  "classifications": [],
   "impacts": [],
   "geographies": [
     {
@@ -91,5 +93,5 @@
     "Use the contribution schema; do not change canonical or public data.",
     "Previous attempts are limited to the five most recent; stale attempts do not affect scheduling."
   ],
-  "generationId": "bc0a84791b491d8d9baee4a742606735b70803a79cc5f0e1632cdd2ba147c1ae"
+  "generationId": "da10cdc12acd14812b7fd29fc5b08c1130b4b690620907fff61d8debf890184e"
 }

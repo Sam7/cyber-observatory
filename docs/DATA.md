@@ -6,6 +6,16 @@ An incident is not an article or organisation. Retain source identifiers, eviden
 
 Sources require rights review and host allowlists. Fetching needs bounded size, timeout, redirects and retries, and must never execute source material. Existing discovery is experimental: its HTTPS check does not constrain redirect hosts and it is not production-ready. No automated publication until evidence, eligibility, identity and correction handling are tested.
 
+## Incident classifications
+
+The optional, evidence-linked incident-type list is a descriptive index, not a complete technical taxonomy. Missing entries mean unknown, not that a type did not occur. One incident may have multiple types; each requires direct supporting evidence and review. The initial controlled values mean:
+
+- `unauthorised_access`: access without authorisation; `data_breach`: a documented breach involving information; `data_theft`: information taken or copied without authorisation; `data_extortion`: a threat involving information to demand payment or action.
+- `ransomware`: evidence of ransomware malware or encryption, not merely an extortion demand or a group's claim; `service_disruption`: interruption to a service; `ddos`: a documented distributed denial-of-service attack.
+- `supply_chain_compromise`: compromise through a supplier or its product or service; `third_party_compromise`: an incident at an outside provider affecting the organisation; `credential_compromise`: exposed or misused authentication credentials; `social_engineering`: documented manipulation of people; `other`: another supported type not represented above.
+
+Some labels describe business consequences or broad entry circumstances rather than a precise technique. They do not establish attacker objectives, an initial access vector, a CVE, encryption, attribution or geographic origin. Record such facts separately only when supported. Proposals can use `field: "classification"` and a controlled string value with evidence; the current reconciliation accepts only separately reviewed `reported` proposals and does not resolve disputes or corrections. Its candidate still requires the independent publication gate. Existing snapshots without classifications remain readable. Source-specific mapping and a richer assertion history are not yet implemented.
+
 ## Ingestion foundations and remaining gates
 
 `ingestion/http/fetch.ts` is an unconnected retrieval helper, not an approved adapter. It checks HTTPS hostnames on every redirect, limits size and time, handles conditional responses and bounded retries, and defers long rate-limit requests. Hostname allowlisting alone does not prevent DNS rebinding or private-address resolution; use a controlled source registry and appropriate network egress/DNS controls before enabling network ingestion. Streaming failures currently fail the run instead of being retried; per-source pacing, cursor persistence and source-health integration remain to be implemented. Callers must associate a 304 with their stored validator and unchanged snapshot.

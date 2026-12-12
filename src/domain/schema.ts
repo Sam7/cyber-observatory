@@ -64,6 +64,8 @@ export const ClaimSchema = z.strictObject({
 });
 
 export const SectorSchema = z.enum(['Healthcare', 'Retail', 'Finance', 'Government', 'Education', 'Technology', 'Logistics', 'Travel', 'Other']);
+/** Incident types describe supported events, not attacker motive or technique. */
+export const IncidentTypeSchema = z.enum(['unauthorised_access', 'data_breach', 'data_theft', 'data_extortion', 'ransomware', 'service_disruption', 'ddos', 'supply_chain_compromise', 'third_party_compromise', 'credential_compromise', 'social_engineering', 'other']);
 export const IncidentPartySchema = z.strictObject({
   organisationId: id,
   role: z.enum(['victim', 'supplier', 'downstream', 'responder', 'other']),
@@ -117,8 +119,15 @@ export const IncidentSchema = z.strictObject({
   claims: z.array(ClaimSchema),
   geographies: z.array(GeographySchema),
   impacts: z.array(ImpactSchema),
+  classifications: z.array(z.strictObject({ category: IncidentTypeSchema, evidenceIds: evidenceReferences })).optional(),
   evidenceIds: evidenceReferences,
 }).superRefine((incident, context) => {
+  const categories = new Set<string>();
+  incident.classifications?.forEach((item, index) => {
+    if (categories.has(item.category)) context.addIssue({ code: 'custom', path: ['classifications', index, 'category'], message: 'Duplicate incident classification' });
+    categories.add(item.category);
+    if (new Set(item.evidenceIds).size !== item.evidenceIds.length || item.evidenceIds.some(ref => !incident.evidenceIds.includes(ref))) context.addIssue({ code: 'custom', path: ['classifications', index, 'evidenceIds'], message: 'Classification evidence must be unique and incident-linked' });
+  });
   for (const field of ['disclosure', 'occurrence', 'detection'] as const) {
     const refs = incident.dateEvidence?.[field];
     if (!refs) continue;

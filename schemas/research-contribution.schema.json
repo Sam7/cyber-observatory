@@ -419,6 +419,69 @@
               "value"
             ],
             "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 160,
+                "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+              },
+              "evidenceIds": {
+                "minItems": 1,
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 160,
+                  "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+                }
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "reported",
+                  "claimed",
+                  "disputed",
+                  "retracted"
+                ]
+              },
+              "supersedesObservationId": {
+                "type": "string",
+                "maxLength": 160,
+                "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+              },
+              "field": {
+                "type": "string",
+                "const": "classification"
+              },
+              "value": {
+                "type": "string",
+                "enum": [
+                  "unauthorised_access",
+                  "data_breach",
+                  "data_theft",
+                  "data_extortion",
+                  "ransomware",
+                  "service_disruption",
+                  "ddos",
+                  "supply_chain_compromise",
+                  "third_party_compromise",
+                  "credential_compromise",
+                  "social_engineering",
+                  "other"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "evidenceIds",
+              "status",
+              "field",
+              "value"
+            ],
+            "additionalProperties": false
           }
         ]
       }

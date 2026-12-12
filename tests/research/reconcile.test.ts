@@ -48,4 +48,18 @@ describe('reviewed research candidate', () => {
     const disputed = { ...proposal, observations: [{ ...proposal.observations[0], status: 'disputed' as const }] };
     expect(() => reconcileReviewedResearch(f.dataset, disputed, { ...decision, contributionHash: fingerprintContribution(disputed) }, { 'evidence-two': extraBytes }, '2024-01-05T00:00:00Z')).toThrow('separate reconciliation workflow');
   });
+  it('carries a reviewed incident type through publication with its source, and rejects unsupported or duplicate types', () => {
+    const f = fixture();
+    const proposal = { ...f.proposal, observations: [{ id: 'type-observation', field: 'classification' as const, value: 'service_disruption' as const, status: 'reported' as const, evidenceIds: ['evidence'] }] };
+    const decision = { ...f.decision, contributionHash: fingerprintContribution(proposal), approvedObservationIds: ['type-observation'] };
+    const result = reconcileReviewedResearch(f.dataset, proposal, decision, f.evidenceBytes, '2024-01-05T00:00:00Z');
+    expect(result.dataset.incidents[0].classifications).toEqual([{ category: 'service_disruption', evidenceIds: ['evidence'] }]);
+    const review = { incidentId: 'incident', decision: 'approve' as const, reviewer: 'reviewer', reviewedAt: '2024-01-04T12:00:00Z', notes: 'Synthetic publication review', evidenceIds: ['evidence'], primaryEvidenceIds: ['evidence'], rightsReviewed: true, identityReviewed: true, datasetFingerprint: fingerprintDataset(result.dataset) };
+    const snapshot = buildSnapshot({ dataset: result.dataset, reviews: [review], evidenceBytes: f.evidenceBytes, generatedAt: '2024-01-05T00:00:00Z', coverage: { description: 'Synthetic fixture only', countries: ['AU'] }, previousIncidentIds: [], removals: [] });
+    expect(Object.values(buildIncidentPages(snapshot.manifest, snapshot.assets))[0]).toContain('Service disruption');
+    const duplicate = { ...proposal, baseSnapshot: fingerprintDataset(result.dataset) };
+    expect(() => reconcileReviewedResearch(result.dataset, duplicate, { ...decision, contributionHash: fingerprintContribution(duplicate), datasetFingerprint: duplicate.baseSnapshot }, f.evidenceBytes, '2024-01-05T00:00:00Z')).toThrow('Existing classification');
+    expect(() => fingerprintContribution({ ...proposal, observations: [{ ...proposal.observations[0], value: 'invented-type' }] })).toThrow();
+    expect(() => fingerprintDataset({ ...result.dataset, incidents: [{ ...result.dataset.incidents[0], classifications: [{ category: 'service_disruption', evidenceIds: ['missing'] }] }] })).toThrow();
+  });
 });

@@ -1,5 +1,6 @@
 import type { PublishedDetails, PublishedIndex } from '../../data/publication';
 import styles from './IncidentDetail.module.css';
+import { incidentTypeLabels } from '../../domain/incident-type';
 type Incident = PublishedDetails['incidents'][number];
 type Summary = PublishedIndex['incidents'][number];
 type Evidence = PublishedDetails['evidence'][number];
@@ -32,6 +33,7 @@ export function IncidentDetail({ incident, summary, details }: { incident: Incid
     <h4>What is known</h4>{incident.claims.length ? incident.claims.map(claim => <p key={claim.id}>{claim.statement} <small>({claim.status.replaceAll('_', ' ')}{superseded.has(claim.id) ? ' · superseded' : ''})</small>{links(claim.evidenceIds)}</p>) : <p>No additional claims recorded.</p>}
     <h4>Organisations and roles</h4>{incident.parties.length ? <ul className={styles.list}>{incident.parties.map((party, index) => <li key={`${party.organisationId}-${index}`}>{summary.organisations[index]?.name ?? 'Organisation not established'} · {party.role.replaceAll('_', ' ')}{links(party.evidenceIds)}<br />Sector: {party.sector ? <>{party.sector.category}{links(party.sector.evidenceIds)}</> : 'Not established'}</li>)}</ul> : <p>Not established.</p>}
     <h4>Geographic associations</h4>{incident.geographies.length ? <ul className={styles.list}>{incident.geographies.map((geo, index) => <li key={`${geo.role}-${geo.country}-${index}`}>{geographyLabels[geo.role]}: {geo.region ?? geo.country}{links(geo.evidenceIds)}</li>)}</ul> : <p>Not established.</p>}<p className={styles.note}>An affected area or headquarters does not establish where an intrusion occurred.</p>
+    <h4>Documented incident types</h4>{incident.classifications?.length ? <ul className={styles.list}>{incident.classifications.map(item => <li key={item.category}>{incidentTypeLabels[item.category]}{links(item.evidenceIds)}</li>)}</ul> : <p>Not established.</p>}
     <h4>Reported impact</h4>{incident.impacts.length ? <ul className={styles.list}>{incident.impacts.map((impact, index) => <li key={`${impact.metric}-${index}`}><strong>{impact.metric}:</strong> {impactValue(impact)}{impact.minimum !== null || impact.maximum !== null ? ` ${impact.unit}` : ''} · {impact.qualifier}{links(impact.evidenceIds)}</li>)}</ul> : <p>No impact observations recorded.</p>}
     <a href="#threat-briefings">Understand common threats ↓</a><a href="#protect-yourself">Guidance if you are affected ↓</a><h4>Original sources</h4><ol className={styles.evidence}>{evidence.map((item, index) => <li id={`evidence-${item.id}`} key={item.id}><a href={item.url} target="_blank" rel="noopener noreferrer">{sourceName(item)} ↗</a><span>Source {index + 1} · Published: {dateLabel(item.published)}</span></li>)}</ol>
   </>;

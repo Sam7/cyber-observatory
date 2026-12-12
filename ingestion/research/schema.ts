@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { IncidentTypeSchema } from '../../src/domain/schema.ts';
 
 const id = z.string().regex(/^[a-z0-9][a-z0-9._:-]*$/).max(160);
 const note = z.string().trim().min(1).max(2000);
@@ -13,6 +14,7 @@ const observation = z.discriminatedUnion('field', [
   z.strictObject({ ...base, field: z.enum(['disclosure', 'occurrence', 'detection']), value: range }),
   z.strictObject({ ...base, field: z.literal('impact'), value: z.strictObject({ metric: note, minimum: z.number().nonnegative().nullable(), maximum: z.number().nonnegative().nullable(), unit: note, qualifier: z.enum(['measured', 'estimated', 'reported', 'unknown']) }) }),
   z.strictObject({ ...base, field: z.literal('claim'), value: z.strictObject({ subject: note, statement: note }) }),
+  z.strictObject({ ...base, field: z.literal('classification'), value: IncidentTypeSchema }),
 ]);
 export const ResearchContributionSchema = z.strictObject({
   schemaVersion: z.literal(1), contributionId: id, taskId: id, incidentId: id,
