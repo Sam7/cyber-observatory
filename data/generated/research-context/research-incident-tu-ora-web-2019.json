@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "taskId": "research-incident-tu-ora-web-2019",
+  "incidentId": "incident-tu-ora-web-2019",
+  "baseSnapshot": "be6d32cf5d4cb1e758a0443f31e295f4c7078d7cd2e8e2405432ee51395c4d98",
+  "priority": "historical",
+  "priorityReasons": [
+    "Disclosure upper bound is 2674 days before the evaluation date",
+    "Research remains unapproved"
+  ],
+  "questions": [
+    "Establish the earliest supported public disclosure date.",
+    "Determine whether the occurrence date or interval is documented.",
+    "Find evidence of impact, preserving scope and uncertainty.",
+    "Check whether an affected organisation sector can be supported."
+  ],
+  "organisations": [
+    {
+      "id": "org-tu-ora",
+      "name": "Tū Ora Compass Health",
+      "aliases": [
+        "Tu Ora Compass Health"
+      ],
+      "role": "victim",
+      "sector": null
+    }
+  ],
+  "dates": {
+    "disclosure": {
+      "earliest": null,
+      "latest": "2019-08-17"
+    },
+    "occurrence": null,
+    "detection": {
+      "earliest": "2019-08-05",
+      "latest": "2019-08-05"
+    }
+  },
+  "claims": [
+    {
+      "id": "claim-tu-ora-web-2019",
+      "subject": "incident",
+      "statement": "Health Informatics New Zealand reported that Tū Ora Compass Health took a compromised server offline after becoming aware of it on 5 August 2019, affecting its website and affiliated practice websites.",
+      "status": "credible_secondary",
+      "evidenceIds": [
+        "hinz-tu-ora-2019"
+      ],
+      "supersedesClaimId": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "hinz-tu-ora-2019",
+      "sourceId": "health-informatics-nz",
+      "url": "https://www.hinz.org.nz/news/467427/Primary-care-websites-up-and-running-following-hack.htm",
+      "published": {
+        "earliest": "2019-08-27",
+        "latest": "2019-08-27"
+      }
+    },
+    {
+      "id": "times-age-tu-ora-2019",
+      "sourceId": "wairarapa-times-age",
+      "url": "https://times-age.co.nz/local-news/cyber-attack-hits-medical-centres/",
+      "published": {
+        "earliest": "2019-08-17",
+        "latest": "2019-08-17"
+      }
+    }
+  ],
+  "limitations": [
+    "Research draft only; facts, rights and identity are not approved.",
+    "Use the contribution schema; do not change canonical or public data."
+  ]
+}

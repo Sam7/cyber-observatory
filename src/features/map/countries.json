@@ -1,0 +1,1378 @@
+[
+  {
+    "code": "AFG",
+    "name": "Afghanistan",
+    "center": [
+      67.77,
+      34.83
+    ]
+  },
+  {
+    "code": "ALB",
+    "name": "Albania",
+    "center": [
+      20.12,
+      41.28
+    ]
+  },
+  {
+    "code": "DZA",
+    "name": "Algeria",
+    "center": [
+      3.02,
+      29.67
+    ]
+  },
+  {
+    "code": "AGO",
+    "name": "Angola",
+    "center": [
+      16.79,
+      -10.23
+    ]
+  },
+  {
+    "code": "ATA",
+    "name": "Antarctica",
+    "center": [
+      -91.63,
+      -73.41
+    ]
+  },
+  {
+    "code": "ARG",
+    "name": "Argentina",
+    "center": [
+      -65.29,
+      -38.58
+    ]
+  },
+  {
+    "code": "ARM",
+    "name": "Armenia",
+    "center": [
+      45.31,
+      39.95
+    ]
+  },
+  {
+    "code": "AUS",
+    "name": "Australia",
+    "center": [
+      134.22,
+      -25.09
+    ]
+  },
+  {
+    "code": "AUT",
+    "name": "Austria",
+    "center": [
+      13.48,
+      47.64
+    ]
+  },
+  {
+    "code": "AZE",
+    "name": "Azerbaijan",
+    "center": [
+      47.01,
+      40.15
+    ]
+  },
+  {
+    "code": "BHS",
+    "name": "Bahamas",
+    "center": [
+      -77.95,
+      25.84
+    ]
+  },
+  {
+    "code": "BGD",
+    "name": "Bangladesh",
+    "center": [
+      90.61,
+      23.4
+    ]
+  },
+  {
+    "code": "BLR",
+    "name": "Belarus",
+    "center": [
+      28.3,
+      53.35
+    ]
+  },
+  {
+    "code": "BEL",
+    "name": "Belgium",
+    "center": [
+      4.43,
+      50.72
+    ]
+  },
+  {
+    "code": "BLZ",
+    "name": "Belize",
+    "center": [
+      -88.63,
+      17.42
+    ]
+  },
+  {
+    "code": "BEN",
+    "name": "Benin",
+    "center": [
+      2.33,
+      9.81
+    ]
+  },
+  {
+    "code": "BTN",
+    "name": "Bhutan",
+    "center": [
+      90.62,
+      27.47
+    ]
+  },
+  {
+    "code": "BOL",
+    "name": "Bolivia",
+    "center": [
+      -64.13,
+      -16.34
+    ]
+  },
+  {
+    "code": "BIH",
+    "name": "Bosnia and Herz.",
+    "center": [
+      17.92,
+      44.19
+    ]
+  },
+  {
+    "code": "BWA",
+    "name": "Botswana",
+    "center": [
+      24.47,
+      -22.48
+    ]
+  },
+  {
+    "code": "BRA",
+    "name": "Brazil",
+    "center": [
+      -56.95,
+      -9.66
+    ]
+  },
+  {
+    "code": "BRN",
+    "name": "Brunei",
+    "center": [
+      115,
+      4.74
+    ]
+  },
+  {
+    "code": "BGR",
+    "name": "Bulgaria",
+    "center": [
+      24.69,
+      42.89
+    ]
+  },
+  {
+    "code": "BFA",
+    "name": "Burkina Faso",
+    "center": [
+      -1.92,
+      12.11
+    ]
+  },
+  {
+    "code": "BDI",
+    "name": "Burundi",
+    "center": [
+      30.04,
+      -3.23
+    ]
+  },
+  {
+    "code": "KHM",
+    "name": "Cambodia",
+    "center": [
+      104.9,
+      12.64
+    ]
+  },
+  {
+    "code": "CMR",
+    "name": "Cameroon",
+    "center": [
+      13.17,
+      6.91
+    ]
+  },
+  {
+    "code": "CAN",
+    "name": "Canada",
+    "center": [
+      -90.89,
+      65.23
+    ]
+  },
+  {
+    "code": "CAF",
+    "name": "Central African Rep.",
+    "center": [
+      20.7,
+      6.29
+    ]
+  },
+  {
+    "code": "TCD",
+    "name": "Chad",
+    "center": [
+      17.99,
+      13
+    ]
+  },
+  {
+    "code": "CHL",
+    "name": "Chile",
+    "center": [
+      -71.22,
+      -40.93
+    ]
+  },
+  {
+    "code": "CHN",
+    "name": "China",
+    "center": [
+      105.92,
+      36.55
+    ]
+  },
+  {
+    "code": "COL",
+    "name": "Colombia",
+    "center": [
+      -72.65,
+      4.49
+    ]
+  },
+  {
+    "code": "COG",
+    "name": "Congo",
+    "center": [
+      14.93,
+      -0.92
+    ]
+  },
+  {
+    "code": "CRI",
+    "name": "Costa Rica",
+    "center": [
+      -84.16,
+      9.82
+    ]
+  },
+  {
+    "code": "CIV",
+    "name": "Côte d'Ivoire",
+    "center": [
+      -6.35,
+      7.94
+    ]
+  },
+  {
+    "code": "HRV",
+    "name": "Croatia",
+    "center": [
+      16.43,
+      44.85
+    ]
+  },
+  {
+    "code": "CUB",
+    "name": "Cuba",
+    "center": [
+      -79.73,
+      21.72
+    ]
+  },
+  {
+    "code": "CYP",
+    "name": "Cyprus",
+    "center": [
+      33.24,
+      35.02
+    ]
+  },
+  {
+    "code": "CZE",
+    "name": "Czechia",
+    "center": [
+      15.85,
+      49.78
+    ]
+  },
+  {
+    "code": "COD",
+    "name": "Dem. Rep. Congo",
+    "center": [
+      23.13,
+      -3.81
+    ]
+  },
+  {
+    "code": "DNK",
+    "name": "Denmark",
+    "center": [
+      10.19,
+      56.12
+    ]
+  },
+  {
+    "code": "DJI",
+    "name": "Djibouti",
+    "center": [
+      42.52,
+      11.8
+    ]
+  },
+  {
+    "code": "DOM",
+    "name": "Dominican Rep.",
+    "center": [
+      -70.49,
+      18.73
+    ]
+  },
+  {
+    "code": "ECU",
+    "name": "Ecuador",
+    "center": [
+      -78.7,
+      -1.64
+    ]
+  },
+  {
+    "code": "EGY",
+    "name": "Egypt",
+    "center": [
+      31.7,
+      28.18
+    ]
+  },
+  {
+    "code": "SLV",
+    "name": "El Salvador",
+    "center": [
+      -88.92,
+      13.85
+    ]
+  },
+  {
+    "code": "GNQ",
+    "name": "Eq. Guinea",
+    "center": [
+      10.07,
+      1.59
+    ]
+  },
+  {
+    "code": "ERI",
+    "name": "Eritrea",
+    "center": [
+      39.59,
+      14.71
+    ]
+  },
+  {
+    "code": "EST",
+    "name": "Estonia",
+    "center": [
+      26.14,
+      58.7
+    ]
+  },
+  {
+    "code": "SWZ",
+    "name": "eSwatini",
+    "center": [
+      31.44,
+      -26.42
+    ]
+  },
+  {
+    "code": "ETH",
+    "name": "Ethiopia",
+    "center": [
+      39.21,
+      8.98
+    ]
+  },
+  {
+    "code": "FLK",
+    "name": "Falkland Is.",
+    "center": [
+      -59.59,
+      -51.73
+    ]
+  },
+  {
+    "code": "FJI",
+    "name": "Fiji",
+    "center": [
+      178.99,
+      -16.95
+    ]
+  },
+  {
+    "code": "FIN",
+    "name": "Finland",
+    "center": [
+      25.89,
+      65.23
+    ]
+  },
+  {
+    "code": "ATF",
+    "name": "Fr. S. Antarctic Lands",
+    "center": [
+      69.46,
+      -49.12
+    ]
+  },
+  {
+    "code": "GAB",
+    "name": "Gabon",
+    "center": [
+      11.89,
+      -0.34
+    ]
+  },
+  {
+    "code": "GMB",
+    "name": "Gambia",
+    "center": [
+      -15.29,
+      13.5
+    ]
+  },
+  {
+    "code": "GEO",
+    "name": "Georgia",
+    "center": [
+      43.36,
+      42.26
+    ]
+  },
+  {
+    "code": "DEU",
+    "name": "Germany",
+    "center": [
+      10.69,
+      51.04
+    ]
+  },
+  {
+    "code": "GHA",
+    "name": "Ghana",
+    "center": [
+      -0.97,
+      8.29
+    ]
+  },
+  {
+    "code": "GRC",
+    "name": "Greece",
+    "center": [
+      23.54,
+      38.87
+    ]
+  },
+  {
+    "code": "GRL",
+    "name": "Greenland",
+    "center": [
+      -41.01,
+      74.15
+    ]
+  },
+  {
+    "code": "GTM",
+    "name": "Guatemala",
+    "center": [
+      -90.27,
+      15.53
+    ]
+  },
+  {
+    "code": "GIN",
+    "name": "Guinea",
+    "center": [
+      -10.98,
+      10.42
+    ]
+  },
+  {
+    "code": "GNB",
+    "name": "Guinea-Bissau",
+    "center": [
+      -15.21,
+      11.98
+    ]
+  },
+  {
+    "code": "GUY",
+    "name": "Guyana",
+    "center": [
+      -58.9,
+      4.48
+    ]
+  },
+  {
+    "code": "HTI",
+    "name": "Haiti",
+    "center": [
+      -72.7,
+      18.84
+    ]
+  },
+  {
+    "code": "HND",
+    "name": "Honduras",
+    "center": [
+      -86.31,
+      14.75
+    ]
+  },
+  {
+    "code": "HUN",
+    "name": "Hungary",
+    "center": [
+      19.23,
+      47.42
+    ]
+  },
+  {
+    "code": "ISL",
+    "name": "Iceland",
+    "center": [
+      -19.27,
+      65.28
+    ]
+  },
+  {
+    "code": "IND",
+    "name": "India",
+    "center": [
+      83.59,
+      23.97
+    ]
+  },
+  {
+    "code": "IDN",
+    "name": "Indonesia",
+    "center": [
+      119.67,
+      -3.19
+    ]
+  },
+  {
+    "code": "IRN",
+    "name": "Iran",
+    "center": [
+      53.23,
+      33.35
+    ]
+  },
+  {
+    "code": "IRQ",
+    "name": "Iraq",
+    "center": [
+      44.4,
+      33.44
+    ]
+  },
+  {
+    "code": "IRL",
+    "name": "Ireland",
+    "center": [
+      -7.72,
+      53.53
+    ]
+  },
+  {
+    "code": "ISR",
+    "name": "Israel",
+    "center": [
+      35.11,
+      32
+    ]
+  },
+  {
+    "code": "ITA",
+    "name": "Italy",
+    "center": [
+      12.41,
+      42.05
+    ]
+  },
+  {
+    "code": "JAM",
+    "name": "Jamaica",
+    "center": [
+      -77.35,
+      18.19
+    ]
+  },
+  {
+    "code": "JPN",
+    "name": "Japan",
+    "center": [
+      137.16,
+      37.22
+    ]
+  },
+  {
+    "code": "JOR",
+    "name": "Jordan",
+    "center": [
+      36.65,
+      31.13
+    ]
+  },
+  {
+    "code": "KAZ",
+    "name": "Kazakhstan",
+    "center": [
+      65.23,
+      47.26
+    ]
+  },
+  {
+    "code": "KEN",
+    "name": "Kenya",
+    "center": [
+      37.82,
+      1.11
+    ]
+  },
+  {
+    "code": "KWT",
+    "name": "Kuwait",
+    "center": [
+      47.74,
+      29.34
+    ]
+  },
+  {
+    "code": "KGZ",
+    "name": "Kyrgyzstan",
+    "center": [
+      73.98,
+      41.36
+    ]
+  },
+  {
+    "code": "LAO",
+    "name": "Laos",
+    "center": [
+      103.69,
+      18.28
+    ]
+  },
+  {
+    "code": "LVA",
+    "name": "Latvia",
+    "center": [
+      24.94,
+      56.86
+    ]
+  },
+  {
+    "code": "LBN",
+    "name": "Lebanon",
+    "center": [
+      35.85,
+      33.8
+    ]
+  },
+  {
+    "code": "LSO",
+    "name": "Lesotho",
+    "center": [
+      28.37,
+      -29.58
+    ]
+  },
+  {
+    "code": "LBR",
+    "name": "Liberia",
+    "center": [
+      -9.14,
+      6.75
+    ]
+  },
+  {
+    "code": "LBY",
+    "name": "Libya",
+    "center": [
+      16.64,
+      28.48
+    ]
+  },
+  {
+    "code": "LTU",
+    "name": "Lithuania",
+    "center": [
+      24.02,
+      55.2
+    ]
+  },
+  {
+    "code": "LUX",
+    "name": "Luxembourg",
+    "center": [
+      5.98,
+      49.81
+    ]
+  },
+  {
+    "code": "MKD",
+    "name": "Macedonia",
+    "center": [
+      21.63,
+      41.68
+    ]
+  },
+  {
+    "code": "MDG",
+    "name": "Madagascar",
+    "center": [
+      46.99,
+      -17.97
+    ]
+  },
+  {
+    "code": "MWI",
+    "name": "Malawi",
+    "center": [
+      34.06,
+      -12.91
+    ]
+  },
+  {
+    "code": "MYS",
+    "name": "Malaysia",
+    "center": [
+      109.65,
+      3.95
+    ]
+  },
+  {
+    "code": "MLI",
+    "name": "Mali",
+    "center": [
+      -5.81,
+      14.08
+    ]
+  },
+  {
+    "code": "MRT",
+    "name": "Mauritania",
+    "center": [
+      -12.43,
+      18.83
+    ]
+  },
+  {
+    "code": "MEX",
+    "name": "Mexico",
+    "center": [
+      -103.14,
+      23.87
+    ]
+  },
+  {
+    "code": "MDA",
+    "name": "Moldova",
+    "center": [
+      28.47,
+      47.05
+    ]
+  },
+  {
+    "code": "MNG",
+    "name": "Mongolia",
+    "center": [
+      104.59,
+      47.2
+    ]
+  },
+  {
+    "code": "MNE",
+    "name": "Montenegro",
+    "center": [
+      19.45,
+      42.74
+    ]
+  },
+  {
+    "code": "MAR",
+    "name": "Morocco",
+    "center": [
+      -9.43,
+      28.77
+    ]
+  },
+  {
+    "code": "MOZ",
+    "name": "Mozambique",
+    "center": [
+      35,
+      -17.72
+    ]
+  },
+  {
+    "code": "MMR",
+    "name": "Myanmar",
+    "center": [
+      97.15,
+      20
+    ]
+  },
+  {
+    "code": "NAM",
+    "name": "Namibia",
+    "center": [
+      17.93,
+      -21.56
+    ]
+  },
+  {
+    "code": "NPL",
+    "name": "Nepal",
+    "center": [
+      84.56,
+      28.21
+    ]
+  },
+  {
+    "code": "NLD",
+    "name": "Netherlands",
+    "center": [
+      5.49,
+      52.1
+    ]
+  },
+  {
+    "code": "NCL",
+    "name": "New Caledonia",
+    "center": [
+      165.51,
+      -21.18
+    ]
+  },
+  {
+    "code": "NZL",
+    "name": "New Zealand",
+    "center": [
+      173.44,
+      -40.63
+    ]
+  },
+  {
+    "code": "NIC",
+    "name": "Nicaragua",
+    "center": [
+      -84.98,
+      13.08
+    ]
+  },
+  {
+    "code": "NER",
+    "name": "Niger",
+    "center": [
+      8.74,
+      15.48
+    ]
+  },
+  {
+    "code": "NGA",
+    "name": "Nigeria",
+    "center": [
+      8.35,
+      9.73
+    ]
+  },
+  {
+    "code": "PRK",
+    "name": "North Korea",
+    "center": [
+      127.69,
+      40.13
+    ]
+  },
+  {
+    "code": "OMN",
+    "name": "Oman",
+    "center": [
+      56.53,
+      21.52
+    ]
+  },
+  {
+    "code": "PAK",
+    "name": "Pakistan",
+    "center": [
+      69.44,
+      30.79
+    ]
+  },
+  {
+    "code": "PSE",
+    "name": "Palestine",
+    "center": [
+      35.24,
+      31.81
+    ]
+  },
+  {
+    "code": "PAN",
+    "name": "Panama",
+    "center": [
+      -80.32,
+      8.5
+    ]
+  },
+  {
+    "code": "PNG",
+    "name": "Papua New Guinea",
+    "center": [
+      149.65,
+      -6.14
+    ]
+  },
+  {
+    "code": "PRY",
+    "name": "Paraguay",
+    "center": [
+      -57.57,
+      -23.3
+    ]
+  },
+  {
+    "code": "PER",
+    "name": "Peru",
+    "center": [
+      -74.08,
+      -7.75
+    ]
+  },
+  {
+    "code": "PHL",
+    "name": "Philippines",
+    "center": [
+      122.8,
+      11.49
+    ]
+  },
+  {
+    "code": "POL",
+    "name": "Poland",
+    "center": [
+      19.48,
+      51.74
+    ]
+  },
+  {
+    "code": "PRT",
+    "name": "Portugal",
+    "center": [
+      -8.04,
+      39.76
+    ]
+  },
+  {
+    "code": "PRI",
+    "name": "Puerto Rico",
+    "center": [
+      -66.43,
+      18.28
+    ]
+  },
+  {
+    "code": "QAT",
+    "name": "Qatar",
+    "center": [
+      51.15,
+      25.26
+    ]
+  },
+  {
+    "code": "ROU",
+    "name": "Romania",
+    "center": [
+      25.19,
+      45.86
+    ]
+  },
+  {
+    "code": "RUS",
+    "name": "Russia",
+    "center": [
+      93.3,
+      61.16
+    ]
+  },
+  {
+    "code": "RWA",
+    "name": "Rwanda",
+    "center": [
+      29.93,
+      -2.01
+    ]
+  },
+  {
+    "code": "SSD",
+    "name": "S. Sudan",
+    "center": [
+      30.09,
+      8.01
+    ]
+  },
+  {
+    "code": "SAU",
+    "name": "Saudi Arabia",
+    "center": [
+      43.59,
+      24.04
+    ]
+  },
+  {
+    "code": "SEN",
+    "name": "Senegal",
+    "center": [
+      -14.59,
+      13.88
+    ]
+  },
+  {
+    "code": "SRB",
+    "name": "Serbia",
+    "center": [
+      20.86,
+      43.89
+    ]
+  },
+  {
+    "code": "SLE",
+    "name": "Sierra Leone",
+    "center": [
+      -11.7,
+      8.6
+    ]
+  },
+  {
+    "code": "SVK",
+    "name": "Slovakia",
+    "center": [
+      19.35,
+      48.76
+    ]
+  },
+  {
+    "code": "SVN",
+    "name": "Slovenia",
+    "center": [
+      15,
+      46.11
+    ]
+  },
+  {
+    "code": "SLB",
+    "name": "Solomon Is.",
+    "center": [
+      159.83,
+      -8.78
+    ]
+  },
+  {
+    "code": "SOM",
+    "name": "Somalia",
+    "center": [
+      46.9,
+      6.55
+    ]
+  },
+  {
+    "code": "ZAF",
+    "name": "South Africa",
+    "center": [
+      25.19,
+      -28.73
+    ]
+  },
+  {
+    "code": "KOR",
+    "name": "South Korea",
+    "center": [
+      127.47,
+      36.72
+    ]
+  },
+  {
+    "code": "ESP",
+    "name": "Spain",
+    "center": [
+      -4.45,
+      40.18
+    ]
+  },
+  {
+    "code": "LKA",
+    "name": "Sri Lanka",
+    "center": [
+      80.86,
+      7.63
+    ]
+  },
+  {
+    "code": "SDN",
+    "name": "Sudan",
+    "center": [
+      29.34,
+      12.81
+    ]
+  },
+  {
+    "code": "SUR",
+    "name": "Suriname",
+    "center": [
+      -55.87,
+      3.7
+    ]
+  },
+  {
+    "code": "SWE",
+    "name": "Sweden",
+    "center": [
+      16.56,
+      62.74
+    ]
+  },
+  {
+    "code": "CHE",
+    "name": "Switzerland",
+    "center": [
+      8.31,
+      46.8
+    ]
+  },
+  {
+    "code": "SYR",
+    "name": "Syria",
+    "center": [
+      37.95,
+      35.15
+    ]
+  },
+  {
+    "code": "TWN",
+    "name": "Taiwan",
+    "center": [
+      121.11,
+      23.86
+    ]
+  },
+  {
+    "code": "TJK",
+    "name": "Tajikistan",
+    "center": [
+      70.79,
+      38.51
+    ]
+  },
+  {
+    "code": "TZA",
+    "name": "Tanzania",
+    "center": [
+      34.31,
+      -6.54
+    ]
+  },
+  {
+    "code": "THA",
+    "name": "Thailand",
+    "center": [
+      100.66,
+      13.18
+    ]
+  },
+  {
+    "code": "TLS",
+    "name": "Timor-Leste",
+    "center": [
+      125.91,
+      -8.75
+    ]
+  },
+  {
+    "code": "TGO",
+    "name": "Togo",
+    "center": [
+      0.87,
+      8.88
+    ]
+  },
+  {
+    "code": "TTO",
+    "name": "Trinidad and Tobago",
+    "center": [
+      -61.46,
+      10.48
+    ]
+  },
+  {
+    "code": "TUN",
+    "name": "Tunisia",
+    "center": [
+      9.84,
+      34.02
+    ]
+  },
+  {
+    "code": "TUR",
+    "name": "Turkey",
+    "center": [
+      34.88,
+      38.97
+    ]
+  },
+  {
+    "code": "TKM",
+    "name": "Turkmenistan",
+    "center": [
+      58.46,
+      39.33
+    ]
+  },
+  {
+    "code": "UGA",
+    "name": "Uganda",
+    "center": [
+      31.95,
+      1.34
+    ]
+  },
+  {
+    "code": "UKR",
+    "name": "Ukraine",
+    "center": [
+      30.45,
+      48.69
+    ]
+  },
+  {
+    "code": "ARE",
+    "name": "United Arab Emirates",
+    "center": [
+      54.24,
+      24.2
+    ]
+  },
+  {
+    "code": "GBR",
+    "name": "United Kingdom",
+    "center": [
+      -3.61,
+      53.97
+    ]
+  },
+  {
+    "code": "USA",
+    "name": "United States of America",
+    "center": [
+      -121.82,
+      45.17
+    ]
+  },
+  {
+    "code": "URY",
+    "name": "Uruguay",
+    "center": [
+      -56.14,
+      -32.7
+    ]
+  },
+  {
+    "code": "UZB",
+    "name": "Uzbekistan",
+    "center": [
+      65.29,
+      41.15
+    ]
+  },
+  {
+    "code": "VUT",
+    "name": "Vanuatu",
+    "center": [
+      167.1,
+      -15.72
+    ]
+  },
+  {
+    "code": "VEN",
+    "name": "Venezuela",
+    "center": [
+      -66.85,
+      7.21
+    ]
+  },
+  {
+    "code": "VNM",
+    "name": "Vietnam",
+    "center": [
+      105.94,
+      16.71
+    ]
+  },
+  {
+    "code": "ESH",
+    "name": "W. Sahara",
+    "center": [
+      -12.03,
+      24.78
+    ]
+  },
+  {
+    "code": "YEM",
+    "name": "Yemen",
+    "center": [
+      46.47,
+      15.51
+    ]
+  },
+  {
+    "code": "ZMB",
+    "name": "Zambia",
+    "center": [
+      27.98,
+      -12.83
+    ]
+  },
+  {
+    "code": "ZWE",
+    "name": "Zimbabwe",
+    "center": [
+      29.66,
+      -18.87
+    ]
+  }
+]

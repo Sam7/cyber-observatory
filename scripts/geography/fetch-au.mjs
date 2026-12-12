@@ -1,0 +1,10 @@
+import {fetchSource} from '../../ingestion/http/fetch.ts';
+import {createHash} from 'node:crypto';
+import {writeFile} from 'node:fs/promises';
+const url = 'https://geo.abs.gov.au/arcgis/rest/services/ASGS2021/STE/FeatureServer/1/query?where=1%3D1&outFields=state_code_2021%2Cstate_name_2021&outSR=4326&maxAllowableOffset=0.005&geometryPrecision=5&f=geojson';
+const expected = '99168a3368ba6d5ac8fd18ec45271b55de2787c2556489f96a37a118360f61e1';
+const response = await fetchSource(url, { allowedHosts: ['geo.abs.gov.au'], maxBytes: 20_000_000, timeoutMs: 30000, maxRedirects: 0, maxRetries: 0, allowedContentTypes: ['application/json', 'text/plain', 'application/geo+json'] });
+const hash = createHash('sha256').update(response.body).digest('hex');
+if (hash !== expected) throw new Error(`Publisher response changed (${hash}); review version and terms`);
+await writeFile('scripts/geography/au-states-2021-source.geojson', response.body, { flag: 'wx' });
+console.log(`Saved ${response.body.length} verified source bytes`);

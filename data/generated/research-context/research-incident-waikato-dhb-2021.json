@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "taskId": "research-incident-waikato-dhb-2021",
+  "incidentId": "incident-waikato-dhb-2021",
+  "baseSnapshot": "be6d32cf5d4cb1e758a0443f31e295f4c7078d7cd2e8e2405432ee51395c4d98",
+  "priority": "historical",
+  "priorityReasons": [
+    "Disclosure date is unknown",
+    "Research remains unapproved"
+  ],
+  "questions": [
+    "Establish the earliest supported public disclosure date.",
+    "Find evidence of impact, preserving scope and uncertainty.",
+    "Check whether an affected organisation sector can be supported."
+  ],
+  "organisations": [
+    {
+      "id": "org-waikato-dhb",
+      "name": "Waikato District Health Board",
+      "aliases": [],
+      "role": "victim",
+      "sector": null
+    }
+  ],
+  "dates": {
+    "disclosure": null,
+    "occurrence": {
+      "earliest": "2021-05-01",
+      "latest": "2021-05-31"
+    },
+    "detection": null
+  },
+  "claims": [
+    {
+      "id": "claim-waikato-service-disruption",
+      "subject": "incident",
+      "statement": "The New Zealand Ministry of Health reports that a May 2021 cyberattack disrupted Waikato District Health Board cancer treatment services.",
+      "status": "credible_secondary",
+      "evidenceIds": [
+        "nz-moh-waikato-annual-2021"
+      ],
+      "supersedesClaimId": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "nz-opc-waikato-annual-2022",
+      "sourceId": "nz-opc",
+      "url": "https://www.privacy.org.nz/assets/New-order/Resources-/Publications/Reports-to-Parliament-and-Government-/Privacy-Commissioners-Annual-Report-2022.pdf",
+      "published": null
+    },
+    {
+      "id": "nz-moh-waikato-annual-2021",
+      "sourceId": "nz-moh",
+      "url": "https://www.health.govt.nz/system/files/2021-12/ministry_of_health_annual_report_2020_21_13_dec.pdf",
+      "published": {
+        "earliest": "2021-11-01",
+        "latest": "2021-11-30"
+      }
+    }
+  ],
+  "limitations": [
+    "Research draft only; facts, rights and identity are not approved.",
+    "Use the contribution schema; do not change canonical or public data."
+  ]
+}

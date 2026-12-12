@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "taskId": "research-incident-medisecure-2024",
+  "incidentId": "incident-medisecure-2024",
+  "baseSnapshot": "be6d32cf5d4cb1e758a0443f31e295f4c7078d7cd2e8e2405432ee51395c4d98",
+  "priority": "historical",
+  "priorityReasons": [
+    "Disclosure upper bound is 936 days before the evaluation date",
+    "Research remains unapproved"
+  ],
+  "questions": [
+    "Establish the earliest supported public disclosure date.",
+    "Determine whether the occurrence date or interval is documented."
+  ],
+  "organisations": [
+    {
+      "id": "org-medisecure",
+      "name": "MediSecure Ltd",
+      "aliases": [
+        "MediSecure"
+      ],
+      "role": "victim",
+      "sector": "Healthcare"
+    }
+  ],
+  "dates": {
+    "disclosure": {
+      "earliest": null,
+      "latest": "2024-05-20"
+    },
+    "occurrence": null,
+    "detection": null
+  },
+  "claims": [
+    {
+      "id": "claim-medisecure-2024-access",
+      "subject": "incident",
+      "statement": "NSW Government reported a cyber incident involving MediSecure and a compromised database containing personal and health information.",
+      "status": "credible_secondary",
+      "evidenceIds": [
+        "nsw-medisecure-2024"
+      ],
+      "supersedesClaimId": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "nsw-medisecure-2024",
+      "sourceId": "nsw-government",
+      "url": "https://www.nsw.gov.au/id-support-nsw/learn/data-breaches/data-breach-announcements/medisecure-cyber-incident",
+      "published": {
+        "earliest": "2024-05-20",
+        "latest": "2024-05-20"
+      }
+    },
+    {
+      "id": "medisecure-statement-2024",
+      "sourceId": "medisecure-public-statement",
+      "url": "https://medisecurenotification.wordpress.com/",
+      "published": null
+    }
+  ],
+  "limitations": [
+    "Research draft only; facts, rights and identity are not approved.",
+    "Use the contribution schema; do not change canonical or public data."
+  ]
+}

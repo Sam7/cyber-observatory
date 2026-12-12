@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "taskId": "research-incident-optus-2022",
+  "incidentId": "incident-optus-2022",
+  "baseSnapshot": "be6d32cf5d4cb1e758a0443f31e295f4c7078d7cd2e8e2405432ee51395c4d98",
+  "priority": "historical",
+  "priorityReasons": [
+    "Disclosure upper bound is 1542 days before the evaluation date",
+    "Research remains unapproved"
+  ],
+  "questions": [
+    "Establish the earliest supported public disclosure date.",
+    "Find evidence of impact, preserving scope and uncertainty.",
+    "Check whether an affected organisation sector can be supported."
+  ],
+  "organisations": [
+    {
+      "id": "org-optus",
+      "name": "Optus",
+      "aliases": [],
+      "role": "victim",
+      "sector": null
+    }
+  ],
+  "dates": {
+    "disclosure": {
+      "earliest": null,
+      "latest": "2022-09-22"
+    },
+    "occurrence": {
+      "earliest": "2022-09-01",
+      "latest": "2022-09-30"
+    },
+    "detection": null
+  },
+  "claims": [
+    {
+      "id": "claim-optus-access",
+      "subject": "incident",
+      "statement": "The OAIC reports unauthorised access to customer information in a September 2022 cyberattack.",
+      "status": "credible_secondary",
+      "evidenceIds": [
+        "oaic-optus-2025"
+      ],
+      "supersedesClaimId": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "oaic-optus-2025",
+      "sourceId": "oaic",
+      "url": "https://www.oaic.gov.au/news/media-centre/australian-information-commissioner-takes-civil-penalty-action-against-optus",
+      "published": {
+        "earliest": "2025-08-08",
+        "latest": "2025-08-08"
+      }
+    },
+    {
+      "id": "optus-notice-2022",
+      "sourceId": "optus-issuer",
+      "url": "https://www.optus.com.au/about/media-centre/media-releases/2022/09/optus-notifies-customers-of-cyberattack/",
+      "published": {
+        "earliest": "2022-09-22",
+        "latest": "2022-09-22"
+      }
+    }
+  ],
+  "limitations": [
+    "Research draft only; facts, rights and identity are not approved.",
+    "Use the contribution schema; do not change canonical or public data."
+  ]
+}

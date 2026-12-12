@@ -1,0 +1,4 @@
+# VCDB-derived review index attribution
+
+`vcdb-anz-index.json` and its superseded diagnostic `research/vcdb-first-pass.json` are transformed, review-only indexes derived from the [VERIS Community Database (VCDB)](https://github.com/vz-risk/VCDB), Verizon RISK Team and contributors, revision `2c5d47e91c646725835bc9f7bec5b810627561ad`. It is distributed under [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/); the source [licence](https://github.com/vz-risk/VCDB/blob/master/LICENSE.txt) includes a disclaimer of warranties. Changes: filtered AU/NZ victim-country records; retained identifiers, incident-date precision and source status; withheld victim identifiers, reference links, descriptions and other fields; and added review status and accounting. No endorsement is implied. Source documents have their own rights. See [backfill methodology](../../docs/VCDB-BACKFILL.md).
+

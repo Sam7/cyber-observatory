@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "taskId": "research-incident-qantas-2025",
+  "incidentId": "incident-qantas-2025",
+  "baseSnapshot": "be6d32cf5d4cb1e758a0443f31e295f4c7078d7cd2e8e2405432ee51395c4d98",
+  "priority": "historical",
+  "priorityReasons": [
+    "Disclosure upper bound is 528 days before the evaluation date",
+    "Research remains unapproved"
+  ],
+  "questions": [
+    "Establish the earliest supported public disclosure date.",
+    "Determine whether the occurrence date or interval is documented."
+  ],
+  "organisations": [
+    {
+      "id": "org-qantas-airways",
+      "name": "Qantas Airways Limited",
+      "aliases": [
+        "Qantas"
+      ],
+      "role": "victim",
+      "sector": "Travel"
+    }
+  ],
+  "dates": {
+    "disclosure": {
+      "earliest": null,
+      "latest": "2025-07-02"
+    },
+    "occurrence": null,
+    "detection": {
+      "earliest": "2025-06-30",
+      "latest": "2025-06-30"
+    }
+  },
+  "claims": [
+    {
+      "id": "claim-qantas-2025-access",
+      "subject": "incident",
+      "statement": "The OAIC reports that a 2025 social engineering attack on an overseas contact-centre provider led to the extraction of Qantas customer data.",
+      "status": "credible_secondary",
+      "evidenceIds": [
+        "oaic-qantas-2026"
+      ],
+      "supersedesClaimId": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "oaic-qantas-2026",
+      "sourceId": "oaic",
+      "url": "https://www.oaic.gov.au/privacy/privacy-assessments-and-decisions/privacy-decisions/Investigation-inquiry-reports/report-into-preliminary-inquiries-of-qantas",
+      "published": {
+        "earliest": "2026-07-16",
+        "latest": "2026-07-16"
+      }
+    },
+    {
+      "id": "qantas-notice-2025",
+      "sourceId": "qantas-issuer",
+      "url": "https://news.qantas.com/media-releases/2025/qantas-cyber-incident",
+      "published": {
+        "earliest": "2025-07-02",
+        "latest": "2025-07-02"
+      }
+    }
+  ],
+  "limitations": [
+    "Research draft only; facts, rights and identity are not approved.",
+    "Use the contribution schema; do not change canonical or public data."
+  ]
+}

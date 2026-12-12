@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "taskId": "research-incident-medibank-2022",
+  "incidentId": "incident-medibank-2022",
+  "baseSnapshot": "be6d32cf5d4cb1e758a0443f31e295f4c7078d7cd2e8e2405432ee51395c4d98",
+  "priority": "historical",
+  "priorityReasons": [
+    "Disclosure upper bound is 1521 days before the evaluation date",
+    "Research remains unapproved"
+  ],
+  "questions": [
+    "Establish the earliest supported public disclosure date.",
+    "Find evidence of impact, preserving scope and uncertainty.",
+    "Check whether an affected organisation sector can be supported."
+  ],
+  "organisations": [
+    {
+      "id": "org-medibank",
+      "name": "Medibank Private Limited",
+      "aliases": [],
+      "role": "victim",
+      "sector": null
+    }
+  ],
+  "dates": {
+    "disclosure": {
+      "earliest": null,
+      "latest": "2022-10-13"
+    },
+    "occurrence": {
+      "earliest": "2022-10-01",
+      "latest": "2022-10-31"
+    },
+    "detection": null
+  },
+  "claims": [
+    {
+      "id": "claim-medibank-access",
+      "subject": "incident",
+      "statement": "The OAIC reports a cyberattack affecting customer information in October 2022.",
+      "status": "credible_secondary",
+      "evidenceIds": [
+        "oaic-medibank-2024"
+      ],
+      "supersedesClaimId": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "oaic-medibank-2024",
+      "sourceId": "oaic",
+      "url": "https://www.oaic.gov.au/news/media-centre/oaic-takes-civil-penalty-action-against-medibank",
+      "published": {
+        "earliest": "2024-06-05",
+        "latest": "2024-06-05"
+      }
+    },
+    {
+      "id": "abc-medibank-2022",
+      "sourceId": "abc-news",
+      "url": "https://www.abc.net.au/news/2022-10-13/health-insurer-medibank-hit-by-cyber-attack/101531392",
+      "published": {
+        "earliest": "2022-10-13",
+        "latest": "2022-10-13"
+      }
+    },
+    {
+      "id": "apra-medibank-2022",
+      "sourceId": "apra",
+      "url": "https://www.apra.gov.au/news-and-publications/medibank-data-breach-update-apra-regulated-entities",
+      "published": {
+        "earliest": "2022-10-24",
+        "latest": "2022-10-24"
+      }
+    }
+  ],
+  "limitations": [
+    "Research draft only; facts, rights and identity are not approved.",
+    "Use the contribution schema; do not change canonical or public data."
+  ]
+}

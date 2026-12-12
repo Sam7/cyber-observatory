@@ -1,0 +1,380 @@
+{
+  "as_of": "2026-12-11",
+  "coverage": {
+    "AUS": "pilot",
+    "NZL": "incidental"
+  },
+  "incidents": [
+    {
+      "id": "bunnings-2026-12",
+      "organisation": "Bunnings",
+      "disclosed": "2026-12-10",
+      "detected": "2026-12-09",
+      "sector": "Retail",
+      "kind": "Data exposure",
+      "summary": "Personal contact information relating to approximately 70,000 customers and suppliers was accessed. Passwords and payment details were not accessed.",
+      "status": "confirmed",
+      "impact": {
+        "value": 70000,
+        "unit": "customer / supplier entities",
+        "qualifier": "approximate"
+      },
+      "actor": null,
+      "origin": null,
+      "origin_evidence": null,
+      "countries": [
+        "AUS"
+      ],
+      "location": {
+        "label": "Melbourne",
+        "coordinates": [
+          144.96,
+          -37.81
+        ],
+        "precision": "organisation_city"
+      },
+      "evidence": [
+        {
+          "url": "https://www.bunnings.com.au/media-centre/media-releases/2026/notice-regarding-bunnings-data-breach",
+          "type": "company_or_filing",
+          "label": "Public disclosure"
+        }
+      ]
+    },
+    {
+      "id": "woolworths-2026-12-08",
+      "organisation": "Woolworths Group",
+      "disclosed": "2026-12-08",
+      "detected": null,
+      "sector": "Retail",
+      "kind": "Service disruption",
+      "summary": "Further suspected unauthorised activity prompted isolation of systems and suspension of online shopping in Australia and New Zealand.",
+      "status": "confirmed",
+      "impact": null,
+      "actor": null,
+      "origin": null,
+      "origin_evidence": null,
+      "countries": [
+        "AUS",
+        "NZL"
+      ],
+      "location": {
+        "label": "Sydney",
+        "coordinates": [
+          151.21,
+          -33.87
+        ],
+        "precision": "organisation_city"
+      },
+      "evidence": [
+        {
+          "url": "https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident.html",
+          "type": "company_or_filing",
+          "label": "Public disclosure"
+        }
+      ]
+    },
+    {
+      "id": "woolworths-2026-12-04",
+      "organisation": "Woolworths Group",
+      "disclosed": "2026-12-04",
+      "detected": null,
+      "sector": "Retail",
+      "kind": "Data exposure",
+      "summary": "The group reported a compromised database and was assessing the number of affected customers.",
+      "status": "confirmed",
+      "impact": null,
+      "actor": null,
+      "origin": null,
+      "origin_evidence": null,
+      "countries": [
+        "AUS"
+      ],
+      "location": {
+        "label": "Sydney",
+        "coordinates": [
+          151.21,
+          -33.87
+        ],
+        "precision": "organisation_city"
+      },
+      "evidence": [
+        {
+          "url": "https://www.abc.net.au/news/2026-12-04/woolworths-database-hacked-cyber-criminals/107463078",
+          "type": "news",
+          "label": "Public disclosure"
+        },
+        {
+          "url": "https://www.marketindex.com.au/asx/wow/announcements/woolworths-group-investigating-cyber-security-incident-2A1715051",
+          "type": "filing",
+          "label": "ASX disclosure"
+        }
+      ]
+    },
+    {
+      "id": "auspost-2026-12",
+      "organisation": "Australia Post",
+      "disclosed": "2026-12-08",
+      "detected": "2026-12-04",
+      "sector": "Logistics",
+      "kind": "Data exposure",
+      "summary": "Unauthorised access to customer and staff data was identified on 4 December. Customer names, addresses and emails were affected.",
+      "status": "confirmed",
+      "impact": {
+        "value": 5000000,
+        "unit": "customers",
+        "qualifier": "approximate"
+      },
+      "actor": null,
+      "origin": null,
+      "origin_evidence": null,
+      "countries": [
+        "AUS"
+      ],
+      "location": {
+        "label": "Melbourne",
+        "coordinates": [
+          144.96,
+          -37.81
+        ],
+        "precision": "organisation_city"
+      },
+      "evidence": [
+        {
+          "url": "https://auspost.com.au/cybersecurityincident",
+          "type": "company_or_filing",
+          "label": "Public disclosure"
+        },
+        {
+          "url": "https://www.abc.net.au/news/2026-12-08/australia-post-hack-exposes-data-of-5-million-australians/107477284",
+          "type": "news",
+          "label": "Impact reporting"
+        }
+      ]
+    },
+    {
+      "id": "monash-2026-12",
+      "organisation": "Monash IVF",
+      "disclosed": "2026-12-04",
+      "detected": null,
+      "sector": "Healthcare",
+      "kind": "Data exposure",
+      "summary": "The company identified unauthorised access to certain data sets between 1 and 2 December.",
+      "status": "confirmed",
+      "impact": null,
+      "actor": null,
+      "origin": null,
+      "origin_evidence": null,
+      "countries": [
+        "AUS"
+      ],
+      "location": {
+        "label": "Melbourne",
+        "coordinates": [
+          144.96,
+          -37.81
+        ],
+        "precision": "organisation_city"
+      },
+      "evidence": [
+        {
+          "url": "https://www.monashivfgroup.com.au/statement-from-monash-ivf/",
+          "type": "company_or_filing",
+          "label": "Public disclosure"
+        }
+      ]
+    },
+    {
+      "id": "regis-2026-12",
+      "organisation": "Regis Healthcare",
+      "disclosed": "2026-12-04",
+      "detected": "2026-12-01",
+      "sector": "Healthcare",
+      "kind": "Data exposure",
+      "summary": "The aged care provider disclosed a cyber incident involving a limited amount of resident, visitor and employee data.",
+      "status": "confirmed",
+      "impact": null,
+      "actor": null,
+      "origin": null,
+      "origin_evidence": null,
+      "countries": [
+        "AUS"
+      ],
+      "location": {
+        "label": "Melbourne",
+        "coordinates": [
+          144.96,
+          -37.81
+        ],
+        "precision": "organisation_city"
+      },
+      "evidence": [
+        {
+          "url": "https://www.regis.com.au/newsroom-important-message-about-a-cyber-security-incident-affecting-regis-healthcare/",
+          "type": "company_or_filing",
+          "label": "Public disclosure"
+        },
+        {
+          "url": "https://cybersecurityhunter.com/",
+          "type": "tracker",
+          "label": "Disclosure chronology"
+        }
+      ]
+    },
+    {
+      "id": "nab-2026-12",
+      "organisation": "National Australia Bank",
+      "disclosed": "2026-12-09",
+      "detected": "2026-12-09",
+      "sector": "Finance",
+      "kind": "DDoS",
+      "summary": "The bank confirmed that an outage affecting online services was caused by a distributed denial-of-service attack.",
+      "status": "confirmed",
+      "impact": null,
+      "actor": null,
+      "origin": null,
+      "origin_evidence": null,
+      "countries": [
+        "AUS"
+      ],
+      "location": {
+        "label": "Melbourne",
+        "coordinates": [
+          144.96,
+          -37.81
+        ],
+        "precision": "organisation_city"
+      },
+      "evidence": [
+        {
+          "url": "https://www.abc.net.au/news/2026-12-10/banks-super-funds-insurers-emergency-briefing-cyber-attacks/107483090",
+          "type": "news",
+          "label": "Public disclosure"
+        }
+      ]
+    },
+    {
+      "id": "flightcentre-2026-11",
+      "organisation": "Flight Centre",
+      "disclosed": "2026-11-26",
+      "detected": null,
+      "sector": "Travel",
+      "kind": "Third-party incident",
+      "summary": "The travel group disclosed an incident involving a third-party provider and began investigating the extent of exposure.",
+      "status": "confirmed",
+      "impact": null,
+      "actor": null,
+      "origin": null,
+      "origin_evidence": null,
+      "countries": [
+        "AUS"
+      ],
+      "location": {
+        "label": "Brisbane",
+        "coordinates": [
+          153.03,
+          -27.47
+        ],
+        "precision": "organisation_city"
+      },
+      "evidence": [
+        {
+          "url": "https://www.marketindex.com.au/asx/flt/announcements/flt-investigating-cyber-security-incident-2A1713085",
+          "type": "company_or_filing",
+          "label": "Public disclosure"
+        }
+      ]
+    },
+    {
+      "id": "mind-2026-12",
+      "organisation": "Mind Australia",
+      "disclosed": "2026-12-10",
+      "detected": null,
+      "sector": "Healthcare",
+      "kind": "Extortion claim",
+      "summary": "An extortion group reportedly listed the organisation. Data theft has not been independently established.",
+      "status": "claimed",
+      "impact": null,
+      "actor": "2027 Dataleaks",
+      "origin": null,
+      "origin_evidence": null,
+      "countries": [
+        "AUS"
+      ],
+      "location": null,
+      "evidence": [
+        {
+          "url": "https://cybersecurityhunter.com/breach-tracker/",
+          "type": "tracker",
+          "label": "Source report"
+        }
+      ]
+    },
+    {
+      "id": "forhealth-2026-12",
+      "organisation": "ForHealth Group",
+      "disclosed": "2026-12-10",
+      "detected": null,
+      "sector": "Healthcare",
+      "kind": "Extortion claim",
+      "summary": "A public extortion claim was reported; whether data was stolen remains unconfirmed.",
+      "status": "claimed",
+      "impact": null,
+      "actor": "2027 Dataleaks",
+      "origin": null,
+      "origin_evidence": null,
+      "countries": [
+        "AUS"
+      ],
+      "location": null,
+      "evidence": [
+        {
+          "url": "https://cybersecurityhunter.com/breach-tracker/",
+          "type": "tracker",
+          "label": "Source report"
+        }
+      ]
+    },
+    {
+      "id": "qantas-2025-07",
+      "organisation": "Qantas",
+      "disclosed": "2025-07-02",
+      "detected": "2025-06-30",
+      "sector": "Travel",
+      "kind": "Third-party incident",
+      "summary": "Customer information was accessed via a third-party platform. Later OAIC preliminary inquiries described social engineering against an overseas supplier.",
+      "status": "confirmed",
+      "impact": {
+        "value": 5120000,
+        "unit": "Australians",
+        "qualifier": "approximate"
+      },
+      "actor": null,
+      "origin": null,
+      "origin_evidence": null,
+      "countries": [
+        "AUS"
+      ],
+      "location": {
+        "label": "Sydney",
+        "coordinates": [
+          151.21,
+          -33.87
+        ],
+        "precision": "organisation_city"
+      },
+      "evidence": [
+        {
+          "url": "https://news.qantas.com/media-releases/2025/qantas-cyber-incident",
+          "type": "company_or_filing",
+          "label": "Public disclosure"
+        },
+        {
+          "url": "https://www.oaic.gov.au/privacy/privacy-assessments-and-decisions/privacy-decisions/Investigation-inquiry-reports/report-into-preliminary-inquiries-of-qantas",
+          "type": "regulator",
+          "label": "OAIC preliminary inquiries"
+        }
+      ]
+    }
+  ]
+}

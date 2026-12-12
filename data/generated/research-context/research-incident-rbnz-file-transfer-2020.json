@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "taskId": "research-incident-rbnz-file-transfer-2020",
+  "incidentId": "incident-rbnz-file-transfer-2020",
+  "baseSnapshot": "be6d32cf5d4cb1e758a0443f31e295f4c7078d7cd2e8e2405432ee51395c4d98",
+  "priority": "historical",
+  "priorityReasons": [
+    "Disclosure upper bound is 2150 days before the evaluation date",
+    "Research remains unapproved"
+  ],
+  "questions": [
+    "Establish the earliest supported public disclosure date.",
+    "Find evidence of impact, preserving scope and uncertainty.",
+    "Check whether an affected organisation sector can be supported."
+  ],
+  "organisations": [
+    {
+      "id": "org-rbnz",
+      "name": "Reserve Bank of New Zealand",
+      "aliases": [],
+      "role": "victim",
+      "sector": null
+    }
+  ],
+  "dates": {
+    "disclosure": {
+      "earliest": null,
+      "latest": "2021-01-22"
+    },
+    "occurrence": {
+      "earliest": "2020-12-01",
+      "latest": "2020-12-31"
+    },
+    "detection": null
+  },
+  "claims": [
+    {
+      "id": "claim-rbnz-third-party",
+      "subject": "incident",
+      "statement": "New Zealand’s Privacy Commissioner describes a December 2020 cyberattack involving a Reserve Bank third-party system.",
+      "status": "credible_secondary",
+      "evidenceIds": [
+        "nz-opc-rbnz-2021"
+      ],
+      "supersedesClaimId": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "nz-opc-rbnz-2021",
+      "sourceId": "nz-opc",
+      "url": "https://www.privacy.org.nz/resources-and-learning/decision-notes/compliance-notice-issued-to-reserve-bank-of-new-zealand-following-cyber-attack/",
+      "published": {
+        "earliest": "2021-09-15",
+        "latest": "2021-09-15"
+      }
+    },
+    {
+      "id": "nz-rbnz-statistics-2021",
+      "sourceId": "nz-rbnz",
+      "url": "https://www.rbnz.govt.nz/statistics/stats-alerts-and-updates/2021/sa-01",
+      "published": {
+        "earliest": "2021-01-22",
+        "latest": "2021-01-22"
+      }
+    }
+  ],
+  "limitations": [
+    "Research draft only; facts, rights and identity are not approved.",
+    "Use the contribution schema; do not change canonical or public data."
+  ]
+}

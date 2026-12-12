@@ -1,0 +1,173 @@
+import { useEffect, useRef, useState } from 'react';
+import * as maplibregl from 'maplibre-gl';
+import type { Map as LibreMap } from 'maplibre-gl';
+import type { FeatureCollection } from 'geojson';
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
+import 'maplibre-gl/dist/maplibre-gl.css';
+import { camera, resolveRegionHit, selectableCountry, type PilotCountry } from './mapModel';
+import countries from './countries.json';
+import nzRegions from './nz-regions.json';
+import { auState, auStates } from '../explore/auStates';
+import styles from './Geography.module.css';
+
+const worldUrl = new URL('../../../data/world.json', import.meta.url).href;
+const nzUrl = `${import.meta.env.BASE_URL}geography/nz-regions-2025.geojson`;
+const auUrl = `${import.meta.env.BASE_URL}geography/au-states-2021.geojson`;
+const emptyRegions: FeatureCollection = { type: 'FeatureCollection', features: [] };
+const PILOT_COVERAGE = ['AUS', 'NZL'] as const;
+maplibregl.setWorkerUrl(workerUrl);
+type ColourExpression = ['case', ['==', ['get', 'iso'], string], string, ['==', ['get', 'iso'], string], string, ['==', ['get', 'iso'], string], string, string];
+const colour = (country: PilotCountry, covered: readonly string[], published: boolean): ColourExpression => [
+  'case',
+  ['==', ['get', 'iso'], covered.includes(country) ? country : ''], '#68baa9',
+  ['==', ['get', 'iso'], covered.includes('AUS') ? 'AUS' : ''], '#315c60',
+  ['==', ['get', 'iso'], covered.includes('NZL') ? 'NZL' : ''], published ? '#315c60' : '#6a5d45',
+  '#283642',
+];
+const borderColour = (country: PilotCountry): ['case', ['==', ['get', 'iso'], string], string, string] => ['case', ['==', ['get', 'iso'], country], '#f3d797', '#75919a'];
+function destinationFor(country: string) {
+  const center = countries.find(item => item.code === country)?.center;
+  return camera[country] ?? (center ? { center: center as [number, number], zoom: 1.4 } : camera.ALL);
+}
+function viewDestination(country: string, region: string | null) {
+  const target = country === 'NZL' && region ? nzRegions.find(item => item.code === region) : undefined;
+  return target ? { center: target.center as [number, number], zoom: 4 } : destinationFor(country);
+}
+
+type Props = { country: PilotCountry; region: string | null; onCountryChange: (country: PilotCountry) => void; onRegionChange: (region: string | null) => void; covered?: readonly string[]; published?: boolean };
+
+/** Geographic coverage is descriptive and never represents inferred attack origins. */
+export function Geography({ country, region, onCountryChange, onRegionChange, covered = PILOT_COVERAGE, published = false }: Props) {
+  const container = useRef<HTMLDivElement>(null);
+  const instance = useRef<LibreMap | null>(null);
+  const callback = useRef(onCountryChange);
+  const regionCallback = useRef(onRegionChange);
+  const current = useRef(country);
+  const currentRegion = useRef(region);
+  const currentCoverage = useRef(covered);
+  const requestedNz = useRef(false);
+  const requestedAu = useRef(false);
+  const [failed, setFailed] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [regionReady, setRegionReady] = useState(false);
+  const [auReady, setAuReady] = useState(false);
+  const [ambiguous, setAmbiguous] = useState(false);
+  useEffect(() => { callback.current = onCountryChange; }, [onCountryChange]);
+  useEffect(() => { regionCallback.current = onRegionChange; }, [onRegionChange]);
+  useEffect(() => { setAmbiguous(false); }, [country, region]);
+  useEffect(() => {
+    current.current = country;
+    currentRegion.current = region;
+    currentCoverage.current = covered;
+    const map = instance.current;
+    if (!map) return;
+    if (country === 'NZL' && map.getSource('nz-regions') && !requestedNz.current) {
+      requestedNz.current = true;
+      (map.getSource('nz-regions') as maplibregl.GeoJSONSource).setData(nzUrl);
+    }
+    if (country === 'AUS' && map.getSource('au-states') && !requestedAu.current) {
+      requestedAu.current = true;
+      (map.getSource('au-states') as maplibregl.GeoJSONSource).setData(auUrl);
+    }
+    if (map.getLayer('countries-fill')) map.setPaintProperty('countries-fill', 'fill-color', colour(country, covered, published));
+    if (map.getLayer('countries-border')) map.setPaintProperty('countries-border', 'line-color', borderColour(country));
+    if (map.getLayer('regions-fill')) {
+      map.setLayoutProperty('regions-fill', 'visibility', country === 'NZL' ? 'visible' : 'none');
+      map.setLayoutProperty('regions-border', 'visibility', country === 'NZL' ? 'visible' : 'none');
+      map.setPaintProperty('regions-fill', 'fill-color', ['case', ['==', ['get', 'REGC2025_V1_00'], region?.slice(-2) ?? ''], '#c0a269', '#63705b']);
+    }
+    if (map.getLayer('au-fill')) {
+      map.setLayoutProperty('au-fill', 'visibility', country === 'AUS' ? 'visible' : 'none');
+      map.setLayoutProperty('au-border', 'visibility', country === 'AUS' ? 'visible' : 'none');
+      map.setPaintProperty('au-fill', 'fill-color', ['case', ['==', ['get', 'state_code_2021'], auState(region)?.code ?? ''], '#c0a269', '#63705b']);
+    }
+    map.easeTo({ ...viewDestination(country, region), duration: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650 });
+  }, [country, region, covered, published]);
+  useEffect(() => {
+    if (!container.current) return;
+    let map: LibreMap;
+    try {
+      map = new maplibregl.Map({
+        container: container.current,
+        style: { version: 8, sources: {}, layers: [{ id: 'background', type: 'background', paint: { 'background-color': '#0c1a25' } }] },
+        ...viewDestination(current.current, currentRegion.current),
+        minZoom: 0.5, maxZoom: 5,
+        attributionControl: false,
+      });
+      instance.current = map;
+    } catch {
+      setFailed(true);
+      return;
+    }
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+    map.on('style.load', () => {
+      map.setProjection({ type: 'globe' });
+      map.addSource('countries', { type: 'geojson', data: worldUrl });
+      map.addLayer({ id: 'countries-fill', type: 'fill', source: 'countries', paint: { 'fill-color': colour(current.current, currentCoverage.current, published), 'fill-opacity': 0.95 } });
+      map.addLayer({ id: 'countries-border', type: 'line', source: 'countries', paint: { 'line-color': borderColour(current.current), 'line-opacity': 0.9, 'line-width': 1 } });
+      requestedNz.current = current.current === 'NZL';
+      requestedAu.current = current.current === 'AUS';
+      map.addSource('nz-regions', { type: 'geojson', data: requestedNz.current ? nzUrl : emptyRegions });
+      map.addLayer({ id: 'regions-fill', type: 'fill', source: 'nz-regions', layout: { visibility: current.current === 'NZL' ? 'visible' : 'none' }, paint: { 'fill-color': ['case', ['==', ['get', 'REGC2025_V1_00'], currentRegion.current?.slice(-2) ?? ''], '#c0a269', '#63705b'], 'fill-opacity': 0.55 } });
+      map.addLayer({ id: 'regions-border', type: 'line', source: 'nz-regions', layout: { visibility: current.current === 'NZL' ? 'visible' : 'none' }, paint: { 'line-color': '#d1c49b', 'line-width': 1 } });
+      map.addSource('au-states', { type: 'geojson', data: requestedAu.current ? auUrl : emptyRegions });
+      map.addLayer({ id: 'au-fill', type: 'fill', source: 'au-states', layout: { visibility: current.current === 'AUS' ? 'visible' : 'none' }, paint: { 'fill-color': ['case', ['==', ['get', 'state_code_2021'], auState(currentRegion.current)?.code ?? ''], '#c0a269', '#63705b'], 'fill-opacity': 0.55 } });
+      map.addLayer({ id: 'au-border', type: 'line', source: 'au-states', layout: { visibility: current.current === 'AUS' ? 'visible' : 'none' }, paint: { 'line-color': '#d1c49b', 'line-width': 1 } });
+      map.on('click', 'countries-fill', event => {
+        if (current.current === 'NZL' && map.queryRenderedFeatures(event.point, { layers: ['regions-fill'] }).length) return;
+        if (current.current === 'AUS' && map.queryRenderedFeatures(event.point, { layers: ['au-fill'] }).length) return;
+        const target = selectableCountry(event.features?.[0]?.properties?.iso);
+        if (target) {
+          callback.current(target);
+        }
+      });
+      map.on('click', 'regions-fill', event => {
+        const hit = resolveRegionHit((event.features ?? []).map(feature => feature.properties?.REGC2025_V1_00), nzRegions.map(item => item.code.slice(-2)));
+        setAmbiguous(hit.ambiguous);
+        if (hit.code) regionCallback.current(`NZ-REGC-${hit.code}`);
+      });
+      map.on('click', 'au-fill', event => {
+        const hit = resolveRegionHit((event.features ?? []).map(feature => feature.properties?.state_code_2021), auStates.map(item => item.code));
+        setAmbiguous(hit.ambiguous);
+        if (hit.code) regionCallback.current(`AU-STE-${hit.code}`);
+      });
+      map.on('mousemove', 'au-fill', () => { map.getCanvas().style.cursor = 'pointer'; });
+      map.on('mouseleave', 'au-fill', () => { map.getCanvas().style.cursor = ''; });
+      map.on('mousemove', 'regions-fill', () => { map.getCanvas().style.cursor = 'pointer'; });
+      map.on('mouseleave', 'regions-fill', () => { map.getCanvas().style.cursor = ''; });
+      map.on('mousemove', 'countries-fill', event => {
+        map.getCanvas().style.cursor = selectableCountry(event.features?.[0]?.properties?.iso) ? 'pointer' : '';
+      });
+      map.on('mouseleave', 'countries-fill', () => { map.getCanvas().style.cursor = ''; });
+      map.on('idle', () => {
+        if (map.isSourceLoaded('countries')) setReady(true);
+        if (requestedNz.current && map.isSourceLoaded('nz-regions')) setRegionReady(true);
+        if (requestedAu.current && map.isSourceLoaded('au-states')) setAuReady(true);
+      });
+    });
+    map.on('error', event => { console.error('Geography rendering failed', event.error); setFailed(true); });
+    return () => { instance.current = null; map.remove(); };
+  }, []);
+
+  return <section className={styles.panel} aria-labelledby="geography-heading">
+    <div className={styles.heading}><div><p className={styles.eyebrow}>02 / GEOGRAPHY</p><h2 id="geography-heading">{published ? 'Explore coverage' : 'Explore the pilot'}</h2></div><span className={styles.tag}>COVERAGE, NOT RISK</span></div>
+    <p className={styles.description}>{published ? 'Select a country on the globe or with the controls below. Shading indicates inclusion in the snapshot coverage statement, not safety or risk.' : 'Select a country on the globe, or use the buttons below. Only Australia and New Zealand have pilot coverage.'} Drag to rotate and use the controls to zoom.</p>
+    <div className={styles.mapFrame}>
+      <div className={styles.map} ref={container} data-map-ready={ready ? 'true' : 'false'} data-region-ready={regionReady ? 'true' : 'false'} data-au-ready={auReady ? 'true' : 'false'} role="img" aria-label={published ? 'Interactive globe showing countries listed in snapshot coverage. Use the country selector for keyboard navigation.' : 'Interactive globe with pilot coverage in Australia and incidental evidence in New Zealand. Use the country selector for keyboard navigation.'} />
+      {failed && <p className={styles.error} role="status">The map or its boundaries could not load. Use the country and region controls to explore.</p>}
+    </div>
+    {ambiguous && <p className={styles.ambiguous} role="status">This point overlaps more than one displayed boundary. Use the region selector to choose explicitly.</p>}
+    <div className={styles.controls} aria-label="Choose geography">
+      {([['AUS', 'Australia'], ['NZL', 'New Zealand'], ['ALL', 'Global overview']] as const).map(([value, label]) => <button key={value} type="button" aria-pressed={country === value} onClick={() => callback.current(value)}>{label}</button>)}
+      <label className={styles.countryPicker}>Choose a country <select value={countries.some(item => item.code === country) ? country : ''} onChange={event => { if (event.target.value) callback.current(event.target.value); }}><option value="">Select country</option>{countries.map(item => <option key={item.code} value={item.code}>{item.name}</option>)}</select></label>
+      {country === 'NZL' && <label className={styles.countryPicker}>Choose NZ region <select value={region ?? ''} onChange={event => regionCallback.current(event.target.value || null)}><option value="">All New Zealand</option>{region && !nzRegions.some(item => item.code === region) && <option value={region}>Unavailable region: {region}</option>}{nzRegions.map(item => <option key={item.code} value={item.code}>{item.name}</option>)}</select></label>}
+      {country === 'AUS' && <label className={styles.countryPicker}>Choose Australian state or territory <select value={region ?? ''} onChange={event => regionCallback.current(event.target.value || null)}><option value="">All Australia</option>{auStates.map(item => <option key={item.code} value={`AU-STE-${item.code}`}>{item.name}</option>)}</select></label>}
+    </div>
+    <ul className={styles.legend} aria-label="Coverage legend">{published ? <><li><i className={styles.pilot} /> Listed in snapshot coverage</li><li><i className={styles.unmonitored} /> Not listed</li></> : <><li><i className={styles.pilot} /> Australian pilot</li><li><i className={styles.incidental} /> New Zealand incidental evidence</li><li><i className={styles.unmonitored} /> Not monitored</li></>}</ul>
+    <p className={styles.note}>{published ? 'Not listed does not mean no incidents. ' : 'The pilot is incomplete; unmonitored does not mean no incidents. '}Country shapes are low-resolution Natural Earth data. Australian states use generalised ABS 2021 statistical boundaries; NZ regions use simplified 2025 boundaries including territorial waters. Boundaries are preliminary and may contain geometry errors; use the selectors near borders. <a href={`${import.meta.env.BASE_URL}geography/ATTRIBUTION.md`}>Boundary attribution</a>. No attack locations or origins are shown.</p>
+  </section>;
+}
+
+
+
+

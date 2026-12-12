@@ -1,0 +1,1423 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "oaic",
+      "name": "Office of the Australian Information Commissioner",
+      "url": "https://www.oaic.gov.au/"
+    },
+    {
+      "id": "nz-opc",
+      "name": "Office of the Privacy Commissioner, New Zealand",
+      "url": "https://www.privacy.org.nz/"
+    },
+    {
+      "id": "optus-issuer",
+      "name": "Optus",
+      "url": "https://www.optus.com.au/"
+    },
+    {
+      "id": "latitude-issuer",
+      "name": "Latitude Financial",
+      "url": "https://www.latitudefinancial.com.au/"
+    },
+    {
+      "id": "abc-news",
+      "name": "ABC News",
+      "url": "https://www.abc.net.au/news/"
+    },
+    {
+      "id": "apra",
+      "name": "Australian Prudential Regulation Authority",
+      "url": "https://www.apra.gov.au/"
+    },
+    {
+      "id": "nz-ncsc",
+      "name": "New Zealand National Cyber Security Centre",
+      "url": "https://www.ncsc.govt.nz/"
+    },
+    {
+      "id": "mmh-issuer",
+      "name": "Manage My Health",
+      "url": "https://managemyhealth.co.nz/"
+    },
+    {
+      "id": "nz-moh",
+      "name": "New Zealand Ministry of Health",
+      "url": "https://www.health.govt.nz/"
+    },
+    {
+      "id": "nz-rbnz",
+      "name": "Reserve Bank of New Zealand",
+      "url": "https://www.rbnz.govt.nz/"
+    },
+    {
+      "id": "qantas-issuer",
+      "name": "Qantas",
+      "url": "https://news.qantas.com/"
+    },
+    {
+      "id": "oxfam-au-issuer",
+      "name": "Oxfam Australia",
+      "url": "https://www.oxfam.org.au/"
+    },
+    {
+      "id": "seven-news",
+      "name": "7NEWS",
+      "url": "https://7news.com.au/"
+    },
+    {
+      "id": "nsw-government",
+      "name": "NSW Government",
+      "url": "https://www.nsw.gov.au/"
+    },
+    {
+      "id": "medisecure-public-statement",
+      "name": "MediSecure public statement page",
+      "url": "https://medisecurenotification.wordpress.com/"
+    },
+    {
+      "id": "nz-justice",
+      "name": "New Zealand Ministry of Justice",
+      "url": "https://www.justice.govt.nz/"
+    },
+    {
+      "id": "one-news-nz",
+      "name": "1News",
+      "url": "https://www.1news.co.nz/"
+    },
+    {
+      "id": "health-informatics-nz",
+      "name": "Health Informatics New Zealand",
+      "url": "https://www.hinz.org.nz/"
+    },
+    {
+      "id": "wairarapa-times-age",
+      "name": "Wairarapa Times-Age",
+      "url": "https://times-age.co.nz/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "oaic-optus-2025",
+      "sourceId": "oaic",
+      "sourceRecordId": "australian-information-commissioner-takes-civil-penalty-action-against-optus",
+      "url": "https://www.oaic.gov.au/news/media-centre/australian-information-commissioner-takes-civil-penalty-action-against-optus",
+      "published": {
+        "earliest": "2025-08-08",
+        "latest": "2025-08-08"
+      },
+      "observedAt": "2026-12-11T14:05:27Z"
+    },
+    {
+      "id": "oaic-medibank-2024",
+      "sourceId": "oaic",
+      "sourceRecordId": "oaic-takes-civil-penalty-action-against-medibank",
+      "url": "https://www.oaic.gov.au/news/media-centre/oaic-takes-civil-penalty-action-against-medibank",
+      "published": {
+        "earliest": "2024-06-05",
+        "latest": "2024-06-05"
+      },
+      "observedAt": "2026-12-11T14:05:27Z"
+    },
+    {
+      "id": "oaic-latitude-2023",
+      "sourceId": "oaic",
+      "sourceRecordId": "statement-on-latitude-financial-data-breach",
+      "url": "https://www.oaic.gov.au/news/media-centre/statement-on-latitude-financial-data-breach",
+      "published": {
+        "earliest": "2023-03-27",
+        "latest": "2023-03-27"
+      },
+      "observedAt": "2026-12-11T14:05:27Z"
+    },
+    {
+      "id": "nz-opc-manage-my-health",
+      "sourceId": "nz-opc",
+      "sourceRecordId": "manage-my-health-inquiry",
+      "url": "https://www.privacy.org.nz/focus-areas/manage-my-health-inquiry/",
+      "published": null,
+      "observedAt": "2026-12-11T14:49:49.591Z",
+      "contentHash": "ebf9e6245a57c8843d2d89136fd7f086cc9c8f1e53f70f1d07fe21bacd68f07d"
+    },
+    {
+      "id": "optus-notice-2022",
+      "sourceId": "optus-issuer",
+      "sourceRecordId": "optus-notifies-customers-of-cyberattack-2022-09-22",
+      "url": "https://www.optus.com.au/about/media-centre/media-releases/2022/09/optus-notifies-customers-of-cyberattack/",
+      "published": {
+        "earliest": "2022-09-22",
+        "latest": "2022-09-22"
+      },
+      "observedAt": "2026-12-11T14:25:40Z"
+    },
+    {
+      "id": "latitude-notice-2023",
+      "sourceId": "latitude-issuer",
+      "sourceRecordId": "02644401",
+      "url": "https://investors.latitudefinancial.com.au/DownloadFile.axd?file=%2FReport%2FComNews%2F20230316%2F02644401.pdf",
+      "published": {
+        "earliest": "2023-03-16",
+        "latest": "2023-03-16"
+      },
+      "observedAt": "2026-12-11T14:25:40Z"
+    },
+    {
+      "id": "nz-opc-latitude-2023",
+      "sourceId": "nz-opc",
+      "sourceRecordId": "new-zealand-australia-investigation-into-latitude-breach-begins",
+      "url": "https://www.privacy.org.nz/tuhono-connect/statements-media-releases/new-zealand-australia-investigation-into-latitude-breach-begins/",
+      "published": {
+        "earliest": "2023-05-10",
+        "latest": "2023-05-10"
+      },
+      "observedAt": "2026-12-11T14:49:50.296Z",
+      "contentHash": "4c5297ef08c2c90ebb863d7720b79676dc642278aa5470fdcaac5bf6b90407ab"
+    },
+    {
+      "id": "abc-medibank-2022",
+      "sourceId": "abc-news",
+      "sourceRecordId": "101531392",
+      "url": "https://www.abc.net.au/news/2022-10-13/health-insurer-medibank-hit-by-cyber-attack/101531392",
+      "published": {
+        "earliest": "2022-10-13",
+        "latest": "2022-10-13"
+      },
+      "observedAt": "2026-12-11T14:30:40Z"
+    },
+    {
+      "id": "apra-medibank-2022",
+      "sourceId": "apra",
+      "sourceRecordId": "medibank-data-breach-update-apra-regulated-entities",
+      "url": "https://www.apra.gov.au/news-and-publications/medibank-data-breach-update-apra-regulated-entities",
+      "published": {
+        "earliest": "2022-10-24",
+        "latest": "2022-10-24"
+      },
+      "observedAt": "2026-12-11T21:52:39.591Z",
+      "contentHash": "977cd8ba1e74d8bf0b544039a1d18f34d49ec0de5d0ff9659c2dbb83985dd593"
+    },
+    {
+      "id": "ncsc-mmh-2026",
+      "sourceId": "nz-ncsc",
+      "sourceRecordId": "managemyhealth-mmh-cyber-security-breach-involving-patient-information",
+      "url": "https://www.ownyouronline.govt.nz/news-and-alerts/managemyhealth-mmh-cyber-security-breach-involving-patient-information/",
+      "published": {
+        "earliest": "2026-01-05",
+        "latest": "2026-01-05"
+      },
+      "observedAt": "2026-12-11T14:49:50.698Z",
+      "contentHash": "4017e8540947bad17d52a4af9a2e9fd483c56a76b961735aa786d01e0317a83c"
+    },
+    {
+      "id": "mmh-update-2026-01-05",
+      "sourceId": "mmh-issuer",
+      "sourceRecordId": "mmh-cyber-breach-update-5-january-2026",
+      "url": "https://managemyhealth.co.nz/mmh-cyber-breach-update-5-january-2026/",
+      "published": {
+        "earliest": "2026-01-05",
+        "latest": "2026-01-05"
+      },
+      "observedAt": "2026-12-11T14:30:40Z"
+    },
+    {
+      "id": "nz-opc-waikato-annual-2022",
+      "sourceId": "nz-opc",
+      "sourceRecordId": "privacy-commissioners-annual-report-2022-waikato",
+      "url": "https://www.privacy.org.nz/assets/New-order/Resources-/Publications/Reports-to-Parliament-and-Government-/Privacy-Commissioners-Annual-Report-2022.pdf",
+      "published": null,
+      "observedAt": "2026-12-11T21:52:39.843Z",
+      "contentHash": "faa54a1a432a353166ec671cbb7a170aa92f6ec86d9670899ce6a733c0c7ad1c"
+    },
+    {
+      "id": "nz-moh-waikato-annual-2021",
+      "sourceId": "nz-moh",
+      "sourceRecordId": "ministry-of-health-annual-report-2020-21-waikato",
+      "url": "https://www.health.govt.nz/system/files/2021-12/ministry_of_health_annual_report_2020_21_13_dec.pdf",
+      "published": {
+        "earliest": "2021-11-01",
+        "latest": "2021-11-30"
+      },
+      "observedAt": "2026-12-11T21:52:40.402Z",
+      "contentHash": "b7a42fdd4bf0cccd632116f428a4bd9e377d8f243ff8f3ef0d1e0728b001a945"
+    },
+    {
+      "id": "nz-opc-rbnz-2021",
+      "sourceId": "nz-opc",
+      "sourceRecordId": "compliance-notice-issued-to-reserve-bank-of-new-zealand-following-cyber-attack",
+      "url": "https://www.privacy.org.nz/resources-and-learning/decision-notes/compliance-notice-issued-to-reserve-bank-of-new-zealand-following-cyber-attack/",
+      "published": {
+        "earliest": "2021-09-15",
+        "latest": "2021-09-15"
+      },
+      "observedAt": "2026-12-11T14:49:48.898Z",
+      "contentHash": "7b985f0232afb9f2894a8baa7df328f0d95c548da0c7dba8906d585ff262f534"
+    },
+    {
+      "id": "nz-rbnz-statistics-2021",
+      "sourceId": "nz-rbnz",
+      "sourceRecordId": "sa-01-2021",
+      "url": "https://www.rbnz.govt.nz/statistics/stats-alerts-and-updates/2021/sa-01",
+      "published": {
+        "earliest": "2021-01-22",
+        "latest": "2021-01-22"
+      },
+      "observedAt": "2026-12-11T14:38:09Z"
+    },
+    {
+      "id": "oaic-uber-2021",
+      "sourceId": "oaic",
+      "sourceRecordId": "uber-found-to-have-interfered-with-privacy",
+      "url": "https://www.oaic.gov.au/news/media-centre/uber-found-to-have-interfered-with-privacy",
+      "published": {
+        "earliest": "2021-07-23",
+        "latest": "2021-07-23"
+      },
+      "observedAt": "2026-12-11T22:12:54.149Z"
+    },
+    {
+      "id": "oaic-qantas-2026",
+      "sourceId": "oaic",
+      "sourceRecordId": "report-into-preliminary-inquiries-of-qantas",
+      "url": "https://www.oaic.gov.au/privacy/privacy-assessments-and-decisions/privacy-decisions/Investigation-inquiry-reports/report-into-preliminary-inquiries-of-qantas",
+      "published": {
+        "earliest": "2026-07-16",
+        "latest": "2026-07-16"
+      },
+      "observedAt": "2026-12-11T22:12:54.149Z"
+    },
+    {
+      "id": "qantas-notice-2025",
+      "sourceId": "qantas-issuer",
+      "sourceRecordId": "qantas-cyber-incident",
+      "url": "https://news.qantas.com/media-releases/2025/qantas-cyber-incident",
+      "published": {
+        "earliest": "2025-07-02",
+        "latest": "2025-07-02"
+      },
+      "observedAt": "2026-12-11T22:12:54.149Z"
+    },
+    {
+      "id": "oaic-oxfam-2025",
+      "sourceId": "oaic",
+      "sourceRecordId": "oaic-accepts-oxfam-australia-enforceable-undertaking",
+      "url": "https://www.oaic.gov.au/news/media-centre/oaic-accepts-oxfam-australia-enforceable-undertaking",
+      "published": {
+        "earliest": "2025-02-20",
+        "latest": "2025-02-20"
+      },
+      "observedAt": "2026-12-11T22:20:59.353Z"
+    },
+    {
+      "id": "oxfam-notice-2021",
+      "sourceId": "oxfam-au-issuer",
+      "sourceRecordId": "oxfam-australia-data-incident-update-2",
+      "url": "https://www.oxfam.org.au/media-releases/oxfam-australia-data-incident-update-2/",
+      "published": {
+        "earliest": "2021-03-01",
+        "latest": "2021-03-01"
+      },
+      "observedAt": "2026-12-11T22:20:59.353Z"
+    },
+    {
+      "id": "oaic-medlab-2025",
+      "sourceId": "oaic",
+      "sourceRecordId": "australian-clinical-labs-ordered-to-pay-penalties-in-relation-to-medlab-pathology-data-breach-in-first-for-privacy-act",
+      "url": "https://www.oaic.gov.au/news/media-centre/australian-clinical-labs-ordered-to-pay-penalties-in-relation-to-medlab-pathology-data-breach-in-first-for-privacy-act",
+      "published": {
+        "earliest": "2025-10-09",
+        "latest": "2025-10-09"
+      },
+      "observedAt": "2026-12-11T22:20:59.353Z"
+    },
+    {
+      "id": "abc-medlab-2022",
+      "sourceId": "abc-news",
+      "sourceRecordId": "acl-cyber-attack-pathology-lab-health-data-101584072",
+      "url": "https://www.abc.net.au/news/2022-10-27/acl-cyber-attack-pathology-lab-health-data/101584072",
+      "published": {
+        "earliest": "2022-10-27",
+        "latest": "2022-10-27"
+      },
+      "observedAt": "2026-12-11T22:20:59.353Z"
+    },
+    {
+      "id": "oaic-vinomofo-2025",
+      "sourceId": "oaic",
+      "sourceRecordId": "vinomofo-privacy-commissioner-finds-2025",
+      "url": "https://www.oaic.gov.au/news/media-centre/vinomofo-did-not-protect-personal-information-from-security-risks%2C-privacy-commissioner-finds",
+      "published": {
+        "earliest": "2025-10-29",
+        "latest": "2025-10-29"
+      },
+      "observedAt": "2026-12-11T22:38:52.503Z"
+    },
+    {
+      "id": "seven-vinomofo-2022",
+      "sourceId": "seven-news",
+      "sourceRecordId": "personal-information-vinomofo-c-8577303",
+      "url": "https://7news.com.au/technology/personal-information-of-vinomofo-customers-accessed-by-unauthorised-third-party-c-8577303",
+      "published": {
+        "earliest": "2022-10-18",
+        "latest": "2022-10-18"
+      },
+      "observedAt": "2026-12-11T22:38:52.503Z"
+    },
+    {
+      "id": "nsw-medisecure-2024",
+      "sourceId": "nsw-government",
+      "sourceRecordId": "medisecure-cyber-incident",
+      "url": "https://www.nsw.gov.au/id-support-nsw/learn/data-breaches/data-breach-announcements/medisecure-cyber-incident",
+      "published": {
+        "earliest": "2024-05-20",
+        "latest": "2024-05-20"
+      },
+      "observedAt": "2026-12-11T22:38:52.503Z"
+    },
+    {
+      "id": "medisecure-statement-2024",
+      "sourceId": "medisecure-public-statement",
+      "sourceRecordId": "medisecure-media-public-statement",
+      "url": "https://medisecurenotification.wordpress.com/",
+      "published": null,
+      "observedAt": "2026-12-11T22:38:52.503Z"
+    },
+    {
+      "id": "nz-opc-mercury-annual-2023",
+      "sourceId": "nz-opc",
+      "sourceRecordId": "annual-report-2023-mercury-it",
+      "url": "https://www.privacy.org.nz/assets/New-order/Resources-/Publications/Corporate-reports/Annual-Report-2023.pdf",
+      "published": null,
+      "observedAt": "2026-12-11T22:45:07.765Z"
+    },
+    {
+      "id": "nz-justice-mercury-2022",
+      "sourceId": "nz-justice",
+      "sourceRecordId": "statement-cyber-security-incident-2022",
+      "url": "https://www.justice.govt.nz/about/news-and-media/media-releases/cyber/",
+      "published": null,
+      "observedAt": "2026-12-11T22:45:07.765Z"
+    },
+    {
+      "id": "one-news-mercury-2022",
+      "sourceId": "one-news-nz",
+      "sourceRecordId": "coronial-files-security-breach-2022-12-06",
+      "url": "https://www.1news.co.nz/2022/12/06/thousands-of-coronial-files-reports-impacted-in-security-breach/",
+      "published": {
+        "earliest": "2022-12-06",
+        "latest": "2022-12-06"
+      },
+      "observedAt": "2026-12-11T22:45:07.765Z"
+    },
+    {
+      "id": "hinz-tu-ora-2019",
+      "sourceId": "health-informatics-nz",
+      "sourceRecordId": "primary-care-websites-up-and-running-following-hack",
+      "url": "https://www.hinz.org.nz/news/467427/Primary-care-websites-up-and-running-following-hack.htm",
+      "published": {
+        "earliest": "2019-08-27",
+        "latest": "2019-08-27"
+      },
+      "observedAt": "2026-12-11T22:45:07.765Z"
+    },
+    {
+      "id": "times-age-tu-ora-2019",
+      "sourceId": "wairarapa-times-age",
+      "sourceRecordId": "cyber-attack-hits-medical-centres",
+      "url": "https://times-age.co.nz/local-news/cyber-attack-hits-medical-centres/",
+      "published": {
+        "earliest": "2019-08-17",
+        "latest": "2019-08-17"
+      },
+      "observedAt": "2026-12-11T22:45:07.765Z"
+    }
+  ],
+  "organisations": [
+    {
+      "id": "org-optus",
+      "name": "Optus",
+      "aliases": []
+    },
+    {
+      "id": "org-medibank",
+      "name": "Medibank Private Limited",
+      "aliases": []
+    },
+    {
+      "id": "org-latitude",
+      "name": "Latitude Financial",
+      "aliases": []
+    },
+    {
+      "id": "org-manage-my-health",
+      "name": "Manage My Health",
+      "aliases": []
+    },
+    {
+      "id": "org-waikato-dhb",
+      "name": "Waikato District Health Board",
+      "aliases": []
+    },
+    {
+      "id": "org-rbnz",
+      "name": "Reserve Bank of New Zealand",
+      "aliases": []
+    },
+    {
+      "id": "org-uber-technologies",
+      "name": "Uber Technologies, Inc.",
+      "aliases": []
+    },
+    {
+      "id": "org-uber-bv",
+      "name": "Uber B.V.",
+      "aliases": []
+    },
+    {
+      "id": "org-qantas-airways",
+      "name": "Qantas Airways Limited",
+      "aliases": [
+        "Qantas"
+      ]
+    },
+    {
+      "id": "org-oxfam-australia",
+      "name": "Oxfam Australia",
+      "aliases": []
+    },
+    {
+      "id": "org-australian-clinical-labs",
+      "name": "Australian Clinical Labs Limited",
+      "aliases": [
+        "Australian Clinical Labs"
+      ]
+    },
+    {
+      "id": "org-vinomofo",
+      "name": "Vinomofo Pty Ltd",
+      "aliases": [
+        "Vinomofo"
+      ]
+    },
+    {
+      "id": "org-medisecure",
+      "name": "MediSecure Ltd",
+      "aliases": [
+        "MediSecure"
+      ]
+    },
+    {
+      "id": "org-mercury-it",
+      "name": "Mercury IT",
+      "aliases": []
+    },
+    {
+      "id": "org-nz-justice",
+      "name": "New Zealand Ministry of Justice",
+      "aliases": [
+        "Te Tāhū o te Ture"
+      ]
+    },
+    {
+      "id": "org-tu-ora",
+      "name": "Tū Ora Compass Health",
+      "aliases": [
+        "Tu Ora Compass Health"
+      ]
+    }
+  ],
+  "incidents": [
+    {
+      "id": "incident-optus-2022",
+      "status": "credible_secondary",
+      "disclosure": {
+        "earliest": null,
+        "latest": "2022-09-22"
+      },
+      "occurrence": {
+        "earliest": "2022-09-01",
+        "latest": "2022-09-30"
+      },
+      "detection": null,
+      "parties": [
+        {
+          "organisationId": "org-optus",
+          "role": "victim",
+          "evidenceIds": [
+            "oaic-optus-2025",
+            "optus-notice-2022"
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "id": "claim-optus-access",
+          "subject": "incident",
+          "statement": "The OAIC reports unauthorised access to customer information in a September 2022 cyberattack.",
+          "status": "credible_secondary",
+          "evidenceIds": [
+            "oaic-optus-2025"
+          ],
+          "supersedesClaimId": null
+        }
+      ],
+      "geographies": [],
+      "impacts": [],
+      "evidenceIds": [
+        "oaic-optus-2025",
+        "optus-notice-2022"
+      ],
+      "dateEvidence": {
+        "disclosure": [
+          "oaic-optus-2025",
+          "optus-notice-2022"
+        ],
+        "occurrence": [
+          "oaic-optus-2025"
+        ]
+      }
+    },
+    {
+      "id": "incident-medibank-2022",
+      "status": "credible_secondary",
+      "disclosure": {
+        "earliest": null,
+        "latest": "2022-10-13"
+      },
+      "occurrence": {
+        "earliest": "2022-10-01",
+        "latest": "2022-10-31"
+      },
+      "detection": null,
+      "parties": [
+        {
+          "organisationId": "org-medibank",
+          "role": "victim",
+          "evidenceIds": [
+            "oaic-medibank-2024",
+            "abc-medibank-2022",
+            "apra-medibank-2022"
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "id": "claim-medibank-access",
+          "subject": "incident",
+          "statement": "The OAIC reports a cyberattack affecting customer information in October 2022.",
+          "status": "credible_secondary",
+          "evidenceIds": [
+            "oaic-medibank-2024"
+          ],
+          "supersedesClaimId": null
+        }
+      ],
+      "geographies": [],
+      "impacts": [],
+      "evidenceIds": [
+        "oaic-medibank-2024",
+        "abc-medibank-2022",
+        "apra-medibank-2022"
+      ],
+      "dateEvidence": {
+        "disclosure": [
+          "abc-medibank-2022",
+          "apra-medibank-2022"
+        ],
+        "occurrence": [
+          "oaic-medibank-2024"
+        ]
+      }
+    },
+    {
+      "id": "incident-latitude-2023",
+      "status": "credible_secondary",
+      "disclosure": {
+        "earliest": null,
+        "latest": "2023-03-16"
+      },
+      "occurrence": null,
+      "detection": null,
+      "parties": [
+        {
+          "organisationId": "org-latitude",
+          "role": "victim",
+          "evidenceIds": [
+            "oaic-latitude-2023",
+            "latitude-notice-2023",
+            "nz-opc-latitude-2023"
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "id": "claim-latitude-incident",
+          "subject": "incident",
+          "statement": "The OAIC reported inquiries into a cyber security incident involving Latitude Financial.",
+          "status": "credible_secondary",
+          "evidenceIds": [
+            "oaic-latitude-2023"
+          ],
+          "supersedesClaimId": null
+        }
+      ],
+      "geographies": [
+        {
+          "role": "affected_geography",
+          "country": "AU",
+          "region": null,
+          "evidenceIds": [
+            "nz-opc-latitude-2023"
+          ]
+        },
+        {
+          "role": "affected_geography",
+          "country": "NZ",
+          "region": null,
+          "evidenceIds": [
+            "nz-opc-latitude-2023"
+          ]
+        }
+      ],
+      "impacts": [],
+      "evidenceIds": [
+        "oaic-latitude-2023",
+        "latitude-notice-2023",
+        "nz-opc-latitude-2023"
+      ],
+      "dateEvidence": {
+        "disclosure": [
+          "latitude-notice-2023"
+        ]
+      }
+    },
+    {
+      "id": "incident-manage-my-health-2025",
+      "status": "credible_secondary",
+      "disclosure": {
+        "earliest": null,
+        "latest": "2026-01-05"
+      },
+      "occurrence": {
+        "earliest": "2025-12-01",
+        "latest": "2025-12-31"
+      },
+      "detection": {
+        "earliest": "2025-12-30",
+        "latest": "2025-12-30"
+      },
+      "parties": [
+        {
+          "organisationId": "org-manage-my-health",
+          "role": "victim",
+          "evidenceIds": [
+            "nz-opc-manage-my-health",
+            "ncsc-mmh-2026",
+            "mmh-update-2026-01-05"
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "id": "claim-mmh-incident",
+          "subject": "incident",
+          "statement": "The New Zealand Privacy Commissioner reports a December 2025 cyber incident involving Manage My Health.",
+          "status": "credible_secondary",
+          "evidenceIds": [
+            "nz-opc-manage-my-health"
+          ],
+          "supersedesClaimId": null
+        }
+      ],
+      "geographies": [
+        {
+          "role": "affected_geography",
+          "country": "NZ",
+          "region": "NZ-NTL",
+          "evidenceIds": [
+            "nz-opc-manage-my-health"
+          ]
+        }
+      ],
+      "impacts": [],
+      "evidenceIds": [
+        "nz-opc-manage-my-health",
+        "ncsc-mmh-2026",
+        "mmh-update-2026-01-05"
+      ],
+      "dateEvidence": {
+        "disclosure": [
+          "ncsc-mmh-2026"
+        ],
+        "occurrence": [
+          "nz-opc-manage-my-health"
+        ],
+        "detection": [
+          "mmh-update-2026-01-05"
+        ]
+      }
+    },
+    {
+      "id": "incident-waikato-dhb-2021",
+      "status": "credible_secondary",
+      "disclosure": null,
+      "occurrence": {
+        "earliest": "2021-05-01",
+        "latest": "2021-05-31"
+      },
+      "detection": null,
+      "parties": [
+        {
+          "organisationId": "org-waikato-dhb",
+          "role": "victim",
+          "evidenceIds": [
+            "nz-opc-waikato-annual-2022",
+            "nz-moh-waikato-annual-2021"
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "id": "claim-waikato-service-disruption",
+          "subject": "incident",
+          "statement": "The New Zealand Ministry of Health reports that a May 2021 cyberattack disrupted Waikato District Health Board cancer treatment services.",
+          "status": "credible_secondary",
+          "evidenceIds": [
+            "nz-moh-waikato-annual-2021"
+          ],
+          "supersedesClaimId": null
+        }
+      ],
+      "geographies": [
+        {
+          "role": "affected_geography",
+          "country": "NZ",
+          "region": null,
+          "evidenceIds": [
+            "nz-opc-waikato-annual-2022"
+          ]
+        }
+      ],
+      "impacts": [],
+      "evidenceIds": [
+        "nz-opc-waikato-annual-2022",
+        "nz-moh-waikato-annual-2021"
+      ],
+      "dateEvidence": {
+        "occurrence": [
+          "nz-opc-waikato-annual-2022",
+          "nz-moh-waikato-annual-2021"
+        ]
+      }
+    },
+    {
+      "id": "incident-rbnz-file-transfer-2020",
+      "status": "credible_secondary",
+      "disclosure": {
+        "earliest": null,
+        "latest": "2021-01-22"
+      },
+      "occurrence": {
+        "earliest": "2020-12-01",
+        "latest": "2020-12-31"
+      },
+      "detection": null,
+      "parties": [
+        {
+          "organisationId": "org-rbnz",
+          "role": "victim",
+          "evidenceIds": [
+            "nz-opc-rbnz-2021",
+            "nz-rbnz-statistics-2021"
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "id": "claim-rbnz-third-party",
+          "subject": "incident",
+          "statement": "New Zealand’s Privacy Commissioner describes a December 2020 cyberattack involving a Reserve Bank third-party system.",
+          "status": "credible_secondary",
+          "evidenceIds": [
+            "nz-opc-rbnz-2021"
+          ],
+          "supersedesClaimId": null
+        }
+      ],
+      "geographies": [],
+      "impacts": [],
+      "evidenceIds": [
+        "nz-opc-rbnz-2021",
+        "nz-rbnz-statistics-2021"
+      ],
+      "dateEvidence": {
+        "disclosure": [
+          "nz-rbnz-statistics-2021"
+        ],
+        "occurrence": [
+          "nz-opc-rbnz-2021"
+        ]
+      }
+    },
+    {
+      "id": "incident-uber-2016",
+      "status": "credible_secondary",
+      "disclosure": {
+        "earliest": "2017-11-01",
+        "latest": "2017-11-30"
+      },
+      "occurrence": {
+        "earliest": "2016-10-01",
+        "latest": "2016-11-30"
+      },
+      "detection": null,
+      "parties": [
+        {
+          "organisationId": "org-uber-technologies",
+          "role": "other",
+          "evidenceIds": [
+            "oaic-uber-2021"
+          ]
+        },
+        {
+          "organisationId": "org-uber-bv",
+          "role": "other",
+          "evidenceIds": [
+            "oaic-uber-2021"
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "id": "claim-uber-2016-access",
+          "subject": "incident",
+          "statement": "The OAIC found that personal data of Australian Uber customers and drivers was accessed in a cyberattack in October and November 2016.",
+          "status": "credible_secondary",
+          "evidenceIds": [
+            "oaic-uber-2021"
+          ],
+          "supersedesClaimId": null
+        }
+      ],
+      "geographies": [
+        {
+          "role": "affected_geography",
+          "country": "AU",
+          "region": null,
+          "evidenceIds": [
+            "oaic-uber-2021"
+          ]
+        }
+      ],
+      "impacts": [
+        {
+          "metric": "Australians whose privacy the Commissioner found was interfered with",
+          "minimum": 1200000,
+          "maximum": 1200000,
+          "unit": "people",
+          "qualifier": "estimated",
+          "evidenceIds": [
+            "oaic-uber-2021"
+          ]
+        }
+      ],
+      "evidenceIds": [
+        "oaic-uber-2021"
+      ],
+      "dateEvidence": {
+        "disclosure": [
+          "oaic-uber-2021"
+        ],
+        "occurrence": [
+          "oaic-uber-2021"
+        ]
+      }
+    },
+    {
+      "id": "incident-qantas-2025",
+      "status": "credible_secondary",
+      "disclosure": {
+        "earliest": null,
+        "latest": "2025-07-02"
+      },
+      "occurrence": null,
+      "detection": {
+        "earliest": "2025-06-30",
+        "latest": "2025-06-30"
+      },
+      "parties": [
+        {
+          "organisationId": "org-qantas-airways",
+          "role": "victim",
+          "evidenceIds": [
+            "oaic-qantas-2026",
+            "qantas-notice-2025"
+          ],
+          "sector": {
+            "category": "Travel",
+            "evidenceIds": [
+              "oaic-qantas-2026"
+            ]
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "claim-qantas-2025-access",
+          "subject": "incident",
+          "statement": "The OAIC reports that a 2025 social engineering attack on an overseas contact-centre provider led to the extraction of Qantas customer data.",
+          "status": "credible_secondary",
+          "evidenceIds": [
+            "oaic-qantas-2026"
+          ],
+          "supersedesClaimId": null
+        }
+      ],
+      "geographies": [
+        {
+          "role": "affected_geography",
+          "country": "AU",
+          "region": null,
+          "evidenceIds": [
+            "oaic-qantas-2026"
+          ]
+        }
+      ],
+      "impacts": [
+        {
+          "metric": "Compromised customer records including overseas customers",
+          "minimum": 5670000,
+          "maximum": 5670000,
+          "unit": "records",
+          "qualifier": "estimated",
+          "evidenceIds": [
+            "oaic-qantas-2026"
+          ]
+        }
+      ],
+      "evidenceIds": [
+        "oaic-qantas-2026",
+        "qantas-notice-2025"
+      ],
+      "dateEvidence": {
+        "disclosure": [
+          "oaic-qantas-2026",
+          "qantas-notice-2025"
+        ],
+        "detection": [
+          "oaic-qantas-2026"
+        ]
+      }
+    },
+    {
+      "id": "incident-oxfam-au-2021",
+      "status": "credible_secondary",
+      "disclosure": {
+        "earliest": null,
+        "latest": "2021-03-01"
+      },
+      "occurrence": {
+        "earliest": "2021-01-20",
+        "latest": "2021-01-20"
+      },
+      "detection": {
+        "earliest": "2021-01-27",
+        "latest": "2021-01-27"
+      },
+      "parties": [
+        {
+          "organisationId": "org-oxfam-australia",
+          "role": "victim",
+          "evidenceIds": [
+            "oaic-oxfam-2025",
+            "oxfam-notice-2021"
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "id": "claim-oxfam-2021-access",
+          "subject": "incident",
+          "statement": "The OAIC reports unauthorised access to an Oxfam Australia database in January 2021.",
+          "status": "credible_secondary",
+          "evidenceIds": [
+            "oaic-oxfam-2025"
+          ],
+          "supersedesClaimId": null
+        }
+      ],
+      "geographies": [],
+      "impacts": [
+        {
+          "metric": "Oxfam records lost",
+          "minimum": null,
+          "maximum": 1700000,
+          "unit": "records",
+          "qualifier": "reported",
+          "evidenceIds": [
+            "oaic-oxfam-2025"
+          ]
+        }
+      ],
+      "evidenceIds": [
+        "oaic-oxfam-2025",
+        "oxfam-notice-2021"
+      ],
+      "dateEvidence": {
+        "disclosure": [
+          "oxfam-notice-2021"
+        ],
+        "occurrence": [
+          "oaic-oxfam-2025",
+          "oxfam-notice-2021"
+        ],
+        "detection": [
+          "oaic-oxfam-2025",
+          "oxfam-notice-2021"
+        ]
+      }
+    },
+    {
+      "id": "incident-medlab-2022",
+      "status": "credible_secondary",
+      "disclosure": {
+        "earliest": null,
+        "latest": "2022-10-27"
+      },
+      "occurrence": {
+        "earliest": "2022-02-01",
+        "latest": "2022-02-28"
+      },
+      "detection": null,
+      "parties": [
+        {
+          "organisationId": "org-australian-clinical-labs",
+          "role": "victim",
+          "evidenceIds": [
+            "oaic-medlab-2025"
+          ],
+          "sector": {
+            "category": "Healthcare",
+            "evidenceIds": [
+              "oaic-medlab-2025"
+            ]
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "claim-medlab-2022-access",
+          "subject": "incident",
+          "statement": "The OAIC reports unauthorised access and exfiltration of personal information following a February 2022 cyberattack on Australian Clinical Labs’ Medlab Pathology business.",
+          "status": "credible_secondary",
+          "evidenceIds": [
+            "oaic-medlab-2025"
+          ],
+          "supersedesClaimId": null
+        }
+      ],
+      "geographies": [],
+      "impacts": [
+        {
+          "metric": "Individuals whose personal information was accessed and exfiltrated",
+          "minimum": 223000,
+          "maximum": null,
+          "unit": "people",
+          "qualifier": "reported",
+          "evidenceIds": [
+            "oaic-medlab-2025"
+          ]
+        }
+      ],
+      "evidenceIds": [
+        "oaic-medlab-2025",
+        "abc-medlab-2022"
+      ],
+      "dateEvidence": {
+        "disclosure": [
+          "abc-medlab-2022"
+        ],
+        "occurrence": [
+          "oaic-medlab-2025"
+        ]
+      }
+    },
+    {
+      "id": "incident-vinomofo-2022",
+      "status": "credible_secondary",
+      "disclosure": {
+        "earliest": null,
+        "latest": "2022-10-18"
+      },
+      "occurrence": {
+        "earliest": "2022-01-01",
+        "latest": "2022-12-31"
+      },
+      "detection": null,
+      "parties": [
+        {
+          "organisationId": "org-vinomofo",
+          "role": "victim",
+          "evidenceIds": [
+            "oaic-vinomofo-2025"
+          ],
+          "sector": {
+            "category": "Retail",
+            "evidenceIds": [
+              "oaic-vinomofo-2025"
+            ]
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "claim-vinomofo-2022-access",
+          "subject": "incident",
+          "statement": "The OAIC reports unauthorised access to customer information during a 2022 data breach.",
+          "status": "credible_secondary",
+          "evidenceIds": [
+            "oaic-vinomofo-2025"
+          ],
+          "supersedesClaimId": null
+        }
+      ],
+      "geographies": [],
+      "impacts": [
+        {
+          "metric": "Individuals whose information was held in the affected database",
+          "minimum": 928760,
+          "maximum": 928760,
+          "unit": "people",
+          "qualifier": "estimated",
+          "evidenceIds": [
+            "oaic-vinomofo-2025"
+          ]
+        }
+      ],
+      "evidenceIds": [
+        "oaic-vinomofo-2025",
+        "seven-vinomofo-2022"
+      ],
+      "dateEvidence": {
+        "disclosure": [
+          "seven-vinomofo-2022"
+        ],
+        "occurrence": [
+          "oaic-vinomofo-2025"
+        ]
+      }
+    },
+    {
+      "id": "incident-medisecure-2024",
+      "status": "credible_secondary",
+      "disclosure": {
+        "earliest": null,
+        "latest": "2024-05-20"
+      },
+      "occurrence": null,
+      "detection": null,
+      "parties": [
+        {
+          "organisationId": "org-medisecure",
+          "role": "victim",
+          "evidenceIds": [
+            "nsw-medisecure-2024"
+          ],
+          "sector": {
+            "category": "Healthcare",
+            "evidenceIds": [
+              "nsw-medisecure-2024"
+            ]
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "claim-medisecure-2024-access",
+          "subject": "incident",
+          "statement": "NSW Government reported a cyber incident involving MediSecure and a compromised database containing personal and health information.",
+          "status": "credible_secondary",
+          "evidenceIds": [
+            "nsw-medisecure-2024"
+          ],
+          "supersedesClaimId": null
+        }
+      ],
+      "geographies": [],
+      "impacts": [
+        {
+          "metric": "Australians potentially affected as reported on the MediSecure statement page",
+          "minimum": 12900000,
+          "maximum": 12900000,
+          "unit": "people",
+          "qualifier": "estimated",
+          "evidenceIds": [
+            "medisecure-statement-2024"
+          ]
+        }
+      ],
+      "evidenceIds": [
+        "nsw-medisecure-2024",
+        "medisecure-statement-2024"
+      ],
+      "dateEvidence": {
+        "disclosure": [
+          "nsw-medisecure-2024"
+        ]
+      }
+    },
+    {
+      "id": "incident-mercury-it-2022",
+      "status": "credible_secondary",
+      "disclosure": {
+        "earliest": null,
+        "latest": "2022-12-06"
+      },
+      "occurrence": {
+        "earliest": "2022-01-01",
+        "latest": "2022-12-31"
+      },
+      "detection": null,
+      "parties": [
+        {
+          "organisationId": "org-mercury-it",
+          "role": "victim",
+          "evidenceIds": [
+            "nz-opc-mercury-annual-2023"
+          ]
+        },
+        {
+          "organisationId": "org-nz-justice",
+          "role": "downstream",
+          "evidenceIds": [
+            "one-news-mercury-2022",
+            "nz-justice-mercury-2022"
+          ],
+          "sector": {
+            "category": "Government",
+            "evidenceIds": [
+              "nz-justice-mercury-2022"
+            ]
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "claim-mercury-2022-attack",
+          "subject": "incident",
+          "statement": "The New Zealand Privacy Commissioner describes a cyberattack on Mercury IT in late 2022; the Ministry of Justice reported disruption to access to coronial information after an incident involving an external service provider.",
+          "status": "credible_secondary",
+          "evidenceIds": [
+            "nz-opc-mercury-annual-2023",
+            "nz-justice-mercury-2022",
+            "one-news-mercury-2022"
+          ],
+          "supersedesClaimId": null
+        }
+      ],
+      "geographies": [
+        {
+          "role": "affected_geography",
+          "country": "NZ",
+          "region": null,
+          "evidenceIds": [
+            "nz-justice-mercury-2022",
+            "one-news-mercury-2022"
+          ]
+        }
+      ],
+      "impacts": [
+        {
+          "metric": "Coronial transport files with disrupted access",
+          "minimum": 14500,
+          "maximum": 14500,
+          "unit": "files",
+          "qualifier": "estimated",
+          "evidenceIds": [
+            "nz-justice-mercury-2022"
+          ]
+        },
+        {
+          "metric": "Post-mortem reports with disrupted access",
+          "minimum": 4000,
+          "maximum": 4000,
+          "unit": "reports",
+          "qualifier": "estimated",
+          "evidenceIds": [
+            "nz-justice-mercury-2022"
+          ]
+        }
+      ],
+      "evidenceIds": [
+        "nz-opc-mercury-annual-2023",
+        "nz-justice-mercury-2022",
+        "one-news-mercury-2022"
+      ],
+      "dateEvidence": {
+        "disclosure": [
+          "one-news-mercury-2022"
+        ],
+        "occurrence": [
+          "nz-opc-mercury-annual-2023"
+        ]
+      }
+    },
+    {
+      "id": "incident-tu-ora-web-2019",
+      "status": "credible_secondary",
+      "disclosure": {
+        "earliest": null,
+        "latest": "2019-08-17"
+      },
+      "occurrence": null,
+      "detection": {
+        "earliest": "2019-08-05",
+        "latest": "2019-08-05"
+      },
+      "parties": [
+        {
+          "organisationId": "org-tu-ora",
+          "role": "victim",
+          "evidenceIds": [
+            "hinz-tu-ora-2019"
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "id": "claim-tu-ora-web-2019",
+          "subject": "incident",
+          "statement": "Health Informatics New Zealand reported that Tū Ora Compass Health took a compromised server offline after becoming aware of it on 5 August 2019, affecting its website and affiliated practice websites.",
+          "status": "credible_secondary",
+          "evidenceIds": [
+            "hinz-tu-ora-2019"
+          ],
+          "supersedesClaimId": null
+        }
+      ],
+      "geographies": [
+        {
+          "role": "affected_geography",
+          "country": "NZ",
+          "region": null,
+          "evidenceIds": [
+            "times-age-tu-ora-2019"
+          ]
+        }
+      ],
+      "impacts": [],
+      "evidenceIds": [
+        "hinz-tu-ora-2019",
+        "times-age-tu-ora-2019"
+      ],
+      "dateEvidence": {
+        "disclosure": [
+          "times-age-tu-ora-2019"
+        ],
+        "detection": [
+          "hinz-tu-ora-2019"
+        ]
+      }
+    }
+  ]
+}

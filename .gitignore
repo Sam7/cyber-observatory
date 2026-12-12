@@ -1,0 +1,10 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+public/data/pilot.json
+public/prototype/index.html
+desktop.png
+mobile.png
+nz-overview.png
+data/private/

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "taskId": "research-incident-latitude-2023",
+  "incidentId": "incident-latitude-2023",
+  "baseSnapshot": "be6d32cf5d4cb1e758a0443f31e295f4c7078d7cd2e8e2405432ee51395c4d98",
+  "priority": "historical",
+  "priorityReasons": [
+    "Disclosure upper bound is 1367 days before the evaluation date",
+    "Research remains unapproved"
+  ],
+  "questions": [
+    "Establish the earliest supported public disclosure date.",
+    "Determine whether the occurrence date or interval is documented.",
+    "Find evidence of impact, preserving scope and uncertainty.",
+    "Check whether an affected organisation sector can be supported."
+  ],
+  "organisations": [
+    {
+      "id": "org-latitude",
+      "name": "Latitude Financial",
+      "aliases": [],
+      "role": "victim",
+      "sector": null
+    }
+  ],
+  "dates": {
+    "disclosure": {
+      "earliest": null,
+      "latest": "2023-03-16"
+    },
+    "occurrence": null,
+    "detection": null
+  },
+  "claims": [
+    {
+      "id": "claim-latitude-incident",
+      "subject": "incident",
+      "statement": "The OAIC reported inquiries into a cyber security incident involving Latitude Financial.",
+      "status": "credible_secondary",
+      "evidenceIds": [
+        "oaic-latitude-2023"
+      ],
+      "supersedesClaimId": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "oaic-latitude-2023",
+      "sourceId": "oaic",
+      "url": "https://www.oaic.gov.au/news/media-centre/statement-on-latitude-financial-data-breach",
+      "published": {
+        "earliest": "2023-03-27",
+        "latest": "2023-03-27"
+      }
+    },
+    {
+      "id": "latitude-notice-2023",
+      "sourceId": "latitude-issuer",
+      "url": "https://investors.latitudefinancial.com.au/DownloadFile.axd?file=%2FReport%2FComNews%2F20230316%2F02644401.pdf",
+      "published": {
+        "earliest": "2023-03-16",
+        "latest": "2023-03-16"
+      }
+    },
+    {
+      "id": "nz-opc-latitude-2023",
+      "sourceId": "nz-opc",
+      "url": "https://www.privacy.org.nz/tuhono-connect/statements-media-releases/new-zealand-australia-investigation-into-latitude-breach-begins/",
+      "published": {
+        "earliest": "2023-05-10",
+        "latest": "2023-05-10"
+      }
+    }
+  ],
+  "limitations": [
+    "Research draft only; facts, rights and identity are not approved.",
+    "Use the contribution schema; do not change canonical or public data."
+  ]
+}

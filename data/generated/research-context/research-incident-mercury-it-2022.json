@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "taskId": "research-incident-mercury-it-2022",
+  "incidentId": "incident-mercury-it-2022",
+  "baseSnapshot": "be6d32cf5d4cb1e758a0443f31e295f4c7078d7cd2e8e2405432ee51395c4d98",
+  "priority": "historical",
+  "priorityReasons": [
+    "Disclosure upper bound is 1467 days before the evaluation date",
+    "Research remains unapproved"
+  ],
+  "questions": [
+    "Establish the earliest supported public disclosure date."
+  ],
+  "organisations": [
+    {
+      "id": "org-mercury-it",
+      "name": "Mercury IT",
+      "aliases": [],
+      "role": "victim",
+      "sector": null
+    },
+    {
+      "id": "org-nz-justice",
+      "name": "New Zealand Ministry of Justice",
+      "aliases": [
+        "Te Tāhū o te Ture"
+      ],
+      "role": "downstream",
+      "sector": "Government"
+    }
+  ],
+  "dates": {
+    "disclosure": {
+      "earliest": null,
+      "latest": "2022-12-06"
+    },
+    "occurrence": {
+      "earliest": "2022-01-01",
+      "latest": "2022-12-31"
+    },
+    "detection": null
+  },
+  "claims": [
+    {
+      "id": "claim-mercury-2022-attack",
+      "subject": "incident",
+      "statement": "The New Zealand Privacy Commissioner describes a cyberattack on Mercury IT in late 2022; the Ministry of Justice reported disruption to access to coronial information after an incident involving an external service provider.",
+      "status": "credible_secondary",
+      "evidenceIds": [
+        "nz-opc-mercury-annual-2023",
+        "nz-justice-mercury-2022",
+        "one-news-mercury-2022"
+      ],
+      "supersedesClaimId": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "nz-opc-mercury-annual-2023",
+      "sourceId": "nz-opc",
+      "url": "https://www.privacy.org.nz/assets/New-order/Resources-/Publications/Corporate-reports/Annual-Report-2023.pdf",
+      "published": null
+    },
+    {
+      "id": "nz-justice-mercury-2022",
+      "sourceId": "nz-justice",
+      "url": "https://www.justice.govt.nz/about/news-and-media/media-releases/cyber/",
+      "published": null
+    },
+    {
+      "id": "one-news-mercury-2022",
+      "sourceId": "one-news-nz",
+      "url": "https://www.1news.co.nz/2022/12/06/thousands-of-coronial-files-reports-impacted-in-security-breach/",
+      "published": {
+        "earliest": "2022-12-06",
+        "latest": "2022-12-06"
+      }
+    }
+  ],
+  "limitations": [
+    "Research draft only; facts, rights and identity are not approved.",
+    "Use the contribution schema; do not change canonical or public data."
+  ]
+}

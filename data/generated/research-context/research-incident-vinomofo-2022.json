@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "taskId": "research-incident-vinomofo-2022",
+  "incidentId": "incident-vinomofo-2022",
+  "baseSnapshot": "be6d32cf5d4cb1e758a0443f31e295f4c7078d7cd2e8e2405432ee51395c4d98",
+  "priority": "historical",
+  "priorityReasons": [
+    "Disclosure upper bound is 1516 days before the evaluation date",
+    "Research remains unapproved"
+  ],
+  "questions": [
+    "Establish the earliest supported public disclosure date."
+  ],
+  "organisations": [
+    {
+      "id": "org-vinomofo",
+      "name": "Vinomofo Pty Ltd",
+      "aliases": [
+        "Vinomofo"
+      ],
+      "role": "victim",
+      "sector": "Retail"
+    }
+  ],
+  "dates": {
+    "disclosure": {
+      "earliest": null,
+      "latest": "2022-10-18"
+    },
+    "occurrence": {
+      "earliest": "2022-01-01",
+      "latest": "2022-12-31"
+    },
+    "detection": null
+  },
+  "claims": [
+    {
+      "id": "claim-vinomofo-2022-access",
+      "subject": "incident",
+      "statement": "The OAIC reports unauthorised access to customer information during a 2022 data breach.",
+      "status": "credible_secondary",
+      "evidenceIds": [
+        "oaic-vinomofo-2025"
+      ],
+      "supersedesClaimId": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "oaic-vinomofo-2025",
+      "sourceId": "oaic",
+      "url": "https://www.oaic.gov.au/news/media-centre/vinomofo-did-not-protect-personal-information-from-security-risks%2C-privacy-commissioner-finds",
+      "published": {
+        "earliest": "2025-10-29",
+        "latest": "2025-10-29"
+      }
+    },
+    {
+      "id": "seven-vinomofo-2022",
+      "sourceId": "seven-news",
+      "url": "https://7news.com.au/technology/personal-information-of-vinomofo-customers-accessed-by-unauthorised-third-party-c-8577303",
+      "published": {
+        "earliest": "2022-10-18",
+        "latest": "2022-10-18"
+      }
+    }
+  ],
+  "limitations": [
+    "Research draft only; facts, rights and identity are not approved.",
+    "Use the contribution schema; do not change canonical or public data."
+  ]
+}

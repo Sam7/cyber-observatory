@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "taskId": "research-incident-uber-2016",
+  "incidentId": "incident-uber-2016",
+  "baseSnapshot": "be6d32cf5d4cb1e758a0443f31e295f4c7078d7cd2e8e2405432ee51395c4d98",
+  "priority": "historical",
+  "priorityReasons": [
+    "Disclosure upper bound is 3299 days before the evaluation date",
+    "Research remains unapproved"
+  ],
+  "questions": [
+    "Check whether an affected organisation sector can be supported."
+  ],
+  "organisations": [
+    {
+      "id": "org-uber-technologies",
+      "name": "Uber Technologies, Inc.",
+      "aliases": [],
+      "role": "other",
+      "sector": null
+    },
+    {
+      "id": "org-uber-bv",
+      "name": "Uber B.V.",
+      "aliases": [],
+      "role": "other",
+      "sector": null
+    }
+  ],
+  "dates": {
+    "disclosure": {
+      "earliest": "2017-11-01",
+      "latest": "2017-11-30"
+    },
+    "occurrence": {
+      "earliest": "2016-10-01",
+      "latest": "2016-11-30"
+    },
+    "detection": null
+  },
+  "claims": [
+    {
+      "id": "claim-uber-2016-access",
+      "subject": "incident",
+      "statement": "The OAIC found that personal data of Australian Uber customers and drivers was accessed in a cyberattack in October and November 2016.",
+      "status": "credible_secondary",
+      "evidenceIds": [
+        "oaic-uber-2021"
+      ],
+      "supersedesClaimId": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "oaic-uber-2021",
+      "sourceId": "oaic",
+      "url": "https://www.oaic.gov.au/news/media-centre/uber-found-to-have-interfered-with-privacy",
+      "published": {
+        "earliest": "2021-07-23",
+        "latest": "2021-07-23"
+      }
+    }
+  ],
+  "limitations": [
+    "Research draft only; facts, rights and identity are not approved.",
+    "Use the contribution schema; do not change canonical or public data."
+  ]
+}

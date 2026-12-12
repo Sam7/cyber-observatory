@@ -1,0 +1,76 @@
+import { Briefings } from '../features/briefings/Briefings';
+import { auState } from '../features/explore/auStates';
+import { PeriodSelect } from '../features/explore/PeriodSelect';
+import { IncidentLink } from '../features/explore/IncidentLink';
+import nzRegions from '../features/map/nz-regions.json';
+import { nzRegionIso } from '../features/explore/nzRegionCodes';
+import { IncidentDetail } from '../features/incidents/IncidentDetail';
+import { Resources } from '../features/resources/Resources';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { loadPublishedDetails, type LoadedSnapshot } from '../data/loadSnapshot';
+import type { PublishedDetails } from '../data/publication';
+import { incidentView, readView, writeView, type ViewState } from '../features/explore/view';
+import { publishedMonthlyCounts, publishedSectorCounts, selectPublishedRecords, snapshotDay } from '../features/explore/published';
+const Geography = lazy(() => import('../features/map/Geography').then(module => ({ default: module.Geography })));
+const countryCodes: Record<string, string> = { AUS: 'AU', NZL: 'NZ' };
+const mapCodes: Record<string, string> = { AU: 'AUS', NZ: 'NZL' };
+function dateLabel(range: { earliest: string | null; latest: string | null } | null): string {
+  if (!range) return 'Not established';
+  if (!range.earliest) return `By ${range.latest}`;
+  if (!range.latest) return `From ${range.earliest}`;
+  return range.earliest === range.latest ? range.earliest : `${range.earliest} to ${range.latest}`;
+}
+export function PublishedApp({ snapshot }: { snapshot: LoadedSnapshot }) {
+  const [view, setView] = useState<ViewState>(() => readView(window.location.search));
+  const [details, setDetails] = useState<PublishedDetails | null>(null);
+  const [detailError, setDetailError] = useState(false);
+  const [retry, setRetry] = useState(0);
+  const detailRef = useRef<HTMLElement>(null);
+  const covered = useMemo(() => snapshot.manifest.coverage.countries.map(code => mapCodes[code]).filter((code): code is string => Boolean(code)), [snapshot]);
+  function changeView(changes: Partial<ViewState>, replace = false) {
+    const next = { ...view, ...changes };
+    window.history[replace ? 'replaceState' : 'pushState'](null, '', `${window.location.pathname}${writeView(next)}${window.location.hash}`);
+    setView(next);
+  }
+  useEffect(() => { const listener = () => setView(readView(window.location.search)); window.addEventListener('popstate', listener); return () => window.removeEventListener('popstate', listener); }, []);
+  useEffect(() => {
+    if (!view.selected || details) return;
+    const controller = new AbortController();
+    loadPublishedDetails(import.meta.env.BASE_URL, snapshot, controller.signal).then(setDetails).catch(() => { if (!controller.signal.aborted) setDetailError(true); });
+    return () => controller.abort();
+  }, [view.selected, details, snapshot, retry]);
+  const records = useMemo(() => selectPublishedRecords(snapshot.index.incidents, snapshot.manifest.generatedAt, view), [snapshot, view]);
+  const months = useMemo(() => publishedMonthlyCounts(records), [records]);
+  const sectorCounts = useMemo(() => publishedSectorCounts(records), [records]);
+  const sectors = useMemo(() => [...new Set(snapshot.index.incidents.flatMap(item => item.organisations.filter(org => org.role === 'victim' || org.role === 'downstream').flatMap(org => org.sector ? [org.sector] : [])))].sort(), [snapshot]);
+  const years = useMemo(() => [...new Set(snapshot.index.incidents.flatMap(item => item.disclosure?.earliest && item.disclosure.earliest === item.disclosure.latest ? [item.disclosure.earliest.slice(0, 4)] : []))].sort().reverse(), [snapshot]);
+  const datedCount = months.reduce((total, item) => total + item.count, 0);
+  const selected = records.find(item => item.id === view.selected);
+  const detail = details?.incidents.find(item => item.id === selected?.id);
+  useEffect(() => {
+    if (detail && window.matchMedia('(max-width: 700px)').matches) detailRef.current?.scrollIntoView({ block: 'start' });
+  }, [detail]);
+  const missingExact = snapshot.index.incidents.filter(item => !item.disclosure?.earliest || item.disclosure.earliest !== item.disclosure.latest).length;
+  const countrySupported = view.country === 'ALL' || Boolean(countryCodes[view.country] && snapshot.manifest.coverage.countries.includes(countryCodes[view.country]));
+  const knownSelection = snapshot.index.incidents.some(item => item.id === view.selected);
+  const supportedRegion = !view.region || Boolean(view.country === 'AUS' ? auState(view.region)?.iso : view.country === 'NZL' && nzRegionIso[view.region]);
+  const selectionHidden = knownSelection && (!countrySupported || !supportedRegion || !selected);
+  return <>
+    <header className="header"><a href="./" className="brand"><span>◎</span> CYBER <i>/</i> OBSERVATORY</a></header>
+    <main><section className="intro"><div><p className="eyebrow">PUBLIC INCIDENT RESEARCH <span>/</span> STATIC SNAPSHOT</p><h1>Evidence before inference.</h1><p className="lead">Explore public disclosures and the sources behind them.</p></div><div className="snapshot"><span>DATA SNAPSHOT</span><strong>{snapshotDay(snapshot.manifest.generatedAt)}</strong><small>Version {snapshot.manifest.datasetVersion.slice(0, 12)}</small></div></section>
+      <div className="notice"><strong>Coverage:</strong> {snapshot.manifest.coverage.description} Counts represent this dataset, not all attacks.</div>
+      <Suspense fallback={<p role="status">Loading geographic view…</p>}><Geography published covered={covered} country={view.country} region={view.region} onCountryChange={country => changeView({ country, region: null, selected: null })} onRegionChange={region => changeView({ region, selected: null })} /></Suspense>
+      <section className="workspace" aria-labelledby="published-heading"><div className="section-heading"><div><p className="eyebrow">01 / EXPLORE</p><h2 id="published-heading">Public disclosures</h2></div><span className="tag">PUBLISHED SNAPSHOT</span></div>
+        <div className="filters"><label>Geography<select value={view.country} onChange={event => changeView({ country: event.target.value, region: null, selected: null })}><option value="AUS">Australia</option><option value="NZL">New Zealand</option><option value="ALL">All snapshot records</option>{!['AUS', 'NZL', 'ALL'].includes(view.country) && <option value={view.country}>{view.country} · not listed</option>}</select></label><PeriodSelect view={view} years={years} asOf={snapshotDay(snapshot.manifest.generatedAt)} onChange={changeView} /><label>Sector<select value={view.sector} onChange={event => changeView({ sector: event.target.value, selected: null })}><option value="">All sectors</option><option value="__unknown__">Sector not established</option>{view.sector && view.sector !== '__unknown__' && !sectors.includes(view.sector as typeof sectors[number]) && <option value={view.sector}>Unavailable sector: {view.sector}</option>}{sectors.map(sector => <option key={sector} value={sector}>{sector}</option>)}</select></label><label>Find an organisation<input type="search" value={view.query} onChange={event => changeView({ query: event.target.value, selected: null }, true)} placeholder="Search names" /></label></div>
+        <p className="filter-note">All date filters stop at the snapshot date in UTC; custom ranges include both endpoints. {missingExact} of {snapshot.index.incidents.length} records have an imprecise or unknown disclosure date and appear only under “All dates”. Country filters include only documented affected geography; records without it remain visible in “All snapshot records”.</p>
+        {selectionHidden && <div className="selection-notice" role="status"><p>The selected incident is outside the current filters.</p><button className="clear-selection" onClick={() => changeView(incidentView(view.selected!))}>Show selected incident</button></div>}
+        {!countrySupported ? <p className="empty" role="status">This country is not listed in the snapshot coverage. That does not mean no incidents occurred.</p> : !supportedRegion ? <p className="empty" role="status">This map category has no equivalent supported incident region. Country-level records cannot be assigned to it without evidence.</p> : <>{view.region && <div className="filter-note"><p>{view.country === 'AUS' ? 'Australia' : 'New Zealand'} / {view.country === 'AUS' ? auState(view.region)?.name : nzRegions.find(region => region.code === view.region)?.name ?? view.region}</p><p>Regional results include only incidents with this documented affected region. Country-only and unknown regional associations are excluded; no matching records does not mean no incidents occurred.</p><button className="clear-selection" onClick={() => changeView({ region: null, selected: null })}>{view.country === 'AUS' ? 'All Australia' : 'All New Zealand'}</button></div>}<div className="metrics"><div><span>MATCHING INCIDENTS</span><strong>{records.length}</strong><small>Selected snapshot records</small></div><div><span>ORGANISATIONS</span><strong>{new Set(records.flatMap(item => item.organisations.map(org => org.id))).size}</strong><small>Distinct linked organisations</small></div><div><span>DATE BASIS</span><strong className="metric-text">Disclosure</strong><small>Not necessarily the attack date</small></div></div>
+        <section className="trend-panel" aria-labelledby="published-trend"><div className="list-heading"><h3 id="published-trend">Disclosures by month</h3><span>{datedCount} OF {records.length} SELECTED</span></div><p>Only records with an exact disclosure date are charted. Months without matching records are omitted; coverage is incomplete and these counts are not attack rates.</p>{months.length ? <ul className="trend-list">{months.map(({ month, count }) => <li key={month}><span>{month}</span><span className="trend-track" aria-hidden="true"><span style={{ width: `${count / Math.max(...months.map(item => item.count)) * 100}%` }} /></span><strong>{count}</strong></li>)}</ul> : <p>No exact disclosure dates in this selection.</p>}</section>
+        <section className="trend-panel" aria-labelledby="published-sector"><div className="list-heading"><h3 id="published-sector">Affected sectors</h3><span>SELECTED SNAPSHOT RECORDS</span></div><p>Based on documented victim and downstream organisations. An incident can appear in more than one sector; unknown includes incidents with an unclassified affected organisation or no affected organisation recorded.</p>{sectorCounts.length ? <ul className="sector-list">{sectorCounts.map(({ sector, count }) => <li key={sector}><span>{sector === '__unknown__' ? 'Sector not established' : sector}</span><strong>{count}</strong></li>)}</ul> : <p>No records in this selection.</p>}</section>
+        <div className="columns"><div><div className="list-heading"><h3>Incident feed</h3><span>{records.length} RECORDS</span></div>{records.length ? <div className="feed">{records.map(item => <button key={item.id} className={`record ${view.selected === item.id ? 'selected' : ''}`} onClick={() => { setDetailError(false); changeView({ selected: item.id }); }} aria-pressed={view.selected === item.id}><span className="record-top"><span>{dateLabel(item.disclosure)}</span><span className="confirmed">SNAPSHOT RECORD</span></span><strong>{item.organisations.map(org => org.name).join(' · ') || 'Organisation not established'}</strong><small>{item.id}</small></button>)}</div> : <p className="empty">No matching records in this selection. This is not evidence of no incidents.</p>}</div>
+        <aside ref={detailRef} className="detail" aria-live="polite">{!view.selected ? <><p className="eyebrow">02 / EVIDENCE</p><h3>Follow the evidence.</h3><p>Select a record to load its evidence and known details.</p></> : !selected ? <><h3>Incident unavailable</h3><p>This incident is not in the current selection or snapshot.</p><button className="clear-selection" onClick={() => changeView({ selected: null })}>Clear selection</button></> : detailError ? <><h3>Details unavailable</h3><p>The evidence asset could not be verified. Try again.</p><button className="clear-selection" onClick={() => { setDetailError(false); setRetry(value => value + 1); }}>Retry details</button></> : !detail ? <p role="status">Loading evidence…</p> : <><IncidentDetail incident={detail} summary={selected} details={details!} /><IncidentLink id={selected.id} published /></>}</aside></div></>}
+      </section><Briefings /><Resources /><footer><span>CYBER / OBSERVATORY</span><span>Evidence-linked static snapshot · {snapshotDay(snapshot.manifest.generatedAt)}</span></footer></main>
+  </>;
+}
+
+

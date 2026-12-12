@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-12",
+  "baseSnapshot": "be6d32cf5d4cb1e758a0443f31e295f4c7078d7cd2e8e2405432ee51395c4d98",
+  "status": "research_draft_only",
+  "tasks": [
+    {
+      "taskId": "research-incident-latitude-2023",
+      "incidentId": "incident-latitude-2023",
+      "priority": "historical",
+      "priorityReasons": [
+        "Disclosure upper bound is 1367 days before the evaluation date",
+        "Research remains unapproved"
+      ],
+      "contextPath": "data/generated/research-context/research-incident-latitude-2023.json"
+    },
+    {
+      "taskId": "research-incident-manage-my-health-2025",
+      "incidentId": "incident-manage-my-health-2025",
+      "priority": "historical",
+      "priorityReasons": [
+        "Disclosure upper bound is 341 days before the evaluation date",
+        "Research remains unapproved"
+      ],
+      "contextPath": "data/generated/research-context/research-incident-manage-my-health-2025.json"
+    },
+    {
+      "taskId": "research-incident-medibank-2022",
+      "incidentId": "incident-medibank-2022",
+      "priority": "historical",
+      "priorityReasons": [
+        "Disclosure upper bound is 1521 days before the evaluation date",
+        "Research remains unapproved"
+      ],
+      "contextPath": "data/generated/research-context/research-incident-medibank-2022.json"
+    },
+    {
+      "taskId": "research-incident-medisecure-2024",
+      "incidentId": "incident-medisecure-2024",
+      "priority": "historical",
+      "priorityReasons": [
+        "Disclosure upper bound is 936 days before the evaluation date",
+        "Research remains unapproved"
+      ],
+      "contextPath": "data/generated/research-context/research-incident-medisecure-2024.json"
+    },
+    {
+      "taskId": "research-incident-medlab-2022",
+      "incidentId": "incident-medlab-2022",
+      "priority": "historical",
+      "priorityReasons": [
+        "Disclosure upper bound is 1507 days before the evaluation date",
+        "Research remains unapproved"
+      ],
+      "contextPath": "data/generated/research-context/research-incident-medlab-2022.json"
+    },
+    {
+      "taskId": "research-incident-mercury-it-2022",
+      "incidentId": "incident-mercury-it-2022",
+      "priority": "historical",
+      "priorityReasons": [
+        "Disclosure upper bound is 1467 days before the evaluation date",
+        "Research remains unapproved"
+      ],
+      "contextPath": "data/generated/research-context/research-incident-mercury-it-2022.json"
+    },
+    {
+      "taskId": "research-incident-optus-2022",
+      "incidentId": "incident-optus-2022",
+      "priority": "historical",
+      "priorityReasons": [
+        "Disclosure upper bound is 1542 days before the evaluation date",
+        "Research remains unapproved"
+      ],
+      "contextPath": "data/generated/research-context/research-incident-optus-2022.json"
+    },
+    {
+      "taskId": "research-incident-oxfam-au-2021",
+      "incidentId": "incident-oxfam-au-2021",
+      "priority": "historical",
+      "priorityReasons": [
+        "Disclosure upper bound is 2112 days before the evaluation date",
+        "Research remains unapproved"
+      ],
+      "contextPath": "data/generated/research-context/research-incident-oxfam-au-2021.json"
+    },
+    {
+      "taskId": "research-incident-qantas-2025",
+      "incidentId": "incident-qantas-2025",
+      "priority": "historical",
+      "priorityReasons": [
+        "Disclosure upper bound is 528 days before the evaluation date",
+        "Research remains unapproved"
+      ],
+      "contextPath": "data/generated/research-context/research-incident-qantas-2025.json"
+    },
+    {
+      "taskId": "research-incident-rbnz-file-transfer-2020",
+      "incidentId": "incident-rbnz-file-transfer-2020",
+      "priority": "historical",
+      "priorityReasons": [
+        "Disclosure upper bound is 2150 days before the evaluation date",
+        "Research remains unapproved"
+      ],
+      "contextPath": "data/generated/research-context/research-incident-rbnz-file-transfer-2020.json"
+    },
+    {
+      "taskId": "research-incident-tu-ora-web-2019",
+      "incidentId": "incident-tu-ora-web-2019",
+      "priority": "historical",
+      "priorityReasons": [
+        "Disclosure upper bound is 2674 days before the evaluation date",
+        "Research remains unapproved"
+      ],
+      "contextPath": "data/generated/research-context/research-incident-tu-ora-web-2019.json"
+    },
+    {
+      "taskId": "research-incident-uber-2016",
+      "incidentId": "incident-uber-2016",
+      "priority": "historical",
+      "priorityReasons": [
+        "Disclosure upper bound is 3299 days before the evaluation date",
+        "Research remains unapproved"
+      ],
+      "contextPath": "data/generated/research-context/research-incident-uber-2016.json"
+    },
+    {
+      "taskId": "research-incident-vinomofo-2022",
+      "incidentId": "incident-vinomofo-2022",
+      "priority": "historical",
+      "priorityReasons": [
+        "Disclosure upper bound is 1516 days before the evaluation date",
+        "Research remains unapproved"
+      ],
+      "contextPath": "data/generated/research-context/research-incident-vinomofo-2022.json"
+    },
+    {
+      "taskId": "research-incident-waikato-dhb-2021",
+      "incidentId": "incident-waikato-dhb-2021",
+      "priority": "historical",
+      "priorityReasons": [
+        "Disclosure date is unknown",
+        "Research remains unapproved"
+      ],
+      "contextPath": "data/generated/research-context/research-incident-waikato-dhb-2021.json"
+    }
+  ]
+}

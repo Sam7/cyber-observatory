@@ -1,0 +1,20 @@
+import { CoverageSchema } from '../domain/publication';
+import { z } from 'zod';
+import { DateRangeSchema, EvidenceSchema, IncidentSchema, SectorSchema, SourceSchema } from '../domain/schema';
+const id = z.string().regex(/^[a-z0-9][a-z0-9._:-]*$/);
+export const PublishedIndexIncidentSchema = z.strictObject({
+  id, disclosure: DateRangeSchema.nullable(),
+  organisations: z.array(z.strictObject({ id, name: z.string().trim().min(1), role: z.enum(['victim', 'supplier', 'downstream', 'responder', 'other']), sector: SectorSchema.optional() })),
+  geographies: z.array(z.strictObject({ role: z.enum(['headquarters', 'affected_geography', 'incident_location', 'actor_association', 'infrastructure_location']), country: z.string().regex(/^[A-Z]{2}$/), region: z.string().regex(/^[A-Z]{2}-[A-Z0-9]{1,3}$/).nullable() })),
+});
+export const PublishedIndexSchema = z.strictObject({ schemaVersion: z.literal(1), incidents: z.array(PublishedIndexIncidentSchema).min(1) });
+export const PublishedDetailsSchema = z.strictObject({ schemaVersion: z.literal(1), incidents: z.array(IncidentSchema).min(1), evidence: z.array(EvidenceSchema), sources: z.array(SourceSchema) });
+export const PublishedManifestSchema = z.strictObject({
+  schemaVersion: z.literal(1), datasetVersion: z.string().regex(/^[a-f0-9]{64}$/), generatedAt: z.iso.datetime({ offset: true }),
+  coverage: CoverageSchema,
+  assets: z.strictObject({ index: z.string().regex(/^index-[a-f0-9]{64}\.json$/), details: z.string().regex(/^details-[a-f0-9]{64}\.json$/) }),
+  removals: z.array(z.unknown()).length(0),
+});
+export type PublishedManifest = z.infer<typeof PublishedManifestSchema>;
+export type PublishedIndex = z.infer<typeof PublishedIndexSchema>;
+export type PublishedDetails = z.infer<typeof PublishedDetailsSchema>;

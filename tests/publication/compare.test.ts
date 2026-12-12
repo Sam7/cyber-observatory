@@ -1,0 +1,37 @@
+import { createHash } from 'node:crypto';
+import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, expect, it } from 'vitest';
+import { compareSnapshots } from '../../ingestion/publication/writer';
+import { syntheticPublishedSnapshot } from '../fixtures/published';
+
+const roots: string[] = [];
+afterEach(async () => { for (const root of roots.splice(0)) await rm(root, { recursive: true, force: true }); });
+const hash = (s: string) => createHash('sha256').update(s).digest('hex');
+const json = (value: unknown) => `${JSON.stringify(value)}\n`;
+it('compares verified snapshots by identity and refuses corrupted assets without modifying either', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'observatory-compare-')); roots.push(root);
+  const old = join(root, 'old'); const next = join(root, 'next'); await mkdir(old); await mkdir(next);
+  const snapshot = syntheticPublishedSnapshot();
+  for (const [name, value] of Object.entries(snapshot.assets)) await writeFile(join(old, name), value);
+  await writeFile(join(old, 'manifest.json'), json(snapshot.manifest));
+  const index = JSON.parse(snapshot.assets[snapshot.manifest.assets.index]);
+  const details = JSON.parse(snapshot.assets[snapshot.manifest.assets.details]);
+  index.incidents.push({ ...index.incidents[0], id: 'added-incident' });
+  details.incidents.push({ ...details.incidents[0], id: 'added-incident' });
+  details.sources[0].name = 'Updated source name';
+  const indexText = json(index); const detailsText = json(details);
+  const indexHash = hash(indexText); const detailsHash = hash(detailsText);
+  const manifest = { ...snapshot.manifest, generatedAt: '2024-01-05T00:00:00Z', assets: { index: `index-${indexHash}.json`, details: `details-${detailsHash}.json` }, datasetVersion: hash(json({ indexHash, detailsHash, coverage: snapshot.manifest.coverage, removals: [] })) };
+  await writeFile(join(next, manifest.assets.index), indexText); await writeFile(join(next, manifest.assets.details), detailsText); await writeFile(join(next, 'manifest.json'), json(manifest));
+  const result = await compareSnapshots(old, next);
+  expect(result.incidents).toEqual({ added: ['added-incident'], removed: [], changed: [] });
+  expect(result.indexIncidents.added).toEqual(['added-incident']);
+  expect(result.sources.changed).toEqual(['source']);
+  expect(result.coverageChanged).toBe(false);
+  const original = await readFile(join(next, 'manifest.json'), 'utf8');
+  await writeFile(join(next, manifest.assets.details), '{}');
+  await expect(compareSnapshots(old, next)).rejects.toThrow('asset hash');
+  expect(await readFile(join(next, 'manifest.json'), 'utf8')).toBe(original);
+});

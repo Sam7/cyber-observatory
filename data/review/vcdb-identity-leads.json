@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "leads": [
+    {
+      "leadId": "lead-vcdb-medibank-2022",
+      "sourceRecordId": "b072227a-c7b1-4f83-9ace-6683ba835ade",
+      "incidentId": "incident-medibank-2022",
+      "basis": "Name keyword lead; compare source record and independently sourced event context."
+    },
+    {
+      "leadId": "lead-vcdb-latitude-2023",
+      "sourceRecordId": "06674ab6-b37d-4d29-910a-34256c29dee7",
+      "incidentId": "incident-latitude-2023",
+      "basis": "Name keyword and later reporting lead; investigate differing dates before any identity decision."
+    },
+    {
+      "leadId": "lead-vcdb-manage-my-health-2025",
+      "sourceRecordId": "bc4bae46-5cbc-41a1-81ba-e0f66a6d7a67",
+      "incidentId": "incident-manage-my-health-2025",
+      "basis": "Name keyword and regulator inquiry reference lead; source date is more precise than the draft."
+    },
+    {
+      "leadId": "lead-vcdb-qantas-2025",
+      "sourceRecordId": "2fd00e97-711e-4b5d-ae8e-e8792b4f4850",
+      "incidentId": "incident-qantas-2025",
+      "basis": "Name keyword lead only; source occurrence is August, later than July disclosure. Determine whether it is a separate incident or a source dating issue."
+    },
+    {
+      "leadId": "lead-vcdb-oxfam-au-2021",
+      "sourceRecordId": "0ebf5ca5-c268-4528-aa96-ee0a2bb39bb3",
+      "incidentId": "incident-oxfam-au-2021",
+      "basis": "Oxfam keyword lead and 2021 source occurrence; organisation and event identity require source-level review."
+    },
+    {
+      "leadId": "lead-vcdb-tu-ora-2019",
+      "sourceRecordId": "725f5972-2d91-4776-9f53-701ac30715f6",
+      "incidentId": "incident-tu-ora-web-2019",
+      "basis": "Name match only; VCDB occurrence year is 2016 and the 2019 draft is a website incident. Check whether the source describes earlier intrusions, the 2019 event, or both before any identity decision."
+    }
+  ]
+}

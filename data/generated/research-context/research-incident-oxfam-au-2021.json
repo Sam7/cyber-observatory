@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "taskId": "research-incident-oxfam-au-2021",
+  "incidentId": "incident-oxfam-au-2021",
+  "baseSnapshot": "be6d32cf5d4cb1e758a0443f31e295f4c7078d7cd2e8e2405432ee51395c4d98",
+  "priority": "historical",
+  "priorityReasons": [
+    "Disclosure upper bound is 2112 days before the evaluation date",
+    "Research remains unapproved"
+  ],
+  "questions": [
+    "Establish the earliest supported public disclosure date.",
+    "Check whether an affected organisation sector can be supported."
+  ],
+  "organisations": [
+    {
+      "id": "org-oxfam-australia",
+      "name": "Oxfam Australia",
+      "aliases": [],
+      "role": "victim",
+      "sector": null
+    }
+  ],
+  "dates": {
+    "disclosure": {
+      "earliest": null,
+      "latest": "2021-03-01"
+    },
+    "occurrence": {
+      "earliest": "2021-01-20",
+      "latest": "2021-01-20"
+    },
+    "detection": {
+      "earliest": "2021-01-27",
+      "latest": "2021-01-27"
+    }
+  },
+  "claims": [
+    {
+      "id": "claim-oxfam-2021-access",
+      "subject": "incident",
+      "statement": "The OAIC reports unauthorised access to an Oxfam Australia database in January 2021.",
+      "status": "credible_secondary",
+      "evidenceIds": [
+        "oaic-oxfam-2025"
+      ],
+      "supersedesClaimId": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "oaic-oxfam-2025",
+      "sourceId": "oaic",
+      "url": "https://www.oaic.gov.au/news/media-centre/oaic-accepts-oxfam-australia-enforceable-undertaking",
+      "published": {
+        "earliest": "2025-02-20",
+        "latest": "2025-02-20"
+      }
+    },
+    {
+      "id": "oxfam-notice-2021",
+      "sourceId": "oxfam-au-issuer",
+      "url": "https://www.oxfam.org.au/media-releases/oxfam-australia-data-incident-update-2/",
+      "published": {
+        "earliest": "2021-03-01",
+        "latest": "2021-03-01"
+      }
+    }
+  ],
+  "limitations": [
+    "Research draft only; facts, rights and identity are not approved.",
+    "Use the contribution schema; do not change canonical or public data."
+  ]
+}

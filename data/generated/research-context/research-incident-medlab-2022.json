@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "taskId": "research-incident-medlab-2022",
+  "incidentId": "incident-medlab-2022",
+  "baseSnapshot": "be6d32cf5d4cb1e758a0443f31e295f4c7078d7cd2e8e2405432ee51395c4d98",
+  "priority": "historical",
+  "priorityReasons": [
+    "Disclosure upper bound is 1507 days before the evaluation date",
+    "Research remains unapproved"
+  ],
+  "questions": [
+    "Establish the earliest supported public disclosure date."
+  ],
+  "organisations": [
+    {
+      "id": "org-australian-clinical-labs",
+      "name": "Australian Clinical Labs Limited",
+      "aliases": [
+        "Australian Clinical Labs"
+      ],
+      "role": "victim",
+      "sector": "Healthcare"
+    }
+  ],
+  "dates": {
+    "disclosure": {
+      "earliest": null,
+      "latest": "2022-10-27"
+    },
+    "occurrence": {
+      "earliest": "2022-02-01",
+      "latest": "2022-02-28"
+    },
+    "detection": null
+  },
+  "claims": [
+    {
+      "id": "claim-medlab-2022-access",
+      "subject": "incident",
+      "statement": "The OAIC reports unauthorised access and exfiltration of personal information following a February 2022 cyberattack on Australian Clinical Labs’ Medlab Pathology business.",
+      "status": "credible_secondary",
+      "evidenceIds": [
+        "oaic-medlab-2025"
+      ],
+      "supersedesClaimId": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "oaic-medlab-2025",
+      "sourceId": "oaic",
+      "url": "https://www.oaic.gov.au/news/media-centre/australian-clinical-labs-ordered-to-pay-penalties-in-relation-to-medlab-pathology-data-breach-in-first-for-privacy-act",
+      "published": {
+        "earliest": "2025-10-09",
+        "latest": "2025-10-09"
+      }
+    },
+    {
+      "id": "abc-medlab-2022",
+      "sourceId": "abc-news",
+      "url": "https://www.abc.net.au/news/2022-10-27/acl-cyber-attack-pathology-lab-health-data/101584072",
+      "published": {
+        "earliest": "2022-10-27",
+        "latest": "2022-10-27"
+      }
+    }
+  ],
+  "limitations": [
+    "Research draft only; facts, rights and identity are not approved.",
+    "Use the contribution schema; do not change canonical or public data."
+  ]
+}

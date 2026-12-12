@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "taskId": "research-incident-manage-my-health-2025",
+  "incidentId": "incident-manage-my-health-2025",
+  "baseSnapshot": "be6d32cf5d4cb1e758a0443f31e295f4c7078d7cd2e8e2405432ee51395c4d98",
+  "priority": "historical",
+  "priorityReasons": [
+    "Disclosure upper bound is 341 days before the evaluation date",
+    "Research remains unapproved"
+  ],
+  "questions": [
+    "Establish the earliest supported public disclosure date.",
+    "Find evidence of impact, preserving scope and uncertainty.",
+    "Check whether an affected organisation sector can be supported."
+  ],
+  "organisations": [
+    {
+      "id": "org-manage-my-health",
+      "name": "Manage My Health",
+      "aliases": [],
+      "role": "victim",
+      "sector": null
+    }
+  ],
+  "dates": {
+    "disclosure": {
+      "earliest": null,
+      "latest": "2026-01-05"
+    },
+    "occurrence": {
+      "earliest": "2025-12-01",
+      "latest": "2025-12-31"
+    },
+    "detection": {
+      "earliest": "2025-12-30",
+      "latest": "2025-12-30"
+    }
+  },
+  "claims": [
+    {
+      "id": "claim-mmh-incident",
+      "subject": "incident",
+      "statement": "The New Zealand Privacy Commissioner reports a December 2025 cyber incident involving Manage My Health.",
+      "status": "credible_secondary",
+      "evidenceIds": [
+        "nz-opc-manage-my-health"
+      ],
+      "supersedesClaimId": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "nz-opc-manage-my-health",
+      "sourceId": "nz-opc",
+      "url": "https://www.privacy.org.nz/focus-areas/manage-my-health-inquiry/",
+      "published": null
+    },
+    {
+      "id": "ncsc-mmh-2026",
+      "sourceId": "nz-ncsc",
+      "url": "https://www.ownyouronline.govt.nz/news-and-alerts/managemyhealth-mmh-cyber-security-breach-involving-patient-information/",
+      "published": {
+        "earliest": "2026-01-05",
+        "latest": "2026-01-05"
+      }
+    },
+    {
+      "id": "mmh-update-2026-01-05",
+      "sourceId": "mmh-issuer",
+      "url": "https://managemyhealth.co.nz/mmh-cyber-breach-update-5-january-2026/",
+      "published": {
+        "earliest": "2026-01-05",
+        "latest": "2026-01-05"
+      }
+    }
+  ],
+  "limitations": [
+    "Research draft only; facts, rights and identity are not approved.",
+    "Use the contribution schema; do not change canonical or public data."
+  ]
+}

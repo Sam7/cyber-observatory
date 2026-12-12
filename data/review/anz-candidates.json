@@ -1,0 +1,131 @@
+{
+  "formatVersion": 1,
+  "purpose": "Evidence-linked candidates for human review; not canonical or publication eligible",
+  "reviewStatus": "pending_independent_review",
+  "observedAt": "2026-12-11T04:56:49Z",
+  "sources": [
+    {
+      "id": "oaic-optus-2025-08-08",
+      "publisher": "Office of the Australian Information Commissioner",
+      "sourceRecordId": "australian-information-commissioner-takes-civil-penalty-action-against-optus",
+      "url": "https://www.oaic.gov.au/news/media-centre/australian-information-commissioner-takes-civil-penalty-action-against-optus",
+      "publishedDate": "2025-08-08",
+      "rights": {
+        "websiteLicence": "CC BY 4.0, subject to stated exclusions",
+        "policyUrl": "https://www.oaic.gov.au/about-the-OAIC/copyright",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Office of the Australian Information Commissioner website – www.oaic.gov.au; © Commonwealth of Australia",
+        "notes": "Paraphrased and structured; third-party material, marks and images excluded. Confirm item-level terms and downstream reuse before publication."
+      }
+    },
+    {
+      "id": "oaic-latitude-2023-03-27",
+      "publisher": "Office of the Australian Information Commissioner",
+      "sourceRecordId": "statement-on-latitude-financial-data-breach",
+      "url": "https://www.oaic.gov.au/news/media-centre/statement-on-latitude-financial-data-breach",
+      "publishedDate": "2023-03-27",
+      "rights": {
+        "websiteLicence": "CC BY 4.0, subject to stated exclusions",
+        "policyUrl": "https://www.oaic.gov.au/about-the-OAIC/copyright",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Office of the Australian Information Commissioner website – www.oaic.gov.au; © Commonwealth of Australia",
+        "notes": "Paraphrased and structured; third-party material, marks and images excluded. Confirm item-level terms and downstream reuse before publication."
+      }
+    },
+    {
+      "id": "nz-opc-latitude-2023-05-10",
+      "publisher": "New Zealand Office of the Privacy Commissioner",
+      "sourceRecordId": "new-zealand-australia-investigation-into-latitude-breach-begins",
+      "url": "https://www.privacy.org.nz/tuhono-connect/statements-media-releases/new-zealand-australia-investigation-into-latitude-breach-begins/",
+      "publishedDate": "2023-05-10",
+      "rights": {
+        "websiteLicence": "Licence version and item-level terms require verification",
+        "policyUrl": "https://www.privacy.org.nz/about-us/copyright-and-disclaimer/",
+        "licenceUrl": null,
+        "attribution": "New Zealand Office of the Privacy Commissioner",
+        "notes": "The copyright page was not accessible through the research browser at review time; verify before any downstream republication. No source prose copied."
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "candidate-optus-2022",
+      "organisation": "Optus",
+      "reviewStatus": "pending_independent_review",
+      "observations": [
+        {
+          "id": "optus-incident-oaic",
+          "kind": "incident_assertion",
+          "value": "The OAIC describes a cyberattack involving unauthorised access to customer information.",
+          "sourceIds": ["oaic-optus-2025-08-08"],
+          "status": "reported_by_regulator"
+        },
+        {
+          "id": "optus-occurrence-month-oaic",
+          "kind": "occurrence_date",
+          "value": { "earliest": "2022-09-01", "latest": "2022-09-30", "precision": "month" },
+          "sourceIds": ["oaic-optus-2025-08-08"],
+          "status": "reported_by_regulator"
+        },
+        {
+          "id": "optus-public-date-oaic",
+          "kind": "public_announcement_date",
+          "value": { "earliest": "2022-09-22", "latest": "2022-09-22", "precision": "day" },
+          "sourceIds": ["oaic-optus-2025-08-08"],
+          "status": "reported_by_regulator",
+          "note": "The OAIC says Optus made the breach public on this date; earliest public disclosure has not been independently checked."
+        }
+      ],
+      "unknowns": ["Earliest independently verified disclosure", "Incident location", "Attribution", "Verified impact count", "Later court outcomes"],
+      "reviewNotes": ["The regulator's allegations and the approximately 9.5 million figure must not be presented as a judicial finding.", "Do not merge with distinct Optus White Pages incidents without evidence."]
+    },
+    {
+      "candidateId": "candidate-latitude-2023",
+      "organisation": "Latitude Financial",
+      "reviewStatus": "pending_independent_review",
+      "observations": [
+        {
+          "id": "latitude-incident-oaic-opc",
+          "kind": "incident_assertion",
+          "value": "Australian and New Zealand privacy regulators describe a Latitude cyber incident or data breach.",
+          "sourceIds": ["oaic-latitude-2023-03-27", "nz-opc-latitude-2023-05-10"],
+          "status": "reported_by_regulator"
+        },
+        {
+          "id": "latitude-occurrence-opc",
+          "kind": "occurrence_date",
+          "value": { "earliest": "2023-03-12", "latest": "2023-03-12", "precision": "day" },
+          "sourceIds": ["nz-opc-latitude-2023-05-10"],
+          "status": "reported_by_regulator",
+          "note": "The regulator describes a breach on this date; this is not a disclosure date."
+        },
+        {
+          "id": "latitude-public-evidence-oaic",
+          "kind": "public_evidence_date",
+          "value": { "earliest": "2023-03-27", "latest": "2023-03-27", "precision": "day" },
+          "sourceIds": ["oaic-latitude-2023-03-27"],
+          "status": "reported_by_regulator",
+          "note": "Date of the OAIC statement, not necessarily first public disclosure."
+        },
+        {
+          "id": "latitude-geography-opc",
+          "kind": "affected_geography",
+          "value": ["AU", "NZ"],
+          "sourceIds": ["nz-opc-latitude-2023-05-10"],
+          "status": "reported_by_regulator",
+          "note": "The OPC describes impacts on people in both countries; this is not an intrusion location."
+        },
+        {
+          "id": "latitude-records-opc",
+          "kind": "impact_observation",
+          "value": { "amount": 14000000, "unit": "customer records", "qualifier": "estimated", "scope": "Australia and New Zealand combined" },
+          "sourceIds": ["nz-opc-latitude-2023-05-10"],
+          "status": "organisation_estimate_reported_by_regulator",
+          "note": "Records are not unique people; do not add to country-level or later estimates without reconciliation."
+        }
+      ],
+      "unknowns": ["First public disclosure", "Intrusion location", "Attribution", "Number of unique affected people", "Current reconciled impact"],
+      "reviewNotes": ["Match these statements to the same incident through independent review; do not treat each document as a separate incident.", "Later regulatory and issuer updates may revise or qualify these observations."]
+    }
+  ]
+}

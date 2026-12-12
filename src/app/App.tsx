@@ -1,0 +1,88 @@
+import { Briefings } from '../features/briefings/Briefings';
+import { PeriodSelect } from '../features/explore/PeriodSelect';
+import { IncidentLink } from '../features/explore/IncidentLink';
+import { Resources } from '../features/resources/Resources';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { PilotDatasetSchema, type PilotDataset } from '../domain/pilot';
+import { loadPublishedSnapshot, type LoadedSnapshot } from '../data/loadSnapshot';
+import { PublishedApp } from './PublishedApp';
+import { incidentView, monthlyCounts, readView, selectRecords, writeView, type ViewState } from '../features/explore/view';
+const Geography = lazy(() => import('../features/map/Geography').then(module => ({ default: module.Geography })));
+
+const statusLabels = { confirmed: 'Pilot: confirmed', claimed: 'Unverified claim', reported: 'Secondary report', disputed: 'Disputed', retracted: 'Retracted' } as const;
+
+function evidenceUrl(url: string): string | null {
+  try { const parsed = new URL(url); return parsed.protocol === 'https:' && !parsed.username && !parsed.password ? parsed.href : null; } catch { return null; }
+}
+function displayDate(date: string) {
+  return new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
+}
+
+export function App() {
+  const [mode, setMode] = useState<{ type: 'loading' } | { type: 'pilot' } | { type: 'published'; snapshot: LoadedSnapshot } | { type: 'error' }>({ type: 'loading' });
+  useEffect(() => {
+    const controller = new AbortController();
+    loadPublishedSnapshot(import.meta.env.BASE_URL, controller.signal).then(snapshot => setMode(snapshot ? { type: 'published', snapshot } : { type: 'pilot' })).catch(() => { if (!controller.signal.aborted) setMode({ type: 'error' }); });
+    return () => controller.abort();
+  }, []);
+  if (mode.type === 'loading') return <main><p className="empty" role="status">Loading the observatory…</p></main>;
+  if (mode.type === 'error') return <main><p className="empty" role="alert">The dataset manifest or index could not be verified. Please try again later.</p></main>;
+  return mode.type === 'published' ? <PublishedApp snapshot={mode.snapshot} /> : <PilotApp />;
+}
+
+function PilotApp() {
+  const [data, setData] = useState<PilotDataset | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [view, setView] = useState<ViewState>(() => readView(window.location.search));
+  const detailRef = useRef<HTMLElement>(null);
+  function changeView(changes: Partial<ViewState>, replace = false) {
+    const next = { ...view, ...changes };
+    const url = `${window.location.pathname}${writeView(next)}${window.location.hash}`;
+    window.history[replace ? 'replaceState' : 'pushState'](null, '', url);
+    setView(next);
+  }
+  useEffect(() => {
+    const onPopState = () => setView(readView(window.location.search));
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${import.meta.env.BASE_URL}data/pilot.json`, { signal: controller.signal }).then(response => {
+      if (!response.ok) throw new Error('Unable to load the pilot dataset');
+      return response.json() as Promise<unknown>;
+    }).then(value => setData(PilotDatasetSchema.parse(value))).catch(() => { if (!controller.signal.aborted) setFailed(true); });
+    return () => controller.abort();
+  }, []);
+  const records = useMemo(() => data ? selectRecords(data.incidents, data.as_of, view) : [], [data, view]);
+  const months = useMemo(() => monthlyCounts(records), [records]);
+  const years = useMemo(() => [...new Set((data?.incidents ?? []).filter(item => item.disclosed <= data!.as_of).map(item => item.disclosed.slice(0, 4)))].sort().reverse(), [data]);
+  const sectors = useMemo(() => [...new Set(data?.incidents.map(item => item.sector) ?? [])].sort(), [data]);
+  const detail = records.find(item => item.id === view.selected);
+  const selectedRecord = data?.incidents.find(item => item.id === view.selected);
+  const selectionHidden = selectedRecord && (!['AUS', 'NZL', 'ALL'].includes(view.country) || view.region || !detail);
+  useEffect(() => {
+    if (detail && window.matchMedia('(max-width: 700px)').matches) detailRef.current?.scrollIntoView({ block: 'start' });
+  }, [detail]);
+  return <>
+    <header className="header"><a href="./" className="brand"><span>◎</span> CYBER <i>/</i> OBSERVATORY</a><a className="legacy" href="./prototype/">Original globe · historical snapshot ↗</a></header>
+    <main>
+      <section className="intro"><div><p className="eyebrow">PUBLIC INCIDENT RESEARCH <span>/</span> ANZ PILOT</p><h1>Evidence before inference.</h1><p className="lead">Explore public disclosures and the sources behind them.</p></div><div className="snapshot"><span>DATA SNAPSHOT</span><strong>{data ? displayDate(data.as_of) : '—'}</strong><small>Manually curated · not live</small></div></section>
+      <div className="notice"><strong>Research prototype.</strong> This small, incomplete sample has not been independently audited for publication. Records, source links and possible duplicates require review. Counts are not a measure of all cyber attacks.</div>
+      <Suspense fallback={<p role="status">Loading geographic view…</p>}><Geography country={view.country} region={view.region} onCountryChange={country => changeView({ country, region: null, selected: null })} onRegionChange={region => changeView({ region, selected: null })} /></Suspense>
+      <section className="workspace" aria-labelledby="explore-title"><div className="section-heading"><div><p className="eyebrow">01 / EXPLORE</p><h2 id="explore-title">Public disclosures</h2></div><span className="tag">PILOT DATA</span></div>
+        <div className="filters"><label>Geography<select value={view.country} onChange={e => changeView({ country: e.target.value as ViewState['country'], region: null, selected: null })}><option value="AUS">Australia</option><option value="NZL">New Zealand</option><option value="ALL">All pilot records</option>{!["AUS", "NZL", "ALL"].includes(view.country) && <option value={view.country}>{view.country} · not monitored</option>}</select></label><PeriodSelect pilot view={view} years={years} asOf={data?.as_of} onChange={changeView} /><label>Sector<select value={view.sector} onChange={e => changeView({ sector: e.target.value, selected: null })}><option value="">All sectors</option>{view.sector && !sectors.includes(view.sector) && <option value={view.sector}>Unavailable sector: {view.sector}</option>}{sectors.map(sector => <option key={sector} value={sector}>{sector}</option>)}</select></label><label>Find an organisation<input type="search" value={view.query} onChange={e => changeView({ query: e.target.value, selected: null }, true)} placeholder="Search names" /></label><label className="check"><input type="checkbox" checked={view.claims} onChange={e => changeView({ claims: e.target.checked, selected: null })} /> Include non-confirmed records</label></div>
+        <p className="filter-note">All date filters stop at the snapshot date; custom ranges include both endpoints. Dates use UTC and do not indicate live activity.</p>
+        {selectionHidden && <div className="selection-notice" role="status"><p>The selected pilot record is outside the current filters.</p><button className="clear-selection" onClick={() => changeView(incidentView(selectedRecord.id, selectedRecord.status !== 'confirmed'))}>Show selected incident</button></div>}
+        {failed ? <p role="alert" className="empty">The pilot dataset could not be loaded. Please try again later.</p> : !data ? <p className="empty" role="status">Loading the pilot dataset…</p> : !["AUS", "NZL", "ALL"].includes(view.country) ? <p className="empty" role="status">{view.country} is not monitored in this pilot. The absence of records does not mean no incidents occurred.</p> : view.region ? <p className="empty" role="status">Regional impact is not established in this pilot. Country-level records cannot be assigned to a specific region without evidence.</p> : <><div className="metrics"><div><span>MATCHING RECORDS</span><strong>{records.length}</strong><small>Incomplete pilot selection</small></div><div><span>ORGANISATIONS</span><strong>{new Set(records.map(item => item.organisation)).size}</strong><small>Distinct names in selection</small></div><div><span>DATE BASIS</span><strong className="metric-text">Disclosure</strong><small>Not the date of the attack</small></div></div>
+        <section className="trend-panel" aria-labelledby="trend-title"><div className="list-heading"><h3 id="trend-title">Disclosures by month</h3><span>SELECTED PILOT RECORDS</span></div><p>Only months with matching records are shown. Incomplete coverage prevents reliable comparisons or growth rates.</p>{months.length ? <ul className="trend-list">{months.map(({ month, count }) => <li key={month}><span>{month}</span><span className="trend-track" aria-hidden="true"><span style={{ width: `${count / Math.max(...months.map(item => item.count)) * 100}%` }} /></span><strong>{count}</strong></li>)}</ul> : <p>No matching records for this selection.</p>}</section>
+        <div className="columns"><div><div className="list-heading"><h3>Incident feed</h3><span>{records.length} RECORDS</span></div>{records.length === 0 ? <p className="empty">No matching pilot records. This does not mean no incidents occurred.</p> : <div className="feed">{records.map(item => <button key={item.id} className={`record ${view.selected === item.id ? 'selected' : ''}`} onClick={() => changeView({ selected: item.id })} aria-pressed={view.selected === item.id}><span className="record-top"><time dateTime={item.disclosed}>{displayDate(item.disclosed)}</time><span className={item.status === 'confirmed' ? 'confirmed' : 'claim'}>{statusLabels[item.status]}</span></span><strong>{item.organisation}</strong><small>{item.sector} · {item.kind}</small></button>)}</div>}</div><aside ref={detailRef} className="detail" aria-live="polite">{detail ? <><p className="eyebrow">EVIDENCE / PILOT RECORD</p><h3>{detail.organisation}</h3><p>{detail.summary}</p><dl><dt>Disclosure</dt><dd>{displayDate(detail.disclosed)}</dd><dt>Classification</dt><dd>{detail.kind}</dd><dt>Record status</dt><dd>{statusLabels[detail.status]} · review required</dd></dl><a href="#threat-briefings">Understand common threats ↓</a><a href="#protect-yourself">Guidance if you are affected ↓</a><IncidentLink id={detail.id} includeNonConfirmed={detail.status !== 'confirmed'} /><h4>Original sources</h4>{detail.evidence.map(e => { const url = evidenceUrl(e.url); return url ? <a key={url} href={url} target="_blank" rel="noopener noreferrer">{e.label} ↗</a> : null; })}</> : view.selected ? <><p className="eyebrow">02 / EVIDENCE</p><h3>Incident unavailable</h3><p>This incident is not in the current selection or snapshot. Adjust the filters or clear the selection.</p><button className="clear-selection" onClick={() => changeView({ selected: null })}>Clear selection</button></> : <><p className="eyebrow">02 / EVIDENCE</p><h3>Follow the evidence.</h3><p>Select a record to read its pilot summary and original sources.</p><p>Geographic associations and attacker attribution must not be assumed from an organisation’s location.</p></>}</aside></div></>}
+      </section><Briefings /><Resources /><footer><span>CYBER / OBSERVATORY</span><span>Research prototype · Australia &amp; New Zealand first</span></footer>
+    </main>
+  </>;
+}
+
+
+
+
+
