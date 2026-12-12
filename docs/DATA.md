@@ -109,3 +109,20 @@ The category list is a provisional broad taxonomy, not a claim of complete indus
 `ingestion/research/reconcile.ts` produces an in-memory canonical candidate from an explicitly approved set of reported observations. The operator supplies a decision bound to the exact proposal and prior canonical fingerprint, an approval time and reviewer identifier, the evidence hashes and matching source bytes. New evidence and sources are retained only when referenced by approved observations. New dates fill unknown fields only; an existing date, same-metric impact, duplicate claim, disputed or retracted assertion, or proposed correction fails closed. The output includes an audit record but is not written or published by the helper. A separate publication review and evidence-byte verification are still required; the existing writer rejects modifications to already published records.
 
 The decision is caller-supplied and is **not authenticated** by this code. Trusted reviewer identity, protected decision storage, rights and factual checks, cross-contribution duplicate detection, durable audit and a correction workflow remain prerequisites for operational use. A synthetic test exercises proposal validation, an explicit synthetic decision, candidate generation, fresh publication review and static page rendering. It does not approve any real draft, verify a deployed website, or establish automatic publication.
+
+### Offline research preparation and staging
+
+The operator needs an existing canonical dataset JSON (or a prior private receipt), the contribution JSON, rights-permitted evidence files named `<evidence-id>.bin` in an existing protected directory, and an existing protected output directory. Prepare a non-approval template with:
+
+```sh
+npm run research:prepare -- --dataset /private/dataset.json --contribution /private/proposal.json --evidence-dir /private/evidence
+```
+
+The output includes hashes and observation IDs, but deliberately leaves reviewer, review time, rationale and approved IDs empty. A maintainer must independently inspect the actual sources, rights and proposal, select the supported observations, and create a protected decision JSON. If selecting a subset, retain only the evidence hashes cited by that subset. The command does not authenticate the maintainer or approve anything. The decision must be bound to the exact proposal and dataset; its review time must be after the research and not in the future.
+
+```sh
+npm run research:reconcile -- --dataset /private/dataset.json --contribution /private/proposal.json --decision /private/decision.json --evidence-dir /private/evidence --output-dir /private/receipts
+npm run research:reconcile -- --dataset /private/dataset.json --contribution /private/proposal.json --decision /private/decision.json --evidence-dir /private/evidence --output-dir /private/receipts --execute
+```
+
+The first command is read-only. The second stages one JSON receipt containing the candidate and audit record, using a temporary file and an exclusive hard link. A byte-identical retry is idempotent; a different receipt with the same contribution ID is rejected. An output directory inside this repository must resolve under the ignored `data/private` directory. Directories must already exist and be owned and protected by the operator; the tool does not defend against a malicious concurrent writer, authenticate decisions, ensure power-loss durability, detect duplicate content under different IDs or prevent replay across separate receipt directories. A receipt is not a publication decision. It contains no raw evidence bytes, but can contain sensitive proposal text and must be protected. A separately reviewed publication input, captured evidence, existing writer checks and correction controls are still necessary.

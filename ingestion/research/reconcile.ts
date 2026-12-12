@@ -7,7 +7,7 @@ import { reviewResearch } from './review.ts';
 
 const id = z.string().regex(/^[a-z0-9][a-z0-9._:-]*$/);
 const hash = z.string().regex(/^[a-f0-9]{64}$/);
-const decisionSchema = z.strictObject({
+export const researchDecisionSchema = z.strictObject({
   contributionId: id, contributionHash: hash, datasetFingerprint: hash,
   reviewer: id, reviewedAt: z.iso.datetime({ offset: true }), rationale: z.string().trim().min(1),
   approvedObservationIds: z.array(id).min(1), evidenceHashes: z.record(id, hash),
@@ -25,7 +25,7 @@ export function fingerprintContribution(input: unknown): string {
 export function reconcileReviewedResearch(rawDataset: unknown, rawContribution: unknown, rawDecision: unknown, evidenceBytes: Record<string, Uint8Array>, asOf: string, priorContributionIds: readonly string[] = []) {
   const dataset = CanonicalDatasetSchema.parse(rawDataset);
   const contribution = ResearchContributionSchema.parse(rawContribution);
-  const decision = decisionSchema.parse(rawDecision);
+  const decision = researchDecisionSchema.parse(rawDecision);
   const cutoff = Date.parse(z.iso.datetime({ offset: true }).parse(asOf));
   const checked = reviewResearch(contribution, dataset, [`research-${contribution.incidentId}`], priorContributionIds);
   if (checked.stale) throw new Error('Research contribution is stale');
