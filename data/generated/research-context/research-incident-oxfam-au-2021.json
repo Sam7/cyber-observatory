@@ -22,7 +22,12 @@
       "name": "Oxfam Australia",
       "aliases": [],
       "role": "victim",
-      "sector": null
+      "evidenceIds": [
+        "oaic-oxfam-2025",
+        "oxfam-notice-2021"
+      ],
+      "sector": null,
+      "sectorEvidenceIds": []
     }
   ],
   "dates": {
@@ -37,6 +42,19 @@
     "detection": {
       "earliest": "2021-01-27",
       "latest": "2021-01-27"
+    },
+    "evidence": {
+      "disclosure": [
+        "oxfam-notice-2021"
+      ],
+      "occurrence": [
+        "oaic-oxfam-2025",
+        "oxfam-notice-2021"
+      ],
+      "detection": [
+        "oaic-oxfam-2025",
+        "oxfam-notice-2021"
+      ]
     }
   },
   "claims": [
@@ -51,6 +69,20 @@
       "supersedesClaimId": null
     }
   ],
+  "impacts": [
+    {
+      "metric": "Oxfam records lost",
+      "minimum": null,
+      "maximum": 1700000,
+      "unit": "records",
+      "qualifier": "reported",
+      "evidenceIds": [
+        "oaic-oxfam-2025"
+      ]
+    }
+  ],
+  "geographies": [],
+  "previousAttempts": [],
   "evidence": [
     {
       "id": "oaic-oxfam-2025",
@@ -73,6 +105,7 @@
   ],
   "limitations": [
     "Research draft only; facts, rights and identity are not approved.",
-    "Use the contribution schema; do not change canonical or public data."
+    "Use the contribution schema; do not change canonical or public data.",
+    "Previous attempts are limited to the five most recent; stale attempts do not affect scheduling."
   ]
 }

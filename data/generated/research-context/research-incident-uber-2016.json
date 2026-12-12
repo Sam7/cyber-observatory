@@ -21,14 +21,22 @@
       "name": "Uber Technologies, Inc.",
       "aliases": [],
       "role": "other",
-      "sector": null
+      "evidenceIds": [
+        "oaic-uber-2021"
+      ],
+      "sector": null,
+      "sectorEvidenceIds": []
     },
     {
       "id": "org-uber-bv",
       "name": "Uber B.V.",
       "aliases": [],
       "role": "other",
-      "sector": null
+      "evidenceIds": [
+        "oaic-uber-2021"
+      ],
+      "sector": null,
+      "sectorEvidenceIds": []
     }
   ],
   "dates": {
@@ -40,7 +48,15 @@
       "earliest": "2016-10-01",
       "latest": "2016-11-30"
     },
-    "detection": null
+    "detection": null,
+    "evidence": {
+      "disclosure": [
+        "oaic-uber-2021"
+      ],
+      "occurrence": [
+        "oaic-uber-2021"
+      ]
+    }
   },
   "claims": [
     {
@@ -54,6 +70,29 @@
       "supersedesClaimId": null
     }
   ],
+  "impacts": [
+    {
+      "metric": "Australians whose privacy the Commissioner found was interfered with",
+      "minimum": 1200000,
+      "maximum": 1200000,
+      "unit": "people",
+      "qualifier": "estimated",
+      "evidenceIds": [
+        "oaic-uber-2021"
+      ]
+    }
+  ],
+  "geographies": [
+    {
+      "role": "affected_geography",
+      "country": "AU",
+      "region": null,
+      "evidenceIds": [
+        "oaic-uber-2021"
+      ]
+    }
+  ],
+  "previousAttempts": [],
   "evidence": [
     {
       "id": "oaic-uber-2021",
@@ -67,6 +106,7 @@
   ],
   "limitations": [
     "Research draft only; facts, rights and identity are not approved.",
-    "Use the contribution schema; do not change canonical or public data."
+    "Use the contribution schema; do not change canonical or public data.",
+    "Previous attempts are limited to the five most recent; stale attempts do not affect scheduling."
   ]
 }

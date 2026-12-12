@@ -24,7 +24,14 @@
         "Qantas"
       ],
       "role": "victim",
-      "sector": "Travel"
+      "evidenceIds": [
+        "oaic-qantas-2026",
+        "qantas-notice-2025"
+      ],
+      "sector": "Travel",
+      "sectorEvidenceIds": [
+        "oaic-qantas-2026"
+      ]
     }
   ],
   "dates": {
@@ -36,6 +43,15 @@
     "detection": {
       "earliest": "2025-06-30",
       "latest": "2025-06-30"
+    },
+    "evidence": {
+      "disclosure": [
+        "oaic-qantas-2026",
+        "qantas-notice-2025"
+      ],
+      "detection": [
+        "oaic-qantas-2026"
+      ]
     }
   },
   "claims": [
@@ -50,6 +66,29 @@
       "supersedesClaimId": null
     }
   ],
+  "impacts": [
+    {
+      "metric": "Compromised customer records including overseas customers",
+      "minimum": 5670000,
+      "maximum": 5670000,
+      "unit": "records",
+      "qualifier": "estimated",
+      "evidenceIds": [
+        "oaic-qantas-2026"
+      ]
+    }
+  ],
+  "geographies": [
+    {
+      "role": "affected_geography",
+      "country": "AU",
+      "region": null,
+      "evidenceIds": [
+        "oaic-qantas-2026"
+      ]
+    }
+  ],
+  "previousAttempts": [],
   "evidence": [
     {
       "id": "oaic-qantas-2026",
@@ -72,6 +111,7 @@
   ],
   "limitations": [
     "Research draft only; facts, rights and identity are not approved.",
-    "Use the contribution schema; do not change canonical or public data."
+    "Use the contribution schema; do not change canonical or public data.",
+    "Previous attempts are limited to the five most recent; stale attempts do not affect scheduling."
   ]
 }

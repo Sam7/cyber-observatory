@@ -23,7 +23,13 @@
         "Vinomofo"
       ],
       "role": "victim",
-      "sector": "Retail"
+      "evidenceIds": [
+        "oaic-vinomofo-2025"
+      ],
+      "sector": "Retail",
+      "sectorEvidenceIds": [
+        "oaic-vinomofo-2025"
+      ]
     }
   ],
   "dates": {
@@ -35,7 +41,15 @@
       "earliest": "2022-01-01",
       "latest": "2022-12-31"
     },
-    "detection": null
+    "detection": null,
+    "evidence": {
+      "disclosure": [
+        "seven-vinomofo-2022"
+      ],
+      "occurrence": [
+        "oaic-vinomofo-2025"
+      ]
+    }
   },
   "claims": [
     {
@@ -49,6 +63,20 @@
       "supersedesClaimId": null
     }
   ],
+  "impacts": [
+    {
+      "metric": "Individuals whose information was held in the affected database",
+      "minimum": 928760,
+      "maximum": 928760,
+      "unit": "people",
+      "qualifier": "estimated",
+      "evidenceIds": [
+        "oaic-vinomofo-2025"
+      ]
+    }
+  ],
+  "geographies": [],
+  "previousAttempts": [],
   "evidence": [
     {
       "id": "oaic-vinomofo-2025",
@@ -71,6 +99,7 @@
   ],
   "limitations": [
     "Research draft only; facts, rights and identity are not approved.",
-    "Use the contribution schema; do not change canonical or public data."
+    "Use the contribution schema; do not change canonical or public data.",
+    "Previous attempts are limited to the five most recent; stale attempts do not affect scheduling."
   ]
 }

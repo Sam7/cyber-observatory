@@ -24,7 +24,13 @@
       "name": "Latitude Financial",
       "aliases": [],
       "role": "victim",
-      "sector": null
+      "evidenceIds": [
+        "oaic-latitude-2023",
+        "latitude-notice-2023",
+        "nz-opc-latitude-2023"
+      ],
+      "sector": null,
+      "sectorEvidenceIds": []
     }
   ],
   "dates": {
@@ -33,7 +39,12 @@
       "latest": "2023-03-16"
     },
     "occurrence": null,
-    "detection": null
+    "detection": null,
+    "evidence": {
+      "disclosure": [
+        "latitude-notice-2023"
+      ]
+    }
   },
   "claims": [
     {
@@ -47,6 +58,26 @@
       "supersedesClaimId": null
     }
   ],
+  "impacts": [],
+  "geographies": [
+    {
+      "role": "affected_geography",
+      "country": "AU",
+      "region": null,
+      "evidenceIds": [
+        "nz-opc-latitude-2023"
+      ]
+    },
+    {
+      "role": "affected_geography",
+      "country": "NZ",
+      "region": null,
+      "evidenceIds": [
+        "nz-opc-latitude-2023"
+      ]
+    }
+  ],
+  "previousAttempts": [],
   "evidence": [
     {
       "id": "oaic-latitude-2023",
@@ -78,6 +109,7 @@
   ],
   "limitations": [
     "Research draft only; facts, rights and identity are not approved.",
-    "Use the contribution schema; do not change canonical or public data."
+    "Use the contribution schema; do not change canonical or public data.",
+    "Previous attempts are limited to the five most recent; stale attempts do not affect scheduling."
   ]
 }

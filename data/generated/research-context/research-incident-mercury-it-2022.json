@@ -21,7 +21,11 @@
       "name": "Mercury IT",
       "aliases": [],
       "role": "victim",
-      "sector": null
+      "evidenceIds": [
+        "nz-opc-mercury-annual-2023"
+      ],
+      "sector": null,
+      "sectorEvidenceIds": []
     },
     {
       "id": "org-nz-justice",
@@ -30,7 +34,14 @@
         "Te Tāhū o te Ture"
       ],
       "role": "downstream",
-      "sector": "Government"
+      "evidenceIds": [
+        "one-news-mercury-2022",
+        "nz-justice-mercury-2022"
+      ],
+      "sector": "Government",
+      "sectorEvidenceIds": [
+        "nz-justice-mercury-2022"
+      ]
     }
   ],
   "dates": {
@@ -42,7 +53,15 @@
       "earliest": "2022-01-01",
       "latest": "2022-12-31"
     },
-    "detection": null
+    "detection": null,
+    "evidence": {
+      "disclosure": [
+        "one-news-mercury-2022"
+      ],
+      "occurrence": [
+        "nz-opc-mercury-annual-2023"
+      ]
+    }
   },
   "claims": [
     {
@@ -58,6 +77,40 @@
       "supersedesClaimId": null
     }
   ],
+  "impacts": [
+    {
+      "metric": "Coronial transport files with disrupted access",
+      "minimum": 14500,
+      "maximum": 14500,
+      "unit": "files",
+      "qualifier": "estimated",
+      "evidenceIds": [
+        "nz-justice-mercury-2022"
+      ]
+    },
+    {
+      "metric": "Post-mortem reports with disrupted access",
+      "minimum": 4000,
+      "maximum": 4000,
+      "unit": "reports",
+      "qualifier": "estimated",
+      "evidenceIds": [
+        "nz-justice-mercury-2022"
+      ]
+    }
+  ],
+  "geographies": [
+    {
+      "role": "affected_geography",
+      "country": "NZ",
+      "region": null,
+      "evidenceIds": [
+        "nz-justice-mercury-2022",
+        "one-news-mercury-2022"
+      ]
+    }
+  ],
+  "previousAttempts": [],
   "evidence": [
     {
       "id": "nz-opc-mercury-annual-2023",
@@ -83,6 +136,7 @@
   ],
   "limitations": [
     "Research draft only; facts, rights and identity are not approved.",
-    "Use the contribution schema; do not change canonical or public data."
+    "Use the contribution schema; do not change canonical or public data.",
+    "Previous attempts are limited to the five most recent; stale attempts do not affect scheduling."
   ]
 }

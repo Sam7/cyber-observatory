@@ -14,6 +14,10 @@ describe('research proposal boundary', () => {
     expect(buildResearchQueue(dataset, '2026-12-12')).toEqual(first);
     expect(first.queue.tasks).toHaveLength(dataset.incidents.length);
     expect(first.contexts.find(item => item.incidentId === 'incident-optus-2022')?.evidence.some(item => item.id === 'oaic-optus-2025')).toBe(true);
+    const withImpact = dataset.incidents.find((item: { impacts: unknown[] }) => item.impacts.length);
+    const packet = first.contexts.find(item => item.incidentId === withImpact.id)!;
+    expect(packet.impacts).toEqual(withImpact.impacts);
+    expect(packet.impacts.flatMap(item => item.evidenceIds).every(id => packet.evidence.some(item => item.id === id))).toBe(true);
   });
   it('rotates an oversized historical backlog while reserving historical places', () => {
     const historical = structuredClone(dataset);
@@ -48,9 +52,11 @@ describe('research proposal boundary', () => {
     const proposal = input();
     const attempt = { ...proposal, outcome: 'no_material_found', observations: [], researchedAt: '2026-12-11T00:00:00Z' };
     const result = buildResearchQueue(dataset, '2026-12-12', [attempt]);
-    expect(result.contexts.find(item => item.taskId === attempt.taskId)).toMatchObject({ attemptCount: 1, lifecycle: 'temporarily_exhausted', nextEligible: '2027-01-10' });
+    expect(result.contexts.find(item => item.taskId === attempt.taskId)).toMatchObject({ attemptCount: 1, lifecycle: 'temporarily_exhausted', nextEligible: '2027-01-10', previousAttempts: [{ contributionId: attempt.contributionId, sourceCategoriesChecked: ['regulator'], stale: false }] });
     expect(result.queue.tasks.some(item => item.taskId === attempt.taskId)).toBe(false);
-    expect(buildResearchQueue(dataset, '2026-12-12', [{ ...attempt, baseSnapshot: '0'.repeat(64) }]).queue.tasks.find(item => item.taskId === attempt.taskId)?.attemptCount).toBe(0);
+    const stale = buildResearchQueue(dataset, '2026-12-12', [{ ...attempt, baseSnapshot: '0'.repeat(64) }]);
+    expect(stale.queue.tasks.find(item => item.taskId === attempt.taskId)?.attemptCount).toBe(0);
+    expect(stale.contexts.find(item => item.taskId === attempt.taskId)?.previousAttempts[0].stale).toBe(true);
     expect(() => buildResearchQueue(dataset, '2026-12-12', [attempt, attempt])).toThrow('Duplicate contribution');
     expect(() => buildResearchQueue(dataset, '2026-12-12', [attempt, { ...attempt, contributionId: 'copy', runId: 'other-run' }])).toThrow('Duplicate contribution content');
     expect(buildResearchQueue(dataset, '2026-12-12', [attempt, { ...attempt, contributionId: 'second', runId: 'other-run', researchedAt: '2026-12-12T00:00:00Z' }]).contexts.find(item => item.taskId === attempt.taskId)?.attemptCount).toBe(2);

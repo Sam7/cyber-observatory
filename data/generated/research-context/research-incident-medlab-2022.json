@@ -23,7 +23,13 @@
         "Australian Clinical Labs"
       ],
       "role": "victim",
-      "sector": "Healthcare"
+      "evidenceIds": [
+        "oaic-medlab-2025"
+      ],
+      "sector": "Healthcare",
+      "sectorEvidenceIds": [
+        "oaic-medlab-2025"
+      ]
     }
   ],
   "dates": {
@@ -35,7 +41,15 @@
       "earliest": "2022-02-01",
       "latest": "2022-02-28"
     },
-    "detection": null
+    "detection": null,
+    "evidence": {
+      "disclosure": [
+        "abc-medlab-2022"
+      ],
+      "occurrence": [
+        "oaic-medlab-2025"
+      ]
+    }
   },
   "claims": [
     {
@@ -49,6 +63,20 @@
       "supersedesClaimId": null
     }
   ],
+  "impacts": [
+    {
+      "metric": "Individuals whose personal information was accessed and exfiltrated",
+      "minimum": 223000,
+      "maximum": null,
+      "unit": "people",
+      "qualifier": "reported",
+      "evidenceIds": [
+        "oaic-medlab-2025"
+      ]
+    }
+  ],
+  "geographies": [],
+  "previousAttempts": [],
   "evidence": [
     {
       "id": "oaic-medlab-2025",
@@ -71,6 +99,7 @@
   ],
   "limitations": [
     "Research draft only; facts, rights and identity are not approved.",
-    "Use the contribution schema; do not change canonical or public data."
+    "Use the contribution schema; do not change canonical or public data.",
+    "Previous attempts are limited to the five most recent; stale attempts do not affect scheduling."
   ]
 }

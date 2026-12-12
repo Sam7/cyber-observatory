@@ -23,7 +23,13 @@
       "name": "Manage My Health",
       "aliases": [],
       "role": "victim",
-      "sector": null
+      "evidenceIds": [
+        "nz-opc-manage-my-health",
+        "ncsc-mmh-2026",
+        "mmh-update-2026-01-05"
+      ],
+      "sector": null,
+      "sectorEvidenceIds": []
     }
   ],
   "dates": {
@@ -38,6 +44,17 @@
     "detection": {
       "earliest": "2025-12-30",
       "latest": "2025-12-30"
+    },
+    "evidence": {
+      "disclosure": [
+        "ncsc-mmh-2026"
+      ],
+      "occurrence": [
+        "nz-opc-manage-my-health"
+      ],
+      "detection": [
+        "mmh-update-2026-01-05"
+      ]
     }
   },
   "claims": [
@@ -52,6 +69,18 @@
       "supersedesClaimId": null
     }
   ],
+  "impacts": [],
+  "geographies": [
+    {
+      "role": "affected_geography",
+      "country": "NZ",
+      "region": "NZ-NTL",
+      "evidenceIds": [
+        "nz-opc-manage-my-health"
+      ]
+    }
+  ],
+  "previousAttempts": [],
   "evidence": [
     {
       "id": "nz-opc-manage-my-health",
@@ -80,6 +109,7 @@
   ],
   "limitations": [
     "Research draft only; facts, rights and identity are not approved.",
-    "Use the contribution schema; do not change canonical or public data."
+    "Use the contribution schema; do not change canonical or public data.",
+    "Previous attempts are limited to the five most recent; stale attempts do not affect scheduling."
   ]
 }

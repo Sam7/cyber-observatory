@@ -23,7 +23,12 @@
       "name": "Optus",
       "aliases": [],
       "role": "victim",
-      "sector": null
+      "evidenceIds": [
+        "oaic-optus-2025",
+        "optus-notice-2022"
+      ],
+      "sector": null,
+      "sectorEvidenceIds": []
     }
   ],
   "dates": {
@@ -35,7 +40,16 @@
       "earliest": "2022-09-01",
       "latest": "2022-09-30"
     },
-    "detection": null
+    "detection": null,
+    "evidence": {
+      "disclosure": [
+        "oaic-optus-2025",
+        "optus-notice-2022"
+      ],
+      "occurrence": [
+        "oaic-optus-2025"
+      ]
+    }
   },
   "claims": [
     {
@@ -49,6 +63,9 @@
       "supersedesClaimId": null
     }
   ],
+  "impacts": [],
+  "geographies": [],
+  "previousAttempts": [],
   "evidence": [
     {
       "id": "oaic-optus-2025",
@@ -71,6 +88,7 @@
   ],
   "limitations": [
     "Research draft only; facts, rights and identity are not approved.",
-    "Use the contribution schema; do not change canonical or public data."
+    "Use the contribution schema; do not change canonical or public data.",
+    "Previous attempts are limited to the five most recent; stale attempts do not affect scheduling."
   ]
 }
