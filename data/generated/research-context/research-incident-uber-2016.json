@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "taskId": "research-incident-uber-2016",
   "incidentId": "incident-uber-2016",
-  "baseSnapshot": "be6d32cf5d4cb1e758a0443f31e295f4c7078d7cd2e8e2405432ee51395c4d98",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "priority": "historical",
   "priorityReasons": [
     "Disclosure upper bound is 3299 days before the evaluation date",

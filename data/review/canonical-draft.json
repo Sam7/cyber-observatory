@@ -372,7 +372,8 @@
         "earliest": "2024-05-20",
         "latest": "2024-05-20"
       },
-      "observedAt": "2026-12-11T22:38:52.503Z"
+      "observedAt": "2026-12-12T09:20:12.841Z",
+      "contentHash": "d073660775f3cfd93e3a51cb3f61ac1f37f2974a266561aefa76a1f06b3aadef"
     },
     {
       "id": "medisecure-statement-2024",
@@ -396,7 +397,8 @@
       "sourceRecordId": "statement-cyber-security-incident-2022",
       "url": "https://www.justice.govt.nz/about/news-and-media/media-releases/cyber/",
       "published": null,
-      "observedAt": "2026-12-11T22:45:07.765Z"
+      "observedAt": "2026-12-12T09:20:13.458Z",
+      "contentHash": "df1f750fb34a2581379c5c08f621b91c380811757e0dc2b388fe756fc3e28e59"
     },
     {
       "id": "one-news-mercury-2022",
