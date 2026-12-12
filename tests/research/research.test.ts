@@ -6,6 +6,7 @@ import { buildResearchQueue } from '../../ingestion/research/queue';
 import { verifyResearchGeneration } from '../../ingestion/research/queue-validation';
 import { reviewResearch } from '../../ingestion/research/review';
 import { ResearchContributionSchema } from '../../ingestion/research/schema';
+import { ResearchCandidateSchema, reviewCandidate } from '../../ingestion/research/candidate';
 
 const dataset = JSON.parse(readFileSync('data/review/canonical-draft.json', 'utf8'));
 const input = () => ({ schemaVersion: 1 as const, contributionId: 'synthetic-1', taskId: 'research-incident-optus-2022', incidentId: 'incident-optus-2022', baseSnapshot: fingerprintDataset(dataset), runId: 'synthetic-run', researchedAt: '2026-12-12T00:00:00Z', method: 'human' as const, outcome: 'partial' as const, sources: [], evidence: [], observations: [{ id: 'synthetic-observation', field: 'disclosure' as const, value: { earliest: null, latest: '2022-09-22' }, status: 'reported' as const, evidenceIds: ['oaic-optus-2025'] }], questionsResolved: [], questionsUnresolved: ['Find first public disclosure'], sourceCategoriesChecked: ['regulator'], concerns: [] });
@@ -88,6 +89,21 @@ describe('research proposal boundary', () => {
   });
   it('keeps the published JSON Schema in sync with the runtime contract', () => {
     expect(JSON.parse(readFileSync('schemas/research-contribution.schema.json', 'utf8'))).toEqual(z.toJSONSchema(ResearchContributionSchema));
+    expect(JSON.parse(readFileSync('schemas/research-candidate.schema.json', 'utf8'))).toEqual(z.toJSONSchema(ResearchCandidateSchema));
+  });
+  it('holds a new candidate for identity review and never creates an incident', () => {
+    const candidate = JSON.parse(readFileSync('tests/fixtures/research/candidate.json', 'utf8'));
+    const result = reviewCandidate(candidate, dataset);
+    expect(result).toMatchObject({ incidentId: null, possibleMatches: [], publication: 'not_authorised', status: 'identity_and_maintainer_review_required' });
+    const match = reviewCandidate({ ...candidate, organisation: { ...candidate.organisation, name: 'Qantas' } }, dataset);
+    expect(match.possibleMatches).toContain('incident-qantas-2025');
+    expect(match.incidentId).toBeNull();
+    const qantasEvidence = dataset.evidence.find((entry: { id: string }) => entry.id === 'oaic-qantas-2026');
+    const byUrl = reviewCandidate({ ...candidate, evidence: [{ ...candidate.evidence[0], url: qantasEvidence.url }] }, dataset);
+    expect(byUrl.matchReasons).toContainEqual({ incidentId: 'incident-qantas-2025', reasons: ['evidence_url'] });
+    expect(() => reviewCandidate({ ...candidate, observations: [{ ...candidate.observations[0], evidenceIds: ['missing'] }] }, dataset)).toThrow('evidence');
+    expect(() => reviewCandidate({ ...candidate, evidence: [{ ...candidate.evidence[0], url: 'https://user:password@example.org/' }] }, dataset)).toThrow('Unsafe');
+    expect(buildResearchQueue(dataset, '2026-12-12', [], [candidate]).queue.totalTasks).toBe(dataset.incidents.length);
   });
   it('accepts the example proposal forms and rejects the invalid example', () => {
     for (const name of ['complete', 'partial', 'unsuccessful', 'correction', 'contradiction']) {

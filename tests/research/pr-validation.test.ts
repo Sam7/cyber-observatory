@@ -10,6 +10,7 @@ const roots: string[] = [];
 afterEach(async () => { for (const root of roots.splice(0)) await rm(root, { recursive: true, force: true }); });
 const dataset = JSON.parse(readFileSync('data/review/canonical-draft.json', 'utf8'));
 const example = JSON.parse(readFileSync('tests/fixtures/research/partial.json', 'utf8'));
+const candidate = JSON.parse(readFileSync('tests/fixtures/research/candidate.json', 'utf8'));
 function git(repo: string, ...args: string[]) { return execFileSync('git', ['-C', repo, '-c', 'user.name=Research Test', '-c', 'user.email=research@example.test', '-c', 'commit.gpgsign=false', ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim(); }
 async function repo() {
   const root = await mkdtemp(join(tmpdir(), 'research-pr-')); roots.push(root);
@@ -29,6 +30,14 @@ describe('trusted-base research PR validation', () => {
     expect(() => validateResearchPullRequest(root, base, head, dataset, [example.taskId], [example.contributionId])).toThrow('Duplicate contribution');
     const staleRoot = await repo(); const staleHead = await addProposal(staleRoot.root, { ...example, baseSnapshot: '0'.repeat(64) });
     expect(() => validateResearchPullRequest(staleRoot.root, staleRoot.base, staleHead, dataset, [example.taskId])).toThrow('stale');
+  });
+  it('accepts a candidate only as an unapproved identity-review input', async () => {
+    const { root, base } = await repo(); const head = await addProposal(root, candidate);
+    expect(validateResearchPullRequest(root, base, head, dataset, [])).toMatchObject({ checked: 1, results: [{ incidentId: null, status: 'identity_and_maintainer_review_required' }], publication: 'not_authorised' });
+    const stale = await repo(); const staleHead = await addProposal(stale.root, { ...candidate, baseSnapshot: '0'.repeat(64) });
+    expect(() => validateResearchPullRequest(stale.root, stale.base, staleHead, dataset, [])).toThrow('stale');
+    expect(() => validateResearchPullRequest(root, base, head, dataset, [], [], [], { now: '2026-12-11T00:00:00Z' })).toThrow('future');
+    expect(() => validateResearchPullRequest(root, base, head, dataset, [], [], [], { now: '2026-12-13T00:00:00Z', queueAsOf: '2026-12-11' })).toThrow('queue predates');
   });
   it('rejects an executable code change even when a valid proposal accompanies it', async () => {
     const { root, base } = await repo(); await addProposal(root, example);

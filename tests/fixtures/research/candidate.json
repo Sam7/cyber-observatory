@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "example-candidate",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "example-run",
+  "researchedAt": "2026-12-12T00:00:00Z",
+  "method": "human",
+  "organisation": {
+    "name": "Example organisation",
+    "aliases": [],
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "id": "example-source",
+      "name": "Synthetic source",
+      "url": "https://example.org/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "example-evidence",
+      "sourceId": "example-source",
+      "sourceRecordId": "synthetic-document",
+      "url": "https://example.org/notice",
+      "published": null,
+      "observedAt": "2026-12-11T00:00:00Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "example-observation",
+      "field": "classification",
+      "value": "service_disruption",
+      "status": "reported",
+      "evidenceIds": [
+        "example-evidence"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Determine whether this is a distinct incident."
+  ],
+  "concerns": [
+    "Synthetic example only; no real incident or evidence."
+  ]
+}

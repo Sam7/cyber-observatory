@@ -1,5 +1,5 @@
 import { readdir, lstat, readFile } from 'node:fs/promises';
-import { reviewResearch } from '../ingestion/research/review.ts';
+import { reviewSubmission } from '../ingestion/research/submission.ts';
 import { fingerprintDataset } from '../ingestion/publication/eligibility.ts';
 import { buildResearchQueue } from '../ingestion/research/queue.ts';
 import { verifyResearchGeneration } from '../ingestion/research/queue-validation.ts';
@@ -20,7 +20,7 @@ try {
       if (dir.endsWith('/contributions') && input.outcome === 'no_material_found') throw new Error(`Unsuccessful search belongs in attempts: ${path}`);
       if (dir.endsWith('/attempts')) attempts.push(input);
       else contributions.push(input);
-      const result = reviewResearch(input, dataset, taskIds, known, content);
+      const result = reviewSubmission(input, dataset, taskIds, known, content);
       known.push(result.contributionId); content.push(result.contentFingerprint); results.push({ path, ...result });
     }
   }
@@ -33,5 +33,5 @@ try {
   }
   verifyResearchGeneration(dataset, queue.asOf, attempts, queue, contexts, contributions);
   console.log(JSON.stringify({ checked: results.length, results, publication: 'not_authorised' }, null, 2));
-  if (results.some(result => result.stale)) { console.error('Stale contributions require re-review'); process.exitCode = 1; }
+  if (results.some(result => result.stale)) console.error('Historical stale contributions remain held for re-review; they do not authorize publication');
 } catch (error) { console.error(`Research validation failed: ${error instanceof Error ? error.message : String(error)}`); process.exitCode = 1; }

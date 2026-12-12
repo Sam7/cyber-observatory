@@ -2,6 +2,8 @@ import { CanonicalDatasetSchema } from '../../src/domain/schema.ts';
 import { fingerprintDataset } from '../publication/eligibility.ts';
 import { ResearchContributionSchema } from './schema.ts';
 import { reviewResearch } from './review.ts';
+import { reviewCandidate } from './candidate.ts';
+import { ResearchCandidateSchema } from './candidate.ts';
 
 /** Deterministic research planning; the supplied date is a reproducible UTC evaluation cutoff. */
 export function buildResearchQueue(raw: unknown, asOf: string, rawAttempts: unknown[] = [], rawContributions: unknown[] = []) {
@@ -23,6 +25,13 @@ export function buildResearchQueue(raw: unknown, asOf: string, rawAttempts: unkn
     return { ...attempt, stale: result.stale };
   });
   const contributions = rawContributions.map(raw => {
+    if (raw && typeof raw === 'object' && 'kind' in raw && raw.kind === 'candidate') {
+      const candidate = ResearchCandidateSchema.parse(raw);
+      const result = reviewCandidate(candidate, dataset, [...attemptIds], [...attemptContent]);
+      attemptIds.add(candidate.contributionId); attemptContent.add(result.contentFingerprint);
+      if (Date.parse(candidate.researchedAt) >= cutoff + 86_400_000) throw new Error('Research contribution is after the evaluation date');
+      return null;
+    }
     const contribution = ResearchContributionSchema.parse(raw);
     if (contribution.outcome === 'no_material_found') throw new Error('Unsuccessful searches belong in attempts');
     const result = reviewResearch(contribution, dataset, taskIds, [...attemptIds], [...attemptContent]);
@@ -30,7 +39,7 @@ export function buildResearchQueue(raw: unknown, asOf: string, rawAttempts: unkn
     attemptContent.add(result.contentFingerprint);
     if (Date.parse(contribution.researchedAt) >= cutoff + 86_400_000) throw new Error('Research contribution is after the evaluation date');
     return { ...contribution, stale: result.stale };
-  });
+  }).filter(item => item !== null);
   const contexts = dataset.incidents.map(incident => {
     const date = incident.disclosure?.latest ?? null;
     const age = date && date <= asOf ? Math.floor((cutoff - Date.parse(`${date}T00:00:00Z`)) / 86_400_000) : null;
