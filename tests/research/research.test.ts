@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { fingerprintDataset } from '../../ingestion/publication/eligibility';
 import { buildResearchQueue } from '../../ingestion/research/queue';
+import { verifyResearchGeneration } from '../../ingestion/research/queue-validation';
 import { reviewResearch } from '../../ingestion/research/review';
 import { ResearchContributionSchema } from '../../ingestion/research/schema';
 
@@ -64,6 +65,17 @@ describe('research proposal boundary', () => {
     expect(() => buildResearchQueue(dataset, '2026-12-12', [attempt, attempt])).toThrow('Duplicate contribution');
     expect(() => buildResearchQueue(dataset, '2026-12-12', [attempt, { ...attempt, contributionId: 'copy', runId: 'other-run' }])).toThrow('Duplicate contribution content');
     expect(buildResearchQueue(dataset, '2026-12-12', [attempt, { ...attempt, contributionId: 'second', runId: 'other-run', researchedAt: '2026-12-12T00:00:00Z' }]).contexts.find(item => item.taskId === attempt.taskId)?.attemptCount).toBe(2);
+  });
+  it('rejects missing, mixed or stale generated packets', () => {
+    const date = '2026-12-12';
+    const first = buildResearchQueue(dataset, date);
+    expect(() => verifyResearchGeneration(dataset, date, [], first.queue, first.contexts)).not.toThrow();
+    expect(() => verifyResearchGeneration(dataset, date, [], first.queue, first.contexts.slice(1))).toThrow('contexts differ');
+    const modified = structuredClone(first.contexts);
+    modified[0].generationId = '0'.repeat(64);
+    expect(() => verifyResearchGeneration(dataset, date, [], first.queue, modified)).toThrow('contexts differ');
+    const attempt = { ...input(), outcome: 'no_material_found', observations: [], researchedAt: '2026-12-11T00:00:00Z' };
+    expect(() => verifyResearchGeneration(dataset, date, [attempt], first.queue, first.contexts)).toThrow('queue differs');
   });
   it('keeps the published JSON Schema in sync with the runtime contract', () => {
     expect(JSON.parse(readFileSync('schemas/research-contribution.schema.json', 'utf8'))).toEqual(z.toJSONSchema(ResearchContributionSchema));
