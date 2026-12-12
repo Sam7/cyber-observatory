@@ -4,6 +4,7 @@ import { ResearchContributionSchema } from './schema.ts';
 import { reviewResearch } from './review.ts';
 import { reviewCandidate } from './candidate.ts';
 import { ResearchCandidateSchema } from './candidate.ts';
+import { hasQuantifiedImpact } from './impact.ts';
 
 /** Deterministic research planning; the supplied date is a reproducible UTC evaluation cutoff. */
 export function buildResearchQueue(raw: unknown, asOf: string, rawAttempts: unknown[] = [], rawContributions: unknown[] = []) {
@@ -43,7 +44,7 @@ export function buildResearchQueue(raw: unknown, asOf: string, rawAttempts: unkn
   const contexts = dataset.incidents.map(incident => {
     const date = incident.disclosure?.latest ?? null;
     const age = date && date <= asOf ? Math.floor((cutoff - Date.parse(`${date}T00:00:00Z`)) / 86_400_000) : null;
-    const hasMeasuredImpact = incident.impacts.some(impact => impact.minimum !== null || impact.maximum !== null);
+    const hasMeasuredImpact = hasQuantifiedImpact(incident.impacts);
     const superseded = new Set(incident.claims.map(claim => claim.supersedesClaimId).filter(Boolean));
     const currentClaims = incident.claims.filter(claim => !superseded.has(claim.id));
     const questions = [!incident.disclosure?.earliest && 'Establish the earliest supported public disclosure date.', !incident.occurrence && 'Determine whether the occurrence date or interval is documented.', !hasMeasuredImpact && 'Find evidence of impact, preserving scope and uncertainty.', !incident.classifications?.length && 'Identify incident types supported by direct evidence.', !incident.parties.some(party => party.sector) && 'Check whether an affected organisation sector can be supported.'].filter((item): item is string => Boolean(item));
