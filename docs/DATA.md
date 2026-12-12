@@ -4,6 +4,10 @@ The 11 pilot records are a manually curated, incomplete sample; nine are labelle
 
 An incident is not an article or organisation. Retain source identifiers, evidence, conflicting claims, revisions and attribution status. Distinguish confirmed, credible secondary, unverified, disputed, retracted and unknown. Unknown is not zero. Disclosure and occurrence dates differ; HQ, affected geography, infrastructure and attributed actor nexus are distinct. No reported incidents does not mean no attacks. Do not include stolen data or credentials.
 
+Evidence may include a short document `title` and a `locator` such as a section or page. These are plain-text research contributions, not excerpts or proof that the document supports a claim; reviewers must check them and their rights. They are optional for older records, pass through reviewed reconciliation and appear alongside the publisher and link. A snapshot containing these fields requires the updated strict-schema reader; deploy the reader and assets together and check caching. Source classification, retrieval provenance and rights metadata still require fuller modelling.
+
+Research proposals can add these fields to newly introduced evidence. Existing evidence IDs cannot be resubmitted, and the current append-only publisher cannot amend already published records; adding metadata to those records awaits the correction workflow.
+
 Sources require rights review and host allowlists. Fetching needs bounded size, timeout, redirects and retries, and must never execute source material. Existing discovery is experimental: its HTTPS check does not constrain redirect hosts and it is not production-ready. No automated publication until evidence, eligibility, identity and correction handling are tested.
 
 ## Incident classifications

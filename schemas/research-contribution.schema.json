@@ -107,6 +107,18 @@
             "maxLength": 2048,
             "pattern": "^https:\\/\\/"
           },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "\\S"
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "\\S"
+          },
           "published": {
             "anyOf": [
               {

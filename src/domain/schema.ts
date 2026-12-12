@@ -37,6 +37,9 @@ export const EvidenceSchema = z.strictObject({
   // Preserve the source's own identifier, rather than using it as a canonical incident ID.
   sourceRecordId: text,
   url: httpsUrl,
+  // Optional plain-text identification, reviewed along with the evidence itself.
+  title: z.string().min(1).max(300).regex(/\S/).optional(),
+  locator: z.string().min(1).max(300).regex(/\S/).optional(),
   published: DateRangeSchema.nullable(),
   observedAt: z.iso.datetime({ offset: true }),
   // Hash of the retained, rights-permitted source snapshot; optional during migration.

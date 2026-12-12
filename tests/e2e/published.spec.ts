@@ -4,6 +4,22 @@ import { createHash } from 'node:crypto';
 import { syntheticPublishedSnapshot } from '../fixtures/published';
 import { buildIncidentPages } from '../../ingestion/publication/static-pages';
 
+test('long evidence labels wrap in interactive and static views', async ({ page }) => {
+  const snapshot = syntheticPublishedSnapshot({ title: 'T'.repeat(300), locator: 'L'.repeat(300) });
+  await page.route('**/data/manifest.json', route => route.fulfill({ json: snapshot.manifest }));
+  await page.route(`**/data/${snapshot.manifest.assets.index}`, route => route.fulfill({ contentType: 'application/json', body: snapshot.assets[snapshot.manifest.assets.index] }));
+  await page.route(`**/data/${snapshot.manifest.assets.details}`, route => route.fulfill({ contentType: 'application/json', body: snapshot.assets[snapshot.manifest.assets.details] }));
+  await page.goto('/?country=ALL&days=0');
+  await page.getByRole('button', { name: /Example organisation/ }).click();
+  await expect(page.getByText('L'.repeat(300))).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  const html = Object.values(buildIncidentPages(snapshot.manifest, snapshot.assets))[0];
+  await page.route('**/synthetic-incident/', route => route.fulfill({ contentType: 'text/html', body: html.replace('../../share.css', '/share.css') }));
+  await page.goto('/synthetic-incident/');
+  await expect(page.getByText('L'.repeat(300), { exact: false })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 test('loads a verified published index and fetches evidence only on selection', async ({ page }, testInfo) => {
   const snapshot = syntheticPublishedSnapshot(); let detailRequests = 0;
   const config = JSON.parse(readFileSync('vercel.json', 'utf8')) as { headers: { source: string; headers: { key: string; value: string }[] }[] };
@@ -53,7 +69,9 @@ test('loads a verified published index and fetches evidence only on selection', 
   await expect(detail.getByRole('link', { name: 'View evidence source 1', exact: true }).first()).toHaveAttribute('href', '#evidence-evidence');
   if (testInfo.project.name === 'mobile') await expect(detail).toBeInViewport();
   await detail.screenshot({ path: testInfo.outputPath('detail.png') });
-  await expect(page.getByRole('link', { name: /Synthetic source/ })).toHaveAttribute('href', 'https://example.org/notice');
+  await expect(page.getByRole('link', { name: /Synthetic source notice/ })).toHaveAttribute('href', 'https://example.org/notice');
+  await expect(page.getByText(/Section 2/)).toBeVisible();
+  await page.locator('aside.detail').screenshot({ path: testInfo.outputPath('evidence-detail.png') });
   await page.getByRole('link', { name: 'Guidance if you are affected ↓' }).click();
   const resources = page.getByRole('region', { name: 'Concerned about a breach?' });
   await expect(resources.getByRole('link', { name: /IDCARE/ })).toHaveAttribute('href', 'https://www.idcare.org/get_help/individual-get-help-form');

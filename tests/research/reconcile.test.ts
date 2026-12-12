@@ -40,10 +40,16 @@ describe('reviewed research candidate', () => {
     const f = fixture();
     const extraBytes = new TextEncoder().encode('second synthetic source');
     const extraHash = createHash('sha256').update(extraBytes).digest('hex');
-    const proposal = { ...f.proposal, sources: [{ id: 'source-two', name: 'Second synthetic source', url: 'https://example.org/' }], evidence: [{ id: 'evidence-two', sourceId: 'source-two', sourceRecordId: 'doc-two', url: 'https://example.org/two', published: null, observedAt: '2024-01-02T00:00:00Z' }], observations: [{ id: 'claim-two', field: 'claim' as const, value: { subject: 'incident', statement: 'Synthetic reviewed observation.' }, status: 'reported' as const, evidenceIds: ['evidence-two'] }] };
+    const proposal = { ...f.proposal, sources: [{ id: 'source-two', name: 'Second synthetic source', url: 'https://example.org/' }], evidence: [{ id: 'evidence-two', sourceId: 'source-two', sourceRecordId: 'doc-two', url: 'https://example.org/two', title: 'Notice <review>', locator: 'Page 2', published: null, observedAt: '2024-01-02T00:00:00Z' }], observations: [{ id: 'claim-two', field: 'claim' as const, value: { subject: 'incident', statement: 'Synthetic reviewed observation.' }, status: 'reported' as const, evidenceIds: ['evidence-two'] }] };
     const decision = { ...f.decision, contributionHash: fingerprintContribution(proposal), approvedObservationIds: ['claim-two'], evidenceHashes: { 'evidence-two': extraHash } };
     const result = reconcileReviewedResearch(f.dataset, proposal, decision, { 'evidence-two': extraBytes }, '2024-01-05T00:00:00Z');
-    expect(result.dataset.evidence.find(item => item.id === 'evidence-two')?.contentHash).toBe(extraHash);
+    expect(result.dataset.evidence.find(item => item.id === 'evidence-two')).toMatchObject({ contentHash: extraHash, title: 'Notice <review>', locator: 'Page 2' });
+    expect(() => fingerprintContribution({ ...proposal, evidence: [{ ...proposal.evidence[0], locator: '   ' }] })).toThrow();
+    const review = { incidentId: 'incident', decision: 'approve' as const, reviewer: 'reviewer', reviewedAt: '2024-01-04T12:00:00Z', notes: 'Synthetic review', evidenceIds: ['evidence', 'evidence-two'], primaryEvidenceIds: ['evidence'], rightsReviewed: true, identityReviewed: true, datasetFingerprint: fingerprintDataset(result.dataset) };
+    const snapshot = buildSnapshot({ dataset: result.dataset, reviews: [review], evidenceBytes: { evidence: bytes, 'evidence-two': extraBytes }, generatedAt: '2024-01-05T00:00:00Z', coverage: { description: 'Synthetic fixture', countries: ['AU'] }, previousIncidentIds: [], removals: [] });
+    const html = Object.values(buildIncidentPages(snapshot.manifest, snapshot.assets))[0];
+    expect(html).toContain('Notice &lt;review&gt;');
+    expect(html).toContain('Page 2');
     expect(result.dataset.incidents[0].claims[0]).toMatchObject({ statement: 'Synthetic reviewed observation.', status: 'confirmed', evidenceIds: ['evidence-two'] });
     const disputed = { ...proposal, observations: [{ ...proposal.observations[0], status: 'disputed' as const }] };
     expect(() => reconcileReviewedResearch(f.dataset, disputed, { ...decision, contributionHash: fingerprintContribution(disputed) }, { 'evidence-two': extraBytes }, '2024-01-05T00:00:00Z')).toThrow('separate reconciliation workflow');

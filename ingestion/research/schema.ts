@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { IncidentTypeSchema } from '../../src/domain/schema.ts';
+import { EvidenceSchema, IncidentTypeSchema } from '../../src/domain/schema.ts';
 
 const id = z.string().regex(/^[a-z0-9][a-z0-9._:-]*$/).max(160);
 const note = z.string().trim().min(1).max(2000);
@@ -7,6 +7,7 @@ const day = z.iso.date();
 const range = z.strictObject({ earliest: day.nullable(), latest: day.nullable() });
 export const ResearchEvidenceSchema = z.strictObject({
   id, sourceId: id, sourceRecordId: note, url: z.string().max(2048).regex(/^https:\/\//),
+  title: EvidenceSchema.shape.title, locator: EvidenceSchema.shape.locator,
   published: range.nullable(), observedAt: z.iso.datetime({ offset: true }),
 });
 const base = { id, evidenceIds: z.array(id).min(1).max(20), status: z.enum(['reported', 'claimed', 'disputed', 'retracted']), supersedesObservationId: id.optional() };
