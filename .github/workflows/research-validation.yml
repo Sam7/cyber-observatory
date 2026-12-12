@@ -1,7 +1,8 @@
 name: Validate research proposals
 on:
   pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, edited]
 permissions:
   contents: read
 jobs:
@@ -11,22 +12,16 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Check out trusted base
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           path: trusted
           fetch-depth: 0
           persist-credentials: false
-      - name: Fetch proposal objects only
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          ref: refs/pull/${{ github.event.number }}/head
-          path: incoming
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
+          package-manager-cache: false
       - name: Install trusted locked dependencies
         working-directory: trusted
         run: npm ci --ignore-scripts
@@ -35,6 +30,9 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.number }}
         run: |
-          git fetch --no-tags ../incoming "$HEAD_SHA"
+          case "$PR_NUMBER" in ''|*[!0-9]*) exit 1 ;; esac
+          git fetch --no-tags origin "refs/pull/$PR_NUMBER/head"
+          test "$(git rev-parse FETCH_HEAD)" = "$HEAD_SHA" || { echo 'PR head moved; rerun validation'; exit 1; }
           node scripts/research-validate-pr.mjs "$BASE_SHA" "$HEAD_SHA"

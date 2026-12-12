@@ -54,6 +54,21 @@ describe('trusted-base research PR validation', () => {
     git(root, 'add', '.'); git(root, 'commit', '-qm', 'copied proposal');
     expect(() => validateResearchPullRequest(root, base, git(root, 'rev-parse', 'HEAD'), dataset, [example.taskId])).toThrow('Duplicate contribution content');
   });
+  it('validates a fetched PR ref without checking out its files', async () => {
+    const { root, base } = await repo();
+    const workspace = await mkdtemp(join(tmpdir(), 'research-fetch-')); roots.push(workspace);
+    const remote = join(workspace, 'remote.git'); const trusted = join(workspace, 'trusted');
+    git(root, 'clone', '--bare', root, remote);
+    const head = await addProposal(root, candidate);
+    git(root, 'push', remote, `${head}:refs/pull/1/head`);
+    git(root, 'clone', '--no-local', remote, trusted);
+    git(trusted, 'checkout', '--detach', base);
+    git(trusted, 'fetch', '--no-tags', 'origin', 'refs/pull/1/head');
+    expect(git(trusted, 'rev-parse', 'FETCH_HEAD')).toBe(head);
+    expect(git(trusted, 'rev-parse', 'FETCH_HEAD')).not.toBe(base);
+    expect(validateResearchPullRequest(trusted, base, head, dataset, [])).toMatchObject({ checked: 1, publication: 'not_authorised' });
+    expect(() => readFileSync(join(trusted, 'data/research/contributions/proposal.json'))).toThrow();
+  });
   it('rejects a symlink instead of reading its target', async () => {
     const { root, base } = await repo();
     const blob = execFileSync('git', ['-C', root, 'hash-object', '-w', '--stdin'], { input: '../../outside', encoding: 'utf8' }).trim();
