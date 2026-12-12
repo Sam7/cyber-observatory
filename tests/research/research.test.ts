@@ -12,6 +12,8 @@ describe('research proposal boundary', () => {
   it('generates stable tasks and compact contexts from existing canonical concepts', () => {
     const first = buildResearchQueue(dataset, '2026-12-12');
     expect(buildResearchQueue(dataset, '2026-12-12')).toEqual(first);
+    expect(first.contexts.every(context => context.generationId === first.queue.generationId)).toBe(true);
+    expect(buildResearchQueue(dataset, '2026-12-13').queue.generationId).not.toBe(first.queue.generationId);
     expect(first.queue.tasks).toHaveLength(dataset.incidents.length);
     expect(first.contexts.find(item => item.incidentId === 'incident-optus-2022')?.evidence.some(item => item.id === 'oaic-optus-2025')).toBe(true);
     const withImpact = dataset.incidents.find((item: { impacts: unknown[] }) => item.impacts.length);
@@ -52,6 +54,8 @@ describe('research proposal boundary', () => {
     const proposal = input();
     const attempt = { ...proposal, outcome: 'no_material_found', observations: [], researchedAt: '2026-12-11T00:00:00Z' };
     const result = buildResearchQueue(dataset, '2026-12-12', [attempt]);
+    expect(result.queue.generationId).not.toBe(buildResearchQueue(dataset, '2026-12-12').queue.generationId);
+    expect(result.contexts.every(context => context.generationId === result.queue.generationId)).toBe(true);
     expect(result.contexts.find(item => item.taskId === attempt.taskId)).toMatchObject({ attemptCount: 1, lifecycle: 'temporarily_exhausted', nextEligible: '2027-01-10', previousAttempts: [{ contributionId: attempt.contributionId, sourceCategoriesChecked: ['regulator'], stale: false }] });
     expect(result.queue.tasks.some(item => item.taskId === attempt.taskId)).toBe(false);
     const stale = buildResearchQueue(dataset, '2026-12-12', [{ ...attempt, baseSnapshot: '0'.repeat(64) }]);

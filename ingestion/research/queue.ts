@@ -47,5 +47,7 @@ export function buildResearchQueue(raw: unknown, asOf: string, rawAttempts: unkn
   const tasks = (['recent', 'follow_up', 'historical'] as const).flatMap((priority, i) => candidates.filter(task => task.priority === priority).slice(0, [8, 4, 3][i]));
   const selected = new Set(tasks.map(task => task.taskId));
   for (const task of candidates) if (tasks.length < 15 && !selected.has(task.taskId)) { tasks.push(task); selected.add(task.taskId); }
-  return { queue: { schemaVersion: 1, asOf, baseSnapshot: snapshot, status: 'research_draft_only', totalTasks: contexts.length, dueTasks: candidates.length, tasks }, contexts };
+  const generationId = createHash('sha256').update(JSON.stringify({ asOf, snapshot, contexts, tasks })).digest('hex');
+  return { queue: { schemaVersion: 1, asOf, baseSnapshot: snapshot, generationId, status: 'research_draft_only', totalTasks: contexts.length, dueTasks: candidates.length, tasks }, contexts: contexts.map(context => ({ ...context, generationId })) };
 }
+import { createHash } from 'node:crypto';
