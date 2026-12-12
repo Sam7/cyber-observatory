@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "contributionId": "research-qantas-social-engineering-20261212",
+  "taskId": "research-incident-qantas-2025",
+  "incidentId": "incident-qantas-2025",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "codex-oaic-qantas-20261212",
+  "researchedAt": "2026-12-12T09:56:40Z",
+  "method": "codex",
+  "outcome": "partial",
+  "sources": [],
+  "evidence": [],
+  "observations": [
+    {
+      "id": "qantas-social-engineering-proposal",
+      "field": "classification",
+      "value": "social_engineering",
+      "status": "reported",
+      "evidenceIds": [
+        "oaic-qantas-2026"
+      ]
+    },
+    {
+      "id": "qantas-australians-affected-proposal",
+      "field": "impact",
+      "value": {
+        "metric": "Australians affected according to OAIC",
+        "minimum": 5120000,
+        "maximum": 5120000,
+        "unit": "people",
+        "qualifier": "estimated"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "oaic-qantas-2026"
+      ]
+    },
+    {
+      "id": "qantas-contact-centre-call-proposal",
+      "field": "claim",
+      "value": {
+        "subject": "incident",
+        "statement": "The OAIC reports that Qantas said an overseas contact-centre agent received a deceptive call on 28 June 2025, leading to unauthorised extraction of customer data."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "oaic-qantas-2026"
+      ]
+    }
+  ],
+  "questionsResolved": [
+    "Identify incident types supported by direct evidence."
+  ],
+  "questionsUnresolved": [
+    "Confirm the complete occurrence interval and incident identity against other sources.",
+    "Review evidence rights and retain a source revision through permitted access."
+  ],
+  "sourceCategoriesChecked": [
+    "Australian privacy regulator"
+  ],
+  "concerns": [
+    "OAIC describes preliminary inquiries, not a Commissioner-initiated investigation or concluded legal findings. The approximately 5.12 million Australians overlap with the existing global customer-record estimate and must not be added to it. The source revision is not locally captured; an earlier direct request returned HTTP 403 and was not bypassed. Independent factual, rights and identity review is required."
+  ]
+}

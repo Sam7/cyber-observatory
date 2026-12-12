@@ -2,11 +2,50 @@
   "schemaVersion": 1,
   "asOf": "2026-12-12",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
-  "generationId": "490278bca2153d2c84c1451d0a3b1bd6a084cd02db5ba8249815b6d01ca89964",
+  "generationId": "52b722c64db9fa6b6e5266abaf5adfcb81f12edccd2f30e9848b719a5b942f8c",
   "status": "research_draft_only",
   "totalTasks": 14,
-  "dueTasks": 12,
+  "dueTasks": 11,
   "tasks": [
+    {
+      "taskId": "research-incident-oxfam-au-2021",
+      "incidentId": "incident-oxfam-au-2021",
+      "priority": "historical",
+      "priorityReasons": [
+        "Disclosure upper bound is 2112 days before the evaluation date",
+        "Research remains unapproved"
+      ],
+      "lifecycle": "pending",
+      "attemptCount": 0,
+      "nextEligible": "2026-12-12",
+      "contextPath": "data/generated/research-context/research-incident-oxfam-au-2021.json"
+    },
+    {
+      "taskId": "research-incident-rbnz-file-transfer-2020",
+      "incidentId": "incident-rbnz-file-transfer-2020",
+      "priority": "historical",
+      "priorityReasons": [
+        "Disclosure upper bound is 2150 days before the evaluation date",
+        "Research remains unapproved"
+      ],
+      "lifecycle": "pending",
+      "attemptCount": 0,
+      "nextEligible": "2026-12-12",
+      "contextPath": "data/generated/research-context/research-incident-rbnz-file-transfer-2020.json"
+    },
+    {
+      "taskId": "research-incident-tu-ora-web-2019",
+      "incidentId": "incident-tu-ora-web-2019",
+      "priority": "historical",
+      "priorityReasons": [
+        "Disclosure upper bound is 2674 days before the evaluation date",
+        "Research remains unapproved"
+      ],
+      "lifecycle": "pending",
+      "attemptCount": 0,
+      "nextEligible": "2026-12-12",
+      "contextPath": "data/generated/research-context/research-incident-tu-ora-web-2019.json"
+    },
     {
       "taskId": "research-incident-uber-2016",
       "incidentId": "incident-uber-2016",
@@ -110,58 +149,6 @@
       "attemptCount": 0,
       "nextEligible": "2026-12-12",
       "contextPath": "data/generated/research-context/research-incident-optus-2022.json"
-    },
-    {
-      "taskId": "research-incident-oxfam-au-2021",
-      "incidentId": "incident-oxfam-au-2021",
-      "priority": "historical",
-      "priorityReasons": [
-        "Disclosure upper bound is 2112 days before the evaluation date",
-        "Research remains unapproved"
-      ],
-      "lifecycle": "pending",
-      "attemptCount": 0,
-      "nextEligible": "2026-12-12",
-      "contextPath": "data/generated/research-context/research-incident-oxfam-au-2021.json"
-    },
-    {
-      "taskId": "research-incident-qantas-2025",
-      "incidentId": "incident-qantas-2025",
-      "priority": "historical",
-      "priorityReasons": [
-        "Disclosure upper bound is 528 days before the evaluation date",
-        "Research remains unapproved"
-      ],
-      "lifecycle": "pending",
-      "attemptCount": 0,
-      "nextEligible": "2026-12-12",
-      "contextPath": "data/generated/research-context/research-incident-qantas-2025.json"
-    },
-    {
-      "taskId": "research-incident-rbnz-file-transfer-2020",
-      "incidentId": "incident-rbnz-file-transfer-2020",
-      "priority": "historical",
-      "priorityReasons": [
-        "Disclosure upper bound is 2150 days before the evaluation date",
-        "Research remains unapproved"
-      ],
-      "lifecycle": "pending",
-      "attemptCount": 0,
-      "nextEligible": "2026-12-12",
-      "contextPath": "data/generated/research-context/research-incident-rbnz-file-transfer-2020.json"
-    },
-    {
-      "taskId": "research-incident-tu-ora-web-2019",
-      "incidentId": "incident-tu-ora-web-2019",
-      "priority": "historical",
-      "priorityReasons": [
-        "Disclosure upper bound is 2674 days before the evaluation date",
-        "Research remains unapproved"
-      ],
-      "lifecycle": "pending",
-      "attemptCount": 0,
-      "nextEligible": "2026-12-12",
-      "contextPath": "data/generated/research-context/research-incident-tu-ora-web-2019.json"
     }
   ]
 }
