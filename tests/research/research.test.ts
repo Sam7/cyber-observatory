@@ -15,6 +15,25 @@ describe('research proposal boundary', () => {
     expect(first.queue.tasks).toHaveLength(dataset.incidents.length);
     expect(first.contexts.find(item => item.incidentId === 'incident-optus-2022')?.evidence.some(item => item.id === 'oaic-optus-2025')).toBe(true);
   });
+  it('rotates an oversized historical backlog while reserving historical places', () => {
+    const historical = structuredClone(dataset);
+    historical.incidents = Array.from({ length: 30 }, (_, i) => ({ ...structuredClone(dataset.incidents[0]), id: `incident-history-${String(i).padStart(2, '0')}` }));
+    const seen = new Set<string>();
+    for (let day = 1; day <= 10; day++) {
+      const date = `2026-12-${String(day).padStart(2, '0')}`;
+      const queue = buildResearchQueue(historical, date).queue;
+      expect(queue.tasks).toHaveLength(15);
+      for (const task of queue.tasks.slice(0, 3)) seen.add(task.incidentId);
+      expect(buildResearchQueue(historical, date).queue).toEqual(queue);
+    }
+    expect(seen.size).toBe(30);
+    const mixed = structuredClone(historical);
+    mixed.incidents.push(...Array.from({ length: 10 }, (_, i) => ({ ...structuredClone(dataset.incidents[0]), id: `incident-recent-${i}`, disclosure: { earliest: `2026-12-${String(i + 1).padStart(2, '0')}`, latest: `2026-12-${String(i + 1).padStart(2, '0')}` } })));
+    const tasks = buildResearchQueue(mixed, '2026-12-12').queue.tasks;
+    expect(tasks.filter(task => task.priority === 'historical')).toHaveLength(5);
+    expect(tasks.filter(task => task.priority === 'recent')).toHaveLength(10);
+    expect(tasks[0].incidentId).toBe('incident-recent-9');
+  });
   it('holds a source-linked proposal and fails closed on invalid evidence, duplicates and dates', () => {
     const proposal = input(); const tasks = [proposal.taskId];
     expect(reviewResearch(proposal, dataset, tasks)).toMatchObject({ stale: false, status: 'maintainer_review_required', publication: 'not_authorised' });

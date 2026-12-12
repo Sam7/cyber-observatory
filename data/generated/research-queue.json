@@ -7,6 +7,19 @@
   "dueTasks": 14,
   "tasks": [
     {
+      "taskId": "research-incident-waikato-dhb-2021",
+      "incidentId": "incident-waikato-dhb-2021",
+      "priority": "historical",
+      "priorityReasons": [
+        "Disclosure date is unknown",
+        "Research remains unapproved"
+      ],
+      "lifecycle": "pending",
+      "attemptCount": 0,
+      "nextEligible": "2026-12-12",
+      "contextPath": "data/generated/research-context/research-incident-waikato-dhb-2021.json"
+    },
+    {
       "taskId": "research-incident-latitude-2023",
       "incidentId": "incident-latitude-2023",
       "priority": "historical",
@@ -174,19 +187,6 @@
       "attemptCount": 0,
       "nextEligible": "2026-12-12",
       "contextPath": "data/generated/research-context/research-incident-vinomofo-2022.json"
-    },
-    {
-      "taskId": "research-incident-waikato-dhb-2021",
-      "incidentId": "incident-waikato-dhb-2021",
-      "priority": "historical",
-      "priorityReasons": [
-        "Disclosure date is unknown",
-        "Research remains unapproved"
-      ],
-      "lifecycle": "pending",
-      "attemptCount": 0,
-      "nextEligible": "2026-12-12",
-      "contextPath": "data/generated/research-context/research-incident-waikato-dhb-2021.json"
     }
   ]
 }
