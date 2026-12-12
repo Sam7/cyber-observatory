@@ -50,7 +50,7 @@ describe('trusted-base research PR validation', () => {
     const head = await addProposal(root, example);
     const checked = validateResearchPullRequest(root, base, head, dataset, [example.taskId]);
     expect(() => validateResearchPullRequest(root, base, head, dataset, [example.taskId], [], [checked.results[0].contentFingerprint])).toThrow('Duplicate contribution content');
-    await writeFile(join(root, 'data/research/contributions/copy.json'), JSON.stringify({ ...example, contributionId: 'another-id', runId: 'another-run' }));
+    await writeFile(join(root, 'data/research/contributions/copy.json'), JSON.stringify({ ...example, contributionId: 'another-id', runId: 'another-run', researchedAt: '2026-12-12T13:00:00Z' }));
     git(root, 'add', '.'); git(root, 'commit', '-qm', 'copied proposal');
     expect(() => validateResearchPullRequest(root, base, git(root, 'rev-parse', 'HEAD'), dataset, [example.taskId])).toThrow('Duplicate contribution content');
   });

@@ -22,7 +22,7 @@ const safeUrl = (value: string) => { const url = new URL(value); if (url.protoco
 export function reviewCandidate(raw: unknown, rawDataset: unknown, knownIds: readonly string[] = [], knownContent: readonly string[] = []) {
   const item = ResearchCandidateSchema.parse(raw); const dataset = CanonicalDatasetSchema.parse(rawDataset);
   if (knownIds.includes(item.contributionId)) throw new Error('Duplicate contribution ID');
-  const contentFingerprint = createHash('sha256').update(JSON.stringify({ ...item, contributionId: '', runId: '' })).digest('hex');
+  const contentFingerprint = createHash('sha256').update(JSON.stringify({ ...item, contributionId: '', runId: '', researchedAt: '' })).digest('hex');
   if (knownContent.includes(contentFingerprint)) throw new Error('Duplicate contribution content');
   const sources = new Set<string>();
   for (const source of item.sources) { if (sources.has(source.id)) throw new Error('Duplicate source ID'); safeUrl(source.url); sources.add(source.id); }

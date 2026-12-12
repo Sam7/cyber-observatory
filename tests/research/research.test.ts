@@ -76,6 +76,9 @@ describe('research proposal boundary', () => {
     expect(reviewResearch(proposal, dataset, tasks)).toMatchObject({ stale: false, status: 'maintainer_review_required', publication: 'not_authorised' });
     expect(reviewResearch({ ...proposal, baseSnapshot: '0'.repeat(64) }, dataset, tasks).stale).toBe(true);
     expect(() => reviewResearch(proposal, dataset, tasks, [proposal.contributionId])).toThrow('Duplicate contribution');
+    const prior = reviewResearch(proposal, dataset, tasks).contentFingerprint;
+    expect(() => reviewResearch({ ...proposal, contributionId: 'later-copy', runId: 'later', researchedAt: '2026-12-13T00:00:00Z' }, dataset, tasks, [], [prior])).toThrow('Duplicate contribution content');
+    expect(reviewResearch({ ...proposal, contributionId: 'new-evidence', observations: [{ ...proposal.observations[0], evidenceIds: ['optus-notice-2022'] }] }, dataset, tasks, [], [prior]).status).toBe('maintainer_review_required');
     expect(() => reviewResearch({ ...proposal, observations: [{ ...proposal.observations[0], evidenceIds: ['nz-opc-rbnz-2021'] }] }, dataset, tasks)).toThrow('unrelated');
     expect(() => reviewResearch({ ...proposal, observations: [{ ...proposal.observations[0], value: { earliest: '2022-10-01', latest: '2022-09-01' } }] }, dataset, tasks)).toThrow();
     expect(() => reviewResearch({ ...proposal, outcome: 'no_material_found' }, dataset, tasks)).toThrow('Unsuccessful search');
@@ -94,6 +97,7 @@ describe('research proposal boundary', () => {
     expect(stale.contexts.find(item => item.taskId === attempt.taskId)?.previousAttempts[0].stale).toBe(true);
     expect(() => buildResearchQueue(dataset, '2026-12-12', [attempt, attempt])).toThrow('Duplicate contribution');
     expect(() => buildResearchQueue(dataset, '2026-12-12', [attempt, { ...attempt, contributionId: 'copy', runId: 'other-run' }])).toThrow('Duplicate contribution content');
+    expect(() => buildResearchQueue(dataset, '2026-12-12', [attempt, { ...attempt, contributionId: 'offset-copy', researchedAt: '2026-12-11T11:00:00+11:00' }])).toThrow('Duplicate contribution content');
     expect(buildResearchQueue(dataset, '2026-12-12', [attempt, { ...attempt, contributionId: 'second', runId: 'other-run', researchedAt: '2026-12-12T00:00:00Z' }]).contexts.find(item => item.taskId === attempt.taskId)?.attemptCount).toBe(2);
   });
   it('holds current proposals for review without suppressing old or stale work indefinitely', () => {
@@ -130,6 +134,7 @@ describe('research proposal boundary', () => {
     const qantasEvidence = dataset.evidence.find((entry: { id: string }) => entry.id === 'oaic-qantas-2026');
     const byUrl = reviewCandidate({ ...candidate, evidence: [{ ...candidate.evidence[0], url: qantasEvidence.url }] }, dataset);
     expect(byUrl.matchReasons).toContainEqual({ incidentId: 'incident-qantas-2025', reasons: ['evidence_url'] });
+    expect(() => reviewCandidate({ ...candidate, contributionId: 'copied-candidate', runId: 'later-run', researchedAt: '2026-12-13T00:00:00Z' }, dataset, [], [result.contentFingerprint])).toThrow('Duplicate contribution content');
     expect(() => reviewCandidate({ ...candidate, observations: [{ ...candidate.observations[0], evidenceIds: ['missing'] }] }, dataset)).toThrow('evidence');
     expect(() => reviewCandidate({ ...candidate, evidence: [{ ...candidate.evidence[0], url: 'https://user:password@example.org/' }] }, dataset)).toThrow('Unsafe');
     expect(buildResearchQueue(dataset, '2026-12-12', [], [candidate]).queue.totalTasks).toBe(dataset.incidents.length);

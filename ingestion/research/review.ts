@@ -5,7 +5,9 @@ import { ResearchContributionSchema } from './schema.ts';
 /** Catch copied submissions with changed administrative IDs, without merging facts. */
 export function researchContentFingerprint(raw: unknown): string {
   const contribution = ResearchContributionSchema.parse(raw);
-  const content = { ...contribution, contributionId: '', runId: '' };
+  // A new research run alone does not make the same proposed facts new. Failed
+  // searches retain their timestamp because separate attempts drive backoff.
+  const content = { ...contribution, contributionId: '', runId: '', researchedAt: contribution.outcome === 'no_material_found' ? new Date(contribution.researchedAt).toISOString() : '' };
   return createHash('sha256').update(JSON.stringify(content)).digest('hex');
 }
 
