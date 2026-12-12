@@ -1,5 +1,24 @@
 import { expect, test } from '@playwright/test';
 
+test('keyboard users can skip to the explorer and reach map controls', async ({ page }, testInfo) => {
+  await page.goto('/');
+  await expect(page.getByText('Research prototype.')).toBeVisible();
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('link', { name: 'Skip to incident explorer' });
+  await expect(skip).toBeFocused();
+  await skip.screenshot({ path: testInfo.outputPath('skip-link.png') });
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#incident-explorer')).toBeFocused();
+  const map = page.getByRole('group', { name: /Interactive globe with pilot coverage/ });
+  await expect(map.getByRole('button', { name: 'Zoom in' })).toBeVisible();
+  await expect(page.getByRole('combobox', { name: 'Choose a country' })).toBeVisible();
+  await skip.focus();
+  const canvas = map.locator('.maplibregl-canvas');
+  for (let i = 0; i < 6 && !await canvas.evaluate(element => element === document.activeElement); i++) await page.keyboard.press('Tab');
+  await expect(canvas).toBeFocused();
+  await expect(canvas).toHaveCSS('outline-style', 'solid');
+});
+
 test('threat briefings link practical guidance without attributing a specific incident', async ({ page }, testInfo) => {
   await page.goto('/');
   await page.getByRole('button', { name: /Bunnings/ }).click();
@@ -98,7 +117,7 @@ test('unknown deep-link filters and incidents are explained', async ({ page }) =
 test('geographic controls coordinate with the incident selection', async ({ page }) => {
   await page.goto('/');
   const region = page.getByRole('button', { name: 'New Zealand', exact: true });
-  await expect(page.getByRole('img', { name: /Interactive globe/ })).toHaveAttribute('data-map-ready', 'true');
+  await expect(page.getByRole('group', { name: /Interactive globe/ })).toHaveAttribute('data-map-ready', 'true');
   await expect(region).toBeVisible();
   await region.click();
   await expect(page.getByRole('combobox', { name: 'Geography' })).toHaveValue('NZL');
@@ -121,7 +140,7 @@ test('unmonitored countries are selectable without implying zero incidents', asy
 
 test('NZ region navigation preserves uncertainty and supports deep links', async ({ page }) => {
   await page.goto('/?country=NZL');
-  const map = page.getByRole('img', { name: /Interactive globe/ });
+  const map = page.getByRole('group', { name: /Interactive globe/ });
   await expect(map).toHaveAttribute('data-region-ready', 'true');
   await page.getByLabel('Choose NZ region').selectOption('NZ-REGC-02');
   await expect(page).toHaveURL(/region=NZ-REGC-02/);
@@ -139,7 +158,7 @@ test('NZ region navigation preserves uncertainty and supports deep links', async
 test('clicking an NZ region selects it without assigning unsourced incidents', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'Coordinate-based globe check uses the desktop viewport');
   await page.goto('/?country=NZL');
-  const globe = page.getByRole('img', { name: /Interactive globe/ });
+  const globe = page.getByRole('group', { name: /Interactive globe/ });
   await expect(globe).toHaveAttribute('data-region-ready', 'true');
   await globe.click({ position: { x: 677, y: 243 } });
   await expect(page).toHaveURL(/region=NZ-REGC-\d{2}/);
@@ -158,7 +177,7 @@ test('restores a hidden pilot claim and provides a direct incident link', async 
 
 test('Australian state navigation retains the pilot regional uncertainty', async ({ page }, testInfo) => {
   await page.goto('/?country=AUS&region=AU-STE-1');
-  const globe = page.getByRole('img', { name: /Interactive globe/ });
+  const globe = page.getByRole('group', { name: /Interactive globe/ });
   await expect(globe).toHaveAttribute('data-au-ready', 'true');
   await expect(page.getByLabel('Choose Australian state or territory')).toHaveValue('AU-STE-1');
   await expect(page.getByText('Regional impact is not established in this pilot.')).toBeVisible();
@@ -177,7 +196,7 @@ test('loads regional boundaries only when their country is selected', async ({ p
   const requests: string[] = [];
   page.on('request', request => { if (request.url().includes('/geography/') && request.url().endsWith('.geojson')) requests.push(new URL(request.url()).pathname); });
   await page.goto('/?country=ALL');
-  const globe = page.getByRole('img', { name: /Interactive globe/ });
+  const globe = page.getByRole('group', { name: /Interactive globe/ });
   await expect(globe).toHaveAttribute('data-map-ready', 'true');
   expect(requests).toEqual([]);
   await page.getByRole('button', { name: 'New Zealand', exact: true }).click();

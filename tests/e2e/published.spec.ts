@@ -15,6 +15,11 @@ test('loads a verified published index and fetches evidence only on selection', 
   await page.route(`**/data/${snapshot.manifest.assets.details}`, route => { detailRequests++; return route.fulfill({ contentType: 'application/json', body: snapshot.assets[snapshot.manifest.assets.details] }); });
   await page.goto('/');
   await expect(page.getByText('Synthetic test coverage')).toBeVisible();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Skip to incident explorer' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#incident-explorer')).toBeFocused();
+  await expect(page.getByRole('group', { name: /Interactive globe showing countries/ }).getByRole('button', { name: 'Zoom in' })).toBeVisible();
   await expect(page.getByText('Research prototype.')).toHaveCount(0);
   await expect(page.getByRole('button', { name: /Example organisation/ })).toBeVisible();
   await page.getByRole('combobox', { name: 'Sector' }).selectOption('Healthcare');
@@ -55,7 +60,7 @@ test('loads a verified published index and fetches evidence only on selection', 
   await expect(resources).toContainText('no result does not prove your information is safe');
   await resources.screenshot({ path: testInfo.outputPath('resources.png') });
   expect(detailRequests).toBe(1);
-  await expect(page.getByRole('img', { name: /Interactive globe/ })).toHaveAttribute('data-au-ready', 'true');
+  await expect(page.getByRole('group', { name: /Interactive globe/ })).toHaveAttribute('data-au-ready', 'true');
   await page.getByLabel('Choose Australian state or territory').selectOption('AU-STE-1');
   await expect(page).toHaveURL(/region=AU-STE-1/);
   await expect(page.getByRole('button', { name: /Example organisation/ })).toBeVisible();
