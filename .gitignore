@@ -8,3 +8,6 @@ desktop.png
 mobile.png
 nz-overview.png
 data/private/
+data/generated/.research-queue.lock
+data/generated/*.tmp
+data/generated/research-context/*.tmp
