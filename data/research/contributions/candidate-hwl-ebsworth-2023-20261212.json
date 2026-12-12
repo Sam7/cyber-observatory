@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-hwl-ebsworth-2023-20261212",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "codex-hwl-official-sources-20261212",
+  "researchedAt": "2026-12-12T22:26:15Z",
+  "method": "codex",
+  "organisation": {
+    "name": "HWL Ebsworth Lawyers",
+    "aliases": [
+      "HWL Ebsworth",
+      "HWLE"
+    ],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "home-affairs-nocs-hwl",
+      "name": "Australian Government National Office of Cyber Security",
+      "url": "https://www.homeaffairs.gov.au/"
+    },
+    {
+      "id": "nsw-digital-hwl",
+      "name": "NSW Government, Digital NSW",
+      "url": "https://www.nsw.gov.au/"
+    },
+    {
+      "id": "guardian-australia-hwl",
+      "name": "The Guardian Australia",
+      "url": "https://www.theguardian.com/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "nocs-hwl-lessons-2024",
+      "sourceId": "home-affairs-nocs-hwl",
+      "sourceRecordId": "nocs-hwl-ebsworth-lessons-learned-report",
+      "url": "https://www.homeaffairs.gov.au/reports-and-pubs/PDFs/nocs-hwl-ebsworth-lessons-learned-report.pdf",
+      "title": "HWL Ebsworth Cyber Security Incident: Lessons Learned Review",
+      "locator": "Section 2, page 4",
+      "published": null,
+      "observedAt": "2026-12-12T22:26:15Z"
+    },
+    {
+      "id": "nsw-hwl-20230621",
+      "sourceId": "nsw-digital-hwl",
+      "sourceRecordId": "cyber-incident-affecting-hwl-ebsworth",
+      "url": "https://www.nsw.gov.au/departments-and-agencies/customer-service/media-releases/cyber-incident-affecting-hwl-ebsworth",
+      "title": "Cyber incident affecting HWL Ebsworth",
+      "published": {
+        "earliest": "2023-06-21",
+        "latest": "2023-06-21"
+      },
+      "observedAt": "2026-12-12T22:26:15Z"
+    },
+    {
+      "id": "guardian-hwl-20230502",
+      "sourceId": "guardian-australia-hwl",
+      "sourceRecordId": "australian-law-firm-hwl-ebsworth-2023-05-02",
+      "url": "https://www.theguardian.com/technology/2023/may/02/australian-law-firm-hwl-ebsworth-hit-by-russian-linked-ransomware-attack",
+      "title": "Guardian report on HWL Ebsworth cyber incident",
+      "published": {
+        "earliest": "2023-05-02",
+        "latest": "2023-05-02"
+      },
+      "observedAt": "2026-12-12T22:26:15Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "hwl-breach-type",
+      "field": "classification",
+      "value": "data_breach",
+      "status": "reported",
+      "evidenceIds": [
+        "nsw-hwl-20230621"
+      ]
+    },
+    {
+      "id": "hwl-awareness-date",
+      "field": "detection",
+      "value": {
+        "earliest": "2023-04-28",
+        "latest": "2023-04-28"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "nocs-hwl-lessons-2024"
+      ]
+    },
+    {
+      "id": "hwl-public-upper-bound",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2023-05-02"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "guardian-hwl-20230502"
+      ]
+    },
+    {
+      "id": "hwl-government-entities",
+      "field": "impact",
+      "value": {
+        "metric": "Australian Government entities reported impacted in February 2024 NOCS review",
+        "minimum": 62,
+        "maximum": 62,
+        "unit": "organisations",
+        "qualifier": "reported"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "nocs-hwl-lessons-2024"
+      ]
+    },
+    {
+      "id": "hwl-breach-notification",
+      "field": "claim",
+      "value": {
+        "subject": "incident",
+        "statement": "The NSW Government reported that HWL Ebsworth notified the OAIC under the notifiable data breaches scheme on 8 May 2023."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "nsw-hwl-20230621"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Determine incident identity against the pilot, VCDB leads and other supplier or downstream records before any import.",
+    "Establish the earliest public disclosure, attack timeline and the applicable scope and measurement dates for reported impacts.",
+    "Review source revisions, item-level rights and the status of affected clients without assuming separate intrusions."
+  ],
+  "concerns": [
+    "The 28 April date denotes awareness of an incident, not necessarily the first malicious activity. The 2 May news report establishes an upper disclosure bound only; OAIC notification on 8 May is not necessarily public disclosure. The 62 entities are Australian Government organisations reported in the NOCS review, not individuals or all affected clients; the model lacks an explicit impact measurement date. NSW describes ransomware and separate actor claims, but encryption and claimed quantities are not inferred here. No source snapshots or item-level rights approvals have been retained for this candidate; the news report is linked only, and its headline or attacker claims are not adopted as attribution."
+  ]
+}
