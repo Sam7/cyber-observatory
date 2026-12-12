@@ -42,3 +42,15 @@ it('binds a later capture to an older unbound revision without changing its orig
   expect(updated.firstObservedAt).toBe('2026-12-12T00:00:00.000Z');
   expect(updated.capture.observedAt).toBe('2026-12-13T00:00:00.000Z');
 });
+
+it('rejects a ledger revision that its cited capture does not contain', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'ncsc-mismatch-')); roots.push(root);
+  const contents = feed(item('first', 'Original'));
+  await recordNcscObservations(root, contents, '2026-12-12T00:00:00Z');
+  const path = join(root, 'ncsc-news.json'); const ledger = JSON.parse(await readFile(path, 'utf8'));
+  ledger.records[0].revisions[0].title = 'Unsupported change';
+  const altered = JSON.stringify(ledger); await writeFile(path, altered);
+  await expect(auditNcscCaptures(root)).rejects.toThrow('does not support');
+  await expect(recordNcscObservations(root, contents, '2026-12-13T00:00:00Z')).rejects.toThrow('does not support');
+  expect(await readFile(path, 'utf8')).toBe(altered);
+});

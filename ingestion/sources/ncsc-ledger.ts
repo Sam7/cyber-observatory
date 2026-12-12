@@ -68,11 +68,31 @@ export async function auditNcscCaptures(root: string) {
   if (!info.isFile() || info.isSymbolicLink() || info.size > 50_000_000) throw new Error('Invalid retained source ledger');
   const ledger = ledgerSchema.parse(JSON.parse(await readFile(path, 'utf8')));
   const captures = new Set(ledger.records.flatMap(record => record.revisions.flatMap(item => item.capture ? [item.capture.sha256] : [])));
+  const capturedItems = new Map<string, Map<string, ReturnType<typeof parseNcscNews>['items'][number]>>();
   let unbound = 0;
   for (const record of ledger.records) for (const item of record.revisions) if (!item.capture) unbound++;
   for (const hash of captures) {
     const file = join(root, 'captures', `${hash}.xml`); const stat = await lstat(file);
-    if (!stat.isFile() || stat.isSymbolicLink() || stat.size > 1_000_000 || createHash('sha256').update(await readFile(file)).digest('hex') !== hash) throw new Error(`Invalid source capture: ${hash}`);
+    if (!stat.isFile() || stat.isSymbolicLink() || stat.size > 1_000_000) throw new Error(`Invalid source capture: ${hash}`);
+    const bytes = await readFile(file);
+    if (createHash('sha256').update(bytes).digest('hex') !== hash) throw new Error(`Invalid source capture: ${hash}`);
+    capturedItems.set(hash, new Map(parseNcscNews(bytes).items.map(item => [item.sourceRecordId, item])));
+  }
+  const ids = new Set<string>();
+  for (const record of ledger.records) {
+    const url = new URL(record.url);
+    if (url.protocol !== 'https:' || url.hostname !== 'www.ncsc.govt.nz' || url.port || url.username || url.password || url.search || url.hash || !url.pathname.startsWith('/news/') || url.href !== record.url || record.sourceRecordId !== `ncsc-news-${createHash('sha256').update(record.url).digest('hex')}` || ids.has(record.sourceRecordId)) throw new Error('Invalid retained source identity');
+    ids.add(record.sourceRecordId);
+    let previous = -Infinity;
+    for (const revision of record.revisions) {
+      const observed = Date.parse(revision.firstObservedAt);
+      if (observed < previous || (revision.capture && Date.parse(revision.capture.observedAt) < observed)) throw new Error('Invalid observation history time');
+      previous = observed;
+      if (revision.capture) {
+        const item = capturedItems.get(revision.capture.sha256)?.get(record.sourceRecordId);
+        if (!item || item.url !== record.url || item.title !== revision.title || item.publishedAt !== revision.publishedAt) throw new Error('Source capture does not support retained metadata');
+      }
+    }
   }
   return { records: ledger.records.length, captures: captures.size, unboundRevisions: unbound, publication: 'not_authorised' as const };
 }
@@ -91,6 +111,7 @@ export async function recordNcscObservations(root: string, bytes: Uint8Array, ob
       if (!info.isFile() || info.isSymbolicLink() || info.size > 50_000_000) throw new Error('Invalid retained source ledger');
       raw = JSON.parse(await readFile(path, 'utf8'));
     } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
+    if (raw !== null) await auditNcscCaptures(root);
     const hash = createHash('sha256').update(bytes).digest('hex');
     const result = mergeNcscObservations(raw, feed, observedAt, hash);
     if (raw === null || result.added || result.changed || result.captured) {
