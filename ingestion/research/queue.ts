@@ -12,11 +12,13 @@ export function buildResearchQueue(raw: unknown, asOf: string, rawAttempts: unkn
   const cutoff = Date.parse(`${asOf}T00:00:00Z`);
   const taskIds = dataset.incidents.map(item => `research-${item.id}`);
   const attemptIds = new Set<string>();
+  const attemptContent = new Set<string>();
   const attempts = rawAttempts.map(raw => {
     const attempt = ResearchContributionSchema.parse(raw);
     if (attempt.outcome !== 'no_material_found') throw new Error('Attempt records must contain unsuccessful searches only');
-    const result = reviewResearch(attempt, dataset, taskIds, [...attemptIds]);
+    const result = reviewResearch(attempt, dataset, taskIds, [...attemptIds], [...attemptContent]);
     attemptIds.add(attempt.contributionId);
+    attemptContent.add(result.contentFingerprint);
     if (Date.parse(attempt.researchedAt) >= cutoff + 86_400_000) throw new Error('Research attempt is after the evaluation date');
     return { ...attempt, stale: result.stale };
   });

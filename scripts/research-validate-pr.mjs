@@ -8,6 +8,7 @@ try {
   const queue = JSON.parse(await readFile('data/generated/research-queue.json', 'utf8'));
   if (queue.baseSnapshot !== fingerprintDataset(dataset)) throw new Error('Trusted base research queue is stale');
   const taskIds = dataset.incidents.map(item => `research-${item.id}`); const existingIds = [];
+  const existingContent = [];
   for (const dir of ['data/research/contributions', 'data/research/attempts']) {
     const names = (await readdir(dir)).filter(name => name.endsWith('.json')).sort();
     if (names.length > 1000) throw new Error('Too many existing research files');
@@ -15,11 +16,12 @@ try {
       const path = `${dir}/${name}`; const info = await lstat(path);
       if (!info.isFile() || info.isSymbolicLink() || info.size > 100_000) throw new Error('Invalid existing research file');
       const data = JSON.parse(await readFile(path, 'utf8'));
-      const result = reviewResearch(data, dataset, taskIds, existingIds);
+      const result = reviewResearch(data, dataset, taskIds, existingIds, existingContent);
       existingIds.push(result.contributionId);
+      existingContent.push(result.contentFingerprint);
     }
   }
-  console.log(JSON.stringify(validateResearchPullRequest(process.cwd(), base, head, dataset, taskIds, existingIds), null, 2));
+  console.log(JSON.stringify(validateResearchPullRequest(process.cwd(), base, head, dataset, taskIds, existingIds, existingContent), null, 2));
 } catch (error) {
   console.error(`Research PR validation failed: ${error instanceof Error ? error.message : String(error)}`);
   process.exitCode = 1;

@@ -36,6 +36,15 @@ describe('trusted-base research PR validation', () => {
     git(root, 'add', '.'); git(root, 'commit', '-qm', 'untrusted code'); const head = git(root, 'rev-parse', 'HEAD');
     expect(() => validateResearchPullRequest(root, base, head, dataset, [example.taskId])).toThrow('approved research directories');
   });
+  it('rejects copied content with new IDs, including duplicates already on the trusted base', async () => {
+    const { root, base } = await repo();
+    const head = await addProposal(root, example);
+    const checked = validateResearchPullRequest(root, base, head, dataset, [example.taskId]);
+    expect(() => validateResearchPullRequest(root, base, head, dataset, [example.taskId], [], [checked.results[0].contentFingerprint])).toThrow('Duplicate contribution content');
+    await writeFile(join(root, 'data/research/contributions/copy.json'), JSON.stringify({ ...example, contributionId: 'another-id', runId: 'another-run' }));
+    git(root, 'add', '.'); git(root, 'commit', '-qm', 'copied proposal');
+    expect(() => validateResearchPullRequest(root, base, git(root, 'rev-parse', 'HEAD'), dataset, [example.taskId])).toThrow('Duplicate contribution content');
+  });
   it('rejects a symlink instead of reading its target', async () => {
     const { root, base } = await repo();
     const blob = execFileSync('git', ['-C', root, 'hash-object', '-w', '--stdin'], { input: '../../outside', encoding: 'utf8' }).trim();

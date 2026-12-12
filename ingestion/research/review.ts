@@ -2,14 +2,23 @@ import { DateRangeSchema, ImpactSchema, CanonicalDatasetSchema } from '../../src
 import { fingerprintDataset } from '../publication/eligibility.ts';
 import { ResearchContributionSchema } from './schema.ts';
 
+/** Catch copied submissions with changed administrative IDs, without merging facts. */
+export function researchContentFingerprint(raw: unknown): string {
+  const contribution = ResearchContributionSchema.parse(raw);
+  const content = { ...contribution, contributionId: '', runId: '' };
+  return createHash('sha256').update(JSON.stringify(content)).digest('hex');
+}
+
 /** Validate a proposal as untrusted input; never changes canonical or published data. */
-export function reviewResearch(raw: unknown, datasetInput: unknown, taskIds: readonly string[], knownIds: readonly string[] = []) {
+export function reviewResearch(raw: unknown, datasetInput: unknown, taskIds: readonly string[], knownIds: readonly string[] = [], knownContent: readonly string[] = []) {
   const contribution = ResearchContributionSchema.parse(raw);
   const dataset = CanonicalDatasetSchema.parse(datasetInput);
   const incident = dataset.incidents.find(item => item.id === contribution.incidentId);
   if (!incident) throw new Error('Unknown incident');
   if (!taskIds.includes(contribution.taskId) || contribution.taskId !== `research-${contribution.incidentId}`) throw new Error('Unknown research task');
   if (knownIds.includes(contribution.contributionId)) throw new Error('Duplicate contribution ID');
+  const contentFingerprint = researchContentFingerprint(contribution);
+  if (knownContent.includes(contentFingerprint)) throw new Error('Duplicate contribution content');
   const sourceIds = new Set(dataset.sources.map(item => item.id));
   for (const source of contribution.sources) {
     if (sourceIds.has(source.id)) throw new Error('Duplicate source ID');
@@ -37,5 +46,6 @@ export function reviewResearch(raw: unknown, datasetInput: unknown, taskIds: rea
     if (item.field === 'impact') ImpactSchema.parse({ ...item.value, evidenceIds: item.evidenceIds });
   }
   if (contribution.outcome === 'no_material_found' && (contribution.observations.length || contribution.questionsResolved.length)) throw new Error('Unsuccessful search cannot assert observations or resolutions');
-  return { contributionId: contribution.contributionId, taskId: contribution.taskId, incidentId: contribution.incidentId, stale: contribution.baseSnapshot !== fingerprintDataset(dataset), observations: contribution.observations.length, status: 'maintainer_review_required' as const, publication: 'not_authorised' as const };
+  return { contributionId: contribution.contributionId, contentFingerprint, taskId: contribution.taskId, incidentId: contribution.incidentId, stale: contribution.baseSnapshot !== fingerprintDataset(dataset), observations: contribution.observations.length, status: 'maintainer_review_required' as const, publication: 'not_authorised' as const };
 }
+import { createHash } from 'node:crypto';

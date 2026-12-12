@@ -52,6 +52,8 @@ describe('research proposal boundary', () => {
     expect(result.queue.tasks.some(item => item.taskId === attempt.taskId)).toBe(false);
     expect(buildResearchQueue(dataset, '2026-12-12', [{ ...attempt, baseSnapshot: '0'.repeat(64) }]).queue.tasks.find(item => item.taskId === attempt.taskId)?.attemptCount).toBe(0);
     expect(() => buildResearchQueue(dataset, '2026-12-12', [attempt, attempt])).toThrow('Duplicate contribution');
+    expect(() => buildResearchQueue(dataset, '2026-12-12', [attempt, { ...attempt, contributionId: 'copy', runId: 'other-run' }])).toThrow('Duplicate contribution content');
+    expect(buildResearchQueue(dataset, '2026-12-12', [attempt, { ...attempt, contributionId: 'second', runId: 'other-run', researchedAt: '2026-12-12T00:00:00Z' }]).contexts.find(item => item.taskId === attempt.taskId)?.attemptCount).toBe(2);
   });
   it('keeps the published JSON Schema in sync with the runtime contract', () => {
     expect(JSON.parse(readFileSync('schemas/research-contribution.schema.json', 'utf8'))).toEqual(z.toJSONSchema(ResearchContributionSchema));
