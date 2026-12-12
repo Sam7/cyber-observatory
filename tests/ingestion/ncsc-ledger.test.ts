@@ -2,7 +2,7 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, expect, it } from 'vitest';
-import { recordNcscObservations } from '../../ingestion/sources/ncsc-ledger';
+import { auditNcscCaptures, recordNcscObservations } from '../../ingestion/sources/ncsc-ledger';
 
 const roots: string[] = [];
 afterEach(async () => { for (const root of roots.splice(0)) await rm(root, { recursive: true, force: true }); });
@@ -13,6 +13,7 @@ it('retains revisions, avoids timestamp-only writes and preserves the ledger on 
   const root = await mkdtemp(join(tmpdir(), 'ncsc-ledger-')); roots.push(root);
   const first = feed(item('first', 'Original'), item('second', 'Second'));
   expect(await recordNcscObservations(root, first, '2026-12-12T00:00:00Z')).toMatchObject({ added: 2, changed: 0, totalRetained: 2 });
+  expect(await auditNcscCaptures(root)).toMatchObject({ records: 2, captures: 1, unboundRevisions: 0 });
   const path = join(root, 'ncsc-news.json'); const before = await readFile(path, 'utf8');
   expect(await recordNcscObservations(root, first, '2026-12-13T00:00:00Z')).toMatchObject({ added: 0, changed: 0, unchanged: 2 });
   expect(await readFile(path, 'utf8')).toBe(before);
@@ -24,4 +25,20 @@ it('retains revisions, avoids timestamp-only writes and preserves the ledger on 
   await writeFile(join(root, '.ncsc-news.lock'), 'held');
   await expect(recordNcscObservations(root, first, '2026-12-15T00:00:00Z')).rejects.toMatchObject({ code: 'EEXIST' });
   expect(await readFile(path, 'utf8')).toBe(revised);
+  const hash = ledger.records[0].revisions[0].capture.sha256;
+  await writeFile(join(root, 'captures', `${hash}.xml`), 'corrupt');
+  await expect(auditNcscCaptures(root)).rejects.toThrow('Invalid source capture');
+});
+
+it('binds a later capture to an older unbound revision without changing its original observation time', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'ncsc-legacy-')); roots.push(root);
+  const contents = feed(item('first', 'Original'));
+  await recordNcscObservations(root, contents, '2026-12-12T00:00:00Z');
+  const path = join(root, 'ncsc-news.json'); const ledger = JSON.parse(await readFile(path, 'utf8'));
+  delete ledger.records[0].revisions[0].capture;
+  await writeFile(path, JSON.stringify(ledger));
+  expect(await recordNcscObservations(root, contents, '2026-12-13T00:00:00Z')).toMatchObject({ captured: 1, changed: 0 });
+  const updated = JSON.parse(await readFile(path, 'utf8')).records[0].revisions[0];
+  expect(updated.firstObservedAt).toBe('2026-12-12T00:00:00.000Z');
+  expect(updated.capture.observedAt).toBe('2026-12-13T00:00:00.000Z');
 });

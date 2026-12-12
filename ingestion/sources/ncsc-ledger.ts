@@ -1,11 +1,12 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { lstat, mkdir, open, readFile, rename, unlink, writeFile } from 'node:fs/promises';
+import { link, lstat, mkdir, open, readFile, rename, unlink, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { z } from 'zod';
 import { parseNcscNews } from './ncsc-news.ts';
 
 const timestamp = z.iso.datetime({ offset: true });
-const revision = z.strictObject({ title: z.string().min(1).max(4096), publishedAt: timestamp, firstObservedAt: timestamp });
+const captureSchema = z.strictObject({ sha256: z.string().regex(/^[a-f0-9]{64}$/), observedAt: timestamp });
+const revision = z.strictObject({ title: z.string().min(1).max(4096), publishedAt: timestamp, firstObservedAt: timestamp, capture: captureSchema.optional() });
 const ledgerSchema = z.strictObject({
   schemaVersion: z.literal(1), sourceId: z.literal('nz-ncsc-news'),
   records: z.array(z.strictObject({ sourceRecordId: z.string().regex(/^ncsc-news-[a-f0-9]{64}$/), url: z.string(), revisions: z.array(revision).min(1) })).max(100_000),
@@ -13,8 +14,9 @@ const ledgerSchema = z.strictObject({
 type Ledger = z.infer<typeof ledgerSchema>;
 
 /** Preserve every observed revision; a missing item in a rolling feed is not a deletion. */
-export function mergeNcscObservations(raw: unknown, feed: ReturnType<typeof parseNcscNews>, observedAt: string) {
+export function mergeNcscObservations(raw: unknown, feed: ReturnType<typeof parseNcscNews>, observedAt: string, sourceHash?: string) {
   const observed = Date.parse(timestamp.parse(observedAt));
+  const capture = sourceHash ? captureSchema.parse({ sha256: sourceHash, observedAt: new Date(observed).toISOString() }) : undefined;
   const ledger: Ledger = raw === null ? { schemaVersion: 1, sourceId: 'nz-ncsc-news', records: [] } : ledgerSchema.parse(raw);
   const byId = new Map<string, Ledger['records'][number]>();
   for (const record of ledger.records) {
@@ -25,23 +27,54 @@ export function mergeNcscObservations(raw: unknown, feed: ReturnType<typeof pars
     for (const item of record.revisions) {
       const time = Date.parse(item.firstObservedAt);
       if (time < previous || time > observed) throw new Error('Invalid observation history time');
+      if (item.capture && (Date.parse(item.capture.observedAt) < time || Date.parse(item.capture.observedAt) > observed)) throw new Error('Invalid capture time');
       previous = time;
     }
     byId.set(record.sourceRecordId, record);
   }
-  let added = 0; let changed = 0;
+  let added = 0; let changed = 0; let captured = 0;
   for (const item of feed.items) {
     const record = byId.get(item.sourceRecordId);
-    const next = { title: item.title, publishedAt: item.publishedAt, firstObservedAt: new Date(observed).toISOString() };
+    const next = { title: item.title, publishedAt: item.publishedAt, firstObservedAt: new Date(observed).toISOString(), ...(capture ? { capture } : {}) };
     if (!record) { byId.set(item.sourceRecordId, { sourceRecordId: item.sourceRecordId, url: item.url, revisions: [next] }); added++; }
     else {
       if (record.url !== item.url) throw new Error('Source identity collision');
       const latest = record.revisions.at(-1)!;
       if (latest.title !== next.title || latest.publishedAt !== next.publishedAt) { record.revisions.push(next); changed++; }
+      else if (!latest.capture && capture) { latest.capture = capture; captured++; }
     }
   }
   const seen = new Set(feed.items.map(item => item.sourceRecordId));
-  return { ledger: ledgerSchema.parse({ ...ledger, records: [...byId.values()].sort((a, b) => a.sourceRecordId.localeCompare(b.sourceRecordId)) }), added, changed, unchanged: feed.items.length - added - changed, absentFromFeed: ledger.records.filter(item => !seen.has(item.sourceRecordId)).length };
+  return { ledger: ledgerSchema.parse({ ...ledger, records: [...byId.values()].sort((a, b) => a.sourceRecordId.localeCompare(b.sourceRecordId)) }), added, changed, captured, unchanged: feed.items.length - added - changed, absentFromFeed: ledger.records.filter(item => !seen.has(item.sourceRecordId)).length };
+}
+
+async function retainCapture(root: string, bytes: Uint8Array, hash: string) {
+  const directory = join(root, 'captures'); await mkdir(directory, { recursive: true });
+  const target = join(directory, `${hash}.xml`); const temp = join(directory, `.${randomUUID()}.tmp`);
+  try {
+    await writeFile(temp, bytes, { flag: 'wx', mode: 0o600 });
+    try { await link(temp, target); }
+    catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error;
+      const info = await lstat(target);
+      if (!info.isFile() || info.isSymbolicLink() || info.size > 1_000_000 || createHash('sha256').update(await readFile(target)).digest('hex') !== hash) throw new Error('Existing source capture is invalid', { cause: error });
+    }
+  } finally { await unlink(temp).catch(error => { if (error.code !== 'ENOENT') throw error; }); }
+}
+
+/** Check retained bytes, not source truth, rights or publication approval. */
+export async function auditNcscCaptures(root: string) {
+  const path = join(root, 'ncsc-news.json'); const info = await lstat(path);
+  if (!info.isFile() || info.isSymbolicLink() || info.size > 50_000_000) throw new Error('Invalid retained source ledger');
+  const ledger = ledgerSchema.parse(JSON.parse(await readFile(path, 'utf8')));
+  const captures = new Set(ledger.records.flatMap(record => record.revisions.flatMap(item => item.capture ? [item.capture.sha256] : [])));
+  let unbound = 0;
+  for (const record of ledger.records) for (const item of record.revisions) if (!item.capture) unbound++;
+  for (const hash of captures) {
+    const file = join(root, 'captures', `${hash}.xml`); const stat = await lstat(file);
+    if (!stat.isFile() || stat.isSymbolicLink() || stat.size > 1_000_000 || createHash('sha256').update(await readFile(file)).digest('hex') !== hash) throw new Error(`Invalid source capture: ${hash}`);
+  }
+  return { records: ledger.records.length, captures: captures.size, unboundRevisions: unbound, publication: 'not_authorised' as const };
 }
 
 /** Caller supplies a trusted private directory; this never changes canonical or public data. */
@@ -58,13 +91,15 @@ export async function recordNcscObservations(root: string, bytes: Uint8Array, ob
       if (!info.isFile() || info.isSymbolicLink() || info.size > 50_000_000) throw new Error('Invalid retained source ledger');
       raw = JSON.parse(await readFile(path, 'utf8'));
     } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
-    const result = mergeNcscObservations(raw, feed, observedAt);
-    if (raw === null || result.added || result.changed) {
+    const hash = createHash('sha256').update(bytes).digest('hex');
+    const result = mergeNcscObservations(raw, feed, observedAt, hash);
+    if (raw === null || result.added || result.changed || result.captured) {
+      await retainCapture(root, bytes, hash);
       temp = join(root, `.ncsc-news-${randomUUID()}.tmp`);
       await writeFile(temp, `${JSON.stringify(result.ledger, null, 2)}\n`, { flag: 'wx', mode: 0o600 });
       await rename(temp, path); temp = undefined;
     }
-    return { added: result.added, changed: result.changed, unchanged: result.unchanged, absentFromFeed: result.absentFromFeed, totalRetained: result.ledger.records.length, publication: 'not_authorised' as const };
+    return { added: result.added, changed: result.changed, captured: result.captured, unchanged: result.unchanged, absentFromFeed: result.absentFromFeed, totalRetained: result.ledger.records.length, publication: 'not_authorised' as const };
   } finally {
     if (temp) await unlink(temp).catch(error => { if (error.code !== 'ENOENT') throw error; });
     await lock.close(); await unlink(lockPath);
