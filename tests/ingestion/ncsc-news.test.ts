@@ -10,7 +10,9 @@ describe('NCSC news discovery', () => {
     const result = parseNcscNews(feed(item(url)));
     expect(result).toEqual(parseNcscNews(feed(item(url))));
     expect(result).toMatchObject({ status: 'discovery_only', items: [{ url, title: 'Example & update', publishedAt: '2026-12-03T20:00:00.000Z' }] });
-    expect(JSON.stringify(result)).not.toContain('script');
+    expect(JSON.stringify(result)).not.toContain('<script>');
+    expect(result.items[0].descriptionHash).toMatch(/^[a-f0-9]{64}$/);
+    expect(parseNcscNews(feed(item(url).replace('not executed', 'revised'))).items[0].descriptionHash).not.toBe(result.items[0].descriptionHash);
   });
   it('rejects external entities, unsafe links and duplicate identities', () => {
     expect(() => parseNcscNews(new TextEncoder().encode(`<!DOCTYPE rss [<!ENTITY xxe SYSTEM "file:///secret">]><rss><channel>${item(url)}</channel></rss>`))).toThrow('doctype');

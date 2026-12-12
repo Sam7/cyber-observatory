@@ -54,3 +54,27 @@ it('rejects a ledger revision that its cited capture does not contain', async ()
   await expect(recordNcscObservations(root, contents, '2026-12-13T00:00:00Z')).rejects.toThrow('does not support');
   expect(await readFile(path, 'utf8')).toBe(altered);
 });
+
+it('retains a new revision when only the feed description changes', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'ncsc-description-')); roots.push(root);
+  const base = item('first', 'Original');
+  const original = feed(base.replace('</item>', '<description><![CDATA[first text]]></description></item>'));
+  const updated = feed(base.replace('</item>', '<description><![CDATA[updated text]]></description></item>'));
+  await recordNcscObservations(root, original, '2026-12-12T00:00:00Z');
+  expect(await recordNcscObservations(root, updated, '2026-12-13T00:00:00Z')).toMatchObject({ changed: 1 });
+  const ledger = JSON.parse(await readFile(join(root, 'ncsc-news.json'), 'utf8'));
+  expect(ledger.records[0].revisions).toHaveLength(2);
+  expect(JSON.stringify(ledger)).not.toContain('updated text');
+  expect(await auditNcscCaptures(root)).toMatchObject({ captures: 2, unboundRevisions: 0 });
+});
+
+it('distinguishes a newly introduced description baseline from a source change', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'ncsc-baseline-')); roots.push(root);
+  const contents = feed(item('first', 'Original'));
+  await recordNcscObservations(root, contents, '2026-12-12T00:00:00Z');
+  const path = join(root, 'ncsc-news.json'); const ledger = JSON.parse(await readFile(path, 'utf8'));
+  delete ledger.records[0].revisions[0].descriptionHash;
+  await writeFile(path, JSON.stringify(ledger));
+  expect(await recordNcscObservations(root, contents, '2026-12-13T00:00:00Z')).toMatchObject({ changed: 0, baselined: 1, unchanged: 0 });
+  expect(JSON.parse(await readFile(path, 'utf8')).records[0].revisions).toHaveLength(2);
+});

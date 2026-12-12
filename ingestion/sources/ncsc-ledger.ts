@@ -6,7 +6,7 @@ import { parseNcscNews } from './ncsc-news.ts';
 
 const timestamp = z.iso.datetime({ offset: true });
 const captureSchema = z.strictObject({ sha256: z.string().regex(/^[a-f0-9]{64}$/), observedAt: timestamp });
-const revision = z.strictObject({ title: z.string().min(1).max(4096), publishedAt: timestamp, firstObservedAt: timestamp, capture: captureSchema.optional() });
+const revision = z.strictObject({ title: z.string().min(1).max(4096), publishedAt: timestamp, firstObservedAt: timestamp, descriptionHash: z.string().regex(/^[a-f0-9]{64}$/).nullable().optional(), capture: captureSchema.optional() });
 const ledgerSchema = z.strictObject({
   schemaVersion: z.literal(1), sourceId: z.literal('nz-ncsc-news'),
   records: z.array(z.strictObject({ sourceRecordId: z.string().regex(/^ncsc-news-[a-f0-9]{64}$/), url: z.string(), revisions: z.array(revision).min(1) })).max(100_000),
@@ -32,20 +32,22 @@ export function mergeNcscObservations(raw: unknown, feed: ReturnType<typeof pars
     }
     byId.set(record.sourceRecordId, record);
   }
-  let added = 0; let changed = 0; let captured = 0;
+  let added = 0; let changed = 0; let captured = 0; let baselined = 0;
   for (const item of feed.items) {
     const record = byId.get(item.sourceRecordId);
-    const next = { title: item.title, publishedAt: item.publishedAt, firstObservedAt: new Date(observed).toISOString(), ...(capture ? { capture } : {}) };
+    const next = { title: item.title, publishedAt: item.publishedAt, descriptionHash: item.descriptionHash, firstObservedAt: new Date(observed).toISOString(), ...(capture ? { capture } : {}) };
     if (!record) { byId.set(item.sourceRecordId, { sourceRecordId: item.sourceRecordId, url: item.url, revisions: [next] }); added++; }
     else {
       if (record.url !== item.url) throw new Error('Source identity collision');
       const latest = record.revisions.at(-1)!;
       if (latest.title !== next.title || latest.publishedAt !== next.publishedAt) { record.revisions.push(next); changed++; }
+      else if (latest.descriptionHash === undefined) { record.revisions.push(next); baselined++; }
+      else if (latest.descriptionHash !== next.descriptionHash) { record.revisions.push(next); changed++; }
       else if (!latest.capture && capture) { latest.capture = capture; captured++; }
     }
   }
   const seen = new Set(feed.items.map(item => item.sourceRecordId));
-  return { ledger: ledgerSchema.parse({ ...ledger, records: [...byId.values()].sort((a, b) => a.sourceRecordId.localeCompare(b.sourceRecordId)) }), added, changed, captured, unchanged: feed.items.length - added - changed, absentFromFeed: ledger.records.filter(item => !seen.has(item.sourceRecordId)).length };
+  return { ledger: ledgerSchema.parse({ ...ledger, records: [...byId.values()].sort((a, b) => a.sourceRecordId.localeCompare(b.sourceRecordId)) }), added, changed, captured, baselined, unchanged: feed.items.length - added - changed - baselined, absentFromFeed: ledger.records.filter(item => !seen.has(item.sourceRecordId)).length };
 }
 
 async function retainCapture(root: string, bytes: Uint8Array, hash: string) {
@@ -90,7 +92,7 @@ export async function auditNcscCaptures(root: string) {
       previous = observed;
       if (revision.capture) {
         const item = capturedItems.get(revision.capture.sha256)?.get(record.sourceRecordId);
-        if (!item || item.url !== record.url || item.title !== revision.title || item.publishedAt !== revision.publishedAt) throw new Error('Source capture does not support retained metadata');
+        if (!item || item.url !== record.url || item.title !== revision.title || item.publishedAt !== revision.publishedAt || (revision.descriptionHash !== undefined && item.descriptionHash !== revision.descriptionHash)) throw new Error('Source capture does not support retained metadata');
       }
     }
   }
@@ -114,13 +116,13 @@ export async function recordNcscObservations(root: string, bytes: Uint8Array, ob
     if (raw !== null) await auditNcscCaptures(root);
     const hash = createHash('sha256').update(bytes).digest('hex');
     const result = mergeNcscObservations(raw, feed, observedAt, hash);
-    if (raw === null || result.added || result.changed || result.captured) {
+    if (raw === null || result.added || result.changed || result.captured || result.baselined) {
       await retainCapture(root, bytes, hash);
       temp = join(root, `.ncsc-news-${randomUUID()}.tmp`);
       await writeFile(temp, `${JSON.stringify(result.ledger, null, 2)}\n`, { flag: 'wx', mode: 0o600 });
       await rename(temp, path); temp = undefined;
     }
-    return { added: result.added, changed: result.changed, captured: result.captured, unchanged: result.unchanged, absentFromFeed: result.absentFromFeed, totalRetained: result.ledger.records.length, publication: 'not_authorised' as const };
+    return { added: result.added, changed: result.changed, captured: result.captured, baselined: result.baselined, unchanged: result.unchanged, absentFromFeed: result.absentFromFeed, totalRetained: result.ledger.records.length, publication: 'not_authorised' as const };
   } finally {
     if (temp) await unlink(temp).catch(error => { if (error.code !== 'ENOENT') throw error; });
     await lock.close(); await unlink(lockPath);
