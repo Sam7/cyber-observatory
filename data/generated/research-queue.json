@@ -2,58 +2,11 @@
   "schemaVersion": 1,
   "asOf": "2026-12-12",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
-  "generationId": "93c461a8df8fd0071f2dc6dd0d7f7ef68d700b29df80893076a448836ab4a88e",
+  "generationId": "df999577e39f7d2791444c9e8d741d5aa840715773a8cf62a95643d5616bee28",
   "status": "research_draft_only",
   "totalTasks": 14,
-  "dueTasks": 11,
+  "dueTasks": 10,
   "tasks": [
-    {
-      "taskId": "research-incident-oxfam-au-2021",
-      "incidentId": "incident-oxfam-au-2021",
-      "priority": "historical",
-      "priorityScore": 2,
-      "priorityReasons": [
-        "Disclosure upper bound is 2112 days before the evaluation date",
-        "Incident classification is undocumented in this dataset (+1)",
-        "Earliest disclosure date is unknown (+1)"
-      ],
-      "lifecycle": "pending",
-      "attemptCount": 0,
-      "nextEligible": "2026-12-12",
-      "contextPath": "data/generated/research-context/research-incident-oxfam-au-2021.json"
-    },
-    {
-      "taskId": "research-incident-rbnz-file-transfer-2020",
-      "incidentId": "incident-rbnz-file-transfer-2020",
-      "priority": "historical",
-      "priorityScore": 4,
-      "priorityReasons": [
-        "Disclosure upper bound is 2150 days before the evaluation date",
-        "Quantified impact is unknown in this dataset (+2)",
-        "Incident classification is undocumented in this dataset (+1)",
-        "Earliest disclosure date is unknown (+1)"
-      ],
-      "lifecycle": "pending",
-      "attemptCount": 0,
-      "nextEligible": "2026-12-12",
-      "contextPath": "data/generated/research-context/research-incident-rbnz-file-transfer-2020.json"
-    },
-    {
-      "taskId": "research-incident-tu-ora-web-2019",
-      "incidentId": "incident-tu-ora-web-2019",
-      "priority": "historical",
-      "priorityScore": 4,
-      "priorityReasons": [
-        "Disclosure upper bound is 2674 days before the evaluation date",
-        "Quantified impact is unknown in this dataset (+2)",
-        "Incident classification is undocumented in this dataset (+1)",
-        "Earliest disclosure date is unknown (+1)"
-      ],
-      "lifecycle": "pending",
-      "attemptCount": 0,
-      "nextEligible": "2026-12-12",
-      "contextPath": "data/generated/research-context/research-incident-tu-ora-web-2019.json"
-    },
     {
       "taskId": "research-incident-uber-2016",
       "incidentId": "incident-uber-2016",
@@ -132,22 +85,6 @@
       "contextPath": "data/generated/research-context/research-incident-manage-my-health-2025.json"
     },
     {
-      "taskId": "research-incident-medibank-2022",
-      "incidentId": "incident-medibank-2022",
-      "priority": "historical",
-      "priorityScore": 4,
-      "priorityReasons": [
-        "Disclosure upper bound is 1521 days before the evaluation date",
-        "Quantified impact is unknown in this dataset (+2)",
-        "Incident classification is undocumented in this dataset (+1)",
-        "Earliest disclosure date is unknown (+1)"
-      ],
-      "lifecycle": "pending",
-      "attemptCount": 0,
-      "nextEligible": "2026-12-12",
-      "contextPath": "data/generated/research-context/research-incident-medibank-2022.json"
-    },
-    {
       "taskId": "research-incident-medlab-2022",
       "incidentId": "incident-medlab-2022",
       "priority": "historical",
@@ -177,6 +114,53 @@
       "attemptCount": 0,
       "nextEligible": "2026-12-12",
       "contextPath": "data/generated/research-context/research-incident-optus-2022.json"
+    },
+    {
+      "taskId": "research-incident-oxfam-au-2021",
+      "incidentId": "incident-oxfam-au-2021",
+      "priority": "historical",
+      "priorityScore": 2,
+      "priorityReasons": [
+        "Disclosure upper bound is 2112 days before the evaluation date",
+        "Incident classification is undocumented in this dataset (+1)",
+        "Earliest disclosure date is unknown (+1)"
+      ],
+      "lifecycle": "pending",
+      "attemptCount": 0,
+      "nextEligible": "2026-12-12",
+      "contextPath": "data/generated/research-context/research-incident-oxfam-au-2021.json"
+    },
+    {
+      "taskId": "research-incident-rbnz-file-transfer-2020",
+      "incidentId": "incident-rbnz-file-transfer-2020",
+      "priority": "historical",
+      "priorityScore": 4,
+      "priorityReasons": [
+        "Disclosure upper bound is 2150 days before the evaluation date",
+        "Quantified impact is unknown in this dataset (+2)",
+        "Incident classification is undocumented in this dataset (+1)",
+        "Earliest disclosure date is unknown (+1)"
+      ],
+      "lifecycle": "pending",
+      "attemptCount": 0,
+      "nextEligible": "2026-12-12",
+      "contextPath": "data/generated/research-context/research-incident-rbnz-file-transfer-2020.json"
+    },
+    {
+      "taskId": "research-incident-tu-ora-web-2019",
+      "incidentId": "incident-tu-ora-web-2019",
+      "priority": "historical",
+      "priorityScore": 4,
+      "priorityReasons": [
+        "Disclosure upper bound is 2674 days before the evaluation date",
+        "Quantified impact is unknown in this dataset (+2)",
+        "Incident classification is undocumented in this dataset (+1)",
+        "Earliest disclosure date is unknown (+1)"
+      ],
+      "lifecycle": "pending",
+      "attemptCount": 0,
+      "nextEligible": "2026-12-12",
+      "contextPath": "data/generated/research-context/research-incident-tu-ora-web-2019.json"
     }
   ]
 }

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "contributionId": "research-medibank-data-breach-20261212",
+  "taskId": "research-incident-medibank-2022",
+  "incidentId": "incident-medibank-2022",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "codex-medibank-regulators-20261212",
+  "researchedAt": "2026-12-12T22:11:53Z",
+  "method": "codex",
+  "outcome": "partial",
+  "sources": [],
+  "evidence": [],
+  "observations": [
+    {
+      "id": "medibank-data-breach-proposal",
+      "field": "classification",
+      "value": "data_breach",
+      "status": "reported",
+      "evidenceIds": ["apra-medibank-2022"]
+    },
+    {
+      "id": "medibank-oaic-release-proposal",
+      "field": "claim",
+      "value": {
+        "subject": "incident",
+        "statement": "In June 2024 the OAIC reported that personal information of millions of current and former customers had been accessed and subsequently released."
+      },
+      "status": "reported",
+      "evidenceIds": ["oaic-medibank-2024"]
+    }
+  ],
+  "questionsResolved": ["Identify incident types supported by direct evidence."],
+  "questionsUnresolved": [
+    "Establish the earliest public disclosure and supported incident timeline.",
+    "Review the scope and comparable units of any quantified impact.",
+    "Capture the OAIC source revision through permitted access and review source rights and identity."
+  ],
+  "sourceCategoriesChecked": ["Australian prudential regulator", "Australian privacy regulator"],
+  "concerns": [
+    "APRA's 24 October 2022 statement describes information compromise as anticipated at that time; the later OAIC statement reports access and subsequent release. The OAIC's legal allegations are not court findings and are not asserted here. The OAIC response has not been locally captured after an earlier direct HTTP 403; no access control was bypassed. Independent factual, rights and identity review is required."
+  ]
+}
