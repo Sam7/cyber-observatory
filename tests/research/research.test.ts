@@ -42,6 +42,35 @@ describe('research proposal boundary', () => {
     expect(tasks.filter(task => task.priority === 'recent')).toHaveLength(10);
     expect(tasks[0].incidentId).toBe('incident-recent-9');
   });
+  it('prioritises an explicit dispute over a newer otherwise equivalent report', () => {
+    const sample = structuredClone(dataset);
+    const base = structuredClone(dataset.incidents[0]);
+    sample.incidents = [
+      { ...structuredClone(base), id: 'incident-newer', status: 'confirmed', disclosure: { earliest: '2026-12-11', latest: '2026-12-11' } },
+      { ...structuredClone(base), id: 'incident-disputed', status: 'disputed', disclosure: { earliest: '2026-12-05', latest: '2026-12-05' } },
+    ];
+    const result = buildResearchQueue(sample, '2026-12-12');
+    expect(result.queue.tasks[0]).toMatchObject({ incidentId: 'incident-disputed', priority: 'recent' });
+    expect(result.queue.tasks[0].priorityReasons).toContain('A statement or incident is disputed (+8)');
+    expect(result.contexts.find(item => item.incidentId === 'incident-disputed')?.questions).toContain('Investigate disputed statements and preserve conflicting evidence.');
+    expect(result.queue.tasks[0].priorityScore).toBeGreaterThan(result.queue.tasks[1].priorityScore);
+  });
+  it('scores current claims and unknown impact without mislabelling partial dates', () => {
+    const sample = structuredClone(dataset);
+    const base = structuredClone(dataset.incidents[0]);
+    const ref = base.evidenceIds[0];
+    sample.incidents = [{ ...base, id: 'incident-test', status: 'confirmed', disclosure: { earliest: '2026-12-01', latest: null }, dateEvidence: undefined,
+      claims: [
+        { id: 'claim-old', subject: 'Test', statement: 'Disputed report', status: 'disputed', evidenceIds: [ref], supersedesClaimId: null },
+        { id: 'claim-new', subject: 'Test', statement: 'Later correction', status: 'confirmed', evidenceIds: [ref], supersedesClaimId: 'claim-old' },
+      ], impacts: [{ metric: 'people', minimum: null, maximum: null, unit: 'people', qualifier: 'unknown', evidenceIds: [ref] }] }];
+    const context = buildResearchQueue(sample, '2026-12-12').contexts[0];
+    expect(context.priorityReasons).not.toContain('A statement or incident is disputed (+8)');
+    expect(context.priorityReasons).toContain('Quantified impact is unknown in this dataset (+2)');
+    expect(context.priorityReasons).toContain('Disclosure upper bound is unavailable or after the evaluation date');
+    expect(context.questions).toContain('Find evidence of impact, preserving scope and uncertainty.');
+    expect(context.claims).toHaveLength(2);
+  });
   it('holds a source-linked proposal and fails closed on invalid evidence, duplicates and dates', () => {
     const proposal = input(); const tasks = [proposal.taskId];
     expect(reviewResearch(proposal, dataset, tasks)).toMatchObject({ stale: false, status: 'maintainer_review_required', publication: 'not_authorised' });

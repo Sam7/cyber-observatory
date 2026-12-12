@@ -4,9 +4,10 @@
   "incidentId": "incident-uber-2016",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "priority": "historical",
+  "priorityScore": 1,
   "priorityReasons": [
     "Disclosure upper bound is 3299 days before the evaluation date",
-    "Research remains unapproved"
+    "Incident classification is undocumented in this dataset (+1)"
   ],
   "questions": [
     "Identify incident types supported by direct evidence.",
@@ -112,5 +113,5 @@
     "Use the contribution schema; do not change canonical or public data.",
     "Previous attempts are limited to the five most recent; stale attempts do not affect scheduling."
   ],
-  "generationId": "52b722c64db9fa6b6e5266abaf5adfcb81f12edccd2f30e9848b719a5b942f8c"
+  "generationId": "93c461a8df8fd0071f2dc6dd0d7f7ef68d700b29df80893076a448836ab4a88e"
 }
