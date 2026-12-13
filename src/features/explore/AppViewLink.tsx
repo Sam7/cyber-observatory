@@ -6,6 +6,6 @@ export function AppViewLink({ view, target, onChange, children }: { view: ViewSt
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     if (view.appView !== target || (target === 'explore' && view.pane === 'map')) onChange({ appView: target, ...(target === 'explore' ? { pane: 'list' } : {}) });
-    requestAnimationFrame(() => document.getElementById('incident-explorer')?.focus());
+    requestAnimationFrame(() => document.getElementById(target === 'coverage' ? 'coverage-view' : 'incident-explorer')?.focus());
   }}>{children}</a>;
 }

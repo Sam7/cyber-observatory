@@ -1,5 +1,5 @@
 export type PilotRecord = { id: string; organisation: string; disclosed: string; sector: string; status: string; countries: string[] };
-export type ViewState = { country: string; region: string | null; days: 0 | 1 | 7 | 30 | 365; year: string | null; range: { from: string; to: string } | null; sector: string; query: string; claims: boolean; selected: string | null; pane: 'list' | 'map'; appView: 'explore' | 'trends' };
+export type ViewState = { country: string; region: string | null; days: 0 | 1 | 7 | 30 | 365; year: string | null; range: { from: string; to: string } | null; sector: string; query: string; claims: boolean; selected: string | null; pane: 'list' | 'map'; appView: 'explore' | 'trends' | 'coverage' };
 export const defaultView: ViewState = { country: 'AUS', region: null, days: 30, year: null, range: null, sector: '', query: '', claims: false, selected: null, pane: 'list', appView: 'explore' };
 
 export function validDate(value: string): boolean {
@@ -24,7 +24,7 @@ export function readView(search: string): ViewState {
     days: days === 0 || days === 1 || days === 7 || days === 30 || days === 365 ? days : 30,
     year: !range && year && /^\d{4}$/.test(year) ? year : null, range,
     sector: params.get('sector') ?? '', query: params.get('q') ?? '',
-    claims: params.get('claims') === '1', selected: params.get('incident') || null, pane: params.get('pane') === 'map' ? 'map' : 'list', appView: params.get('view') === 'trends' ? 'trends' : 'explore',
+    claims: params.get('claims') === '1', selected: params.get('incident') || null, pane: params.get('pane') === 'map' ? 'map' : 'list', appView: params.get('view') === 'trends' ? 'trends' : params.get('view') === 'coverage' ? 'coverage' : 'explore',
   };
 }
 export function writeView(view: ViewState): string {
@@ -39,7 +39,7 @@ export function writeView(view: ViewState): string {
   if (view.claims) params.set('claims', '1');
   if (view.selected) params.set('incident', view.selected);
   if (view.pane === 'map') params.set('pane', 'map');
-  if (view.appView === 'trends') params.set('view', 'trends');
+  if (view.appView !== 'explore') params.set('view', view.appView);
   const query = params.toString();
   return query ? `?${query}` : '';
 }

@@ -6,6 +6,38 @@ async function mobilePane(page: Page, pane: 'List' | 'Map') {
   if (await switcher.isVisible()) await switcher.getByRole('button', { name: pane }).click();
 }
 
+test('pilot Coverage describes scope without inventing freshness', async ({ page }, testInfo) => {
+  await page.goto('/?country=NZL&days=0&view=coverage');
+  const nav = page.getByRole('navigation', { name: 'Main navigation' });
+  await expect(nav.getByRole('link', { name: 'Coverage' })).toHaveAttribute('aria-current', 'page');
+  const coverage = page.getByRole('region', { name: 'Understand the coverage.' });
+  await expect(coverage).toContainText('Incidental evidence');
+  await expect(coverage).toContainText('SOURCE FRESHNESS');
+  await expect(coverage).toContainText('Not recorded');
+  await expect(page.getByRole('group', { name: /Interactive globe/ })).toHaveCount(0);
+  await coverage.screenshot({ path: testInfo.outputPath('coverage.png') });
+  await nav.getByRole('link', { name: 'Incidents' }).click();
+  await expect(page.getByRole('combobox', { name: 'Geography' })).toHaveValue('NZL');
+  await page.goBack();
+  await expect(coverage).toBeVisible();
+  await page.reload();
+  await expect(coverage).toBeVisible();
+  await page.getByRole('link', { name: 'Skip to incident explorer' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#incident-explorer')).toBeFocused();
+  await page.goBack();
+  await expect(coverage).toBeVisible();
+  await nav.getByRole('link', { name: 'Get help' }).click();
+  await expect(page.getByRole('region', { name: 'Concerned about a breach?' })).toBeVisible();
+});
+
+test('pilot Coverage reports an unavailable dataset instead of zero records', async ({ page }) => {
+  await page.route('**/data/pilot.json', route => route.fulfill({ status: 503 }));
+  await page.goto('/?view=coverage');
+  await expect(page.getByRole('alert')).toContainText('Pilot coverage could not be loaded');
+  await expect(page.getByText('PILOT RECORDS')).toHaveCount(0);
+});
+
 test('Trends and Incidents are addressable views with shared filters', async ({ page }, testInfo) => {
   await page.goto('/?country=ALL&days=0&sector=Retail&view=trends');
   const nav = page.getByRole('navigation', { name: 'Main navigation' });

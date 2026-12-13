@@ -10,6 +10,26 @@ async function mobilePane(page: Page, pane: 'List' | 'Map') {
   if (await switcher.isVisible()) await switcher.getByRole('button', { name: pane }).click();
 }
 
+test('published Coverage uses snapshot metadata and keeps evidence lazy', async ({ page }, testInfo) => {
+  const snapshot = syntheticPublishedSnapshot(); let detailRequests = 0;
+  snapshot.manifest.generatedAt = '2024-01-04T10:30:00+11:00';
+  await page.route('**/data/manifest.json', route => route.fulfill({ json: snapshot.manifest }));
+  await page.route(`**/data/${snapshot.manifest.assets.index}`, route => route.fulfill({ contentType: 'application/json', body: snapshot.assets[snapshot.manifest.assets.index] }));
+  await page.route(`**/data/${snapshot.manifest.assets.details}`, route => { detailRequests++; return route.fulfill({ contentType: 'application/json', body: snapshot.assets[snapshot.manifest.assets.details] }); });
+  await page.goto('/?country=ALL&days=0&incident=example-incident&view=coverage');
+  const coverage = page.getByRole('region', { name: 'Understand the coverage.' });
+  await expect(coverage).toContainText('Synthetic test coverage');
+  await expect(coverage).toContainText('2024-01-03');
+  await expect(coverage).toContainText('Generation date in UTC, not source freshness');
+  await expect(coverage).toContainText('New Zealand');
+  await expect(page.getByRole('group', { name: /Interactive globe/ })).toHaveCount(0);
+  expect(detailRequests).toBe(0);
+  await coverage.screenshot({ path: testInfo.outputPath('published-coverage.png') });
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Incidents' }).click();
+  await expect(page.getByText('Synthetic incident for browser testing.')).toBeVisible();
+  expect(detailRequests).toBe(1);
+});
+
 test('Trends defers selected evidence until returning to Incidents', async ({ page }) => {
   const snapshot = syntheticPublishedSnapshot(); let requests = 0;
   await page.route('**/data/manifest.json', route => route.fulfill({ json: snapshot.manifest }));

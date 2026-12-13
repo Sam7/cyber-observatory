@@ -23,6 +23,7 @@ describe('exploration state', () => {
     expect(readView(writeView({ ...state, pane: 'map' })).pane).toBe('map');
     expect(readView('?pane=unexpected').pane).toBe('list');
     expect(readView(writeView({ ...state, appView: 'trends' })).appView).toBe('trends');
+    expect(readView(writeView({ ...state, appView: 'coverage' })).appView).toBe('coverage');
     expect(readView('?view=unknown').appView).toBe('explore');
   });
   it('only restores NZ regional selection in NZ and preserves it in links', () => {
