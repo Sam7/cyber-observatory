@@ -21,6 +21,7 @@
     "data:ingest": "node scripts/ingest.mjs",
     "data:report": "node scripts/backfill-report.mjs",
     "data:publish": "node scripts/publish.mjs",
+    "data:verify:live": "node scripts/verify-deployment.mjs",
     "data:compare": "node scripts/compare-snapshots.mjs",
     "data:reconcile": "node scripts/reconcile.mjs",
     "data:evidence:check": "node scripts/audit-evidence.mjs",
