@@ -1,0 +1,20 @@
+# v0.1 operating cycle
+
+| Stage | Operator or schedule | Verify |
+| --- | --- | --- |
+| Source discovery | **Discover official source leads**, daily at 17:19 UTC or manual dispatch on `main` | The summary records the NCSC news feed check and selected source links. A failed check changes no data. Search Australian official notices and company disclosures during research. |
+| Research preparation | **Refresh research queue**, daily at 17:37 UTC or manual dispatch on `main` | The run validates the index and matching packets, and pushes only research metadata if it changes. A failed push keeps the previous valid generation. |
+| Research contribution | ChatGPT task **Cyber Observatory — Incident Intelligence Enrichment**, 07:30 Australia/Sydney | Read [the agent contract](RESEARCH_AGENT.md) on `main`. Check that the run researched eligible items or gave a substantive reason, and inspect its JSON and PR links. |
+| Trusted validation | **Validate research proposals**, after PR CI or manual dispatch with the PR number | Match the logged base and head against the PR. Check identity, evidence support, uncertainty and rights before accepting any observation. |
+| Release | Maintainer records decisions, runs snapshot preflight, then writes reviewed assets | Check `npm run check`, the manifest, staged assets and the source-linked incident routes. Commit and push the reviewed release using a Git identity authorised for the linked Vercel project. |
+| Hosting | Existing Vercel project at `cyber-observatory.vercel.app` | Confirm the successful deployment for the release commit, fetch `/data/manifest.json`, match `datasetVersion` and compare `generatedAt`. Open a published incident and follow its evidence on desktop and mobile. |
+
+To update the ChatGPT task, keep its existing cadence. Point it to `docs/RESEARCH_AGENT.md`, the `data/generated/research-queue.json` and matching `data/generated/research-context/` on `main`. `asOf` is a scheduling date. Compare the queue and packet snapshot and generation identifiers and use the actual UTC research timestamp. The data-only write paths are `data/research/contributions/` and `data/research/attempts/`. Without GitHub writes the task returns the same import-ready JSON.
+
+The current discovery feed is curated NCSC news and can lag or omit disclosures. Its item count is not an incident count. The trusted PR validator verifies format and boundaries. Maintain branch review rules and review the exact head before merging. If a merge adds contributions or attempts, refresh the queue in a maintainer release commit before running the aggregate check.
+
+Publication uses the [offline writer](DATA.md#offline-publication-command). The [first release packet](FIRST-RELEASE.md) documents the editorial decision needed for initialization. Keep raw evidence and review inputs in access-controlled storage outside Vercel and the public repository. If preflight or the writer fails, leave the live release in place. Once verified, the connected Git integration builds from approved commits. If it fails, inspect the commit author, project permissions and deployment logs. An authorised Vercel operator can redeploy the reviewed release through the existing project without changing Git permissions.
+
+For a later update, retain existing incident fields and evidence. Add a separately reviewed response, recovery or impact claim, identify its `development` kind and support it with a new source capture with an exact publication date. The public brief uses that document date. Corrections, retractions, merges and changes to established fields still require a separate review path. A publication attempt with identical public data leaves the previous manifest date in place.
+
+Vercel ignores research proposal branches. On other branches it skips commits containing only research bookkeeping when it can compare to the last successful deployment. Unknown or shallow history proceeds to build. The queue workflow’s GitHub token push does not trigger downstream GitHub workflow runs. Keep the generated research outputs separate from the approved public snapshot.
