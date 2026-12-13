@@ -30,6 +30,9 @@ describe('exploration state', () => {
     expect(readView('', '#protect-yourself').appView).toBe('help');
     expect(readView('?view=trends', '#protect-yourself').appView).toBe('trends');
     expect(readView('?view=unknown').appView).toBe('explore');
+    expect(readView('').appView).toBe('overview');
+    expect(readView(writeView(defaultView))).toEqual(defaultView);
+    expect(readView(writeView({ ...state, appView: 'overview' }))).toEqual({ ...state, appView: 'overview' });
   });
   it('only restores NZ regional selection in NZ and preserves it in links', () => {
     const state = { ...defaultView, country: 'NZL', region: 'NZ-REGC-02' };

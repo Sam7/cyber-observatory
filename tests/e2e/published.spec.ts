@@ -10,6 +10,29 @@ async function mobilePane(page: Page, pane: 'List' | 'Map') {
   if (await switcher.isVisible()) await switcher.getByRole('button', { name: pane }).click();
 }
 
+test('daily brief opens a reviewed record and returns to the overview', async ({ page }, testInfo) => {
+  const snapshot = syntheticPublishedSnapshot({ title: 'Source update', locator: 'Scope' }, '2024-01-02');
+  let detailRequests = 0;
+  await page.clock.setFixedTime(new Date('2024-01-04T15:00:00Z'));
+  await page.route('**/data/manifest.json', route => route.fulfill({ json: snapshot.manifest }));
+  await page.route(`**/data/${snapshot.manifest.assets.index}`, route => route.fulfill({ contentType: 'application/json', body: snapshot.assets[snapshot.manifest.assets.index] }));
+  await page.route(`**/data/${snapshot.manifest.assets.details}`, route => { detailRequests++; return route.fulfill({ contentType: 'application/json', body: snapshot.assets[snapshot.manifest.assets.details] }); });
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Daily cyber brief' })).toBeVisible();
+  const newDisclosures = page.getByRole('region', { name: 'New disclosures' });
+  await expect(newDisclosures).toContainText('1 with an exact date');
+  await expect(page.getByRole('region', { name: 'Material developments' })).toContainText('Synthetic incident for browser testing.');
+  await expect(page.getByRole('region', { name: 'Latest evidence' })).toContainText('Evidence published after disclosure');
+  expect(detailRequests).toBe(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: testInfo.outputPath('daily-brief.png'), fullPage: true });
+  await newDisclosures.getByRole('link', { name: /Example organisation/ }).click();
+  await expect(page.locator('aside').getByText('Synthetic incident for browser testing.')).toBeVisible();
+  expect(detailRequests).toBe(1);
+  await page.goBack();
+  await expect(page.getByRole('heading', { name: 'Daily cyber brief' })).toBeVisible();
+});
+
 test('published Coverage uses snapshot metadata and keeps evidence lazy', async ({ page }, testInfo) => {
   const snapshot = syntheticPublishedSnapshot(); let detailRequests = 0;
   snapshot.manifest.generatedAt = '2024-01-04T10:30:00+11:00';
@@ -175,7 +198,7 @@ test('custom disclosure dates filter and survive reload', async ({ page }, testI
   const snapshot = syntheticPublishedSnapshot();
   await page.route('**/data/manifest.json', route => route.fulfill({ json: snapshot.manifest }));
   await page.route(`**/data/${snapshot.manifest.assets.index}`, route => route.fulfill({ contentType: 'application/json', body: snapshot.assets[snapshot.manifest.assets.index] }));
-  await page.goto('/');
+  await page.goto('/?view=explore');
   await page.getByRole('combobox', { name: 'Disclosure period' }).selectOption('custom');
   await page.getByLabel('From date').fill('2024-01-02');
   await page.getByLabel('To date').fill('2024-01-01');
@@ -209,7 +232,7 @@ test('rejects a rehashed details asset with a cyclic claim history', async ({ pa
   await page.route('**/data/manifest.json', route => route.fulfill({ json: snapshot.manifest }));
   await page.route(`**/data/${snapshot.manifest.assets.index}`, route => route.fulfill({ contentType: 'application/json', body: snapshot.assets[snapshot.manifest.assets.index] }));
   await page.route(`**/data/${snapshot.manifest.assets.details}`, route => route.fulfill({ contentType: 'application/json', body }));
-  await page.goto('/');
+  await page.goto('/?view=explore');
   await page.getByRole('button', { name: /Example organisation/ }).click();
   await expect(page.getByRole('heading', { name: 'Details unavailable' })).toBeVisible();
   await expect(page.getByText('The evidence asset could not be verified. Try again.')).toBeVisible();

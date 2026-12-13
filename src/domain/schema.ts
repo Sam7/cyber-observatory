@@ -56,6 +56,8 @@ export const ClaimStatusSchema = z.enum([
   'confirmed', 'credible_secondary', 'unverified', 'disputed', 'retracted', 'unknown',
 ]);
 
+export const DevelopmentKindSchema = z.enum(['impact', 'response', 'recovery', 'correction']);
+
 const evidenceReferences = z.array(id).min(1);
 export const ClaimSchema = z.strictObject({
   id,
@@ -64,6 +66,7 @@ export const ClaimSchema = z.strictObject({
   status: ClaimStatusSchema,
   evidenceIds: evidenceReferences,
   supersedesClaimId: id.nullable(),
+  development: DevelopmentKindSchema.optional(),
 });
 
 export const SectorSchema = z.enum(['Healthcare', 'Retail', 'Finance', 'Government', 'Education', 'Technology', 'Logistics', 'Travel', 'Other']);

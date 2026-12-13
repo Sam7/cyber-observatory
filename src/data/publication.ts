@@ -1,9 +1,12 @@
 import { CoverageSchema } from '../domain/publication';
 import { z } from 'zod';
-import { DateRangeSchema, EvidenceSchema, IncidentSchema, SectorSchema, SourceSchema } from '../domain/schema';
+import { DateRangeSchema, DevelopmentKindSchema, EvidenceSchema, IncidentSchema, SectorSchema, SourceSchema } from '../domain/schema';
 const id = z.string().regex(/^[a-z0-9][a-z0-9._:-]*$/);
+const EvidenceSummarySchema = z.strictObject({ id, day: z.iso.date(), publisher: z.string().min(1), title: EvidenceSchema.shape.title });
 export const PublishedIndexIncidentSchema = z.strictObject({
   id, disclosure: DateRangeSchema.nullable(),
+  latestEvidence: EvidenceSummarySchema.optional(),
+  latestDevelopment: z.strictObject({ id, kind: DevelopmentKindSchema, statement: z.string().trim().min(1), evidence: EvidenceSummarySchema }).optional(),
   organisations: z.array(z.strictObject({ id, name: z.string().trim().min(1), role: z.enum(['victim', 'supplier', 'downstream', 'responder', 'other']), sector: SectorSchema.optional() })),
   geographies: z.array(z.strictObject({ role: z.enum(['headquarters', 'affected_geography', 'incident_location', 'actor_association', 'infrastructure_location']), country: z.string().regex(/^[A-Z]{2}$/), region: z.string().regex(/^[A-Z]{2}-[A-Z0-9]{1,3}$/).nullable() })),
 });

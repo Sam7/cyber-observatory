@@ -49,3 +49,23 @@ main[data-app-view=coverage] .intro,main[data-app-view=coverage] #threat-briefin
 main[data-app-view=coverage] .notice{margin-top:28px}
 main[data-app-view=briefings] .intro,main[data-app-view=help] .intro{display:none}
 main[data-app-view=briefings] .notice,main[data-app-view=help] .notice{margin-top:28px}
+
+/* Midnight shell. Cyan indicates navigation and documented data, amber marks caveats. */
+:root{color-scheme:dark;--paper:#edf5fd;--accent:#8cdef3;--surface:#101b29;--line-soft:#283b4d;background:#0a121e}
+body{background:#0a121e;color:var(--paper)}
+.app-header{min-height:60px;background:#0d1724;border-color:#273b4d;gap:16px}
+.app-header .brand{display:flex;align-items:center;gap:9px;font-size:.94rem;font-weight:720;letter-spacing:0;white-space:nowrap}
+.app-header .brand span{font-size:1.55rem;color:var(--accent);margin:0;line-height:1}
+.app-header .primary-nav{gap:clamp(14px,2.25vw,32px)}
+.app-header .primary-nav a{color:#b9cadd;min-height:43px;display:inline-flex;align-items:center}
+.app-header .primary-nav a[aria-current=page]{color:#a5eaff}
+.app-header .primary-nav a:focus-visible,.app-header .brand:focus-visible,#geography-panel:focus{outline:2px solid var(--accent)}
+main[data-app-view=overview]>.intro{display:none}
+main[data-app-view=overview]>.notice{margin:16px 0 0}
+.workspace,.detail,.snapshot{background:#101b29;border-color:#304558}
+.record:hover,.record.selected{background:#172b3d}
+.record.selected{box-shadow:inset 3px 0 #8cdef3}
+.confirmed{color:#8cdef3}
+.trend-track span{background:#78cde5}
+@media(max-width:1000px){.app-header{gap:3px 12px;padding-block:10px 4px}.app-header .primary-nav{padding:0;scrollbar-width:thin}}
+@media(max-width:600px){.app-header .primary-nav{flex-wrap:wrap;gap:0 16px;overflow:visible}.app-header .primary-nav a{min-height:36px}}

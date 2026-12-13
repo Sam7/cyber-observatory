@@ -1,5 +1,5 @@
 export type PilotRecord = { id: string; organisation: string; disclosed: string; sector: string; status: string; countries: string[] };
-export type ViewState = { country: string; region: string | null; days: 0 | 1 | 7 | 30 | 365; year: string | null; range: { from: string; to: string } | null; sector: string; query: string; claims: boolean; selected: string | null; pane: 'list' | 'map'; appView: 'explore' | 'trends' | 'coverage' | 'briefings' | 'help' };
+export type ViewState = { country: string; region: string | null; days: 0 | 1 | 7 | 30 | 365; year: string | null; range: { from: string; to: string } | null; sector: string; query: string; claims: boolean; selected: string | null; pane: 'list' | 'map'; appView: 'overview' | 'explore' | 'trends' | 'coverage' | 'briefings' | 'help' };
 export const defaultView: ViewState = { country: 'AUS', region: null, days: 30, year: null, range: null, sector: '', query: '', claims: false, selected: null, pane: 'list', appView: 'explore' };
 
 export function validDate(value: string): boolean {
@@ -19,7 +19,7 @@ export function readView(search: string, hash = ''): ViewState {
   const from = params.get('from'); const to = params.get('to');
   const range = from && to && validDate(from) && validDate(to) && from <= to ? { from, to } : null;
   const requestedView = params.get('view');
-  const appView = requestedView === 'trends' || requestedView === 'coverage' || requestedView === 'briefings' || requestedView === 'help' ? requestedView : !requestedView && hash === '#threat-briefings' ? 'briefings' : !requestedView && hash === '#protect-yourself' ? 'help' : 'explore';
+  const appView = requestedView === 'overview' || requestedView === 'trends' || requestedView === 'coverage' || requestedView === 'briefings' || requestedView === 'help' ? requestedView : !requestedView && hash === '#threat-briefings' ? 'briefings' : !requestedView && hash === '#protect-yourself' ? 'help' : !params.size && !hash ? 'overview' : 'explore';
   return {
     country,
     region: region && ((country === 'NZL' && /^NZ-REGC-\d{2}$/.test(region)) || (country === 'AUS' && /^AU-STE-[1-9]$/.test(region))) ? region : null,
@@ -41,7 +41,8 @@ export function writeView(view: ViewState): string {
   if (view.claims) params.set('claims', '1');
   if (view.selected) params.set('incident', view.selected);
   if (view.pane === 'map') params.set('pane', 'map');
-  if (view.appView !== 'explore') params.set('view', view.appView);
+  if (view.appView !== 'explore' && (view.appView !== 'overview' || params.size)) params.set('view', view.appView);
+  if (view.appView === 'explore' && !params.size) params.set('view', 'explore');
   const query = params.toString();
   return query ? `?${query}` : '';
 }

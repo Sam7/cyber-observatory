@@ -4,10 +4,10 @@ Priority order is top to bottom within each tier. Status values: READY, IN_PROGR
 
 ## v0.1 release order
 
-1. **RES-001 / RES-003 / RES-005** — Restore daily research. Verify a scheduled refresh, current-snapshot submissions across UTC midnight and a real data-only proposal in the trusted PR check. IN_PROGRESS.
-2. **DAT-003 / DAT-004 / ING-003** — Publish the first reviewed real ANZ snapshot. Require captured evidence, rights and editorial approval. Verify the actual manifest, incident links and local render. IN_PROGRESS.
-3. **UX-007 / UX-008 / UX-009** — Default to a daily overview with disclosure, developments, trends and coverage. Verify the dark identity and navigation in desktop and mobile browsers. READY.
-4. **OPS-002 / OPS-003** — Verify the discovery-to-deployment cycle, including human review, useful-change publication and a freshness check on the actual static host. READY.
+1. **RES-001 / RES-003 / RES-005** — Restore daily research. IN_PROGRESS. The [hosted refresh](https://github.com/Sam7/cyber-observatory/actions/runs/49170672738) verified 14 packets and 10 due tasks. The [trusted GitHub validator](https://github.com/Sam7/cyber-observatory/actions/runs/49170925239) held a [real Bunnings proposal](https://github.com/Sam7/cyber-observatory/pull/2) for review. Daily cron and the next ChatGPT run remain to be observed.
+2. **DAT-003 / DAT-004 / ING-003** — Publish the first reviewed real ANZ snapshot. BLOCKED on maintainer approval for [two proposed records](docs/FIRST-RELEASE.md). Three local evidence captures match their recorded hashes. The initialized publication and deployed verification follow the actual approval.
+3. **UX-007 / UX-008 / UX-009** — Deliver a daily overview with disclosures, material developments, trends and coverage. DONE for the v0.1 interface. `npm run check` passed 150 tests, validation and build. `npm run test:e2e` passed 65 with three platform skips. Inspected desktop and mobile browser screenshots. Live reviewed data checks are tracked under release steps 2 and 4.
+4. **OPS-002 / OPS-003** — Verify discovery, review, meaningful publication and freshness on the static host. IN_PROGRESS. The [live host](https://cyber-observatory.vercel.app) is connected to Vercel and serves the pilot manifest. Real release deployment awaits step 2.
 
 Other backlog work is deferred from v0.1 unless it blocks one of these steps.
 
