@@ -1,0 +1,23 @@
+import { expect, test } from '@playwright/test';
+import { incidentPageSlug } from '../../src/domain/incident-path';
+
+test('serves the real release, incident detail and source links without mocked data', async ({ page }, testInfo) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Daily cyber brief' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Regional coverage' })).toContainText('New Zealand');
+  await expect(page.getByText('Pilot snapshot')).toHaveCount(0);
+  await page.screenshot({ path: testInfo.outputPath('real-release-overview.png'), fullPage: true, scale: 'css' });
+  for (const [id, name, evidence] of [
+    ['incident-medisecure-2024', 'MediSecure Ltd', 'MediSecure data breach'],
+    ['incident-waikato-dhb-2021', 'Waikato District Health Board', 'Ministry of Health Annual Report 2020/21'],
+  ]) {
+    await page.goto(`/?country=ALL&days=0&incident=${id}`);
+    const inspector = page.locator('aside.detail');
+    await expect(inspector.getByRole('heading', { name, exact: true })).toBeVisible();
+    await expect(inspector.getByRole('link', { name: new RegExp(evidence) })).toHaveAttribute('href', /^https:\/\//);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => innerWidth));
+    await page.goto(`/incidents/${incidentPageSlug(id)}/`);
+    await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: evidence, exact: true })).toHaveAttribute('href', /^https:\/\//);
+  }
+});

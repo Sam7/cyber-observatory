@@ -9,7 +9,7 @@ function policy(source: string) {
 test('main policy loads the map and blocks an injected inline script', async ({ page }) => {
   await page.route('**/', async route => { const response = await route.fetch(); await route.fulfill({ response, headers: { ...response.headers(), 'content-security-policy': policy('/') } }); });
   await page.goto('/');
-  await expect(page.getByText('Research prototype.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Daily cyber brief' })).toBeVisible();
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Explore map' }).click();
   await expect(page.getByRole('group', { name: /Interactive globe/ })).toHaveAttribute('data-map-ready', 'true');
   const executed = await page.evaluate(() => {
@@ -21,7 +21,7 @@ test('main policy loads the map and blocks an injected inline script', async ({ 
     try { await fetch('https://example.com/'); return 'allowed'; } catch { return 'blocked'; }
   });
   expect(externalRequest).toBe('blocked');
-  await expect(page.getByText('Research prototype.')).toBeVisible();
+  await expect(page.getByRole('group', { name: /Interactive globe/ })).toBeVisible();
 });
 test('historical prototype remains available under its separate policy', async ({ page }) => {
   await page.route('**/prototype/', async route => { const response = await route.fetch(); await route.fulfill({ response, headers: { ...response.headers(), 'content-security-policy': policy('/prototype/(.*)') } }); });

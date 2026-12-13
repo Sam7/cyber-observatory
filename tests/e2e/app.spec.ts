@@ -1,5 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 
+test.beforeEach(async ({ page }) => {
+  await page.route('**/data/manifest.json', route => route.fulfill({ json: { state: 'pilot' } }));
+});
+
 async function mobilePane(page: Page, pane: 'List' | 'Map') {
   await page.getByRole('navigation', { name: 'Main navigation' }).waitFor();
   const switcher = page.getByRole('group', { name: 'Explore display' });
