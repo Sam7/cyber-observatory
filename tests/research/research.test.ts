@@ -55,6 +55,18 @@ describe('research proposal boundary', () => {
     expect(result.contexts.find(item => item.incidentId === 'incident-disputed')?.questions).toContain('Investigate disputed statements and preserve conflicting evidence.');
     expect(result.queue.tasks[0].priorityScore).toBeGreaterThan(result.queue.tasks[1].priorityScore);
   });
+  it('promotes an older incident when dated material evidence follows disclosure', () => {
+    const sample = structuredClone(dataset);
+    const incident = sample.incidents[0];
+    const claim = incident.claims.find((item: { status: string }) => item.status === 'confirmed' || item.status === 'credible_secondary');
+    const evidence = sample.evidence.find((item: { id: string }) => item.id === claim.evidenceIds[0]);
+    evidence.published = { earliest: '2026-12-10', latest: '2026-12-10' };
+    const taskId = `research-${incident.id}`;
+    const task = buildResearchQueue(sample, '2026-12-13').queue.tasks.find(item => item.taskId === taskId);
+    expect(task?.priority).toBe('follow_up');
+    expect(task?.priorityReasons).toContain('Dated evidence after disclosure (2026-12-10) (+8)');
+    expect(buildResearchQueue(sample, '2026-12-09').queue.tasks.find(item => item.taskId === taskId)?.priority).toBe('historical');
+  });
   it('scores current claims and unknown impact without mislabelling partial dates', () => {
     const sample = structuredClone(dataset);
     const base = structuredClone(dataset.incidents[0]);

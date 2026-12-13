@@ -6,6 +6,8 @@ import { reviewCandidate } from './candidate.ts';
 import { ResearchCandidateSchema } from './candidate.ts';
 import { hasQuantifiedImpact } from './impact.ts';
 
+const dayMs = 86_400_000;
+
 /** Deterministic research planning; the supplied date is a reproducible UTC evaluation cutoff. */
 export function buildResearchQueue(raw: unknown, asOf: string, rawAttempts: unknown[] = [], rawContributions: unknown[] = []) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(asOf) || new Date(`${asOf}T00:00:00Z`).toISOString().slice(0, 10) !== asOf) throw new Error('Invalid evaluation date');
@@ -47,15 +49,22 @@ export function buildResearchQueue(raw: unknown, asOf: string, rawAttempts: unkn
     const hasMeasuredImpact = hasQuantifiedImpact(incident.impacts);
     const superseded = new Set(incident.claims.map(claim => claim.supersedesClaimId).filter(Boolean));
     const currentClaims = incident.claims.filter(claim => !superseded.has(claim.id));
+    const materialEvidenceIds = [...currentClaims.filter(claim => claim.status === 'confirmed' || claim.status === 'credible_secondary').flatMap(claim => claim.evidenceIds), ...incident.impacts.flatMap(impact => impact.evidenceIds), ...(incident.classifications ?? []).flatMap(item => item.evidenceIds)];
+    const latestMaterialEvidence = materialEvidenceIds.map(id => evidence.get(id)?.published)
+      .flatMap(published => published?.earliest && published.earliest === published.latest && date && published.earliest > date && published.earliest <= asOf ? [published.earliest] : [])
+      .sort().at(-1);
+    const recentDevelopment = latestMaterialEvidence !== undefined && cutoff - Date.parse(latestMaterialEvidence) <= 30 * dayMs;
     const questions = [!incident.disclosure?.earliest && 'Establish the earliest supported public disclosure date.', !incident.occurrence && 'Determine whether the occurrence date or interval is documented.', !hasMeasuredImpact && 'Find evidence of impact, preserving scope and uncertainty.', !incident.classifications?.length && 'Identify incident types supported by direct evidence.', !incident.parties.some(party => party.sector) && 'Check whether an affected organisation sector can be supported.'].filter((item): item is string => Boolean(item));
     const disputed = incident.status === 'disputed' || currentClaims.some(claim => claim.status === 'disputed');
     const correction = incident.status === 'retracted' || currentClaims.some(claim => claim.status === 'retracted');
     if (disputed) questions.unshift('Investigate disputed statements and preserve conflicting evidence.');
     if (correction) questions.unshift('Check the scope and evidence for retracted statements or corrections.');
+    if (recentDevelopment) questions.unshift('Verify the latest dated evidence and identify what changed since disclosure.');
     if (!questions.length) questions.push('Check for material corrections or new authoritative evidence.');
-    const priority: 'recent' | 'follow_up' | 'historical' = age !== null && age <= 30 ? 'recent' : age !== null && age <= 90 ? 'follow_up' : 'historical';
+    const priority: 'recent' | 'follow_up' | 'historical' = age !== null && age <= 30 ? 'recent' : recentDevelopment || (age !== null && age <= 90) ? 'follow_up' : 'historical';
     // Signals reflect research value, not a judgment that the incident or its impact is significant.
     const signals = [
+      recentDevelopment && { points: 8, reason: `Dated evidence after disclosure (${latestMaterialEvidence})` },
       disputed && { points: 8, reason: 'A statement or incident is disputed' },
       correction && { points: 8, reason: 'A statement or incident is retracted' },
       !hasMeasuredImpact && { points: 2, reason: 'Quantified impact is unknown in this dataset' },
@@ -65,7 +74,7 @@ export function buildResearchQueue(raw: unknown, asOf: string, rawAttempts: unkn
     const priorityScore = signals.reduce((sum, signal) => sum + signal.points, 0);
     const allHistory = attempts.filter(item => item.incidentId === incident.id).sort((a, b) => Date.parse(b.researchedAt) - Date.parse(a.researchedAt) || a.contributionId.localeCompare(b.contributionId));
     const history = allHistory.filter(item => !item.stale);
-    const baseDays = age !== null && age <= 7 ? 1 : age !== null && age <= 30 ? 3 : age !== null && age <= 90 ? 7 : 30;
+    const baseDays = age !== null && age <= 7 ? 1 : priority === 'recent' || recentDevelopment ? 3 : priority === 'follow_up' ? 7 : 30;
     const delay = Math.min(180, baseDays * 2 ** Math.min(Math.max(history.length - 1, 0), 3));
     const pending = contributions.filter(item => item.incidentId === incident.id).sort((a, b) => Date.parse(b.researchedAt) - Date.parse(a.researchedAt) || a.contributionId.localeCompare(b.contributionId));
     const reviewDate = (timestamp: string) => new Date(Date.parse(timestamp)).toISOString().slice(0, 10);

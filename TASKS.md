@@ -2,6 +2,15 @@
 
 Priority order is top to bottom within each tier. Status values: READY, IN_PROGRESS, BLOCKED, DONE. For DONE include commands and results; for BLOCKED record completed work, exact blocker and unblocking action. Acceptance criteria are the completion test, not an assertion of current behaviour.
 
+## v0.1 release order
+
+1. **RES-001 / RES-003 / RES-005** — Restore daily research. Verify a scheduled refresh, current-snapshot submissions across UTC midnight and a real data-only proposal in the trusted PR check. IN_PROGRESS.
+2. **DAT-003 / DAT-004 / ING-003** — Publish the first reviewed real ANZ snapshot. Require captured evidence, rights and editorial approval. Verify the actual manifest, incident links and local render. IN_PROGRESS.
+3. **UX-007 / UX-008 / UX-009** — Default to a daily overview with disclosure, developments, trends and coverage. Verify the dark identity and navigation in desktop and mobile browsers. READY.
+4. **OPS-002 / OPS-003** — Verify the discovery-to-deployment cycle, including human review, useful-change publication and a freshness check on the actual static host. READY.
+
+Other backlog work is deferred from v0.1 unless it blocks one of these steps.
+
 ## P0 — first usable vertical slice
 
 - **FND-001 — Audit and migrate the prototype** | IN_PROGRESS | Dependencies: none. Retain useful interactions and disclaimers in a React/TypeScript/Vite static build; document legacy data and verify desktop/mobile rendering.

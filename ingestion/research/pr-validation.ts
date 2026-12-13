@@ -10,10 +10,10 @@ function git(repo: string, args: string[], maxBuffer = 2_000_000): Buffer {
 const decode = (bytes: Uint8Array) => new TextDecoder('utf-8', { fatal: true }).decode(bytes);
 
 /** Inspect proposed Git blobs without checking out or executing proposed files. */
-export function validateResearchPullRequest(repo: string, base: string, head: string, dataset: unknown, taskIds: readonly string[], existingIds: readonly string[] = [], existingContent: readonly string[] = [], options: { now?: string; queueAsOf?: string } = {}) {
+export function validateResearchPullRequest(repo: string, base: string, head: string, dataset: unknown, taskIds: readonly string[], existingIds: readonly string[] = [], existingContent: readonly string[] = [], options: { now?: string } = {}) {
   if (!sha.test(base) || !sha.test(head)) throw new Error('Expected full commit hashes');
   const cutoff = Date.parse(options.now ?? new Date().toISOString());
-  if (!Number.isFinite(cutoff) || (options.queueAsOf !== undefined && (!/^\d{4}-\d{2}-\d{2}$/.test(options.queueAsOf) || !Number.isFinite(Date.parse(`${options.queueAsOf}T00:00:00Z`)) || new Date(`${options.queueAsOf}T00:00:00Z`).toISOString().slice(0, 10) !== options.queueAsOf))) throw new Error('Invalid research validation cutoff');
+  if (!Number.isFinite(cutoff)) throw new Error('Invalid research validation cutoff');
   const mergeBase = decode(git(repo, ['merge-base', base, head])).trim();
   if (!sha.test(mergeBase)) throw new Error('Missing merge base');
   const raw = decode(git(repo, ['diff', '--no-ext-diff', '--no-textconv', '--no-renames', '--name-status', '-z', mergeBase, head]));
@@ -23,6 +23,7 @@ export function validateResearchPullRequest(repo: string, base: string, head: st
   for (let i = 0; i < parts.length; i += 2) {
     const [status, path] = [parts[i], parts[i + 1]];
     if (status !== 'A' || !allowed.test(path)) throw new Error('Research PR may only add JSON files in approved research directories');
+    if (git(repo, ['ls-tree', base, '--', path]).length) throw new Error('Research path already exists on the trusted base');
     const tree = decode(git(repo, ['ls-tree', head, '--', path]));
     if (!/^100644 blob [a-f0-9]{40}\t/.test(tree)) throw new Error('Research input must be a regular non-executable file');
     const object = `${head}:${path}`;
@@ -35,7 +36,6 @@ export function validateResearchPullRequest(repo: string, base: string, head: st
     if (result.stale) throw new Error('Research proposal is stale');
     const researchedAt = (input as { researchedAt: string }).researchedAt;
     if (Date.parse(researchedAt) > cutoff) throw new Error('Research time is in the future');
-    if (options.queueAsOf && new Date(researchedAt).toISOString().slice(0, 10) > options.queueAsOf) throw new Error('Research queue predates proposal; regenerate trusted queue');
     known.push(result.contributionId);
     content.push(result.contentFingerprint);
     results.push({ path, ...result });

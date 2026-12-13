@@ -26,7 +26,7 @@ async function addProposal(root: string, data: unknown) {
 describe('trusted-base research PR validation', () => {
   it('validates a proposed JSON blob and rejects stale or duplicate proposals', async () => {
     const { root, base } = await repo(); const head = await addProposal(root, example);
-    expect(validateResearchPullRequest(root, base, head, dataset, [example.taskId])).toMatchObject({ checked: 1, publication: 'not_authorised' });
+    expect(validateResearchPullRequest(root, base, head, dataset, [example.taskId], [], [], { now: '2026-12-15T00:00:00Z' })).toMatchObject({ checked: 1, publication: 'not_authorised' });
     expect(() => validateResearchPullRequest(root, base, head, dataset, [example.taskId], [example.contributionId])).toThrow('Duplicate contribution');
     const staleRoot = await repo(); const staleHead = await addProposal(staleRoot.root, { ...example, baseSnapshot: '0'.repeat(64) });
     expect(() => validateResearchPullRequest(staleRoot.root, staleRoot.base, staleHead, dataset, [example.taskId])).toThrow('stale');
@@ -37,7 +37,6 @@ describe('trusted-base research PR validation', () => {
     const stale = await repo(); const staleHead = await addProposal(stale.root, { ...candidate, baseSnapshot: '0'.repeat(64) });
     expect(() => validateResearchPullRequest(stale.root, stale.base, staleHead, dataset, [])).toThrow('stale');
     expect(() => validateResearchPullRequest(root, base, head, dataset, [], [], [], { now: '2026-12-11T00:00:00Z' })).toThrow('future');
-    expect(() => validateResearchPullRequest(root, base, head, dataset, [], [], [], { now: '2026-12-13T00:00:00Z', queueAsOf: '2026-12-11' })).toThrow('queue predates');
   });
   it('rejects an executable code change even when a valid proposal accompanies it', async () => {
     const { root, base } = await repo(); await addProposal(root, example);

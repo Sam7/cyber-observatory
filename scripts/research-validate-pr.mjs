@@ -21,7 +21,7 @@ try {
       existingContent.push(result.contentFingerprint);
     }
   }
-  console.log(JSON.stringify(validateResearchPullRequest(process.cwd(), base, head, dataset, taskIds, existingIds, existingContent, { queueAsOf: queue.asOf }), null, 2));
+  console.log(JSON.stringify(validateResearchPullRequest(process.cwd(), base, head, dataset, taskIds, existingIds, existingContent), null, 2));
 } catch (error) {
   console.error(`Research PR validation failed: ${error instanceof Error ? error.message : String(error)}`);
   process.exitCode = 1;
