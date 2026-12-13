@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-bunnings-2026-12",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "codex-v01-research-check-20261213",
+  "researchedAt": "2026-12-13T22:10:42.3704570+00:00",
+  "method": "codex",
+  "organisation": {
+    "aliases": [
+      "Bunnings Group"
+    ],
+    "country": "AU",
+    "name": "Bunnings"
+  },
+  "sources": [
+    {
+      "name": "Bunnings",
+      "url": "https://www.bunnings.com.au/",
+      "id": "bunnings-issuer"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "bunnings-incident-notice-2026",
+      "observedAt": "2026-12-13T22:10:42.3704570+00:00",
+      "sourceRecordId": "notice-regarding-bunnings-data-breach",
+      "title": "Notice regarding Bunnings data breach",
+      "sourceId": "bunnings-issuer",
+      "url": "https://www.bunnings.com.au/media-centre/media-releases/2026/notice-regarding-bunnings-data-breach",
+      "published": {
+        "earliest": "2026-12-10",
+        "latest": "2026-12-10"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "field": "detection",
+      "value": {
+        "earliest": "2026-12-09",
+        "latest": "2026-12-09"
+      },
+      "evidenceIds": [
+        "bunnings-incident-notice-2026"
+      ],
+      "status": "reported",
+      "id": "bunnings-detection-reported"
+    },
+    {
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2026-12-10"
+      },
+      "evidenceIds": [
+        "bunnings-incident-notice-2026"
+      ],
+      "status": "reported",
+      "id": "bunnings-public-disclosure-bound"
+    },
+    {
+      "field": "classification",
+      "value": "data_breach",
+      "evidenceIds": [
+        "bunnings-incident-notice-2026"
+      ],
+      "status": "reported",
+      "id": "bunnings-classification-reported"
+    },
+    {
+      "field": "impact",
+      "value": {
+        "maximum": 70000,
+        "metric": "Customers and suppliers whose information was accessed",
+        "unit": "customers and suppliers",
+        "qualifier": "estimated",
+        "minimum": 70000
+      },
+      "evidenceIds": [
+        "bunnings-incident-notice-2026"
+      ],
+      "status": "reported",
+      "id": "bunnings-scope-reported"
+    },
+    {
+      "field": "claim",
+      "value": {
+        "statement": "Bunnings reported containment and remediation, said it was notifying affected customers and suppliers, and reported no disruption to its services.",
+        "subject": "Response as of 10 December"
+      },
+      "evidenceIds": [
+        "bunnings-incident-notice-2026"
+      ],
+      "status": "reported",
+      "id": "bunnings-response-reported"
+    }
+  ],
+  "unresolvedQuestions": [
+    "Was there a public disclosure before 10 December?",
+    "Can the affected population be broken down by country or party type?",
+    "Was there a later material response or impact update?"
+  ],
+  "concerns": [
+    "The Australian and New Zealand versions are parallel statements from one issuer. The estimate covers customers and suppliers together and is not a verified count of individuals.",
+    "Review document rights and any related records before accepting. Do not infer an intrusion location or mechanism."
+  ]
+}
