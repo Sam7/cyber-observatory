@@ -1,6 +1,6 @@
 # Design
 
-Retain the prototype's restrained dark visual system and evidence-first layout. Coverage is not risk; do not imply attack origins from markers. Provide text alternatives, keyboard access, responsive layouts, reduced motion and sufficient contrast. Validate against WCAG 2.2 AA and test performance on representative devices. The current canvas and indicative boundaries need further work before release. See PRODUCT.md for the existing experience and detailed limitations.
+The current dark visual system is provisional. Reassess branding and colour alongside the app-first direction in [APP-EXPERIENCE.md](APP-EXPERIENCE.md); retain the evidence-first principles. Coverage is not risk; do not imply attack origins from markers. Provide text alternatives, keyboard access, responsive layouts, reduced motion and sufficient contrast. Validate against WCAG 2.2 AA and test performance on representative devices. The current canvas and indicative boundaries need further work before release. See PRODUCT.md for the existing experience and detailed limitations.
 
 Both snapshot modes provide a keyboard-visible link to the incident explorer. The map is a labelled group containing interactive map controls; country and region selectors provide an alternative to selecting shapes on the globe. This is not a substitute for a screen-reader and full accessibility audit.
 

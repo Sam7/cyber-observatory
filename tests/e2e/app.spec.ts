@@ -1,5 +1,20 @@
 import { expect, test } from '@playwright/test';
 
+test('the observatory makes navigation and incident exploration prominent', async ({ page }, testInfo) => {
+  await page.goto('/?country=ALL&days=0');
+  await expect(page.getByRole('heading', { name: /A clearer view of cyber incidents/ })).toBeVisible();
+  await expect(page.getByRole('group', { name: /Interactive globe/ })).toHaveAttribute('data-map-ready', 'true');
+  await expect(page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Incidents' })).toHaveAttribute('href', '#incident-explorer');
+  const feed = page.getByRole('heading', { name: 'Incident feed' });
+  const trend = page.getByRole('heading', { name: 'Disclosures by month' });
+  await expect(feed).toBeVisible();
+  expect(await feed.evaluate((element) => element.getBoundingClientRect().top)).toBeLessThan(await trend.evaluate((element) => element.getBoundingClientRect().top));
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: testInfo.outputPath('observatory-top.png') });
+  await page.getByRole('region', { name: 'Explore the pilot' }).screenshot({ path: testInfo.outputPath('observatory-map.png') });
+  await page.getByRole('region', { name: 'Public disclosures' }).screenshot({ path: testInfo.outputPath('observatory-explorer.png') });
+});
+
 test('keyboard users can skip to the explorer and reach map controls', async ({ page }, testInfo) => {
   await page.goto('/');
   await expect(page.getByText('Research prototype.')).toBeVisible();
@@ -14,7 +29,7 @@ test('keyboard users can skip to the explorer and reach map controls', async ({ 
   await expect(page.getByRole('combobox', { name: 'Choose a country' })).toBeVisible();
   await skip.focus();
   const canvas = map.locator('.maplibregl-canvas');
-  for (let i = 0; i < 6 && !await canvas.evaluate(element => element === document.activeElement); i++) await page.keyboard.press('Tab');
+  for (let i = 0; i < 12 && !await canvas.evaluate(element => element === document.activeElement); i++) await page.keyboard.press('Tab');
   await expect(canvas).toBeFocused();
   await expect(canvas).toHaveCSS('outline-style', 'solid');
 });
