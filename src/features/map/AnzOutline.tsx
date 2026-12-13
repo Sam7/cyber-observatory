@@ -24,8 +24,8 @@ export function AnzOutline() {
     }
     context.stroke();
     for (const feature of outline) {
-      context.fillStyle = feature.country === 'AUS' ? '#174353' : '#205262';
-      context.strokeStyle = '#68c6da';
+      context.fillStyle = feature.country === 'AUS' ? '#174353' : '#3d365f';
+      context.strokeStyle = feature.country === 'AUS' ? '#89d4ee' : '#cab5f4';
       context.lineWidth = 2;
       for (const ring of feature.rings) {
         context.beginPath();

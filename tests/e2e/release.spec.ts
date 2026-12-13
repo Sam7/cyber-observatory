@@ -6,7 +6,15 @@ test('serves the real release, incident detail and source links without mocked d
   await expect(page.getByRole('heading', { name: 'Daily cyber brief' })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Regional coverage' })).toContainText('New Zealand');
   await expect(page.getByText('Pilot snapshot')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'From the archive' })).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('real-release-overview.png'), fullPage: true, scale: 'css' });
+  await page.getByRole('searchbox', { name: 'Search the incident archive' }).fill('Waikato');
+  await page.getByRole('button', { name: 'Find incidents' }).click();
+  await expect(page).toHaveURL(/country=ALL&days=0&q=Waikato/);
+  await expect(page.getByRole('button', { name: /Waikato District Health Board/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /MediSecure/ })).toHaveCount(0);
+  await page.goBack();
+  await expect(page.getByRole('heading', { name: 'Daily cyber brief' })).toBeVisible();
   for (const [id, name, evidence] of [
     ['incident-medisecure-2024', 'MediSecure Ltd', 'MediSecure data breach'],
     ['incident-waikato-dhb-2021', 'Waikato District Health Board', 'Ministry of Health Annual Report 2020/21'],

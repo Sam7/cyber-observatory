@@ -69,3 +69,36 @@ main[data-app-view=overview]>.notice{margin:16px 0 0}
 .trend-track span{background:#78cde5}
 @media(max-width:1000px){.app-header{gap:3px 12px;padding-block:10px 4px}.app-header .primary-nav{padding:0;scrollbar-width:thin}}
 @media(max-width:600px){.app-header .primary-nav{flex-wrap:wrap;gap:0 16px;overflow:visible}.app-header .primary-nav a{min-height:36px}}
+
+:root {
+  --focus: #a9e9ff;
+  --disclosure: #f2b780;
+  --development: #cab5f4;
+  --evidence: #82dec1;
+  --geography: #89d4ee;
+}
+.app-header .brand span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: var(--evidence);
+  border-radius: 9px;
+  color: #0b2723;
+}
+.app-header .primary-nav { gap: clamp(4px, 1vw, 15px); }
+.app-header .primary-nav a { padding-inline: 11px; border-radius: 6px; }
+.app-header .primary-nav a[aria-current=page] {
+  background: #233147;
+  color: #f0f5fe;
+  text-decoration-color: var(--geography);
+}
+.confirmed { color: var(--evidence); }
+.trend-track span { background: var(--development); }
+.published-app[data-app-view=explore] > .notice { margin-top: 20px; }
+.workspace-title { margin: 0; font-size: clamp(1.45rem, 2.1vw, 2rem); }
+.feed-column .empty p { margin-bottom: 12px; }
+@media (max-width:600px) {
+  .app-header .primary-nav { gap: 3px 4px; padding-bottom: 6px; }
+  .app-header .primary-nav a { padding-inline: 8px; }
+}
