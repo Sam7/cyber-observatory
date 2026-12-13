@@ -1,14 +1,15 @@
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { fingerprintDataset } from '../../ingestion/publication/eligibility';
 import { buildSnapshot } from '../../ingestion/publication/snapshot';
 import { buildIncidentPages } from '../../ingestion/publication/static-pages';
 import { fingerprintContribution } from '../../ingestion/research/reconcile';
-import { prepareResearchCommand, reconcileResearchCommand } from '../../ingestion/research/cli';
+import { assertPrivateOutput, prepareResearchCommand, reconcileResearchCommand } from '../../ingestion/research/cli';
 
 const roots: string[] = [];
 afterEach(async () => { for (const root of roots.splice(0)) await rm(root, { recursive: true, force: true }); });
@@ -51,5 +52,32 @@ describe('offline research reconciliation CLI', () => {
     await expect(reconcileResearchCommand(f.args)).rejects.toThrow('different receipt');
     const args = [...f.args]; args[args.indexOf('--output-dir') + 1] = resolve('public/data');
     await expect(reconcileResearchCommand(args)).rejects.toThrow('data/private');
+  });
+  it('prepares and stages a reviewed new-incident candidate without approving publication', async () => {
+    const f = await fixture();
+    const dataset = JSON.parse(await readFile(f.args[1], 'utf8'));
+    const candidate = JSON.parse(readFileSync('tests/fixtures/research/candidate.json', 'utf8'));
+    candidate.baseSnapshot = fingerprintDataset(dataset);
+    candidate.evidence.push({ ...candidate.evidence[0], id: 'optional-evidence', sourceRecordId: 'other', url: 'https://example.org/other' });
+    const candidatePath = join(f.outputDir, 'input.json');
+    const decisionPath = join(f.outputDir, 'decision.json');
+    await writeFile(candidatePath, JSON.stringify(candidate));
+    await writeFile(join(f.evidenceDir, 'example-evidence.bin'), 'synthetic candidate evidence');
+    const args = ['--dataset', f.args[1], '--contribution', candidatePath, '--decision', decisionPath, '--evidence-dir', f.evidenceDir, '--output-dir', f.outputDir];
+    const prepared = await prepareResearchCommand([...args.slice(0, 4), ...args.slice(6, 8)]);
+    expect(prepared.decisionTemplate).toMatchObject({ incidentId: '', organisationId: '', role: '', partyEvidenceIds: [] });
+    expect(prepared).toMatchObject({ missingEvidenceIds: ['optional-evidence'] });
+    const decision = { ...prepared.decisionTemplate, incidentId: 'new-incident', organisationId: 'new-org', role: 'victim', partyEvidenceIds: ['example-evidence'], approvedObservationIds: ['example-observation'], reviewer: 'reviewer', reviewedAt: '2026-12-12T01:00:00Z', rationale: 'Synthetic review' };
+    await writeFile(decisionPath, JSON.stringify(decision));
+    expect(await reconcileResearchCommand(args)).toMatchObject({ mode: 'dry_run', publication: 'not_authorised' });
+    expect(await reconcileResearchCommand([...args, '--execute'])).toMatchObject({ mode: 'written', publication: 'not_authorised' });
+    const receipt = JSON.parse(await readFile(join(f.outputDir, 'example-candidate.json'), 'utf8'));
+    expect(receipt.dataset.incidents.find((item: { id: string }) => item.id === 'new-incident')).toMatchObject({ status: 'credible_secondary', geographies: [] });
+  });
+  it('rejects an in-repository private-directory link pointing to public output', async () => {
+    const root = await realpath(await mkdtemp(join(tmpdir(), 'research-path-'))); roots.push(root);
+    await mkdir(join(root, 'data')); await mkdir(join(root, 'public'));
+    await symlink(join(root, 'public'), join(root, 'data', 'private'), 'junction');
+    await expect(assertPrivateOutput(root, join(root, 'public'))).rejects.toThrow('data/private');
   });
 });

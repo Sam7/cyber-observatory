@@ -8,6 +8,8 @@ import { fingerprintContribution, reconcileReviewedResearch, researchDecisionSch
 import { CanonicalDatasetSchema } from '../../src/domain/schema.ts';
 import { fingerprintDataset } from '../publication/eligibility.ts';
 import { reviewResearch } from './review.ts';
+import { ResearchCandidateSchema, reviewCandidate } from './candidate.ts';
+import { candidateDecisionSchema, fingerprintCandidate, reconcileReviewedCandidate } from './candidate-reconcile.ts';
 
 async function boundedFile(path: string, limit: number): Promise<Buffer> {
   const info = await lstat(path);
@@ -17,6 +19,17 @@ async function boundedFile(path: string, limit: number): Promise<Buffer> {
   return bytes;
 }
 const inside = (root: string, target: string) => { const rel = relative(root, target); return rel === '' || (!rel.startsWith(`..${sep}`) && rel !== '..' && !isAbsolute(rel)); };
+export async function assertPrivateOutput(root: string, outputDir: string) {
+  if (!inside(root, outputDir)) return;
+  let privateDir: string;
+  try {
+    const expected = join(root, 'data/private'); const info = await lstat(expected);
+    if (!info.isDirectory() || info.isSymbolicLink()) throw new Error('Private directory must not be a link');
+    privateDir = await realpath(expected);
+    if (relative(expected, privateDir) !== '') throw new Error('Private directory must not resolve elsewhere');
+  } catch { throw new Error('Output inside the repository must be under an existing data/private directory'); }
+  if (!inside(privateDir, outputDir)) throw new Error('Output inside the repository must be under data/private');
+}
 function parseArgs(args: string[]) {
   const values: Record<string, string> = {}; let execute = false;
   const usage = 'Usage: npm run research:reconcile -- --dataset <json> --contribution <json> --decision <json> --evidence-dir <dir> --output-dir <dir> [--execute]';
@@ -42,21 +55,27 @@ export async function prepareResearchCommand(args: string[]) {
   if (['--dataset', '--contribution', '--evidence-dir'].some(key => !values[key])) throw new Error(usage);
   const input: unknown = JSON.parse((await boundedFile(values['--dataset'], 20_000_000)).toString('utf8'));
   const dataset = CanonicalDatasetSchema.parse(input && typeof input === 'object' && 'dataset' in input ? input.dataset : input);
-  const contribution = ResearchContributionSchema.parse(JSON.parse((await boundedFile(values['--contribution'], 100_000)).toString('utf8')));
-  const review = reviewResearch(contribution, dataset, [`research-${contribution.incidentId}`]);
+  const rawContribution: unknown = JSON.parse((await boundedFile(values['--contribution'], 100_000)).toString('utf8'));
+  const isCandidate = !!rawContribution && typeof rawContribution === 'object' && 'kind' in rawContribution && rawContribution.kind === 'candidate';
+  const contribution = isCandidate ? ResearchCandidateSchema.parse(rawContribution) : ResearchContributionSchema.parse(rawContribution);
+  const review = isCandidate ? reviewCandidate(contribution, dataset) : reviewResearch(contribution, dataset, [`research-${'incidentId' in contribution ? contribution.incidentId : ''}`]);
   if (review.stale) throw new Error('Research contribution is stale');
   const evidenceDir = await realpath(values['--evidence-dir']);
   const existing = new Map(dataset.evidence.map(item => [item.id, item]));
-  const evidenceHashes: Record<string, string> = {}; let total = 0;
-  for (const id of new Set(contribution.observations.flatMap(item => item.evidenceIds))) {
+  const evidenceHashes: Record<string, string> = {}; const missingEvidenceIds: string[] = []; let total = 0;
+  const evidenceIds = isCandidate ? contribution.evidence.map(item => item.id) : contribution.observations.flatMap(item => item.evidenceIds);
+  for (const id of new Set(evidenceIds)) {
     if (!/^[a-z0-9][a-z0-9._-]*$/.test(id)) throw new Error('Evidence ID cannot be represented as a filename');
-    const bytes = await boundedFile(join(evidenceDir, `${id}.bin`), 10_000_000);
+    let bytes: Buffer;
+    try { bytes = await boundedFile(join(evidenceDir, `${id}.bin`), 10_000_000); }
+    catch (error) { if (isCandidate && (error as NodeJS.ErrnoException).code === 'ENOENT') { missingEvidenceIds.push(id); continue; } throw error; }
     total += bytes.byteLength; if (total > 100_000_000) throw new Error('Evidence snapshots exceed aggregate size limit');
     const hash = createHash('sha256').update(bytes).digest('hex');
     if (existing.get(id)?.contentHash && existing.get(id)?.contentHash !== hash) throw new Error(`Evidence revision mismatch: ${id}`);
     evidenceHashes[id] = hash;
   }
-  return { status: 'review_required', candidateObservationIds: contribution.observations.map(item => item.id), decisionTemplate: { contributionId: contribution.contributionId, contributionHash: fingerprintContribution(contribution), datasetFingerprint: fingerprintDataset(dataset), reviewer: '', reviewedAt: '', rationale: '', approvedObservationIds: [], evidenceHashes }, publication: 'not_authorised' };
+  const candidateFields = isCandidate ? { incidentId: '', organisationId: '', role: '', partyEvidenceIds: [] } : {};
+  return { status: 'review_required', candidateObservationIds: contribution.observations.map(item => item.id), ...(isCandidate ? { identityLeads: review, missingEvidenceIds } : {}), decisionTemplate: { contributionId: contribution.contributionId, contributionHash: isCandidate ? fingerprintCandidate(contribution) : fingerprintContribution(contribution), datasetFingerprint: fingerprintDataset(dataset), ...candidateFields, reviewer: '', reviewedAt: '', rationale: '', approvedObservationIds: [], evidenceHashes }, publication: 'not_authorised' };
 }
 
 /** Offline staging only. Directories and decision provenance require external protection. */
@@ -64,17 +83,15 @@ export async function reconcileResearchCommand(args: string[]) {
   const { values, execute } = parseArgs(args);
   const inputDataset: unknown = JSON.parse((await boundedFile(values['--dataset'], 20_000_000)).toString('utf8'));
   const rawDataset = inputDataset && typeof inputDataset === 'object' && 'dataset' in inputDataset ? inputDataset.dataset : inputDataset;
-  const contribution = ResearchContributionSchema.parse(JSON.parse((await boundedFile(values['--contribution'], 100_000)).toString('utf8')));
-  const decision = researchDecisionSchema.parse(JSON.parse((await boundedFile(values['--decision'], 100_000)).toString('utf8')));
+  const rawContribution: unknown = JSON.parse((await boundedFile(values['--contribution'], 100_000)).toString('utf8'));
+  const isCandidate = !!rawContribution && typeof rawContribution === 'object' && 'kind' in rawContribution && rawContribution.kind === 'candidate';
+  const contribution = isCandidate ? ResearchCandidateSchema.parse(rawContribution) : ResearchContributionSchema.parse(rawContribution);
+  const rawDecision: unknown = JSON.parse((await boundedFile(values['--decision'], 100_000)).toString('utf8'));
+  const decision = isCandidate ? candidateDecisionSchema.parse(rawDecision) : researchDecisionSchema.parse(rawDecision);
   if (!/^[a-z0-9][a-z0-9._-]*$/.test(contribution.contributionId)) throw new Error('Contribution ID cannot be represented as a filename');
   const evidenceDir = await realpath(values['--evidence-dir']); const outputDir = await realpath(values['--output-dir']);
   const root = await realpath(resolve(dirname(fileURLToPath(import.meta.url)), '../..'));
-  if (inside(root, outputDir)) {
-    let privateDir: string;
-    try { privateDir = await realpath(join(root, 'data/private')); }
-    catch { throw new Error('Output inside the repository must be under an existing data/private directory'); }
-    if (!inside(privateDir, outputDir)) throw new Error('Output inside the repository must be under data/private');
-  }
+  await assertPrivateOutput(root, outputDir);
   const evidenceBytes: Record<string, Uint8Array> = {}; let total = 0;
   for (const id of Object.keys(decision.evidenceHashes)) {
     if (!/^[a-z0-9][a-z0-9._-]*$/.test(id)) throw new Error('Evidence ID cannot be represented as a filename');
@@ -82,8 +99,9 @@ export async function reconcileResearchCommand(args: string[]) {
     total += bytes.byteLength; if (total > 100_000_000) throw new Error('Evidence snapshots exceed aggregate size limit');
     evidenceBytes[id] = bytes;
   }
-  const result = reconcileReviewedResearch(rawDataset, contribution, decision, evidenceBytes, new Date().toISOString());
+  const result = isCandidate ? reconcileReviewedCandidate(rawDataset, contribution, decision, evidenceBytes, new Date().toISOString()) : reconcileReviewedResearch(rawDataset, contribution, decision, evidenceBytes, new Date().toISOString());
   const content = `${JSON.stringify(result, null, 2)}\n`;
+  if (Buffer.byteLength(content) > 20_000_000) throw new Error('Research receipt exceeds size limit');
   const target = join(outputDir, `${contribution.contributionId}.json`);
   if (!execute) {
     let existing = false;
