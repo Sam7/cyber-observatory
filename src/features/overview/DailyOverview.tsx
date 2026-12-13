@@ -41,7 +41,9 @@ export function DailyOverview({ mode, asOf, records, view, onChange }: {
   const from = new Date(Date.parse(day) - 29 * dayMs).toISOString().slice(0, 10);
   const exact = records.filter(item => exactDay(item));
   const recent = exact.filter(item => exactDay(item)! >= from && exactDay(item)! <= day);
-  const ordered = [...(recent.length ? recent : records)].sort((a, b) => (b.disclosure?.latest ?? '').localeCompare(a.disclosure?.latest ?? '') || a.name.localeCompare(b.name));
+  const latestReports = records.filter(item => item.disclosure?.latest && item.disclosure.latest >= from && item.disclosure.latest <= day);
+  const ordered = [...(latestReports.length ? latestReports : records)].sort((a, b) => (b.disclosure?.latest ?? '').localeCompare(a.disclosure?.latest ?? '') || a.name.localeCompare(b.name));
+  const staleSnapshot = mode === 'published' && asOf && Date.parse(day) - Date.parse(asOf) > 3 * dayMs;
   const evidence = records.flatMap(item => item.latestEvidence && item.latestEvidence.day <= day ? [{ item, evidence: item.latestEvidence }] : [])
     .sort((a, b) => b.evidence.day.localeCompare(a.evidence.day) || a.item.id.localeCompare(b.item.id));
   const developments = records.flatMap(item => item.latestDevelopment && item.latestDevelopment.evidence.day <= day ? [{ item, development: item.latestDevelopment }] : [])
@@ -74,12 +76,14 @@ export function DailyOverview({ mode, asOf, records, view, onChange }: {
       <a className={styles.snapshot} {...link({ appView: 'coverage' })}>
         <span>{mode === 'pilot' ? 'Pilot snapshot' : 'Snapshot built'}</span>
         <strong>{asOf ? formatDay(asOf) : 'Loading snapshot'}</strong>
+        {staleSnapshot && <small className={styles.pilot}>Over 3 days old</small>}
       </a>
     </div>
     <div className={styles.grid}><div className={styles.intelligence}>
       <section className={styles.panel} aria-labelledby="disclosure-head">
         <div className={styles.panelHead}><div><h2 id="disclosure-head">New disclosures</h2><p>{recent.length} with an exact date in the {mode === 'pilot' ? 'pilot’s last' : 'last'} 30 days</p></div><a {...link(archive)}>All incidents <span aria-hidden="true">↗</span></a></div>
-        {!recent.length && <p className={styles.empty}>The snapshot has no exactly dated disclosures in this period. {ordered.length > 0 && 'Showing the latest available records.'}</p>}
+        {!latestReports.length && <p className={styles.empty}>The snapshot has no dated disclosures in this period. {ordered.length > 0 && 'Showing the latest available records.'}</p>}
+        {latestReports.length > recent.length && <p className={styles.empty}>Records with an uncertain disclosure date are labelled below and excluded from the exact count.</p>}
         {ordered.length > 0 && <ul className={styles.records}>
           {ordered.slice(0, 5).map(item => <li key={item.id}><a {...link(incidentView(item.id))}>
             <div><strong>{item.name}</strong><small>{[...item.countries.map(code => countries.find(country => country.code === code)?.name ?? code), ...item.sectors].join(' · ') || 'Geography and sector unknown'}</small></div>
@@ -104,7 +108,7 @@ export function DailyOverview({ mode, asOf, records, view, onChange }: {
       </section>
       </div><div className={styles.context}>
       <section className={`${styles.panel} ${styles.mapPanel}`} aria-labelledby="region-head">
-        <div className={styles.panelHead}><div><h2 id="region-head">Regional coverage</h2><p>Documented affected geography</p></div><a {...link({ ...archive, pane: 'map' })}>Open map <span aria-hidden="true">↗</span></a></div>
+        <div className={styles.panelHead}><div><h2 id="region-head">Regional coverage</h2><p>{mode === 'pilot' ? 'Pilot country tags' : 'Documented affected geography'}</p></div><a {...link({ ...archive, pane: 'map' })}>Open map <span aria-hidden="true">↗</span></a></div>
         <a className={styles.map} aria-label="Open the interactive ANZ map" {...link({ ...archive, pane: 'map' })}><AnzOutline /></a>
         <div className={styles.countries}>{countries.map(({ code, name }) => <a key={code} {...link({ ...archive, country: code })}>
           <span>{name}</span><strong>{records.filter(item => item.countries.includes(code)).length} <small>in snapshot</small></strong>
