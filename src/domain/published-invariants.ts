@@ -1,6 +1,6 @@
 import { CanonicalDatasetSchema } from './schema.ts';
 import { latestDatedEvidence, latestMaterialDevelopment } from './publication.ts';
-import type { PublishedDetails, PublishedIndex } from '../data/publication.ts';
+import type { PublishedDetails, PublishedIndex } from './published-snapshot.ts';
 
 /** Check identities visible in the compact index before displaying them. */
 export function publishedOrganisations(index: PublishedIndex): { id: string; name: string; aliases: string[] }[] {

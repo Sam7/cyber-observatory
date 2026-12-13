@@ -1,6 +1,6 @@
 import { hasSupportedCoverage } from '../domain/publication';
 import { publishedOrganisations, validatePublishedRelationships } from '../domain/published-invariants';
-import { PublishedDetailsSchema, PublishedIndexSchema, PublishedManifestSchema, type PublishedDetails, type PublishedIndex, type PublishedManifest } from './publication';
+import { PublishedDetailsSchema, PublishedIndexSchema, PublishedManifestSchema, type PublishedDetails, type PublishedIndex, type PublishedManifest } from '../domain/published-snapshot';
 const encoder = new TextEncoder();
 async function hash(bytes: Uint8Array): Promise<string> {
   const input = Uint8Array.from(bytes);

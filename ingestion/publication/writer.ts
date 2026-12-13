@@ -1,32 +1,16 @@
-import { CoverageSchema } from '../../src/domain/publication.ts';
 import { createHash, randomUUID } from 'node:crypto';
 import { constants } from 'node:fs';
 import { link, lstat, open, readFile, realpath, rename, unlink } from 'node:fs/promises';
 import { isAbsolute, join } from 'node:path';
 import { z } from 'zod';
-import { DateRangeSchema, EvidenceSchema, IncidentSchema, SectorSchema, SourceSchema } from '../../src/domain/schema.ts';
+import { PublishedDetailsSchema, PublishedIndexSchema, PublishedManifestSchema, type PublishedManifest, type PublishedDetails, type PublishedIndex } from '../../src/domain/published-snapshot.ts';
 import { validatePublishedRelationships } from '../../src/domain/published-invariants.ts';
 import { buildSnapshot, type SnapshotInput } from './snapshot.ts';
 
 const sha = (bytes: string | Uint8Array) => createHash('sha256').update(bytes).digest('hex');
-const id = z.string().regex(/^[a-z0-9][a-z0-9._:-]*$/);
-const indexIncident = z.strictObject({
-  id, disclosure: DateRangeSchema.nullable(),
-  organisations: z.array(z.strictObject({ id, name: z.string().trim().min(1), role: z.enum(['victim', 'supplier', 'downstream', 'responder', 'other']), sector: SectorSchema.optional() })),
-  geographies: z.array(z.strictObject({ role: z.enum(['headquarters', 'affected_geography', 'incident_location', 'actor_association', 'infrastructure_location']), country: z.string().regex(/^[A-Z]{2}$/), region: z.string().regex(/^[A-Z]{2}-[A-Z0-9]{1,3}$/).nullable() })),
-});
-const indexSchema = z.strictObject({ schemaVersion: z.literal(1), incidents: z.array(indexIncident).min(1) });
-const detailsSchema = z.strictObject({ schemaVersion: z.literal(1), incidents: z.array(IncidentSchema).min(1), evidence: z.array(EvidenceSchema), sources: z.array(SourceSchema) });
-export const manifestSchema = z.strictObject({
-  schemaVersion: z.literal(1), datasetVersion: z.string().regex(/^[a-f0-9]{64}$/), generatedAt: z.iso.datetime({ offset: true }),
-  coverage: CoverageSchema,
-  assets: z.strictObject({ index: z.string().regex(/^index-[a-f0-9]{64}\.json$/), details: z.string().regex(/^details-[a-f0-9]{64}\.json$/) }),
-  // Removal is deliberately unavailable until reviewed correction support exists.
-  removals: z.array(z.unknown()).length(0),
-});
-type Manifest = z.output<typeof manifestSchema>;
+export const manifestSchema = PublishedManifestSchema;
 type Candidate = ReturnType<typeof buildSnapshot>;
-type ValidatedSnapshot = { manifest: Manifest; incidentIds: string[]; index: z.output<typeof indexSchema>; details: z.output<typeof detailsSchema> };
+type ValidatedSnapshot = { manifest: PublishedManifest; incidentIds: string[]; index: PublishedIndex; details: PublishedDetails };
 const json = (value: unknown) => `${JSON.stringify(value)}\n`;
 
 export function validateSnapshot(rawManifest: unknown, assets: Record<string, string>): ValidatedSnapshot {
@@ -35,8 +19,8 @@ export function validateSnapshot(rawManifest: unknown, assets: Record<string, st
   for (const [name, kind] of [[indexName, 'index'], [detailsName, 'details']] as const) {
     if (typeof assets[name] !== 'string' || `${kind}-${sha(assets[name])}.json` !== name) throw new Error(`Invalid ${kind} asset hash`);
   }
-  const index = indexSchema.parse(JSON.parse(assets[indexName]));
-  const details = detailsSchema.parse(JSON.parse(assets[detailsName]));
+  const index = PublishedIndexSchema.parse(JSON.parse(assets[indexName]));
+  const details = PublishedDetailsSchema.parse(JSON.parse(assets[detailsName]));
   const indexIds = index.incidents.map(incident => incident.id).sort();
   const detailIds = details.incidents.map(incident => incident.id).sort();
   if (new Set(indexIds).size !== indexIds.length || new Set(detailIds).size !== detailIds.length || JSON.stringify(indexIds) !== JSON.stringify(detailIds)) throw new Error('Index and detail incident identities do not agree');
@@ -115,13 +99,11 @@ export async function compareSnapshots(beforePath: string, afterPath: string) {
     sources: changes(before.details.sources, after.details.sources),
   };
 }
-/** Retained records cannot change without a separately reviewed correction workflow. */
+/** Permit additive reviewed updates while preserving earlier records and evidence. */
 function ensureAppendOnly(previous: ValidatedSnapshot, next: ValidatedSnapshot): void {
   if (Date.parse(next.manifest.generatedAt) < Date.parse(previous.manifest.generatedAt)) throw new Error('Snapshot generation time must not move backwards');
   if (stable(previous.manifest.coverage) !== stable(next.manifest.coverage)) throw new Error('Coverage changed; reviewed coverage workflow required');
   const sets = [
-    ['index incident', previous.index.incidents, next.index.incidents],
-    ['detail incident', previous.details.incidents, next.details.incidents],
     ['evidence', previous.details.evidence, next.details.evidence],
     ['source', previous.details.sources, next.details.sources],
   ] as const;
@@ -132,6 +114,27 @@ function ensureAppendOnly(previous: ValidatedSnapshot, next: ValidatedSnapshot):
       if (replacement === undefined || stable(item) !== stable(replacement)) throw new Error(`Prior ${label} changed or removed; correction workflow required`);
     }
   }
+  const oldEvidence = new Set(previous.details.evidence.map(item => item.id));
+  const newDatedEvidence = new Set(next.details.evidence.filter(item => item.published?.earliest && item.published.earliest === item.published.latest && !oldEvidence.has(item.id)).map(item => item.id));
+  const nextDetails = new Map(next.details.incidents.map(item => [item.id, item]));
+  const nextIndex = new Map(next.index.incidents.map(item => [item.id, item]));
+  const indexFields = ({ id, disclosure, organisations, geographies }: PublishedIndex['incidents'][number]) => ({ id, disclosure, organisations, geographies });
+  for (const entry of previous.index.incidents) {
+    const nextEntry = nextIndex.get(entry.id);
+    if (!nextEntry || stable(indexFields(entry)) !== stable(indexFields(nextEntry))) throw new Error('Prior index incident changed or removed; correction workflow required');
+  }
+  for (const incident of previous.details.incidents) {
+    const updated = nextDetails.get(incident.id);
+    if (!updated) throw new Error('Prior detail incident changed or removed; correction workflow required');
+    const { claims, evidenceIds, ...fields } = updated;
+    const earlier = { ...fields, claims: claims.slice(0, incident.claims.length), evidenceIds: evidenceIds.slice(0, incident.evidenceIds.length) };
+    if (stable(earlier) !== stable(incident)) throw new Error('Prior detail incident changed or removed; correction workflow required');
+    const additions = claims.slice(incident.claims.length);
+    const addedEvidence = new Set(evidenceIds.slice(incident.evidenceIds.length));
+    const usedEvidence = new Set(additions.flatMap(claim => claim.evidenceIds));
+    if (additions.some(claim => !claim.development || claim.development === 'correction' || claim.supersedesClaimId || !claim.evidenceIds.some(id => addedEvidence.has(id) && newDatedEvidence.has(id))) ||
+        [...addedEvidence].some(id => !usedEvidence.has(id))) throw new Error('An additive update requires a reviewed development and newly retained supporting evidence');
+  }
 }
 /** Read-only preflight; writeSnapshot repeats all checks under its lock. */
 export async function planSnapshot(rootPath: string, input: Omit<SnapshotInput, 'previousIncidentIds'>, allowInitialize = false): Promise<Candidate['manifest']> {
@@ -141,6 +144,7 @@ export async function planSnapshot(rootPath: string, input: Omit<SnapshotInput, 
   const candidate = buildSnapshot({ ...input, previousIncidentIds: previous?.incidentIds ?? [] });
   const checked = validateSnapshot(candidate.manifest, candidate.assets);
   if (previous) ensureAppendOnly(previous, checked);
+  if (previous?.manifest.datasetVersion === checked.manifest.datasetVersion) return previous.manifest;
   return candidate.manifest;
 }
 async function writeSynced(path: string, content: string): Promise<void> {
@@ -183,6 +187,7 @@ export async function writeSnapshot(rootPath: string, input: Omit<SnapshotInput,
   const lock = await open(lockPath, constants.O_CREAT | constants.O_EXCL | constants.O_WRONLY, 0o600);
   let tempManifest: string | undefined;
   let committed: Candidate['manifest'] | undefined;
+  let swapped = false;
   let failure: unknown;
   let failed = false;
   const cleanupErrors: unknown[] = [];
@@ -191,13 +196,17 @@ export async function writeSnapshot(rootPath: string, input: Omit<SnapshotInput,
     const candidate = buildSnapshot({ ...input, previousIncidentIds: previous?.incidentIds ?? [] });
     const checked = validateSnapshot(candidate.manifest, candidate.assets);
     if (previous) ensureAppendOnly(previous, checked);
-    for (const name of [checked.manifest.assets.index, checked.manifest.assets.details]) await stageImmutable(root, name, candidate.assets[name]);
-    tempManifest = join(root, `.manifest-${randomUUID()}.tmp`);
-    await writeSynced(tempManifest, json(checked.manifest));
-    await options.beforeManifestSwap?.();
-    await rename(tempManifest, join(root, 'manifest.json'));
-    tempManifest = undefined;
-    committed = candidate.manifest;
+    if (previous?.manifest.datasetVersion === checked.manifest.datasetVersion) committed = previous.manifest;
+    else {
+      for (const name of [checked.manifest.assets.index, checked.manifest.assets.details]) await stageImmutable(root, name, candidate.assets[name]);
+      tempManifest = join(root, `.manifest-${randomUUID()}.tmp`);
+      await writeSynced(tempManifest, json(checked.manifest));
+      await options.beforeManifestSwap?.();
+      await rename(tempManifest, join(root, 'manifest.json'));
+      swapped = true;
+      tempManifest = undefined;
+      committed = candidate.manifest;
+    }
   } catch (error) {
     failure = error;
     failed = true;
@@ -207,7 +216,7 @@ export async function writeSnapshot(rootPath: string, input: Omit<SnapshotInput,
     try { await unlink(lockPath); } catch (error) { cleanupErrors.push(error); }
   }
   if (cleanupErrors.length) {
-    if (committed) throw new PublicationCommittedError(committed, new AggregateError(cleanupErrors));
+    if (swapped && committed) throw new PublicationCommittedError(committed, new AggregateError(cleanupErrors));
     throw new AggregateError(failed ? [failure, ...cleanupErrors] : cleanupErrors, 'Snapshot did not commit and lock cleanup failed');
   }
   if (failed) throw failure;

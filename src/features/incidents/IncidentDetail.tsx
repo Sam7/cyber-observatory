@@ -1,4 +1,4 @@
-import type { PublishedDetails, PublishedIndex } from '../../data/publication';
+import type { PublishedDetails, PublishedIndex } from '../../domain/published-snapshot';
 import styles from './IncidentDetail.module.css';
 import { incidentTypeLabels } from '../../domain/incident-type';
 import type { ReactNode } from 'react';

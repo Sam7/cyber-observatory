@@ -9,6 +9,7 @@
 .heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; padding-bottom: 22px; }
 .heading h1 { font-size: clamp(2rem, 4vw, 3.4rem); margin: 0; letter-spacing: -.055em; }
 .kicker { color: var(--signal); font-size: .73rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 7px; }
+.pilot { color: #e1c69a; font-size: .75rem; margin: 6px 0 0; }
 .snapshot { display: grid; min-width: 156px; padding: 9px 13px; color: #eaf5fd; border-left: 2px solid #5ba5bb; background: var(--panel); text-decoration: none; }
 .snapshot span { color: var(--muted); font-size: .7rem; }
 .snapshot strong { font-size: .94rem; font-variant-numeric: tabular-nums; }
@@ -18,7 +19,7 @@
 .panelHead { display: flex; align-items: start; justify-content: space-between; gap: 12px; padding: 17px 19px 13px; }
 .panelHead h2 { color: #edf6fe; font-size: 1.17rem; letter-spacing: -.025em; }
 .panelHead p { color: var(--muted); font-size: .75rem; margin: 3px 0 0; }
-.panelHead a { color: var(--signal); font-size: .74rem; text-decoration: none; font-weight: 650; padding: 5px 0 5px 8px; text-align: right; }
+.panelHead a { color: var(--signal); font-size: .74rem; text-decoration: none; font-weight: 650; padding: 5px 0 5px 8px; text-align: right; white-space: nowrap; }
 .panelHead a:hover, .snapshot:hover { text-decoration: underline; text-underline-offset: 4px; }
 .records { list-style: none; margin: 0; padding: 0; }
 .records li { border-top: 1px solid var(--rule); }

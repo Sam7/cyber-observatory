@@ -6,6 +6,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { fingerprintDataset } from '../../ingestion/publication/eligibility';
 import { PublicationCommittedError, validateSnapshot, writeSnapshot } from '../../ingestion/publication/writer';
 import { buildSnapshot } from '../../ingestion/publication/snapshot';
+import { buildIncidentPages } from '../../ingestion/publication/static-pages';
+import { fingerprintContribution, reconcileReviewedResearch } from '../../ingestion/research/reconcile';
 
 const roots: string[] = [];
 async function directory() { const root = await mkdtemp(join(tmpdir(), 'observatory-writer-')); roots.push(root); return root; }
@@ -60,9 +62,41 @@ describe('local snapshot writer', () => {
     const root = await directory(); await writeSnapshot(root, fixture(), { allowInitialize: true });
     const before = await readFile(join(root, 'manifest.json'), 'utf8');
     const later = fixture(); later.generatedAt = '2024-01-05T00:00:00Z';
+    later.dataset.incidents.push({ ...structuredClone(later.dataset.incidents[0]), id: 'new-incident' });
+    later.reviews[0].datasetFingerprint = fingerprintDataset(later.dataset);
+    later.reviews.push({ ...later.reviews[0], incidentId: 'new-incident' });
     await expect(writeSnapshot(root, later, { beforeManifestSwap: async () => { throw new Error('simulated interruption'); } })).rejects.toThrow('simulated interruption');
     expect(await readFile(join(root, 'manifest.json'), 'utf8')).toBe(before);
     await expect(writeSnapshot(root, later)).resolves.toHaveProperty('schemaVersion', 1);
+  });
+  it('publishes an explicitly reviewed development with new evidence and keeps the original record history', async () => {
+    const root = await directory();
+    const before = await writeSnapshot(root, fixture(), { allowInitialize: true });
+    const next = fixture();
+    const news = new TextEncoder().encode('new source evidence');
+    const proposal = {
+      schemaVersion: 1, contributionId: 'service-restored', taskId: 'research-incident', incidentId: 'incident', baseSnapshot: fingerprintDataset(next.dataset),
+      runId: 'research-run', researchedAt: '2024-01-05T17:00:00Z', method: 'human', outcome: 'partial', sources: [],
+      evidence: [{ id: 'update', sourceId: 'source', sourceRecordId: 'follow-up', title: 'Restoration notice', url: 'https://example.org/update', published: { earliest: '2024-01-05', latest: '2024-01-05' }, observedAt: '2024-01-05T16:00:00Z' }],
+      observations: [{ id: 'restoration', field: 'claim', status: 'reported', value: { subject: 'response', development: 'recovery', statement: 'The official notice reports restored service.' }, evidenceIds: ['update'] }],
+      sourceCategoriesChecked: ['issuer'], questionsResolved: [], questionsUnresolved: [], concerns: [],
+    };
+    const decision = { contributionId: proposal.contributionId, contributionHash: fingerprintContribution(proposal), datasetFingerprint: proposal.baseSnapshot, reviewer: 'reviewer', reviewedAt: '2024-01-05T22:00:00Z', rationale: 'Synthetic evidence checked', approvedObservationIds: ['restoration'], evidenceHashes: { update: createHash('sha256').update(news).digest('hex') } };
+    const { dataset } = reconcileReviewedResearch(next.dataset, proposal, decision, { update: news }, '2024-01-06T00:00:00Z');
+    next.reviews[0].reviewedAt = '2024-01-05T23:00:00Z';
+    next.reviews[0].evidenceIds.push('update');
+    next.reviews[0].datasetFingerprint = fingerprintDataset(dataset);
+    const input = { ...next, dataset, evidenceBytes: { ...next.evidenceBytes, update: news }, generatedAt: '2024-01-06T00:00:00Z' };
+    const manifest = await writeSnapshot(root, input);
+    expect(manifest.datasetVersion).not.toBe(before.datasetVersion);
+    const assets = Object.fromEntries(await Promise.all(Object.values(manifest.assets).map(async name => [name, await readFile(join(root, name), 'utf8')])));
+    expect(validateSnapshot(manifest, assets).index.incidents[0].latestDevelopment).toMatchObject({ kind: 'recovery', evidence: { id: 'update', day: '2024-01-05' } });
+    expect(Object.values(buildIncidentPages(manifest, assets))[0]).toContain('Restoration notice');
+    expect(await writeSnapshot(root, { ...input, generatedAt: '2024-01-07T00:00:00Z' })).toEqual(manifest);
+    const changed = structuredClone(input);
+    changed.dataset.incidents[0].claims[0].statement = 'Altered prior claim';
+    changed.reviews[0].datasetFingerprint = fingerprintDataset(changed.dataset);
+    await expect(writeSnapshot(root, changed)).rejects.toThrow('Prior detail incident changed or removed');
   });
   it('derives previous identities from the actual snapshot and refuses removal', async () => {
     const root = await directory(); await writeSnapshot(root, fixture(), { allowInitialize: true });

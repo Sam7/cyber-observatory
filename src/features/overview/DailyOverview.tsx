@@ -1,6 +1,6 @@
 import { AnzOutline } from '../map/AnzOutline';
 import { incidentView, writeView, type ViewState } from '../explore/view';
-import type { PublishedIndex } from '../../data/publication';
+import type { PublishedIndex } from '../../domain/published-snapshot';
 import styles from './DailyOverview.module.css';
 
 type Record = {
@@ -70,7 +70,7 @@ export function DailyOverview({ mode, asOf, records, view, onChange }: {
 
   return <section id="daily-brief" tabIndex={-1} className={styles.overview} aria-labelledby="daily-heading">
     <div className={styles.heading}>
-      <div><p className={styles.kicker}>Australia &amp; New Zealand</p><h1 id="daily-heading">Daily cyber brief</h1></div>
+      <div><p className={styles.kicker}>Australia &amp; New Zealand</p><h1 id="daily-heading">Daily cyber brief</h1>{mode === 'pilot' && <p className={styles.pilot}>Records are awaiting editorial review.</p>}</div>
       <a className={styles.snapshot} {...link({ appView: 'coverage' })}>
         <span>{mode === 'pilot' ? 'Pilot snapshot' : 'Snapshot built'}</span>
         <strong>{asOf ? formatDay(asOf) : 'Loading snapshot'}</strong>

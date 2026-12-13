@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { publishedMonthlyCounts, publishedSectorCounts, selectPublishedRecords, snapshotDay } from '../../src/features/explore/published';
 import { defaultView } from '../../src/features/explore/view';
-import type { PublishedIndex } from '../../src/data/publication';
+import type { PublishedIndex } from '../../src/domain/published-snapshot';
 type Incident = PublishedIndex['incidents'][number];
 const base: Incident = { id: 'one', disclosure: { earliest: '2024-01-01', latest: '2024-01-01' }, organisations: [], geographies: [{ role: 'affected_geography', country: 'AU', region: null }] };
 const unknown: Incident = { ...base, id: 'unknown', disclosure: null };

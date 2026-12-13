@@ -1,6 +1,6 @@
 import { auState } from './auStates';
 import { nzRegionIso } from './nzRegionCodes';
-import type { PublishedIndex } from '../../data/publication';
+import type { PublishedIndex } from '../../domain/published-snapshot';
 import type { ViewState } from './view';
 
 type Incident = PublishedIndex['incidents'][number];

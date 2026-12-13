@@ -1,6 +1,6 @@
-import { CoverageSchema } from '../domain/publication';
+import { CoverageSchema } from './publication.ts';
 import { z } from 'zod';
-import { DateRangeSchema, DevelopmentKindSchema, EvidenceSchema, IncidentSchema, SectorSchema, SourceSchema } from '../domain/schema';
+import { DateRangeSchema, DevelopmentKindSchema, EvidenceSchema, IncidentSchema, SectorSchema, SourceSchema } from './schema.ts';
 const id = z.string().regex(/^[a-z0-9][a-z0-9._:-]*$/);
 const EvidenceSummarySchema = z.strictObject({ id, day: z.iso.date(), publisher: z.string().min(1), title: EvidenceSchema.shape.title });
 export const PublishedIndexIncidentSchema = z.strictObject({

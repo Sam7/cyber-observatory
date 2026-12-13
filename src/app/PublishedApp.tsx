@@ -14,7 +14,7 @@ import { IncidentDetail } from '../features/incidents/IncidentDetail';
 import { Resources } from '../features/resources/Resources';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { loadPublishedDetails, type LoadedSnapshot } from '../data/loadSnapshot';
-import type { PublishedDetails } from '../data/publication';
+import type { PublishedDetails } from '../domain/published-snapshot';
 import { incidentView, readView, writeView, type ViewState } from '../features/explore/view';
 import { publishedMonthlyCounts, publishedSectorCounts, selectPublishedRecords, snapshotDay } from '../features/explore/published';
 const Geography = lazy(() => import('../features/map/Geography').then(module => ({ default: module.Geography })));

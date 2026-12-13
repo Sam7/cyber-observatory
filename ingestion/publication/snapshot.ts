@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { evaluatePublication, type PublicationInput } from './eligibility.ts';
 import { CanonicalDatasetSchema } from '../../src/domain/schema.ts';
+import type { PublishedManifest } from '../../src/domain/published-snapshot.ts';
 
 const timestamp = z.iso.datetime({ offset: true });
 const id = z.string().regex(/^[a-z0-9][a-z0-9._:-]*$/);
@@ -14,12 +15,11 @@ const controls = z.strictObject({
 });
 type Controls = z.input<typeof controls>;
 export type SnapshotInput = PublicationInput & Controls & { evidenceBytes: Record<string, Uint8Array> };
-type Manifest = { schemaVersion: 1; datasetVersion: string; generatedAt: string; coverage: Controls['coverage']; assets: { index: string; details: string }; removals: Controls['removals'] };
 const digest = (value: Uint8Array | string) => createHash('sha256').update(value).digest('hex');
 const json = (value: unknown) => `${JSON.stringify(value)}\n`;
 
 /** Pure candidate snapshot builder. It does not write or deploy anything. */
-export function buildSnapshot(input: SnapshotInput): { manifest: Manifest; assets: Record<string, string> } {
+export function buildSnapshot(input: SnapshotInput): { manifest: PublishedManifest; assets: Record<string, string> } {
   const config = controls.parse({ generatedAt: input.generatedAt, coverage: input.coverage, previousIncidentIds: input.previousIncidentIds, removals: input.removals });
   if (!hasSupportedCoverage(config.coverage.countries)) throw new Error('Snapshot coverage includes an unsupported country');
   const dataset = CanonicalDatasetSchema.parse(input.dataset);
