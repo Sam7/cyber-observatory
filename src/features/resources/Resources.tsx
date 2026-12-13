@@ -10,8 +10,8 @@ const services = [
   { area: 'BREACH CHECKING', name: 'Have I Been Pwned', text: 'Check an email address against breaches known to this service.', url: 'https://haveibeenpwned.com/' },
 ];
 export function Resources() {
-  return <section id="protect-yourself" className={styles.resources} aria-labelledby="resources-heading">
-    <div className={styles.heading}><div><p className="eyebrow">PRACTICAL GUIDANCE / ANZ</p><h2 id="resources-heading">Concerned about a breach?</h2></div><p>The right response depends on what information was exposed. Start with the affected organisation’s verified notice and follow its advice.</p></div>
+  return <section id="protect-yourself" tabIndex={-1} className={styles.resources} aria-labelledby="resources-heading">
+    <div className={styles.heading}><div><p className="eyebrow">PRACTICAL GUIDANCE / ANZ</p><h1 id="resources-heading">Concerned about a breach?</h1></div><p>The right response depends on what information was exposed. Start with the affected organisation’s verified notice and follow its advice.</p></div>
     <ol className={styles.steps}>
       <li><strong>Check the source.</strong> Visit the organisation’s website or app directly. Treat unexpected messages and links with care.</li>
       <li><strong>Secure accounts.</strong> Change exposed or reused passwords to unique ones and enable multi-factor authentication where available.</li>

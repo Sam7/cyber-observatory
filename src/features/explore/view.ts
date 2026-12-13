@@ -1,5 +1,5 @@
 export type PilotRecord = { id: string; organisation: string; disclosed: string; sector: string; status: string; countries: string[] };
-export type ViewState = { country: string; region: string | null; days: 0 | 1 | 7 | 30 | 365; year: string | null; range: { from: string; to: string } | null; sector: string; query: string; claims: boolean; selected: string | null; pane: 'list' | 'map'; appView: 'explore' | 'trends' | 'coverage' };
+export type ViewState = { country: string; region: string | null; days: 0 | 1 | 7 | 30 | 365; year: string | null; range: { from: string; to: string } | null; sector: string; query: string; claims: boolean; selected: string | null; pane: 'list' | 'map'; appView: 'explore' | 'trends' | 'coverage' | 'briefings' | 'help' };
 export const defaultView: ViewState = { country: 'AUS', region: null, days: 30, year: null, range: null, sector: '', query: '', claims: false, selected: null, pane: 'list', appView: 'explore' };
 
 export function validDate(value: string): boolean {
@@ -8,7 +8,7 @@ export function validDate(value: string): boolean {
   return Number.isFinite(date.valueOf()) && date.toISOString().slice(0, 10) === value;
 }
 
-export function readView(search: string): ViewState {
+export function readView(search: string, hash = ''): ViewState {
   const params = new URLSearchParams(search);
   const requestedCountry = params.get('country');
   const country = requestedCountry && /^[A-Z]{3}$/.test(requestedCountry) ? requestedCountry : 'AUS';
@@ -18,13 +18,15 @@ export function readView(search: string): ViewState {
   const year = params.get('year');
   const from = params.get('from'); const to = params.get('to');
   const range = from && to && validDate(from) && validDate(to) && from <= to ? { from, to } : null;
+  const requestedView = params.get('view');
+  const appView = requestedView === 'trends' || requestedView === 'coverage' || requestedView === 'briefings' || requestedView === 'help' ? requestedView : !requestedView && hash === '#threat-briefings' ? 'briefings' : !requestedView && hash === '#protect-yourself' ? 'help' : 'explore';
   return {
     country,
     region: region && ((country === 'NZL' && /^NZ-REGC-\d{2}$/.test(region)) || (country === 'AUS' && /^AU-STE-[1-9]$/.test(region))) ? region : null,
     days: days === 0 || days === 1 || days === 7 || days === 30 || days === 365 ? days : 30,
     year: !range && year && /^\d{4}$/.test(year) ? year : null, range,
     sector: params.get('sector') ?? '', query: params.get('q') ?? '',
-    claims: params.get('claims') === '1', selected: params.get('incident') || null, pane: params.get('pane') === 'map' ? 'map' : 'list', appView: params.get('view') === 'trends' ? 'trends' : params.get('view') === 'coverage' ? 'coverage' : 'explore',
+    claims: params.get('claims') === '1', selected: params.get('incident') || null, pane: params.get('pane') === 'map' ? 'map' : 'list', appView,
   };
 }
 export function writeView(view: ViewState): string {

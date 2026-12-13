@@ -6,6 +6,18 @@ async function mobilePane(page: Page, pane: 'List' | 'Map') {
   if (await switcher.isVisible()) await switcher.getByRole('button', { name: pane }).click();
 }
 
+test('guidance views support direct links and legacy anchors', async ({ page }) => {
+  await page.goto('/?country=NZL&view=briefings');
+  await expect(page.getByRole('heading', { name: 'Understand the risks.' })).toBeVisible();
+  await expect(page.getByRole('group', { name: /Interactive globe/ })).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Briefings' })).toHaveAttribute('aria-current', 'page');
+  await page.goto('/#protect-yourself');
+  await expect(page.getByRole('heading', { name: 'Concerned about a breach?' })).toBeVisible();
+  await page.goto('/#threat-briefings');
+  await expect(page.getByRole('heading', { name: 'Understand the risks.' })).toBeVisible();
+});
+
 test('pilot Coverage describes scope without inventing freshness', async ({ page }, testInfo) => {
   await page.goto('/?country=NZL&days=0&view=coverage');
   const nav = page.getByRole('navigation', { name: 'Main navigation' });
@@ -151,12 +163,18 @@ test('threat briefings link practical guidance without attributing a specific in
   await page.goto('/');
   await page.getByRole('button', { name: /Bunnings/ }).click();
   await page.getByRole('link', { name: 'Understand common threats ↓' }).click();
-  await expect(page).toHaveURL(/#threat-briefings$/);
+  await expect(page).toHaveURL(/view=briefings/);
   const briefings = page.getByRole('region', { name: 'Understand the risks.' });
   await expect(briefings).toContainText('does not establish what happened in any individual incident');
   await expect(briefings.getByRole('link', { name: /supply chain guidance/ })).toHaveAttribute('href', 'https://www.cyber.gov.au/publication/cyber-supply-chain-risk-management');
   await expect(briefings.getByRole('link', { name: /using AI securely/ })).toHaveAttribute('href', 'https://www.cyber.gov.au/publication/small-business-cyber-security-handbook/using-ai-securely-in-your-business');
   await briefings.screenshot({ path: testInfo.outputPath('briefings.png') });
+  await page.getByRole('link', { name: 'find local help' }).click();
+  await expect(page).toHaveURL(/view=help/);
+  await expect(page.getByRole('region', { name: 'Concerned about a breach?' })).toBeVisible();
+  await page.goBack();
+  await page.goBack();
+  await expect(page.getByText('Original sources')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
@@ -185,8 +203,11 @@ test('pilot filters, evidence and caveats stay in sync', async ({ page }, testIn
   await expect(page.getByText('Original sources')).toBeVisible();
   if (testInfo.project.name === 'mobile') await expect(page.getByText('Original sources')).toBeInViewport();
   await expect(page.getByRole('link', { name: /Public disclosure/ })).toHaveAttribute('href', /^https:\/\//);
-  await expect(page.getByRole('link', { name: 'Guidance if you are affected ↓' })).toHaveAttribute('href', '#protect-yourself');
+  await expect(page.getByRole('link', { name: 'Guidance if you are affected ↓' })).toHaveAttribute('href', /view=help/);
+  await page.getByRole('link', { name: 'Guidance if you are affected ↓' }).click();
   await expect(page.getByRole('region', { name: 'Concerned about a breach?' })).toContainText('This site does not ask for or check your email address.');
+  await page.goBack();
+  await expect(page.getByText('Original sources')).toBeVisible();
   if (testInfo.project.name === 'mobile') await page.getByRole('button', { name: '← Back to results' }).click();
   await page.getByLabel('Find an organisation').fill('no organisation matches');
   await expect(page.getByText('No matching pilot records.')).toBeVisible();

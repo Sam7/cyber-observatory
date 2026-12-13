@@ -24,6 +24,11 @@ describe('exploration state', () => {
     expect(readView('?pane=unexpected').pane).toBe('list');
     expect(readView(writeView({ ...state, appView: 'trends' })).appView).toBe('trends');
     expect(readView(writeView({ ...state, appView: 'coverage' })).appView).toBe('coverage');
+    expect(readView(writeView({ ...state, appView: 'briefings' })).appView).toBe('briefings');
+    expect(readView(writeView({ ...state, appView: 'help' })).appView).toBe('help');
+    expect(readView('', '#threat-briefings').appView).toBe('briefings');
+    expect(readView('', '#protect-yourself').appView).toBe('help');
+    expect(readView('?view=trends', '#protect-yourself').appView).toBe('trends');
     expect(readView('?view=unknown').appView).toBe('explore');
   });
   it('only restores NZ regional selection in NZ and preserves it in links', () => {

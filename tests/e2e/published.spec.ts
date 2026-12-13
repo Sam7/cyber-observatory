@@ -106,7 +106,7 @@ test('loads a verified published index and fetches evidence only on selection', 
   await expect(page.getByText('Synthetic incident for browser testing.')).toBeVisible();
   const detail = page.locator('aside.detail');
   await expect(detail).toContainText('Sector: Healthcare');
-  await expect(detail.getByRole('link', { name: 'Understand common threats ↓' })).toHaveAttribute('href', '#threat-briefings');
+  await expect(detail.getByRole('link', { name: 'Understand common threats ↓' })).toHaveAttribute('href', /view=briefings/);
   await expect(detail).toContainText('Affected geography: AU-NSW');
   await expect(detail).toContainText('Headquarters: NZ');
   await expect(detail).toContainText('Service disruption');
@@ -124,6 +124,8 @@ test('loads a verified published index and fetches evidence only on selection', 
   await expect(resources).toContainText('no result does not prove your information is safe');
   await resources.screenshot({ path: testInfo.outputPath('resources.png') });
   expect(detailRequests).toBe(1);
+  await page.goBack();
+  await expect(detail).toContainText('Synthetic incident for browser testing.');
   if (testInfo.project.name === 'mobile') {
     await page.getByRole('button', { name: '← Back to results' }).click();
     await expect(page.getByRole('button', { name: /Example organisation/ })).toBeFocused();

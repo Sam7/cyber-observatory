@@ -47,3 +47,5 @@ main[data-app-view=trends] .notice{margin-top:28px}
 @media(max-width:700px){.intro{padding:25px 0 18px;gap:14px}.intro h1{font-size:2.15rem}.snapshot{padding:10px 14px}}
 main[data-app-view=coverage] .intro,main[data-app-view=coverage] #threat-briefings,main[data-app-view=coverage] #protect-yourself{display:none}
 main[data-app-view=coverage] .notice{margin-top:28px}
+main[data-app-view=briefings] .intro,main[data-app-view=help] .intro{display:none}
+main[data-app-view=briefings] .notice,main[data-app-view=help] .notice{margin-top:28px}

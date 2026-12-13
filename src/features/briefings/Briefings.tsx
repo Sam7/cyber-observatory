@@ -1,4 +1,5 @@
 import styles from './Briefings.module.css';
+import type { ReactNode } from 'react';
 
 const topics = [
   {
@@ -26,12 +27,12 @@ const topics = [
     source: 'Australian Cyber Security Centre · using AI securely', url: 'https://www.cyber.gov.au/publication/small-business-cyber-security-handbook/using-ai-securely-in-your-business',
   },
 ];
-export function Briefings() {
-  return <section id="threat-briefings" className={styles.briefings} aria-labelledby="briefings-heading">
-    <div className={styles.heading}><div><p className="eyebrow">THREAT BASICS / DEFENSIVE GUIDANCE</p><h2 id="briefings-heading">Understand the risks.</h2></div><p>Plain-language starting points for people and organisations. A general explanation does not establish what happened in any individual incident.</p></div>
+export function Briefings({ helpLink }: { helpLink: ReactNode }) {
+  return <section id="threat-briefings" tabIndex={-1} className={styles.briefings} aria-labelledby="briefings-heading">
+    <div className={styles.heading}><div><p className="eyebrow">THREAT BASICS / DEFENSIVE GUIDANCE</p><h1 id="briefings-heading">Understand the risks.</h1></div><p>Plain-language starting points for people and organisations. A general explanation does not establish what happened in any individual incident.</p></div>
     <div className={styles.grid}>{topics.map(topic => <article id={topic.id} className={styles.card} key={topic.id}>
       <p className={styles.category}>{topic.category}</p><h3>{topic.title}</h3><p>{topic.explanation}</p><p><strong>What can help:</strong> {topic.action}</p><a href={topic.url}>{topic.source} ↗</a>
     </article>)}</div>
-    <p className={styles.note}>Sources checked 12 December 2026. For an actual incident, follow the affected organisation’s verified advice and <a href="#protect-yourself">find local help</a>.</p>
+    <p className={styles.note}>Sources checked 12 December 2026. For an actual incident, follow the affected organisation’s verified advice and {helpLink}.</p>
   </section>;
 }

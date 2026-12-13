@@ -1,6 +1,7 @@
 import type { PublishedDetails, PublishedIndex } from '../../data/publication';
 import styles from './IncidentDetail.module.css';
 import { incidentTypeLabels } from '../../domain/incident-type';
+import type { ReactNode } from 'react';
 type Incident = PublishedDetails['incidents'][number];
 type Summary = PublishedIndex['incidents'][number];
 type Evidence = PublishedDetails['evidence'][number];
@@ -19,7 +20,7 @@ function impactValue(impact: Incident['impacts'][number]): string {
   if (maximum === null) return `At least ${format(minimum)}`;
   return minimum === maximum ? format(minimum) : `${format(minimum)}–${format(maximum)}`;
 }
-export function IncidentDetail({ incident, summary, details }: { incident: Incident; summary: Summary; details: PublishedDetails }) {
+export function IncidentDetail({ incident, summary, details, guidance }: { incident: Incident; summary: Summary; details: PublishedDetails; guidance: ReactNode }) {
   const references = new Set([...incident.evidenceIds, ...incident.claims.flatMap(item => item.evidenceIds), ...incident.parties.flatMap(item => item.evidenceIds), ...incident.geographies.flatMap(item => item.evidenceIds), ...incident.impacts.flatMap(item => item.evidenceIds)]);
   const evidence = details.evidence.filter(item => references.has(item.id));
   const numbers = new Map(evidence.map((item, index) => [item.id, index + 1]));
@@ -35,6 +36,6 @@ export function IncidentDetail({ incident, summary, details }: { incident: Incid
     <h4>Geographic associations</h4>{incident.geographies.length ? <ul className={styles.list}>{incident.geographies.map((geo, index) => <li key={`${geo.role}-${geo.country}-${index}`}>{geographyLabels[geo.role]}: {geo.region ?? geo.country}{links(geo.evidenceIds)}</li>)}</ul> : <p>Not established.</p>}<p className={styles.note}>An affected area or headquarters does not establish where an intrusion occurred.</p>
     <h4>Documented incident types</h4>{incident.classifications?.length ? <ul className={styles.list}>{incident.classifications.map(item => <li key={item.category}>{incidentTypeLabels[item.category]}{links(item.evidenceIds)}</li>)}</ul> : <p>Not established.</p>}
     <h4>Reported impact</h4>{incident.impacts.length ? <ul className={styles.list}>{incident.impacts.map((impact, index) => <li key={`${impact.metric}-${index}`}><strong>{impact.metric}:</strong> {impactValue(impact)}{impact.minimum !== null || impact.maximum !== null ? ` ${impact.unit}` : ''} · {impact.qualifier}{links(impact.evidenceIds)}</li>)}</ul> : <p>No impact observations recorded.</p>}
-    <a href="#threat-briefings">Understand common threats ↓</a><a href="#protect-yourself">Guidance if you are affected ↓</a><h4>Original sources</h4><ol className={styles.evidence}>{evidence.map((item, index) => <li id={`evidence-${item.id}`} key={item.id}><a href={item.url} target="_blank" rel="noopener noreferrer">{item.title ?? sourceName(item)} ↗</a><span>{item.title ? `${sourceName(item)} · ` : ''}Source {index + 1} · Published: {dateLabel(item.published)}{item.locator ? ` · ${item.locator}` : ''}</span></li>)}</ol>
+    {guidance}<h4>Original sources</h4><ol className={styles.evidence}>{evidence.map((item, index) => <li id={`evidence-${item.id}`} key={item.id}><a href={item.url} target="_blank" rel="noopener noreferrer">{item.title ?? sourceName(item)} ↗</a><span>{item.title ? `${sourceName(item)} · ` : ''}Source {index + 1} · Published: {dateLabel(item.published)}{item.locator ? ` · ${item.locator}` : ''}</span></li>)}</ol>
   </>;
 }
