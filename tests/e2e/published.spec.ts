@@ -78,6 +78,10 @@ test('loads a verified published index and fetches evidence only on selection', 
   await expect(resources).toContainText('no result does not prove your information is safe');
   await resources.screenshot({ path: testInfo.outputPath('resources.png') });
   expect(detailRequests).toBe(1);
+  if (testInfo.project.name === 'mobile') {
+    await page.getByRole('button', { name: '← Back to results' }).click();
+    await expect(page.getByRole('button', { name: /Example organisation/ })).toBeFocused();
+  }
   await expect(page.getByRole('group', { name: /Interactive globe/ })).toHaveAttribute('data-au-ready', 'true');
   await page.getByLabel('Choose Australian state or territory').selectOption('AU-STE-1');
   await expect(page).toHaveURL(/region=AU-STE-1/);

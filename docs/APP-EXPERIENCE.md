@@ -17,6 +17,8 @@ Use one shared state for affected geography, disclosure period, sector, search a
 
 At wide widths, pair a compact results list with the map and an evidence inspector when a record is selected. At intermediate widths, evidence may replace the map. On mobile, start with the list, offer a clear List/Map switch, and open evidence in a backable detail view that returns the user to the selected result. Filters must remain usable without WebGL. Use explicit unavailable, no-match and unknown states rather than zero-like placeholders. Keep source references next to the relevant assertions; expose the original notice, disclosure date, parties, scope, uncertainty and relevant public guidance close to the top of an incident.
 
+Current progress: a selected incident now opens a focused mobile detail state in both pilot and published views. Returning via the on-screen control or browser history restores the filtered result and keyboard focus when that row remains available. Mobile List/Map switching and separate URL-addressable app views are not yet implemented.
+
 Trends must show their known-data denominator, time basis, source coverage and missingness. A table and text summary accompany any chart. Comparisons or percentages require compatible coverage and a defensible denominator. Coverage should expose what is monitored and when sources were last checked; avoid inventing freshness for the pilot.
 
 ## Brand and visual exploration

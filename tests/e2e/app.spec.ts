@@ -1,5 +1,25 @@
 import { expect, test } from '@playwright/test';
 
+test('mobile incident detail returns to the same filtered result', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile', 'Mobile detail is a separate responsive view');
+  await page.goto('/?country=ALL&days=0');
+  await page.getByLabel('Find an organisation').fill('Bunnings');
+  const record = page.getByRole('button', { name: /Bunnings/ });
+  await record.click();
+  await expect(page.locator('aside.detail')).toBeFocused();
+  await expect(record).toBeHidden();
+  await expect(page.getByRole('link', { name: /Public disclosure/ })).toHaveAttribute('href', /^https:\/\//);
+  await page.goBack();
+  await expect(page.getByLabel('Find an organisation')).toHaveValue('Bunnings');
+  await expect(record).toBeFocused();
+  await record.click();
+  await page.reload();
+  await expect(page.getByRole('button', { name: '← Back to results' })).toBeVisible();
+  await page.getByRole('button', { name: '← Back to results' }).click();
+  await expect(record).toBeFocused();
+  await expect(page.getByLabel('Find an organisation')).toHaveValue('Bunnings');
+});
+
 test('the observatory makes navigation and incident exploration prominent', async ({ page }, testInfo) => {
   await page.goto('/?country=ALL&days=0');
   await expect(page.getByRole('heading', { name: /A clearer view of cyber incidents/ })).toBeVisible();
@@ -74,6 +94,7 @@ test('pilot filters, evidence and caveats stay in sync', async ({ page }, testIn
   await expect(page.getByRole('link', { name: /Public disclosure/ })).toHaveAttribute('href', /^https:\/\//);
   await expect(page.getByRole('link', { name: 'Guidance if you are affected ↓' })).toHaveAttribute('href', '#protect-yourself');
   await expect(page.getByRole('region', { name: 'Concerned about a breach?' })).toContainText('This site does not ask for or check your email address.');
+  if (testInfo.project.name === 'mobile') await page.getByRole('button', { name: '← Back to results' }).click();
   await page.getByLabel('Find an organisation').fill('no organisation matches');
   await expect(page.getByText('No matching pilot records.')).toBeVisible();
   await expect(page.getByText('Follow the evidence.')).toBeVisible();
@@ -175,7 +196,9 @@ test('clicking an NZ region selects it without assigning unsourced incidents', a
   await page.goto('/?country=NZL');
   const globe = page.getByRole('group', { name: /Interactive globe/ });
   await expect(globe).toHaveAttribute('data-region-ready', 'true');
-  await globe.click({ position: { x: 677, y: 243 } });
+  const bounds = await globe.boundingBox();
+  if (!bounds) throw new Error('Globe is unavailable');
+  await globe.click({ position: { x: bounds.width / 2 + 29, y: 243 } });
   await expect(page).toHaveURL(/region=NZ-REGC-\d{2}/);
   await expect(page.getByText('Regional impact is not established in this pilot.')).toBeVisible();
 });
@@ -186,7 +209,7 @@ test('restores a hidden pilot claim and provides a direct incident link', async 
   await page.getByRole('region', { name: 'Public disclosures' }).screenshot({ path: testInfo.outputPath('link-recovery.png') });
   await page.getByRole('button', { name: 'Show selected incident' }).click();
   await expect(page.getByRole('heading', { name: 'Mind Australia' })).toBeVisible();
-  await expect(page.getByText('Unverified claim', { exact: false }).first()).toBeVisible();
+  await expect(page.locator('aside.detail').getByText('Unverified claim', { exact: false }).first()).toBeVisible();
   await expect(page.getByRole('link', { name: 'Link to this incident' })).toHaveAttribute('href', '/?country=ALL&days=0&claims=1&incident=mind-2026-12');
 });
 
@@ -198,7 +221,9 @@ test('Australian state navigation retains the pilot regional uncertainty', async
   await expect(page.getByText('Regional impact is not established in this pilot.')).toBeVisible();
   await globe.screenshot({ path: testInfo.outputPath('australia.png') });
   if (testInfo.project.name === 'desktop') {
-    await globe.click({ position: { x: 690, y: 235 } });
+    const bounds = await globe.boundingBox();
+    if (!bounds) throw new Error('Globe is unavailable');
+    await globe.click({ position: { x: bounds.width / 2 + 42, y: 235 } });
     await expect(page.getByLabel('Choose Australian state or territory')).toHaveValue('AU-STE-3');
   }
   await page.getByLabel('Choose Australian state or territory').selectOption('AU-STE-2');
