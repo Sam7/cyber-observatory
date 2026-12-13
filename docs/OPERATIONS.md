@@ -2,7 +2,7 @@
 
 | Stage | Operator or schedule | Verify |
 | --- | --- | --- |
-| Source discovery | **Discover official source leads**, daily at 17:19 UTC or manual dispatch on `main` | The summary records the NCSC news feed check and selected source links. A failed check changes no data. Search Australian official notices and company disclosures during research. |
+| Source discovery | **Discover official source leads**, daily at 17:19 UTC or manual dispatch on `main` | The summary shows New Zealand NCSC news leads and dates from the NSW IPC public notification register. Each source reports its own result. A failed check changes no data. Search additional official notices and company disclosures during research. |
 | Research preparation | **Refresh research queue**, daily at 17:37 UTC or manual dispatch on `main` | The run validates the index and matching packets, and pushes only research metadata if it changes. A failed push keeps the previous valid generation. |
 | Research contribution | ChatGPT task **Cyber Observatory — Incident Intelligence Enrichment**, 07:30 Australia/Sydney | Read [the agent contract](RESEARCH_AGENT.md) on `main`. Check that the run researched eligible items or gave a substantive reason, and inspect its JSON and PR links. |
 | Trusted validation | **Validate research proposals**, after PR CI or manual dispatch with the PR number | Match the logged base and head against the PR. Check identity, evidence support, uncertainty and rights before accepting any observation. |
@@ -11,7 +11,7 @@
 
 To update the ChatGPT task, keep its existing cadence. Point it to `docs/RESEARCH_AGENT.md`, the `data/generated/research-queue.json` and matching `data/generated/research-context/` on `main`. `asOf` is a scheduling date. Compare the queue and packet snapshot and generation identifiers and use the actual UTC research timestamp. The data-only write paths are `data/research/contributions/` and `data/research/attempts/`. Without GitHub writes the task returns the same import-ready JSON.
 
-The current discovery feed is curated NCSC news and can lag or omit disclosures. Its item count is not an incident count. The trusted PR validator verifies format and boundaries. Maintain branch review rules and review the exact head before merging. If a merge adds contributions or attempts, refresh the queue in a maintainer release commit before running the aggregate check.
+NCSC news can lag or omit disclosures. The NSW IPC register covers eligible public agency notices in one state. Either can include entries that should not be added as cyber incidents. The trusted PR validator verifies format and boundaries. Maintain branch review rules and review the exact head before merging. If a merge adds contributions or attempts, refresh the queue in a maintainer release commit before running the aggregate check.
 
 Publication uses the [offline writer](DATA.md#offline-publication-command). The [first release packet](FIRST-RELEASE.md) documents the editorial decision needed for initialization. Keep raw evidence and review inputs in access-controlled storage outside Vercel and the public repository. If preflight or the writer fails, leave the live release in place. Once verified, the connected Git integration builds from approved commits. If it fails, inspect the commit author, project permissions and deployment logs. An authorised Vercel operator can redeploy the reviewed release through the existing project without changing Git permissions.
 

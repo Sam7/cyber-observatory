@@ -24,6 +24,12 @@ Research snapshot: 11 December 2026. This is a source assessment, not legal advi
 3. Record source-specific permissions, historical range, source IDs, update cadence, and field-level evidence for each approved issuer or government publication. Inventory and activation are distinct decisions.
 4. Keep aggregate official series separate from named incident data. Treat gaps, uncertain rights and untested interfaces as unknown. Produce source health and backfill accounting only from actual, reviewed imports.
 
+## NSW IPC notification register, 14 December 2026
+
+The [NSW IPC public notification register](https://www.ipc.nsw.gov.au/privacy/MNDB-scheme/public-notifications) is a rolling list of notices from NSW public agencies. It includes non-cyber breaches, and a single notice can cover several events. It excludes incidents that are outside the scheme. Some entries point to third-party pages or include tracking parameters. The daily workflow reads only the existing notice date and public agency name from the register and links back to the register itself. It does not follow notice links, read the expired table, or infer incident dates. The notice attributed to Western NSW Local Health District illustrated why the date columns need human review. The register showed a notice date earlier than its listed incident date.
+
+The [IPC copyright notice](https://www.ipc.nsw.gov.au/copyright) identifies reuse terms and third-party exceptions. Verify underlying evidence and its specific rights before proposing publication. This source adds NSW discovery, with no assumption of wider Australian coverage.
+
 ## NCSC news RSS probe, 12 December 2026
 
 NCSC's [contact page](https://www.ncsc.govt.nz/who-we-are/contact-us/) advertises its [news RSS feed](https://www.ncsc.govt.nz/rss/news/). A bounded no-redirect request returned HTTP 200, `application/rss+xml` and 64 entries; this is a feed snapshot, not a count of incidents. The feed includes advisories and general guidance. NCSC's [copyright policy](https://www.ncsc.govt.nz/legal-privacy-and-copyright/) licenses Crown material CC BY 4.0 unless otherwise stated, excluding logos, design, imagery and third-party content; check item-level rights and attribution before republication.

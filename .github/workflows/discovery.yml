@@ -20,4 +20,15 @@ jobs:
           package-manager-cache: false
       - run: npm ci --ignore-scripts
       - name: Check NCSC news and provide links for researchers
-        run: node scripts/discover-ncsc.mjs --leads >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          if ! node scripts/discover-ncsc.mjs --leads >> "$GITHUB_STEP_SUMMARY"; then
+            printf '## New Zealand NCSC news discovery\n\nSource check failed. See the workflow log.\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+      - name: Check the NSW public notification register
+        if: success() || failure()
+        run: |
+          if ! node scripts/discover-nsw-notices.mjs >> "$GITHUB_STEP_SUMMARY"; then
+            printf '## Australian public agency notices (NSW)\n\nSource check failed. See the workflow log.\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
