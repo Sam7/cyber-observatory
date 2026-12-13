@@ -4,10 +4,11 @@ import { createHash } from 'node:crypto';
 import { syntheticPublishedSnapshot } from '../fixtures/published';
 import { buildIncidentPages } from '../../ingestion/publication/static-pages';
 
-async function mobilePane(page: Page, pane: 'List' | 'Map') {
-  await page.getByRole('navigation', { name: 'Main navigation' }).waitFor();
+async function explorePane(page: Page, pane: 'List' | 'Map') {
+  const navigation = page.getByRole('navigation', { name: 'Main navigation' });
   const switcher = page.getByRole('group', { name: 'Explore display' });
   if (await switcher.isVisible()) await switcher.getByRole('button', { name: pane }).click();
+  else await navigation.getByRole('link', { name: pane === 'Map' ? 'Explore map' : 'Incidents', exact: true }).click();
 }
 
 test('daily brief opens a reviewed record and returns to the overview', async ({ page }, testInfo) => {
@@ -87,7 +88,10 @@ test('long evidence labels wrap in interactive and static views', async ({ page 
 });
 
 test('loads a verified published index and fetches evidence only on selection', async ({ page }, testInfo) => {
-  const snapshot = syntheticPublishedSnapshot(); let detailRequests = 0;
+  const snapshot = syntheticPublishedSnapshot(); let detailRequests = 0; let mapRequests = 0;
+  page.on('request', request => {
+    if (/\/assets\/Geography-[^/]+\.js$/.test(new URL(request.url()).pathname)) mapRequests++;
+  });
   const config = JSON.parse(readFileSync('vercel.json', 'utf8')) as { headers: { source: string; headers: { key: string; value: string }[] }[] };
   const csp = config.headers.find(item => item.source === '/')?.headers.find(item => item.key === 'Content-Security-Policy')?.value;
   if (!csp) throw new Error('Missing main CSP');
@@ -101,9 +105,12 @@ test('loads a verified published index and fetches evidence only on selection', 
   await expect(page.getByRole('link', { name: 'Skip to incident explorer' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('#incident-explorer')).toBeFocused();
-  await mobilePane(page, 'Map');
+  await expect(page.getByRole('group', { name: /Interactive globe/ })).toHaveCount(0);
+  expect(mapRequests).toBe(0);
+  await explorePane(page, 'Map');
   await expect(page.getByRole('group', { name: /Interactive globe showing countries/ }).getByRole('button', { name: 'Zoom in' })).toBeVisible();
-  await mobilePane(page, 'List');
+  expect(mapRequests).toBe(1);
+  await explorePane(page, 'List');
   await expect(page.getByText('Research prototype.')).toHaveCount(0);
   await expect(page.getByRole('button', { name: /Example organisation/ })).toBeVisible();
   await page.getByRole('combobox', { name: 'Sector' }).selectOption('Healthcare');
@@ -157,34 +164,34 @@ test('loads a verified published index and fetches evidence only on selection', 
     await page.getByRole('button', { name: '← Back to results' }).click();
     await expect(page.getByRole('button', { name: /Example organisation/ })).toBeFocused();
   }
-  await mobilePane(page, 'Map');
+  await explorePane(page, 'Map');
   await page.getByLabel('Choose a country').selectOption('AUS');
   await expect(page.getByRole('group', { name: /Interactive globe/ })).toHaveAttribute('data-au-ready', 'true');
   await page.getByLabel('Choose Australian state or territory').selectOption('AU-STE-1');
   await expect(page).toHaveURL(/region=AU-STE-1/);
-  await mobilePane(page, 'List');
+  await explorePane(page, 'List');
   await expect(page.getByRole('button', { name: /Example organisation/ })).toBeVisible();
-  await mobilePane(page, 'Map');
+  await explorePane(page, 'Map');
   await page.getByLabel('Choose Australian state or territory').selectOption('AU-STE-2');
-  await mobilePane(page, 'List');
+  await explorePane(page, 'List');
   await expect(page.getByText('No matching records in this selection.')).toBeVisible();
-  await mobilePane(page, 'Map');
+  await explorePane(page, 'Map');
   await page.getByLabel('Choose Australian state or territory').selectOption('AU-STE-9');
   await expect(page.getByRole('status')).toContainText('no equivalent supported incident region');
   await page.getByRole('combobox', { name: 'Geography' }).selectOption('NZL');
   await page.getByRole('combobox', { name: 'Choose NZ region' }).selectOption('NZ-REGC-01');
   await expect(page.getByText('Regional results include only incidents', { exact: false })).toBeVisible();
-  await mobilePane(page, 'List');
+  await explorePane(page, 'List');
   await expect(page.getByRole('button', { name: /Example organisation/ })).toBeVisible();
   await nav.getByRole('link', { name: 'Trends' }).click();
   await expect(trend).toContainText('1 OF 1 SELECTED');
   await nav.getByRole('link', { name: 'Incidents' }).click();
   await page.getByRole('region', { name: 'Public disclosures' }).screenshot({ path: testInfo.outputPath('region.png') });
-  await mobilePane(page, 'Map');
+  await explorePane(page, 'Map');
   await page.getByRole('combobox', { name: 'Choose NZ region' }).selectOption('NZ-REGC-02');
-  await mobilePane(page, 'List');
+  await explorePane(page, 'List');
   await expect(page.getByText('No matching records in this selection.')).toBeVisible();
-  await mobilePane(page, 'Map');
+  await explorePane(page, 'Map');
   await page.getByRole('combobox', { name: 'Choose NZ region' }).selectOption('NZ-REGC-99');
   await expect(page.getByRole('status')).toContainText('no equivalent supported incident region');
   await page.screenshot({ path: testInfo.outputPath('published.png'), fullPage: true });

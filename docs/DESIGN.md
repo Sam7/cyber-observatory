@@ -14,6 +14,8 @@ The current dark visual system is provisional. Reassess branding and colour alon
 
 Both snapshot modes provide a keyboard-visible link to the incident explorer. The map is a labelled group containing interactive map controls; country and region selectors provide an alternative to selecting shapes on the globe. This is not a substitute for a screen-reader and full accessibility audit.
 
+Published Incidents gives the record list and evidence inspector the available width on desktop. Explore map opens the globe workspace with the same URL-backed filters. The published app loads MapLibre only when opening that pane. Selecting an incident from the map returns to the list and opens its evidence. Mobile retains the List/Map switch and focused incident pane.
+
 ## Timeline inspiration
 
 A user-supplied December 2026 incident infographic suggests a compact, scan-friendly timeline: align disclosure dates, affected organisations, service disruption intervals and current status, with a text legend and explicit indicators for unknown, ongoing and unconfirmed information. Separate service disruption, reported data access and precautionary action rather than treating them as the same impact. Give each item a direct path to evidence, a dated as-of label and an accessible list or table equivalent. Explore a responsive implementation when source-backed status and interval observations exist; never infer downtime, totals, incident identity or current status from the reference image. The graphic is inspiration only; do not reuse its logos or visual assets without permission.

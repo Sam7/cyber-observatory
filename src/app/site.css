@@ -98,6 +98,13 @@ main[data-app-view=overview]>.notice{margin:16px 0 0}
 .published-app[data-app-view=explore] > .notice { margin-top: 20px; }
 .workspace-title { margin: 0; font-size: clamp(1.45rem, 2.1vw, 2rem); }
 .feed-column .empty p { margin-bottom: 12px; }
+.published-app .observatory-workspace[data-pane=list] { display: block; }
+.published-app .observatory-workspace[data-pane=list] > .workspace { margin-top: 0; }
+@media (min-width:701px) {
+  .published-app .observatory-workspace[data-pane=list] .columns {
+    grid-template-columns: minmax(245px, .65fr) minmax(0, 1fr);
+  }
+}
 @media (max-width:600px) {
   .app-header .primary-nav { gap: 3px 4px; padding-bottom: 6px; }
   .app-header .primary-nav a { padding-inline: 8px; }
