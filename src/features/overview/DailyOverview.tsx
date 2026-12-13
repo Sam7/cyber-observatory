@@ -1,3 +1,4 @@
+import { OfficialSourceLeads } from './OfficialSourceLeads';
 import { AnzOutline } from '../map/AnzOutline';
 import { incidentView, writeView, type ViewState } from '../explore/view';
 import type { PublishedIndex } from '../../domain/published-snapshot';
@@ -105,6 +106,7 @@ export function DailyOverview({ mode, asOf, records, view, onChange }: {
           </a></li>)}
         </ul>}
       </section>
+      <OfficialSourceLeads />
       <section className={`${styles.panel} ${styles.developmentPanel}`} aria-labelledby="developments-head">
         <div className={styles.panelHead}><div><h2 id="developments-head">Material developments</h2><p>Reviewed changes to impact, response or recovery</p></div></div>
         {!recentDevelopments.length && <p className={styles.empty}>{mode === 'pilot' ? 'Reviewed developments are unavailable in the pilot.' : 'No dated developments in the last 30 days.'}</p>}
