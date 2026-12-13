@@ -1,6 +1,7 @@
 import type { PublishedDetails, PublishedIndex } from '../../domain/published-snapshot';
 import styles from './IncidentDetail.module.css';
 import { incidentTypeLabels } from '../../domain/incident-type';
+import { incidentKnowledge, undisclosedFinding } from '../../domain/incident-knowledge';
 import type { ReactNode } from 'react';
 type Incident = PublishedDetails['incidents'][number];
 type Summary = PublishedIndex['incidents'][number];
@@ -24,14 +25,21 @@ export function IncidentDetail({ incident, summary, details, guidance }: { incid
   const references = new Set([...incident.evidenceIds, ...incident.claims.flatMap(item => item.evidenceIds), ...incident.parties.flatMap(item => item.evidenceIds), ...incident.geographies.flatMap(item => item.evidenceIds), ...incident.impacts.flatMap(item => item.evidenceIds)]);
   const evidence = details.evidence.filter(item => references.has(item.id));
   const numbers = new Map(evidence.map((item, index) => [item.id, index + 1]));
-  const superseded = new Set(incident.claims.map(claim => claim.supersedesClaimId).filter(Boolean));
+  const knowledge = incidentKnowledge(incident.claims);
   const links = (ids: string[]) => <span className={styles.references}> Evidence: {ids.map((id, index) => <span key={id}>{index > 0 && ', '}<a href={`#evidence-${id}`} aria-label={`View evidence source ${numbers.get(id)}`}>{numbers.get(id)}</a></span>)}</span>;
   const dateEvidence = (field: 'disclosure' | 'occurrence' | 'detection') => incident.dateEvidence?.[field] ? links(incident.dateEvidence[field]!) : incident[field] ? <span className={styles.note}> · Date-specific source not recorded</span> : null;
   const sourceName = (item: Evidence) => details.sources.find(source => source.id === item.sourceId)?.name ?? 'Source';
+  const statement = (claim: Incident['claims'][number]) => <>{claim.statement} <small>({claim.status.replaceAll('_', ' ')})</small>{links(claim.evidenceIds)}</>;
   return <>
     <p className="eyebrow">EVIDENCE / SNAPSHOT RECORD</p><h3>{summary.organisations.map(org => org.name).join(' · ') || 'Incident'}</h3>
     <dl><dt>Disclosure</dt><dd>{dateLabel(incident.disclosure)}{dateEvidence('disclosure')}</dd><dt>Occurrence</dt><dd>{dateLabel(incident.occurrence)}{dateEvidence('occurrence')}</dd><dt>Detection</dt><dd>{dateLabel(incident.detection)}{dateEvidence('detection')}</dd><dt>Status</dt><dd>{incident.status.replaceAll('_', ' ')}</dd></dl>
-    <h4>What is known</h4>{incident.claims.length ? incident.claims.map(claim => <p key={claim.id}>{claim.statement} <small>({claim.status.replaceAll('_', ' ')}{superseded.has(claim.id) ? ' · superseded' : ''})</small>{links(claim.evidenceIds)}</p>) : <p>No additional claims recorded.</p>}
+    <h4>What is known</h4>
+    {knowledge.other.map(claim => <p key={claim.id}>{statement(claim)}</p>)}
+    <dl className={styles.knowledge}>{knowledge.topics.map(topic => <div key={topic.subject}>
+      <dt>{topic.label}</dt>
+      <dd>{topic.claims.length ? topic.claims.map(claim => <p key={claim.id}>{statement(claim)}</p>) : undisclosedFinding}</dd>
+    </div>)}</dl>
+    {knowledge.history.length > 0 && <details><summary>Superseded claims</summary>{knowledge.history.map(claim => <p key={claim.id}>{statement(claim)}</p>)}</details>}
     <h4>Organisations and roles</h4>{incident.parties.length ? <ul className={styles.list}>{incident.parties.map((party, index) => <li key={`${party.organisationId}-${index}`}>{summary.organisations[index]?.name ?? 'Organisation not established'} · {party.role.replaceAll('_', ' ')}{links(party.evidenceIds)}<br />Sector: {party.sector ? <>{party.sector.category}{links(party.sector.evidenceIds)}</> : 'Not established'}</li>)}</ul> : <p>Not established.</p>}
     <h4>Geographic associations</h4>{incident.geographies.length ? <ul className={styles.list}>{incident.geographies.map((geo, index) => <li key={`${geo.role}-${geo.country}-${index}`}>{geographyLabels[geo.role]}: {geo.region ?? geo.country}{links(geo.evidenceIds)}</li>)}</ul> : <p>Not established.</p>}<p className={styles.note}>An affected area or headquarters does not establish where an intrusion occurred.</p>
     <h4>Documented incident types</h4>{incident.classifications?.length ? <ul className={styles.list}>{incident.classifications.map(item => <li key={item.category}>{incidentTypeLabels[item.category]}{links(item.evidenceIds)}</li>)}</ul> : <p>Not established.</p>}

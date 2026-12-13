@@ -67,17 +67,21 @@ test('Trends defers selected evidence until returning to Incidents', async ({ pa
 });
 
 test('long evidence labels wrap in interactive and static views', async ({ page }) => {
-  const snapshot = syntheticPublishedSnapshot({ title: 'T'.repeat(300), locator: 'L'.repeat(300) });
+  const snapshot = syntheticPublishedSnapshot({ title: 'T'.repeat(300), locator: 'L'.repeat(300) }, undefined, 'data exposure');
   await page.route('**/data/manifest.json', route => route.fulfill({ json: snapshot.manifest }));
   await page.route(`**/data/${snapshot.manifest.assets.index}`, route => route.fulfill({ contentType: 'application/json', body: snapshot.assets[snapshot.manifest.assets.index] }));
   await page.route(`**/data/${snapshot.manifest.assets.details}`, route => route.fulfill({ contentType: 'application/json', body: snapshot.assets[snapshot.manifest.assets.details] }));
   await page.goto('/?country=ALL&days=0');
   await page.getByRole('button', { name: /Example organisation/ }).click();
+  await expect(page.locator('dt:text-is("Data exposure") + dd')).toContainText('Synthetic incident for browser testing.');
+  await expect(page.locator('dt:text-is("Attack method") + dd')).toHaveText('No separate finding recorded.');
   await expect(page.getByText('L'.repeat(300))).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   const html = Object.values(buildIncidentPages(snapshot.manifest, snapshot.assets))[0];
   await page.route('**/synthetic-incident/', route => route.fulfill({ contentType: 'text/html', body: html.replace('../../share.css', '/share.css') }));
   await page.goto('/synthetic-incident/');
+  await expect(page.locator('dt:text-is("Data exposure") + dd')).toContainText('Synthetic incident for browser testing.');
+  await expect(page.locator('dt:text-is("Attribution") + dd')).toHaveText('No separate finding recorded.');
   await expect(page.getByText('L'.repeat(300), { exact: false })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
