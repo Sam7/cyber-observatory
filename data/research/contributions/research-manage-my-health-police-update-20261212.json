@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "contributionId": "research-manage-my-health-police-update-20261212",
+  "taskId": "research-incident-manage-my-health-2025",
+  "incidentId": "incident-manage-my-health-2025",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "codex-v01-research-check-20261213",
+  "researchedAt": "2026-12-13T22:29:12.1397559+00:00",
+  "method": "codex",
+  "outcome": "partial",
+  "sources": [
+    {
+      "name": "New Zealand Police",
+      "id": "nz-police",
+      "url": "https://www.police.govt.nz/"
+    }
+  ],
+  "evidence": [
+    {
+      "observedAt": "2026-12-13T22:29:12.1397559+00:00",
+      "url": "https://www.police.govt.nz/news/release/international-arrest-made-managemyheath-cyber-attack",
+      "title": "International arrest made in ManageMyHeath cyber-attack",
+      "id": "nz-police-mmh-20261212",
+      "published": {
+        "earliest": "2026-12-12",
+        "latest": "2026-12-12"
+      },
+      "sourceRecordId": "international-arrest-made-managemyheath-cyber-attack",
+      "locator": "Opening paragraphs",
+      "sourceId": "nz-police"
+    }
+  ],
+  "observations": [
+    {
+      "status": "reported",
+      "id": "mmh-police-announcement-20261212",
+      "field": "claim",
+      "evidenceIds": [
+        "nz-police-mmh-20261212"
+      ],
+      "value": {
+        "subject": "Investigation update",
+        "statement": "On 12 December 2026, New Zealand Police announced that authorities in Morocco had arrested a suspect in connection with the ManageMyHealth cyberattack.",
+        "development": "response"
+      }
+    }
+  ],
+  "questionsResolved": [
+    "Did investigators announce a material development in December 2026?"
+  ],
+  "questionsUnresolved": [
+    "What is the subsequent court status, if publicly documented?"
+  ],
+  "sourceCategoriesChecked": [
+    "official law enforcement statement"
+  ],
+  "concerns": [
+    "The notice reports an arrest, not an adjudicated finding. This proposal identifies no individual, assigns no attacker origin or responsibility, and asserts no payment or detailed technical method.",
+    "The release is linked as evidence; item-level rights and editorial review are pending."
+  ]
+}
