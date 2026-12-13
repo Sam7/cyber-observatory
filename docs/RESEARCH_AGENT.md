@@ -1,5 +1,7 @@
 # Scheduled research contract
 
+For external tools and manual submissions, use the [v1 intake guide](RESEARCH_INTAKE.md).
+
 Research public Australian and New Zealand cyber incidents to improve evidence and uncertainty. The current queue is generated from **unapproved research drafts**. A maintainer reviews every proposal before any use in a publication.
 
 ## Inputs and output

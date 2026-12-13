@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { fingerprintDataset } from '../../ingestion/publication/eligibility';
@@ -132,9 +133,16 @@ describe('research proposal boundary', () => {
     const attempt = { ...input(), outcome: 'no_material_found', observations: [], researchedAt: '2026-12-11T00:00:00Z' };
     expect(() => verifyResearchGeneration(dataset, date, [attempt], first.queue, first.contexts)).toThrow('queue differs');
   });
-  it('keeps the published JSON Schema in sync with the runtime contract', () => {
-    expect(JSON.parse(readFileSync('schemas/research-contribution.schema.json', 'utf8'))).toEqual(z.toJSONSchema(ResearchContributionSchema));
-    expect(JSON.parse(readFileSync('schemas/research-candidate.schema.json', 'utf8'))).toEqual(z.toJSONSchema(ResearchCandidateSchema));
+  it('keeps external v1 schemas frozen and in sync with their runtime definitions', () => {
+    const contracts = [
+      ['contribution', ResearchContributionSchema, '6c1017607723abba74c234d54c01b8f3aea427498bdf06b85f6f28836f579158'],
+      ['candidate', ResearchCandidateSchema, '6ab22097deae2b32cae8beb980fa3021df5943efb9eb28b237c3ccb40a810ec5'],
+    ] as const;
+    for (const [name, runtime, digest] of contracts) {
+      const external = JSON.parse(readFileSync(`schemas/research-${name}.schema.json`, 'utf8'));
+      expect(external).toEqual(z.toJSONSchema(runtime));
+      expect(createHash('sha256').update(JSON.stringify(external)).digest('hex')).toBe(digest);
+    }
   });
   it('holds a new candidate for identity review and never creates an incident', () => {
     const candidate = JSON.parse(readFileSync('tests/fixtures/research/candidate.json', 'utf8'));

@@ -13,6 +13,20 @@ import { assertPrivateOutput, prepareResearchCommand, reconcileResearchCommand }
 
 const roots: string[] = [];
 afterEach(async () => { for (const root of roots.splice(0)) await rm(root, { recursive: true, force: true }); });
+
+it('preflights an external batch without changing repo data and rejects stale or repeated submissions', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'research-intake-')); roots.push(root);
+  const path = join(root, 'external-candidate.json');
+  const candidate = JSON.parse(readFileSync('tests/fixtures/research/candidate.json', 'utf8'));
+  const queue = JSON.parse(readFileSync('data/generated/research-queue.json', 'utf8'));
+  const run = (...paths: string[]) => execFileSync(process.execPath, ['scripts/research-validate.mjs', ...paths], { encoding: 'utf8', stdio: 'pipe' });
+  await writeFile(path, JSON.stringify({ ...candidate, baseSnapshot: queue.baseSnapshot }));
+  expect(JSON.parse(run(path))).toMatchObject({ checked: 1, proposed: [{ directory: 'data/research/contributions', stale: false }], publication: 'not_authorised' });
+  expect(() => run(path, path)).toThrow('Duplicate contribution ID');
+  await writeFile(path, JSON.stringify({ ...candidate, baseSnapshot: '0'.repeat(64) }));
+  expect(() => run(path)).toThrow('baseSnapshot differs from the current queue');
+});
+
 async function fixture() {
   const root = await mkdtemp(join(tmpdir(), 'research-cli-')); roots.push(root);
   const evidenceDir = join(root, 'evidence'); const outputDir = join(root, 'output'); await mkdir(evidenceDir); await mkdir(outputDir);
