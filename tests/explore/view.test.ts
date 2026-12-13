@@ -22,6 +22,8 @@ describe('exploration state', () => {
     expect(readView('?country=XX&days=bogus')).toEqual(defaultView);
     expect(readView(writeView({ ...state, pane: 'map' })).pane).toBe('map');
     expect(readView('?pane=unexpected').pane).toBe('list');
+    expect(readView(writeView({ ...state, appView: 'trends' })).appView).toBe('trends');
+    expect(readView('?view=unknown').appView).toBe('explore');
   });
   it('only restores NZ regional selection in NZ and preserves it in links', () => {
     const state = { ...defaultView, country: 'NZL', region: 'NZ-REGC-02' };

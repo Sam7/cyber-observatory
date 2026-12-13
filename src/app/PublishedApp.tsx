@@ -1,3 +1,4 @@
+import { AppViewLink } from '../features/explore/AppViewLink';
 import { MobilePaneSwitch } from '../features/explore/MobilePaneSwitch';
 import { useMobileIncidentFocus } from '../features/incidents/useMobileIncidentFocus';
 import { Briefings } from '../features/briefings/Briefings';
@@ -31,16 +32,16 @@ export function PublishedApp({ snapshot }: { snapshot: LoadedSnapshot }) {
   const covered = useMemo(() => snapshot.manifest.coverage.countries.map(code => mapCodes[code]).filter((code): code is string => Boolean(code)), [snapshot]);
   function changeView(changes: Partial<ViewState>, replace = false) {
     const next = { ...view, ...changes };
-    window.history[replace ? 'replaceState' : 'pushState'](null, '', `${window.location.pathname}${writeView(next)}${window.location.hash}`);
+    window.history[replace ? 'replaceState' : 'pushState'](null, '', `${window.location.pathname}${writeView(next)}${changes.appView && changes.appView !== view.appView ? '' : window.location.hash}`);
     setView(next);
   }
   useEffect(() => { const listener = () => setView(readView(window.location.search)); window.addEventListener('popstate', listener); return () => window.removeEventListener('popstate', listener); }, []);
   useEffect(() => {
-    if (!view.selected || details) return;
+    if (view.appView !== 'explore' || !view.selected || details) return;
     const controller = new AbortController();
     loadPublishedDetails(import.meta.env.BASE_URL, snapshot, controller.signal).then(setDetails).catch(() => { if (!controller.signal.aborted) setDetailError(true); });
     return () => controller.abort();
-  }, [view.selected, details, snapshot, retry]);
+  }, [view.selected, view.appView, details, snapshot, retry]);
   const records = useMemo(() => selectPublishedRecords(snapshot.index.incidents, snapshot.manifest.generatedAt, view), [snapshot, view]);
   const months = useMemo(() => publishedMonthlyCounts(records), [records]);
   const sectorCounts = useMemo(() => publishedSectorCounts(records), [records]);
@@ -49,19 +50,19 @@ export function PublishedApp({ snapshot }: { snapshot: LoadedSnapshot }) {
   const datedCount = months.reduce((total, item) => total + item.count, 0);
   const selected = records.find(item => item.id === view.selected);
   const detail = details?.incidents.find(item => item.id === selected?.id);
-  useMobileIncidentFocus(view.selected, Boolean(detail || detailError), detailRef);
+  useMobileIncidentFocus(view.selected, view.appView === 'explore' && Boolean(detail || detailError), detailRef);
   const missingExact = snapshot.index.incidents.filter(item => !item.disclosure?.earliest || item.disclosure.earliest !== item.disclosure.latest).length;
   const countrySupported = view.country === 'ALL' || Boolean(countryCodes[view.country] && snapshot.manifest.coverage.countries.includes(countryCodes[view.country]));
   const knownSelection = snapshot.index.incidents.some(item => item.id === view.selected);
   const supportedRegion = !view.region || Boolean(view.country === 'AUS' ? auState(view.region)?.iso : view.country === 'NZL' && nzRegionIso[view.region]);
   const selectionHidden = knownSelection && (!countrySupported || !supportedRegion || !selected);
   return <>
-    <a className="skip-link" href="#incident-explorer" onClick={() => { if (view.pane === 'map') changeView({ pane: 'list' }); }}>Skip to incident explorer</a>
-    <header className="header"><a href="./" className="brand"><span>◎</span> CYBER <i>/</i> OBSERVATORY</a><nav className="primary-nav" aria-label="Main navigation"><a href="#geography-heading" onClick={event => { event.preventDefault(); changeView({ pane: 'map', selected: null }); requestAnimationFrame(() => document.getElementById('geography-panel')?.scrollIntoView({ block: 'start' })); }}>Explore map</a><a href="#incident-explorer" onClick={event => { event.preventDefault(); changeView({ pane: 'list', selected: null }); requestAnimationFrame(() => document.getElementById('incident-explorer')?.scrollIntoView({ block: 'start' })); }}>Incidents</a><a href="#threat-briefings">Briefings</a><a href="#protect-yourself">Get help</a></nav></header>
-    <main><section className="intro"><div><p className="eyebrow">PUBLIC INCIDENT RESEARCH <span>/</span> STATIC SNAPSHOT</p><h1>A clearer view of<br /><em>cyber incidents.</em></h1><p className="lead">Explore public disclosures, trace the evidence, and understand what is known.</p><a className="intro-link" href="#incident-explorer">Explore the incidents <span aria-hidden="true">↘</span></a></div><div className="snapshot"><span>DATA SNAPSHOT</span><strong>{snapshotDay(snapshot.manifest.generatedAt)}</strong><small>Version {snapshot.manifest.datasetVersion.slice(0, 12)}</small></div></section>
+    <a className="skip-link" href="#incident-explorer" onClick={() => { if (view.pane === 'map' || view.appView !== 'explore') changeView({ appView: 'explore', pane: 'list' }); }}>Skip to incident explorer</a>
+    <header className="header"><a href="./" className="brand"><span>◎</span> CYBER <i>/</i> OBSERVATORY</a><nav className="primary-nav" aria-label="Main navigation"><a href="#geography-heading" onClick={event => { event.preventDefault(); changeView({ appView: 'explore', pane: 'map', selected: null }); requestAnimationFrame(() => document.getElementById('geography-panel')?.scrollIntoView({ block: 'start' })); }}>Explore map</a><AppViewLink view={view} target="explore" onChange={changeView}>Incidents</AppViewLink><AppViewLink view={view} target="trends" onChange={changeView}>Trends</AppViewLink><a href="#threat-briefings">Briefings</a><a href="#protect-yourself">Get help</a></nav></header>
+    <main data-app-view={view.appView}><section className="intro"><div><p className="eyebrow">PUBLIC INCIDENT RESEARCH <span>/</span> STATIC SNAPSHOT</p><h1>A clearer view of<br /><em>cyber incidents.</em></h1><p className="lead">Explore public disclosures, trace the evidence, and understand what is known.</p><a className="intro-link" href="#incident-explorer">Explore the incidents <span aria-hidden="true">↘</span></a></div><div className="snapshot"><span>DATA SNAPSHOT</span><strong>{snapshotDay(snapshot.manifest.generatedAt)}</strong><small>Version {snapshot.manifest.datasetVersion.slice(0, 12)}</small></div></section>
       <div className="notice"><strong>Coverage:</strong> {snapshot.manifest.coverage.description} Counts represent this dataset, not all attacks.</div>
       <MobilePaneSwitch pane={view.selected ? 'list' : view.pane} onChange={pane => changeView({ pane, selected: null })} /><div className="observatory-workspace" data-pane={view.selected ? 'list' : view.pane}><div id="geography-panel" className="map-pane"><Suspense fallback={<p role="status">Loading geographic view…</p>}><Geography published covered={covered} country={view.country} region={view.region} onCountryChange={country => changeView({ country, region: null, selected: null })} onRegionChange={region => changeView({ region, selected: null })} /></Suspense></div>
-      <section id="incident-explorer" tabIndex={-1} className="workspace" data-detail-open={Boolean(selected)} aria-labelledby="published-heading"><div className="section-heading"><div><p className="eyebrow">01 / EXPLORE</p><h2 id="published-heading">Public disclosures</h2></div><span className="tag">PUBLISHED SNAPSHOT</span></div>
+      <section id="incident-explorer" tabIndex={-1} className="workspace" data-detail-open={view.appView === 'explore' && Boolean(selected)} aria-labelledby="published-heading"><div className="section-heading"><div><p className="eyebrow">{view.appView === 'trends' ? '02 / TRENDS' : '01 / EXPLORE'}</p><h2 id="published-heading">{view.appView === 'trends' ? 'Disclosure trends' : 'Public disclosures'}</h2></div><span className="tag">PUBLISHED SNAPSHOT</span></div>
         <div className="filters"><label>Geography<select value={view.country} onChange={event => changeView({ country: event.target.value, region: null, selected: null })}><option value="AUS">Australia</option><option value="NZL">New Zealand</option><option value="ALL">All snapshot records</option>{!['AUS', 'NZL', 'ALL'].includes(view.country) && <option value={view.country}>{view.country} · not listed</option>}</select></label><PeriodSelect view={view} years={years} asOf={snapshotDay(snapshot.manifest.generatedAt)} onChange={changeView} /><label>Sector<select value={view.sector} onChange={event => changeView({ sector: event.target.value, selected: null })}><option value="">All sectors</option><option value="__unknown__">Sector not established</option>{view.sector && view.sector !== '__unknown__' && !sectors.includes(view.sector as typeof sectors[number]) && <option value={view.sector}>Unavailable sector: {view.sector}</option>}{sectors.map(sector => <option key={sector} value={sector}>{sector}</option>)}</select></label><label>Find an organisation<input type="search" value={view.query} onChange={event => changeView({ query: event.target.value, selected: null }, true)} placeholder="Search names" /></label></div>
         <p className="filter-note">All date filters stop at the snapshot date in UTC; custom ranges include both endpoints. {missingExact} of {snapshot.index.incidents.length} records have an imprecise or unknown disclosure date and appear only under “All dates”. Country filters include only documented affected geography; records without it remain visible in “All snapshot records”.</p>
         {selectionHidden && <div className="selection-notice" role="status"><p>The selected incident is outside the current filters.</p><button className="clear-selection" onClick={() => changeView(incidentView(view.selected!))}>Show selected incident</button></div>}

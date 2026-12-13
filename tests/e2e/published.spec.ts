@@ -5,9 +5,23 @@ import { syntheticPublishedSnapshot } from '../fixtures/published';
 import { buildIncidentPages } from '../../ingestion/publication/static-pages';
 
 async function mobilePane(page: Page, pane: 'List' | 'Map') {
+  await page.getByRole('navigation', { name: 'Main navigation' }).waitFor();
   const switcher = page.getByRole('group', { name: 'Explore display' });
   if (await switcher.isVisible()) await switcher.getByRole('button', { name: pane }).click();
 }
+
+test('Trends defers selected evidence until returning to Incidents', async ({ page }) => {
+  const snapshot = syntheticPublishedSnapshot(); let requests = 0;
+  await page.route('**/data/manifest.json', route => route.fulfill({ json: snapshot.manifest }));
+  await page.route(`**/data/${snapshot.manifest.assets.index}`, route => route.fulfill({ contentType: 'application/json', body: snapshot.assets[snapshot.manifest.assets.index] }));
+  await page.route(`**/data/${snapshot.manifest.assets.details}`, route => { requests++; return route.fulfill({ contentType: 'application/json', body: snapshot.assets[snapshot.manifest.assets.details] }); });
+  await page.goto('/?country=ALL&days=0&incident=example-incident&view=trends');
+  await expect(page.getByRole('region', { name: 'Disclosures by month' })).toBeVisible();
+  expect(requests).toBe(0);
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Incidents' }).click();
+  await expect(page.getByText('Synthetic incident for browser testing.')).toBeVisible();
+  expect(requests).toBe(1);
+});
 
 test('long evidence labels wrap in interactive and static views', async ({ page }) => {
   const snapshot = syntheticPublishedSnapshot({ title: 'T'.repeat(300), locator: 'L'.repeat(300) });
@@ -46,20 +60,25 @@ test('loads a verified published index and fetches evidence only on selection', 
   await expect(page.getByText('Research prototype.')).toHaveCount(0);
   await expect(page.getByRole('button', { name: /Example organisation/ })).toBeVisible();
   await page.getByRole('combobox', { name: 'Sector' }).selectOption('Healthcare');
+  const nav = page.getByRole('navigation', { name: 'Main navigation' });
+  await nav.getByRole('link', { name: 'Trends' }).click();
   await expect(page.getByRole('region', { name: 'Affected sectors' })).toContainText('Healthcare');
+  await nav.getByRole('link', { name: 'Incidents' }).click();
   await expect(page.getByRole('button', { name: /Example organisation/ })).toBeVisible();
   await page.getByRole('combobox', { name: 'Sector' }).selectOption('__unknown__');
   await expect(page.getByText('No matching records in this selection.')).toBeVisible();
   await page.getByRole('combobox', { name: 'Sector' }).selectOption('');
+  await nav.getByRole('link', { name: 'Trends' }).click();
   const trend = page.getByRole('region', { name: 'Disclosures by month' });
   await expect(trend).toContainText('2024-01');
   await page.getByRole('combobox', { name: 'Disclosure period' }).selectOption('year:2024');
   await expect(page).toHaveURL(/year=2024/);
   await expect(trend).toContainText('1 OF 1 SELECTED');
-  await page.getByRole('region', { name: 'Public disclosures' }).screenshot({ path: testInfo.outputPath('calendar.png') });
+  await page.getByRole('region', { name: 'Disclosure trends' }).screenshot({ path: testInfo.outputPath('calendar.png') });
   await page.getByRole('combobox', { name: 'Disclosure period' }).selectOption('30');
   await page.getByRole('searchbox', { name: 'Find an organisation' }).fill('no matching organisation');
   await expect(trend).toContainText('No exact disclosure dates in this selection.');
+  await nav.getByRole('link', { name: 'Incidents' }).click();
   await expect(page.getByText('No matching records in this selection.')).toBeVisible();
   await page.getByRole('searchbox', { name: 'Find an organisation' }).fill('');
   expect(detailRequests).toBe(0);
@@ -107,7 +126,9 @@ test('loads a verified published index and fetches evidence only on selection', 
   await expect(page.getByText('Regional results include only incidents', { exact: false })).toBeVisible();
   await mobilePane(page, 'List');
   await expect(page.getByRole('button', { name: /Example organisation/ })).toBeVisible();
+  await nav.getByRole('link', { name: 'Trends' }).click();
   await expect(trend).toContainText('1 OF 1 SELECTED');
+  await nav.getByRole('link', { name: 'Incidents' }).click();
   await page.getByRole('region', { name: 'Public disclosures' }).screenshot({ path: testInfo.outputPath('region.png') });
   await mobilePane(page, 'Map');
   await page.getByRole('combobox', { name: 'Choose NZ region' }).selectOption('NZ-REGC-02');
@@ -142,9 +163,11 @@ test('custom disclosure dates filter and survive reload', async ({ page }, testI
   await page.getByRole('button', { name: 'Apply dates' }).click();
   await expect(page).toHaveURL(/from=2024-01-01&to=2024-01-01/);
   await expect(page.getByRole('button', { name: /Example organisation/ })).toBeVisible();
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Trends' }).click();
   await expect(page.getByRole('region', { name: 'Disclosures by month' })).toContainText('1 OF 1 SELECTED');
   await page.reload();
   await expect(page.getByLabel('From date')).toHaveValue('2024-01-01');
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Incidents' }).click();
   await expect(page.getByRole('button', { name: /Example organisation/ })).toBeVisible();
   await page.getByRole('region', { name: 'Public disclosures' }).screenshot({ path: testInfo.outputPath('custom-range.png') });
 });

@@ -1,9 +1,28 @@
 import { expect, test, type Page } from '@playwright/test';
 
 async function mobilePane(page: Page, pane: 'List' | 'Map') {
+  await page.getByRole('navigation', { name: 'Main navigation' }).waitFor();
   const switcher = page.getByRole('group', { name: 'Explore display' });
   if (await switcher.isVisible()) await switcher.getByRole('button', { name: pane }).click();
 }
+
+test('Trends and Incidents are addressable views with shared filters', async ({ page }, testInfo) => {
+  await page.goto('/?country=ALL&days=0&sector=Retail&view=trends');
+  const nav = page.getByRole('navigation', { name: 'Main navigation' });
+  await expect(nav.getByRole('link', { name: 'Trends' })).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('region', { name: 'Disclosures by month' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Incident feed' })).toBeHidden();
+  await expect(page.getByLabel('Sector')).toHaveValue('Retail');
+  await page.getByRole('region', { name: 'Disclosure trends' }).screenshot({ path: testInfo.outputPath('trends.png') });
+  await nav.getByRole('link', { name: 'Incidents' }).click();
+  await expect(page.getByRole('button', { name: /Bunnings/ })).toBeVisible();
+  await expect(page.getByLabel('Sector')).toHaveValue('Retail');
+  await page.goBack();
+  await expect(nav.getByRole('link', { name: 'Trends' })).toHaveAttribute('aria-current', 'page');
+  await page.reload();
+  await expect(page.getByRole('region', { name: 'Disclosures by month' })).toBeVisible();
+  await expect(page.getByLabel('Sector')).toHaveValue('Retail');
+});
 
 test('mobile List and Map share scope and survive history and reload', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'mobile', 'Mobile-specific workspace switch');
@@ -59,11 +78,18 @@ test('the observatory makes navigation and incident exploration prominent', asyn
   await expect(page.getByRole('group', { name: /Interactive globe/ })).toHaveAttribute('data-map-ready', 'true');
   await page.getByRole('region', { name: 'Explore the pilot' }).screenshot({ path: testInfo.outputPath('observatory-map.png') });
   await mobilePane(page, 'List');
-  await expect(page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Incidents' })).toHaveAttribute('href', '#incident-explorer');
+  const nav = page.getByRole('navigation', { name: 'Main navigation' });
+  await expect(nav.getByRole('link', { name: 'Incidents' })).toHaveAttribute('aria-current', 'page');
   const feed = page.getByRole('heading', { name: 'Incident feed' });
   const trend = page.getByRole('heading', { name: 'Disclosures by month' });
   await expect(feed).toBeVisible();
-  expect(await feed.evaluate((element) => element.getBoundingClientRect().top)).toBeLessThan(await trend.evaluate((element) => element.getBoundingClientRect().top));
+  await expect(trend).toBeHidden();
+  await nav.getByRole('link', { name: 'Trends' }).click();
+  await expect(page).toHaveURL(/view=trends/);
+  await expect(trend).toBeVisible();
+  await expect(feed).toBeHidden();
+  await nav.getByRole('link', { name: 'Incidents' }).click();
+  await expect(feed).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: testInfo.outputPath('observatory-top.png') });
   await page.getByRole('region', { name: 'Public disclosures' }).screenshot({ path: testInfo.outputPath('observatory-explorer.png') });
@@ -163,7 +189,9 @@ test('time, sector and URL navigation coordinate the feed and trend', async ({ p
   await expect(page).toHaveURL(/sector=Retail/);
   await expect(page.getByRole('button', { name: /Bunnings/ })).toBeVisible();
   await expect(page.getByRole('button', { name: /Qantas/ })).toHaveCount(0);
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Trends' }).click();
   await expect(page.getByRole('heading', { name: 'Disclosures by month' })).toBeVisible();
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Incidents' }).click();
   await page.getByRole('button', { name: /Bunnings/ }).click();
   await expect(page).toHaveURL(/incident=bunnings-2026-12/);
   await page.goBack();
