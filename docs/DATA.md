@@ -132,7 +132,7 @@ The operator needs an existing canonical dataset JSON (or a prior private receip
 npm run research:prepare -- --dataset /private/dataset.json --contribution /private/proposal.json --evidence-dir /private/evidence
 ```
 
-The output includes hashes and observation IDs, but deliberately leaves reviewer, review time, rationale and approved IDs empty. A maintainer must independently inspect the actual sources, rights and proposal, select the supported observations, and create a protected decision JSON. If selecting a subset, retain only the evidence hashes cited by that subset. The command does not authenticate the maintainer or approve anything. The decision must be bound to the exact proposal and dataset; its review time must be after the research and not in the future.
+The output includes available hashes, missing capture IDs and proposed observation IDs. The reviewer, review time, rationale and approved IDs are left empty. A maintainer must independently inspect the actual sources, rights and proposal, select the supported observations, and create a protected decision JSON. If selecting a subset, retain only the evidence hashes cited by that subset. Staging requires the bytes for every selected observation. The decision must bind the exact proposal and dataset, with a review time after the research and no later than the present.
 
 ```sh
 npm run research:reconcile -- --dataset /private/dataset.json --contribution /private/proposal.json --decision /private/decision.json --evidence-dir /private/evidence --output-dir /private/receipts

@@ -45,6 +45,9 @@ describe('offline research reconciliation CLI', () => {
     await writeFile(join(f.evidenceDir, 'evidence.bin'), 'altered');
     await expect(reconcileResearchCommand([...f.args, '--execute'])).rejects.toThrow('Evidence revision mismatch');
     expect(await readFile(target, 'utf8')).toBe(before);
+    await rm(join(f.evidenceDir, 'evidence.bin'));
+    expect(await prepareResearchCommand([...f.args.slice(0, 4), ...f.args.slice(6, 8)])).toMatchObject({ missingEvidenceIds: ['evidence'], decisionTemplate: { evidenceHashes: {}, approvedObservationIds: [] }, publication: 'not_authorised' });
+    await expect(reconcileResearchCommand([...f.args, '--execute'])).rejects.toMatchObject({ code: 'ENOENT' });
   });
   it('refuses conflicting receipts and repository public output', async () => {
     const f = await fixture(); await reconcileResearchCommand([...f.args, '--execute']);

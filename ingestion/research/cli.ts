@@ -68,14 +68,14 @@ export async function prepareResearchCommand(args: string[]) {
     if (!/^[a-z0-9][a-z0-9._-]*$/.test(id)) throw new Error('Evidence ID cannot be represented as a filename');
     let bytes: Buffer;
     try { bytes = await boundedFile(join(evidenceDir, `${id}.bin`), 10_000_000); }
-    catch (error) { if (isCandidate && (error as NodeJS.ErrnoException).code === 'ENOENT') { missingEvidenceIds.push(id); continue; } throw error; }
+    catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') { missingEvidenceIds.push(id); continue; } throw error; }
     total += bytes.byteLength; if (total > 100_000_000) throw new Error('Evidence snapshots exceed aggregate size limit');
     const hash = createHash('sha256').update(bytes).digest('hex');
     if (existing.get(id)?.contentHash && existing.get(id)?.contentHash !== hash) throw new Error(`Evidence revision mismatch: ${id}`);
     evidenceHashes[id] = hash;
   }
   const candidateFields = isCandidate ? { incidentId: '', organisationId: '', role: '', partyEvidenceIds: [] } : {};
-  return { status: 'review_required', candidateObservationIds: contribution.observations.map(item => item.id), ...(isCandidate ? { identityLeads: review, missingEvidenceIds } : {}), decisionTemplate: { contributionId: contribution.contributionId, contributionHash: isCandidate ? fingerprintCandidate(contribution) : fingerprintContribution(contribution), datasetFingerprint: fingerprintDataset(dataset), ...candidateFields, reviewer: '', reviewedAt: '', rationale: '', approvedObservationIds: [], evidenceHashes }, publication: 'not_authorised' };
+  return { status: 'review_required', candidateObservationIds: contribution.observations.map(item => item.id), missingEvidenceIds, ...(isCandidate ? { identityLeads: review } : {}), decisionTemplate: { contributionId: contribution.contributionId, contributionHash: isCandidate ? fingerprintCandidate(contribution) : fingerprintContribution(contribution), datasetFingerprint: fingerprintDataset(dataset), ...candidateFields, reviewer: '', reviewedAt: '', rationale: '', approvedObservationIds: [], evidenceHashes }, publication: 'not_authorised' };
 }
 
 /** Offline staging only. Directories and decision provenance require external protection. */
