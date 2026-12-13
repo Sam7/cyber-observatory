@@ -1,1 +1,105 @@
-{"version":1,"sources":[]}
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "nz-ncsc-news",
+      "checkedAt": "2026-12-13T23:16:00.035Z",
+      "lastSuccess": "2026-12-13T23:16:00.035Z",
+      "status": "ok",
+      "records": [
+        {
+          "id": "ncsc-news-6c306688427cbbfc1b1c17a73c4ed4d16c4f7dcc77c06cd0719c2c7179e71491",
+          "day": "2026-05-07",
+          "label": "Canvas data breach affecting some learning institutions",
+          "url": "https://www.ncsc.govt.nz/news/canvas-data-breach-affecting-some-learning-institutions/"
+        },
+        {
+          "id": "ncsc-news-539c899acbc1c1405e89b1824967d67a74e282f20bde985345111e3ad03f8ff3",
+          "day": "2026-01-04",
+          "label": "ManageMyHealth (MMH) cyber security breach involving patient information",
+          "url": "https://www.ncsc.govt.nz/news/managemyhealth-mmh-cyber-security-breach-involving-patient-information/"
+        },
+        {
+          "id": "ncsc-news-43e3cb05bd60695621457a8514579ee1c4c738b0ba281addaa97f46af4f45fec",
+          "day": "2025-11-30",
+          "label": "Are you prepared for a serious cyber security incident?",
+          "url": "https://www.ncsc.govt.nz/news/are-you-prepared-for-a-serious-cyber-security-incident/"
+        },
+        {
+          "id": "ncsc-news-7c23a8578ed1ac1b77afea86d5bbb43fe7e935ef9f8685b8019e6886d909f57a",
+          "day": "2024-10-09",
+          "label": "NCSC launches new incident response exercise",
+          "url": "https://www.ncsc.govt.nz/news/ncsc-launches-new-incident-response-exercise/"
+        },
+        {
+          "id": "ncsc-news-0a54f5eb6a29ca6a29587617d2d893b5cd83f1719a53ba6bb1369e97dffa02bc",
+          "day": "2024-07-14",
+          "label": "NCSC’s response to the Parliamentary Counsel Office and Parliamentary Service cyber incident",
+          "url": "https://www.ncsc.govt.nz/news/ncscs-response-to-the-parliamentary-counsel-office-and-parliamentary-service-cyber-incident/"
+        },
+        {
+          "id": "ncsc-news-c160158b813f7ba3e58f76af80bab96c38853806fe788ffcfb89d954a4863d54",
+          "day": "2023-04-27",
+          "label": "Ransomware: Your organisation should be both protected and prepared",
+          "url": "https://www.ncsc.govt.nz/news/ransomware-your-organisation-should-be-both-protected-and-prepared/"
+        },
+        {
+          "id": "ncsc-news-e0f8f4d4ec384b4750012a80fb5bf6cac4c15310ac17d4ce84938e5d08ab3fd1",
+          "day": "2022-12-06",
+          "label": "Response to managed service provider cyber security incident",
+          "url": "https://www.ncsc.govt.nz/news/response-to-managed-service-provider-cyber-security-incident/"
+        }
+      ]
+    },
+    {
+      "id": "nsw-ipc-notices",
+      "checkedAt": "2026-12-13T23:16:00.035Z",
+      "lastSuccess": "2026-12-13T23:16:00.035Z",
+      "status": "ok",
+      "records": [
+        {
+          "id": "2026-08-20:NSW Environment Protection Authority",
+          "day": "2026-08-20",
+          "label": "NSW Environment Protection Authority",
+          "url": "https://www.ipc.nsw.gov.au/privacy/MNDB-scheme/public-notifications"
+        },
+        {
+          "id": "2026-06-16:Western NSW Local Health District",
+          "day": "2026-06-16",
+          "label": "Western NSW Local Health District",
+          "url": "https://www.ipc.nsw.gov.au/privacy/MNDB-scheme/public-notifications"
+        },
+        {
+          "id": "2026-02-17:Westhaven (DCJ)",
+          "day": "2026-02-17",
+          "label": "Westhaven (DCJ)",
+          "url": "https://www.ipc.nsw.gov.au/privacy/MNDB-scheme/public-notifications"
+        },
+        {
+          "id": "2026-02-11:Camden Council",
+          "day": "2026-02-11",
+          "label": "Camden Council",
+          "url": "https://www.ipc.nsw.gov.au/privacy/MNDB-scheme/public-notifications"
+        },
+        {
+          "id": "2026-02-06:Fairfield City Council",
+          "day": "2026-02-06",
+          "label": "Fairfield City Council",
+          "url": "https://www.ipc.nsw.gov.au/privacy/MNDB-scheme/public-notifications"
+        },
+        {
+          "id": "2026-01-12:Department of Communities and Justice",
+          "day": "2026-01-12",
+          "label": "Department of Communities and Justice",
+          "url": "https://www.ipc.nsw.gov.au/privacy/MNDB-scheme/public-notifications"
+        },
+        {
+          "id": "2025-10-23:Western Sydney University",
+          "day": "2025-10-23",
+          "label": "Western Sydney University",
+          "url": "https://www.ipc.nsw.gov.au/privacy/MNDB-scheme/public-notifications"
+        }
+      ]
+    }
+  ]
+}
