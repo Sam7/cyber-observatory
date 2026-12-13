@@ -1,4 +1,36 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+
+async function mobilePane(page: Page, pane: 'List' | 'Map') {
+  const switcher = page.getByRole('group', { name: 'Explore display' });
+  if (await switcher.isVisible()) await switcher.getByRole('button', { name: pane }).click();
+}
+
+test('mobile List and Map share scope and survive history and reload', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile', 'Mobile-specific workspace switch');
+  await page.goto('/?country=ALL&days=0');
+  const toggle = page.getByRole('group', { name: 'Explore display' });
+  await expect(toggle.getByRole('button', { name: 'List' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: /Bunnings/ })).toBeVisible();
+  await toggle.getByRole('button', { name: 'Map' }).click();
+  await expect(page).toHaveURL(/pane=map/);
+  const globe = page.getByRole('group', { name: /Interactive globe/ });
+  await expect(globe).toBeVisible();
+  await expect(globe).toHaveAttribute('data-map-ready', 'true');
+  await globe.screenshot({ path: testInfo.outputPath('mobile-map.png') });
+  await page.getByRole('button', { name: 'New Zealand', exact: true }).click();
+  await toggle.getByRole('button', { name: 'List' }).click();
+  await expect(page.getByRole('combobox', { name: 'Geography' })).toHaveValue('NZL');
+  await expect(page.getByRole('button', { name: /Woolworths/ })).toBeVisible();
+  await page.goBack();
+  await expect(toggle.getByRole('button', { name: 'Map' })).toHaveAttribute('aria-pressed', 'true');
+  await page.reload();
+  await expect(globe).toBeVisible();
+  await expect(page.getByRole('combobox', { name: 'Geography' })).toHaveValue('NZL');
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Incidents' }).click();
+  await expect(toggle.getByRole('button', { name: 'List' })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Explore map' }).click();
+  await expect(globe).toBeVisible();
+});
 
 test('mobile incident detail returns to the same filtered result', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'mobile', 'Mobile detail is a separate responsive view');
@@ -23,7 +55,10 @@ test('mobile incident detail returns to the same filtered result', async ({ page
 test('the observatory makes navigation and incident exploration prominent', async ({ page }, testInfo) => {
   await page.goto('/?country=ALL&days=0');
   await expect(page.getByRole('heading', { name: /A clearer view of cyber incidents/ })).toBeVisible();
+  await mobilePane(page, 'Map');
   await expect(page.getByRole('group', { name: /Interactive globe/ })).toHaveAttribute('data-map-ready', 'true');
+  await page.getByRole('region', { name: 'Explore the pilot' }).screenshot({ path: testInfo.outputPath('observatory-map.png') });
+  await mobilePane(page, 'List');
   await expect(page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Incidents' })).toHaveAttribute('href', '#incident-explorer');
   const feed = page.getByRole('heading', { name: 'Incident feed' });
   const trend = page.getByRole('heading', { name: 'Disclosures by month' });
@@ -31,7 +66,6 @@ test('the observatory makes navigation and incident exploration prominent', asyn
   expect(await feed.evaluate((element) => element.getBoundingClientRect().top)).toBeLessThan(await trend.evaluate((element) => element.getBoundingClientRect().top));
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: testInfo.outputPath('observatory-top.png') });
-  await page.getByRole('region', { name: 'Explore the pilot' }).screenshot({ path: testInfo.outputPath('observatory-map.png') });
   await page.getByRole('region', { name: 'Public disclosures' }).screenshot({ path: testInfo.outputPath('observatory-explorer.png') });
 });
 
@@ -44,6 +78,7 @@ test('keyboard users can skip to the explorer and reach map controls', async ({ 
   await skip.screenshot({ path: testInfo.outputPath('skip-link.png') });
   await page.keyboard.press('Enter');
   await expect(page.locator('#incident-explorer')).toBeFocused();
+  await mobilePane(page, 'Map');
   const map = page.getByRole('group', { name: /Interactive globe with pilot coverage/ });
   await expect(map.getByRole('button', { name: 'Zoom in' })).toBeVisible();
   await expect(page.getByRole('combobox', { name: 'Choose a country' })).toBeVisible();
@@ -152,6 +187,7 @@ test('unknown deep-link filters and incidents are explained', async ({ page }) =
 
 test('geographic controls coordinate with the incident selection', async ({ page }) => {
   await page.goto('/');
+  await mobilePane(page, 'Map');
   const region = page.getByRole('button', { name: 'New Zealand', exact: true });
   await expect(page.getByRole('group', { name: /Interactive globe/ })).toHaveAttribute('data-map-ready', 'true');
   await expect(region).toBeVisible();
@@ -159,12 +195,14 @@ test('geographic controls coordinate with the incident selection', async ({ page
   await expect(page.getByRole('combobox', { name: 'Geography' })).toHaveValue('NZL');
   await expect(page).toHaveURL(/country=NZL/);
   await expect(region).toHaveAttribute('aria-pressed', 'true');
+  await mobilePane(page, 'List');
   await expect(page.getByRole('button', { name: /Woolworths/ })).toBeVisible();
   await expect(page.getByText('The map or its boundaries could not load.')).toHaveCount(0);
 });
 
 test('unmonitored countries are selectable without implying zero incidents', async ({ page }) => {
   await page.goto('/');
+  await mobilePane(page, 'Map');
   await page.getByLabel('Choose a country').selectOption('USA');
   await expect(page).toHaveURL(/country=USA/);
   await expect(page.getByText('USA is not monitored in this pilot.')).toBeVisible();
@@ -176,6 +214,7 @@ test('unmonitored countries are selectable without implying zero incidents', asy
 
 test('NZ region navigation preserves uncertainty and supports deep links', async ({ page }) => {
   await page.goto('/?country=NZL');
+  await mobilePane(page, 'Map');
   const map = page.getByRole('group', { name: /Interactive globe/ });
   await expect(map).toHaveAttribute('data-region-ready', 'true');
   await page.getByLabel('Choose NZ region').selectOption('NZ-REGC-02');
@@ -185,9 +224,11 @@ test('NZ region navigation preserves uncertainty and supports deep links', async
   await page.reload();
   await expect(page.getByLabel('Choose NZ region')).toHaveValue('NZ-REGC-02');
   await page.getByLabel('Choose NZ region').selectOption('');
-  await expect(page.getByText('MATCHING RECORDS', { exact: true })).toBeVisible();
   await page.goBack();
   await expect(page.getByLabel('Choose NZ region')).toHaveValue('NZ-REGC-02');
+  await page.getByLabel('Choose NZ region').selectOption('');
+  await mobilePane(page, 'List');
+  await expect(page.getByText('MATCHING RECORDS', { exact: true })).toBeVisible();
 });
 
 
@@ -215,6 +256,7 @@ test('restores a hidden pilot claim and provides a direct incident link', async 
 
 test('Australian state navigation retains the pilot regional uncertainty', async ({ page }, testInfo) => {
   await page.goto('/?country=AUS&region=AU-STE-1');
+  await mobilePane(page, 'Map');
   const globe = page.getByRole('group', { name: /Interactive globe/ });
   await expect(globe).toHaveAttribute('data-au-ready', 'true');
   await expect(page.getByLabel('Choose Australian state or territory')).toHaveValue('AU-STE-1');
@@ -236,6 +278,7 @@ test('loads regional boundaries only when their country is selected', async ({ p
   const requests: string[] = [];
   page.on('request', request => { if (request.url().includes('/geography/') && request.url().endsWith('.geojson')) requests.push(new URL(request.url()).pathname); });
   await page.goto('/?country=ALL');
+  await mobilePane(page, 'Map');
   const globe = page.getByRole('group', { name: /Interactive globe/ });
   await expect(globe).toHaveAttribute('data-map-ready', 'true');
   expect(requests).toEqual([]);
@@ -254,6 +297,7 @@ test('loads regional boundaries only when their country is selected', async ({ p
 test('keeps geographic selectors usable if a regional asset fails', async ({ page }) => {
   await page.route('**/geography/au-states-2021.geojson', route => route.fulfill({ status: 503, body: 'unavailable' }));
   await page.goto('/');
+  await mobilePane(page, 'Map');
   await expect(page.getByText('The map or its boundaries could not load.')).toBeVisible();
   await page.getByLabel('Choose Australian state or territory').selectOption('AU-STE-1');
   await expect(page.getByText('Regional impact is not established in this pilot.')).toBeVisible();

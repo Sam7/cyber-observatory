@@ -1,8 +1,13 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { syntheticPublishedSnapshot } from '../fixtures/published';
 import { buildIncidentPages } from '../../ingestion/publication/static-pages';
+
+async function mobilePane(page: Page, pane: 'List' | 'Map') {
+  const switcher = page.getByRole('group', { name: 'Explore display' });
+  if (await switcher.isVisible()) await switcher.getByRole('button', { name: pane }).click();
+}
 
 test('long evidence labels wrap in interactive and static views', async ({ page }) => {
   const snapshot = syntheticPublishedSnapshot({ title: 'T'.repeat(300), locator: 'L'.repeat(300) });
@@ -35,7 +40,9 @@ test('loads a verified published index and fetches evidence only on selection', 
   await expect(page.getByRole('link', { name: 'Skip to incident explorer' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('#incident-explorer')).toBeFocused();
+  await mobilePane(page, 'Map');
   await expect(page.getByRole('group', { name: /Interactive globe showing countries/ }).getByRole('button', { name: 'Zoom in' })).toBeVisible();
+  await mobilePane(page, 'List');
   await expect(page.getByText('Research prototype.')).toHaveCount(0);
   await expect(page.getByRole('button', { name: /Example organisation/ })).toBeVisible();
   await page.getByRole('combobox', { name: 'Sector' }).selectOption('Healthcare');
@@ -82,22 +89,31 @@ test('loads a verified published index and fetches evidence only on selection', 
     await page.getByRole('button', { name: '← Back to results' }).click();
     await expect(page.getByRole('button', { name: /Example organisation/ })).toBeFocused();
   }
+  await mobilePane(page, 'Map');
   await expect(page.getByRole('group', { name: /Interactive globe/ })).toHaveAttribute('data-au-ready', 'true');
   await page.getByLabel('Choose Australian state or territory').selectOption('AU-STE-1');
   await expect(page).toHaveURL(/region=AU-STE-1/);
+  await mobilePane(page, 'List');
   await expect(page.getByRole('button', { name: /Example organisation/ })).toBeVisible();
+  await mobilePane(page, 'Map');
   await page.getByLabel('Choose Australian state or territory').selectOption('AU-STE-2');
+  await mobilePane(page, 'List');
   await expect(page.getByText('No matching records in this selection.')).toBeVisible();
+  await mobilePane(page, 'Map');
   await page.getByLabel('Choose Australian state or territory').selectOption('AU-STE-9');
   await expect(page.getByRole('status')).toContainText('no equivalent supported incident region');
   await page.getByRole('combobox', { name: 'Geography' }).selectOption('NZL');
   await page.getByRole('combobox', { name: 'Choose NZ region' }).selectOption('NZ-REGC-01');
   await expect(page.getByText('Regional results include only incidents', { exact: false })).toBeVisible();
+  await mobilePane(page, 'List');
   await expect(page.getByRole('button', { name: /Example organisation/ })).toBeVisible();
   await expect(trend).toContainText('1 OF 1 SELECTED');
   await page.getByRole('region', { name: 'Public disclosures' }).screenshot({ path: testInfo.outputPath('region.png') });
+  await mobilePane(page, 'Map');
   await page.getByRole('combobox', { name: 'Choose NZ region' }).selectOption('NZ-REGC-02');
+  await mobilePane(page, 'List');
   await expect(page.getByText('No matching records in this selection.')).toBeVisible();
+  await mobilePane(page, 'Map');
   await page.getByRole('combobox', { name: 'Choose NZ region' }).selectOption('NZ-REGC-99');
   await expect(page.getByRole('status')).toContainText('no equivalent supported incident region');
   await page.screenshot({ path: testInfo.outputPath('published.png'), fullPage: true });

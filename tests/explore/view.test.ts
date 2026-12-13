@@ -20,6 +20,8 @@ describe('exploration state', () => {
     const state = { ...defaultView, country: 'NZL' as const, days: 0 as const, query: 'A & B', claims: true, selected: 'a' };
     expect(readView(writeView(state))).toEqual(state);
     expect(readView('?country=XX&days=bogus')).toEqual(defaultView);
+    expect(readView(writeView({ ...state, pane: 'map' })).pane).toBe('map');
+    expect(readView('?pane=unexpected').pane).toBe('list');
   });
   it('only restores NZ regional selection in NZ and preserves it in links', () => {
     const state = { ...defaultView, country: 'NZL', region: 'NZ-REGC-02' };
