@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "oaic",
+      "name": "Office of the Australian Information Commissioner",
+      "url": "https://www.oaic.gov.au/"
+    },
+    {
+      "id": "nz-opc",
+      "name": "Office of the Privacy Commissioner, New Zealand",
+      "url": "https://www.privacy.org.nz/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "oaic-optus-2025",
+      "sourceId": "oaic",
+      "sourceRecordId": "australian-information-commissioner-takes-civil-penalty-action-against-optus",
+      "url": "https://www.oaic.gov.au/news/media-centre/australian-information-commissioner-takes-civil-penalty-action-against-optus",
+      "published": {
+        "earliest": "2025-08-08",
+        "latest": "2025-08-08"
+      },
+      "observedAt": "2026-12-11T14:05:27Z"
+    },
+    {
+      "id": "oaic-medibank-2024",
+      "sourceId": "oaic",
+      "sourceRecordId": "oaic-takes-civil-penalty-action-against-medibank",
+      "url": "https://www.oaic.gov.au/news/media-centre/oaic-takes-civil-penalty-action-against-medibank",
+      "published": {
+        "earliest": "2024-06-05",
+        "latest": "2024-06-05"
+      },
+      "observedAt": "2026-12-11T14:05:27Z"
+    },
+    {
+      "id": "nz-opc-latitude-2023",
+      "sourceId": "nz-opc",
+      "sourceRecordId": "new-zealand-australia-investigation-into-latitude-breach-begins",
+      "url": "https://www.privacy.org.nz/tuhono-connect/statements-media-releases/new-zealand-australia-investigation-into-latitude-breach-begins/",
+      "published": {
+        "earliest": "2023-05-10",
+        "latest": "2023-05-10"
+      },
+      "observedAt": "2026-12-11T14:49:50.296Z"
+    }
+  ],
+  "organisations": [
+    {
+      "id": "org-optus",
+      "name": "Optus",
+      "aliases": []
+    },
+    {
+      "id": "org-medibank",
+      "name": "Medibank Private Limited",
+      "aliases": []
+    },
+    {
+      "id": "org-latitude",
+      "name": "Latitude Financial",
+      "aliases": []
+    }
+  ],
+  "incidents": [
+    {
+      "id": "incident-optus-2022",
+      "status": "credible_secondary",
+      "disclosure": {
+        "earliest": "2022-09-22",
+        "latest": "2022-09-22"
+      },
+      "occurrence": {
+        "earliest": "2022-09-01",
+        "latest": "2022-09-30"
+      },
+      "detection": null,
+      "dateEvidence": {
+        "disclosure": [
+          "oaic-optus-2025"
+        ],
+        "occurrence": [
+          "oaic-optus-2025"
+        ]
+      },
+      "parties": [
+        {
+          "organisationId": "org-optus",
+          "role": "victim",
+          "evidenceIds": [
+            "oaic-optus-2025"
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "id": "claim-optus-access",
+          "subject": "incident",
+          "statement": "OAIC describes unauthorised access to customer personal information in September 2022.",
+          "status": "credible_secondary",
+          "evidenceIds": [
+            "oaic-optus-2025"
+          ],
+          "supersedesClaimId": null
+        }
+      ],
+      "geographies": [
+        {
+          "role": "affected_geography",
+          "country": "AU",
+          "region": null,
+          "evidenceIds": [
+            "oaic-optus-2025"
+          ]
+        }
+      ],
+      "impacts": [],
+      "classifications": [
+        {
+          "category": "data_breach",
+          "evidenceIds": [
+            "oaic-optus-2025"
+          ]
+        }
+      ],
+      "evidenceIds": [
+        "oaic-optus-2025"
+      ]
+    },
+    {
+      "id": "incident-medibank-2022",
+      "status": "credible_secondary",
+      "disclosure": {
+        "earliest": null,
+        "latest": "2024-06-05"
+      },
+      "occurrence": {
+        "earliest": "2022-10-01",
+        "latest": "2022-10-31"
+      },
+      "detection": null,
+      "dateEvidence": {
+        "disclosure": [
+          "oaic-medibank-2024"
+        ],
+        "occurrence": [
+          "oaic-medibank-2024"
+        ]
+      },
+      "parties": [
+        {
+          "organisationId": "org-medibank",
+          "role": "victim",
+          "evidenceIds": [
+            "oaic-medibank-2024"
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "id": "claim-medibank-access",
+          "subject": "incident",
+          "statement": "OAIC describes a cyberattack involving access to personal information of current and former customers.",
+          "status": "credible_secondary",
+          "evidenceIds": [
+            "oaic-medibank-2024"
+          ],
+          "supersedesClaimId": null
+        }
+      ],
+      "geographies": [
+        {
+          "role": "affected_geography",
+          "country": "AU",
+          "region": null,
+          "evidenceIds": [
+            "oaic-medibank-2024"
+          ]
+        }
+      ],
+      "impacts": [],
+      "classifications": [
+        {
+          "category": "data_breach",
+          "evidenceIds": [
+            "oaic-medibank-2024"
+          ]
+        }
+      ],
+      "evidenceIds": [
+        "oaic-medibank-2024"
+      ]
+    },
+    {
+      "id": "incident-latitude-2023",
+      "status": "credible_secondary",
+      "disclosure": {
+        "earliest": null,
+        "latest": "2023-05-10"
+      },
+      "occurrence": {
+        "earliest": "2023-03-12",
+        "latest": "2023-03-12"
+      },
+      "detection": null,
+      "dateEvidence": {
+        "disclosure": [
+          "nz-opc-latitude-2023"
+        ],
+        "occurrence": [
+          "nz-opc-latitude-2023"
+        ]
+      },
+      "parties": [
+        {
+          "organisationId": "org-latitude",
+          "role": "victim",
+          "evidenceIds": [
+            "nz-opc-latitude-2023"
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "id": "claim-latitude-incident",
+          "subject": "incident",
+          "statement": "The New Zealand Privacy Commissioner describes a data breach exposing customer records in Australia and New Zealand.",
+          "status": "credible_secondary",
+          "evidenceIds": [
+            "nz-opc-latitude-2023"
+          ],
+          "supersedesClaimId": null
+        }
+      ],
+      "geographies": [
+        {
+          "role": "affected_geography",
+          "country": "AU",
+          "region": null,
+          "evidenceIds": [
+            "nz-opc-latitude-2023"
+          ]
+        },
+        {
+          "role": "affected_geography",
+          "country": "NZ",
+          "region": null,
+          "evidenceIds": [
+            "nz-opc-latitude-2023"
+          ]
+        }
+      ],
+      "impacts": [],
+      "classifications": [
+        {
+          "category": "data_breach",
+          "evidenceIds": [
+            "nz-opc-latitude-2023"
+          ]
+        }
+      ],
+      "evidenceIds": [
+        "nz-opc-latitude-2023"
+      ]
+    }
+  ]
+}
