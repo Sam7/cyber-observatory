@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-r02-australia-post-202612",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-r02-20261214",
+  "researchedAt": "2026-12-14T02:22:00Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Australia Post",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "australia-post-source-0",
+      "name": "Australia Post",
+      "url": "https://auspost.com.au/"
+    },
+    {
+      "id": "australia-post-source-1",
+      "name": "ABC News",
+      "url": "https://www.abc.net.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "australia-post-evidence-0",
+      "sourceId": "australia-post-source-0",
+      "sourceRecordId": "https://auspost.com.au/cybersecurityincident",
+      "url": "https://auspost.com.au/cybersecurityincident",
+      "published": {
+        "earliest": "2026-12-08",
+        "latest": "2026-12-08"
+      },
+      "observedAt": "2026-12-14T02:22:00Z"
+    },
+    {
+      "id": "australia-post-evidence-1",
+      "sourceId": "australia-post-source-1",
+      "sourceRecordId": "https://www.abc.net.au/news/2026-12-08/rba-interest-rates-asx-markets-live-updates/107469304",
+      "url": "https://www.abc.net.au/news/2026-12-08/rba-interest-rates-asx-markets-live-updates/107469304",
+      "published": {
+        "earliest": "2026-12-08",
+        "latest": "2026-12-08"
+      },
+      "observedAt": "2026-12-14T02:22:00Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "australia-post-disclosure",
+      "field": "disclosure",
+      "value": {
+        "earliest": "2026-12-08",
+        "latest": "2026-12-08"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "australia-post-evidence-0",
+        "australia-post-evidence-1"
+      ]
+    },
+    {
+      "id": "australia-post-obs-0",
+      "field": "detection",
+      "value": {
+        "earliest": "2026-12-04",
+        "latest": "2026-12-04"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "australia-post-evidence-0"
+      ]
+    },
+    {
+      "id": "australia-post-obs-1",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "australia-post-evidence-0"
+      ]
+    },
+    {
+      "id": "australia-post-obs-2",
+      "field": "claim",
+      "value": {
+        "subject": "Australia Post",
+        "statement": "Issuer reports containment and no operational impact; customer data limited to name, address and email."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "australia-post-evidence-0"
+      ]
+    },
+    {
+      "id": "australia-post-obs-3",
+      "field": "impact",
+      "value": {
+        "metric": "customers affected",
+        "minimum": 5000000,
+        "maximum": 5000000,
+        "unit": "people",
+        "qualifier": "reported"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "australia-post-evidence-1"
+      ]
+    },
+    {
+      "id": "australia-post-obs-4",
+      "field": "impact",
+      "value": {
+        "metric": "current and former staff affected",
+        "minimum": 335000,
+        "maximum": 335000,
+        "unit": "people",
+        "qualifier": "reported"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "australia-post-evidence-1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Final population and whether subsequent sale reports are substantiated."
+  ],
+  "concerns": [
+    "Unreviewed research candidate; identity and evidence rights require maintainer review."
+  ]
+}
