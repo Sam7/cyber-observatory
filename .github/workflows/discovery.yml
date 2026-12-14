@@ -1,7 +1,5 @@
 name: Discover official source leads
 on:
-  schedule:
-    - cron: '19 17 * * *'
   workflow_dispatch:
 permissions:
   contents: write

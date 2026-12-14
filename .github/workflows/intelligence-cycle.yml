@@ -1,0 +1,54 @@
+name: Daily intelligence cycle
+on:
+  schedule:
+    - cron: '19 17 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: intelligence-cycle-main
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - name: Collect official sources
+        id: collect
+        continue-on-error: true
+        run: node scripts/publish-source-leads.mjs
+      - name: Resolve source leads and refresh research queue
+        run: |
+          node scripts/source-review.mjs
+          npm run research:queue
+          npm run research:validate
+      - name: Audit canonical inventory
+        run: |
+          node scripts/audit-dataset.mjs > "$RUNNER_TEMP/audit.json"
+          cat "$RUNNER_TEMP/audit.json"
+          node --input-type=module -e 'import fs from "node:fs"; const a=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); console.log("## Dataset inventory"); for(const [k,v] of Object.entries(a.counts)) console.log("- "+k+": "+v);' "$RUNNER_TEMP/audit.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit collection and research metadata
+        run: |
+          git add -- public/data/source-leads.json data/generated/source-review.json data/generated/research-queue.json data/generated/research-context
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh daily intelligence inputs'
+          git push origin HEAD:refs/heads/main
+      - name: Verify existing public release
+        if: success() || failure()
+        run: npm run data:verify:live
+      - name: Report degraded collection
+        if: steps.collect.outcome == 'failure'
+        run: |
+          echo 'One or more sources failed; retained records may be stale.' >> "$GITHUB_STEP_SUMMARY"
+          exit 1
