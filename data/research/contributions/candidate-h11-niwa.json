@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h11-niwa",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h11-20261214",
+  "researchedAt": "2026-12-14T05:03:45.876Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "National Institute of Water and Atmospheric Research",
+    "aliases": [
+      "NIWA"
+    ],
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "id": "candidate-h11-niwa-s",
+      "name": "iTnews",
+      "url": "https://www.itnews.com.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h11-niwa-e",
+      "sourceId": "candidate-h11-niwa-s",
+      "sourceRecordId": "https://www.itnews.com.au/news/nz-meteorology-supercomputer-hacked-386441",
+      "url": "https://www.itnews.com.au/news/nz-meteorology-supercomputer-hacked-386441",
+      "published": {
+        "earliest": "2014-05-26",
+        "latest": "2014-05-26"
+      },
+      "observedAt": "2026-12-14T05:03:45.876Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h11-niwa-claim",
+      "field": "claim",
+      "value": {
+        "subject": "incident",
+        "statement": "NIWA chief executive confirmed unauthorised access to the supercomputer; it was isolated and backup facilities used. The institute reported no sensitive data stored on that machine."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h11-niwa-e"
+      ]
+    },
+    {
+      "id": "candidate-h11-niwa-class",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h11-niwa-e"
+      ]
+    },
+    {
+      "id": "candidate-h11-niwa-occ",
+      "field": "occurrence",
+      "value": {
+        "earliest": "2014-05-22",
+        "latest": "2014-05-22"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h11-niwa-e"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Confirm earliest disclosure and final impact; reconcile any concurrent proposals."
+  ],
+  "concerns": [
+    "Historical archive lead; do not treat as approved publication."
+  ]
+}
