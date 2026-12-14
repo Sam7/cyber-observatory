@@ -1,0 +1,7 @@
+# TEL-002 — private ingestion foundation
+
+Conditional implementation based on runs 49225812666 and 49248784741. The registry uses observed limits, separates WAF, HTTP DDoS and network DDoS, and does not request WAF pairs. All metrics are nonadditive and provisional; do not infer absolute counts or missing-country zeros.
+
+Run `npx vitest run tests/telemetry` and `node scripts/telemetry-collect.mjs 2026-12-14 7` with the token in the environment. The manual workflow performs a seven-day live validation and deletes its private output. Local execution writes an immutable batch in data/private/telemetry only after all requests validate. Never commit this directory. The batch includes query, returned date range, normalization, response hash and retrieval time. No raw response bodies are retained. No public manifest, schedule, artifact upload or Vercel integration is enabled.
+
+Remaining gates: confirm actual timestamp format, percentage bounds and denominators, explicit network magnitude, interval alignment and longer-window availability; verify rights and owner noncommercial approval. Implement protected durable history, revision deduplication, independent static projection and atomic last-good manifest only after these gates. A local batch hash is not a semantic revision ID because retrieval time changes. The private directory assumes trusted local ownership. A failed query aborts the batch; no partial release. Tests are synthetic and hosted CI is required. 
