@@ -38,5 +38,5 @@ export function resolveLedgerObservations(active: ReturnType<typeof replayLedger
     const e = documents.get(JSON.stringify([o.sourceId,o.sourceRecordId,o.identityScope,o.revision]));
     return e ? [{observationId:o.observationId,incidentId:e.incidentId,decisionId:e.decisionId + ':' + o.observationId}] : [];
   });
-  return reconcileIdentities({incidentIds,bindings,decisions,observations:observations.map(({revision: _revision,...o}) => o)});
+  return reconcileIdentities({incidentIds,bindings,decisions,observations:observations.map(({ observationId, sourceId, sourceRecordId, identityScope, evidenceIds }) => ({ observationId, sourceId, sourceRecordId, identityScope, evidenceIds }))});
 }
