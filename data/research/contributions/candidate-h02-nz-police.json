@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h02-nz-police",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h02-20261214",
+  "researchedAt": "2026-12-14T02:36:53.433Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "New Zealand Police",
+    "aliases": [],
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "id": "candidate-h02-nz-police-s1",
+      "name": "www.scoop.co.nz",
+      "url": "https://www.scoop.co.nz/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h02-nz-police-e1",
+      "sourceId": "candidate-h02-nz-police-s1",
+      "sourceRecordId": "https://www.scoop.co.nz/stories/AK2512/S00632/privacy-commissioner-notified-following-technical-issue-with-police-incident-management-tool.htm",
+      "url": "https://www.scoop.co.nz/stories/AK2512/S00632/privacy-commissioner-notified-following-technical-issue-with-police-incident-management-tool.htm",
+      "published": {
+        "earliest": "2025-12-19",
+        "latest": "2025-12-19"
+      },
+      "observedAt": "2026-12-14T02:36:53.433Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h02-nz-police-o1",
+      "field": "classification",
+      "value": "data_breach",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-nz-police-e1"
+      ]
+    },
+    {
+      "id": "candidate-h02-nz-police-o2",
+      "field": "claim",
+      "value": {
+        "subject": "incident scope",
+        "statement": "RNZ reported police notified the privacy regulator after redactions in documents produced since December 4 were not correctly applied."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-nz-police-e1"
+      ]
+    },
+    {
+      "id": "candidate-h02-nz-police-o3",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2025-12-19"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-nz-police-e1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Exact earliest disclosure and full scope require review."
+  ],
+  "concerns": [
+    "Assigned VCDB prefix 26fd66e9. Privacy incident; do not automatically count as malicious attack."
+  ]
+}
