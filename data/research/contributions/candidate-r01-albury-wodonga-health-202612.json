@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-r01-albury-wodonga-health-202612",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-r01-20261214",
+  "researchedAt": "2026-12-14T02:20:00Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Albury Wodonga Health",
+    "aliases": [
+      "AWH"
+    ],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "albury-wodonga-health-s1",
+      "name": "Albury Wodonga Health",
+      "url": "https://www.awh.org.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "albury-wodonga-health-e1",
+      "sourceId": "albury-wodonga-health-s1",
+      "sourceRecordId": "https://www.awh.org.au/news/cyber-security-incident-at-albury-wodonga-health/",
+      "url": "https://www.awh.org.au/news/cyber-security-incident-at-albury-wodonga-health/",
+      "locator": "Initial notice",
+      "published": {
+        "earliest": "2026-12-03",
+        "latest": "2026-12-03"
+      },
+      "observedAt": "2026-12-14T02:20:00Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "albury-wodonga-health-o1",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2026-12-03"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "albury-wodonga-health-e1"
+      ]
+    },
+    {
+      "id": "albury-wodonga-health-o2",
+      "field": "detection",
+      "value": {
+        "earliest": "2026-12-01",
+        "latest": "2026-12-01"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "albury-wodonga-health-e1"
+      ]
+    },
+    {
+      "id": "albury-wodonga-health-o3",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "albury-wodonga-health-e1"
+      ]
+    },
+    {
+      "id": "albury-wodonga-health-o4",
+      "field": "claim",
+      "value": {
+        "subject": "impact",
+        "statement": "Internal information was accessed without authorisation; patient care and service delivery were reported unaffected.",
+        "development": "impact"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "albury-wodonga-health-e1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Affected people, data categories, occurrence dates and subsequent scope require verification."
+  ],
+  "concerns": []
+}
