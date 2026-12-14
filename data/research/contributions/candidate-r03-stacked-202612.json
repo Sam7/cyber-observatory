@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-r03-stacked-202612",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-r03-20261214",
+  "researchedAt": "2026-12-14T02:25:00.306Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Stacked",
+    "aliases": [
+      "Lightning Pay"
+    ],
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "id": "r03-stacked-s1",
+      "name": "Stacked",
+      "url": "https://stackedbitcoin.com/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "r03-stacked-e1",
+      "sourceId": "r03-stacked-s1",
+      "sourceRecordId": "https://stackedbitcoin.com/security-incident/",
+      "url": "https://stackedbitcoin.com/security-incident/",
+      "published": null,
+      "observedAt": "2026-12-14T02:25:00.306Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "r03-stacked-o1",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2026-12-07"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-stacked-e1"
+      ]
+    },
+    {
+      "id": "r03-stacked-o2",
+      "field": "occurrence",
+      "value": {
+        "earliest": "2026-12-03",
+        "latest": "2026-12-04"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-stacked-e1"
+      ]
+    },
+    {
+      "id": "r03-stacked-o3",
+      "field": "classification",
+      "value": "data_theft",
+      "status": "reported",
+      "evidenceIds": [
+        "r03-stacked-e1"
+      ]
+    },
+    {
+      "id": "r03-stacked-o4",
+      "field": "impact",
+      "value": {
+        "metric": "customers and marketing contacts with name and email copied",
+        "minimum": 6588,
+        "maximum": 6588,
+        "unit": "people",
+        "qualifier": "reported"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-stacked-e1"
+      ]
+    },
+    {
+      "id": "r03-stacked-o5",
+      "field": "impact",
+      "value": {
+        "metric": "customers with transaction history copied",
+        "minimum": 1988,
+        "maximum": 1988,
+        "unit": "customers",
+        "qualifier": "reported"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-stacked-e1"
+      ]
+    },
+    {
+      "id": "r03-stacked-o6",
+      "field": "impact",
+      "value": {
+        "metric": "customers with bank account number and name copied",
+        "minimum": 1792,
+        "maximum": 1792,
+        "unit": "customers",
+        "qualifier": "reported"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-stacked-e1"
+      ]
+    },
+    {
+      "id": "r03-stacked-o7",
+      "field": "claim",
+      "value": {
+        "subject": "scope",
+        "statement": "Company reports customer bitcoin, identity documents and home addresses were not accessed.",
+        "development": "impact"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-stacked-e1"
+      ]
+    },
+    {
+      "id": "r03-stacked-o8",
+      "field": "claim",
+      "value": {
+        "subject": "response",
+        "statement": "Company notified privacy regulator on December 7 and retired affected bank connections as a precaution.",
+        "development": "response"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-stacked-e1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Independent confirmation of counts and precise first public availability of customer notice."
+  ],
+  "concerns": [
+    "Impact categories overlap; do not sum."
+  ]
+}
