@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "contributionId": "research-d01-waikato-dhb-2021",
+  "taskId": "research-incident-waikato-dhb-2021",
+  "incidentId": "incident-waikato-dhb-2021",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-d01-20261214",
+  "researchedAt": "2026-12-14T02:30:53.152Z",
+  "method": "chatgpt",
+  "outcome": "partial",
+  "sources": [
+    {
+      "id": "research-d01-waikato-dhb-2021-evidence-0-source",
+      "name": "www.healthnz.govt.nz",
+      "url": "https://www.healthnz.govt.nz/"
+    },
+    {
+      "id": "research-d01-waikato-dhb-2021-evidence-1-source",
+      "name": "www.hinz.org.nz",
+      "url": "https://www.hinz.org.nz/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "research-d01-waikato-dhb-2021-evidence-0",
+      "sourceId": "research-d01-waikato-dhb-2021-evidence-0-source",
+      "sourceRecordId": "https://www.healthnz.govt.nz/assets/Publications/Proactive-releases/WDHB-Final-Report-2.0-redacted.pdf#page=7",
+      "url": "https://www.healthnz.govt.nz/assets/Publications/Proactive-releases/WDHB-Final-Report-2.0-redacted.pdf#page=7",
+      "published": null,
+      "observedAt": "2026-12-14T02:30:53.152Z"
+    },
+    {
+      "id": "research-d01-waikato-dhb-2021-evidence-1",
+      "sourceId": "research-d01-waikato-dhb-2021-evidence-1-source",
+      "sourceRecordId": "https://www.hinz.org.nz/news/566060/Waikato-DHB-cyber-attack-likely-from-phishing-email.htm",
+      "url": "https://www.hinz.org.nz/news/566060/Waikato-DHB-cyber-attack-likely-from-phishing-email.htm",
+      "published": {
+        "earliest": "2021-05-18",
+        "latest": "2021-05-18"
+      },
+      "observedAt": "2026-12-14T02:30:53.152Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "research-d01-waikato-dhb-2021-0",
+      "field": "occurrence",
+      "value": {
+        "earliest": "2021-05-18",
+        "latest": "2021-05-18"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "research-d01-waikato-dhb-2021-evidence-0"
+      ]
+    },
+    {
+      "id": "research-d01-waikato-dhb-2021-1",
+      "field": "classification",
+      "value": "ransomware",
+      "status": "reported",
+      "evidenceIds": [
+        "research-d01-waikato-dhb-2021-evidence-0"
+      ]
+    },
+    {
+      "id": "research-d01-waikato-dhb-2021-2",
+      "field": "classification",
+      "value": "service_disruption",
+      "status": "reported",
+      "evidenceIds": [
+        "research-d01-waikato-dhb-2021-evidence-0"
+      ]
+    },
+    {
+      "id": "research-d01-waikato-dhb-2021-3",
+      "field": "impact",
+      "value": {
+        "metric": "Named regional hospitals affected",
+        "minimum": 5,
+        "maximum": 5,
+        "unit": "hospitals",
+        "qualifier": "reported"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "research-d01-waikato-dhb-2021-evidence-0"
+      ]
+    },
+    {
+      "id": "research-d01-waikato-dhb-2021-4",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2021-05-18"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "research-d01-waikato-dhb-2021-evidence-1"
+      ]
+    }
+  ],
+  "questionsResolved": [
+    "Source-supported additional observations proposed."
+  ],
+  "questionsUnresolved": [
+    "HINZ refers to 17 May reporting but dated 18 May; exact first disclosure unresolved."
+  ],
+  "sourceCategoriesChecked": [
+    "issuer or official review",
+    "public reporting where applicable"
+  ],
+  "concerns": [
+    "Unapproved; evidence rights and identity require maintainer review."
+  ]
+}

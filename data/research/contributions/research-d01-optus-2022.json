@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "contributionId": "research-d01-optus-2022",
+  "taskId": "research-incident-optus-2022",
+  "incidentId": "incident-optus-2022",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-d01-20261214",
+  "researchedAt": "2026-12-14T02:30:31.630Z",
+  "method": "chatgpt",
+  "outcome": "partial",
+  "sources": [],
+  "evidence": [],
+  "observations": [
+    {
+      "id": "research-d01-optus-2022-0",
+      "field": "classification",
+      "value": "data_breach",
+      "status": "reported",
+      "evidenceIds": [
+        "oaic-optus-2025"
+      ]
+    },
+    {
+      "id": "research-d01-optus-2022-1",
+      "field": "disclosure",
+      "value": {
+        "earliest": "2022-09-22",
+        "latest": "2022-09-22"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "oaic-optus-2025"
+      ]
+    },
+    {
+      "id": "research-d01-optus-2022-2",
+      "field": "impact",
+      "value": {
+        "metric": "Individuals subject to alleged serious privacy interference",
+        "minimum": 9500000,
+        "maximum": 9500000,
+        "unit": "people",
+        "qualifier": "estimated"
+      },
+      "status": "claimed",
+      "evidenceIds": [
+        "oaic-optus-2025"
+      ]
+    }
+  ],
+  "questionsResolved": [
+    "Source-supported additional observations proposed."
+  ],
+  "questionsUnresolved": [
+    "Unique number of individuals whose data was actually accessed; legal outcome."
+  ],
+  "sourceCategoriesChecked": [
+    "public issuer or regulator documents",
+    "public reporting where applicable"
+  ],
+  "concerns": [
+    "Unapproved; maintainer must verify evidence rights and identity."
+  ]
+}

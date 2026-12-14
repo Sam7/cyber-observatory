@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "contributionId": "research-d01-manage-my-health-2025",
+  "taskId": "research-incident-manage-my-health-2025",
+  "incidentId": "incident-manage-my-health-2025",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-d01-20261214",
+  "researchedAt": "2026-12-14T02:30:53.152Z",
+  "method": "chatgpt",
+  "outcome": "partial",
+  "sources": [
+    {
+      "id": "research-d01-manage-my-health-2025-evidence-0-source",
+      "name": "managemyhealth.co.nz",
+      "url": "https://managemyhealth.co.nz/"
+    },
+    {
+      "id": "research-d01-manage-my-health-2025-evidence-1-source",
+      "name": "managemyhealth.co.nz",
+      "url": "https://managemyhealth.co.nz/"
+    },
+    {
+      "id": "research-d01-manage-my-health-2025-evidence-2-source",
+      "name": "managemyhealth.co.nz",
+      "url": "https://managemyhealth.co.nz/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "research-d01-manage-my-health-2025-evidence-0",
+      "sourceId": "research-d01-manage-my-health-2025-evidence-0-source",
+      "sourceRecordId": "https://managemyhealth.co.nz/mmh-cyber-breach-update-january-2026/",
+      "url": "https://managemyhealth.co.nz/mmh-cyber-breach-update-january-2026/",
+      "published": {
+        "earliest": "2026-01-02",
+        "latest": "2026-01-02"
+      },
+      "observedAt": "2026-12-14T02:30:53.152Z"
+    },
+    {
+      "id": "research-d01-manage-my-health-2025-evidence-1",
+      "sourceId": "research-d01-manage-my-health-2025-evidence-1-source",
+      "sourceRecordId": "https://managemyhealth.co.nz/mmh-cyber-breach-update-6-january-2026/",
+      "url": "https://managemyhealth.co.nz/mmh-cyber-breach-update-6-january-2026/",
+      "published": {
+        "earliest": "2026-01-06",
+        "latest": "2026-01-06"
+      },
+      "observedAt": "2026-12-14T02:30:53.152Z"
+    },
+    {
+      "id": "research-d01-manage-my-health-2025-evidence-2",
+      "sourceId": "research-d01-manage-my-health-2025-evidence-2-source",
+      "sourceRecordId": "https://managemyhealth.co.nz/mmh-cyber-breach-update-13-january-2026/",
+      "url": "https://managemyhealth.co.nz/mmh-cyber-breach-update-13-january-2026/",
+      "published": {
+        "earliest": "2026-01-13",
+        "latest": "2026-01-13"
+      },
+      "observedAt": "2026-12-14T02:30:53.152Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "research-d01-manage-my-health-2025-0",
+      "field": "disclosure",
+      "value": {
+        "earliest": "2026-01-01",
+        "latest": "2026-01-01"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "research-d01-manage-my-health-2025-evidence-0"
+      ]
+    },
+    {
+      "id": "research-d01-manage-my-health-2025-1",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "research-d01-manage-my-health-2025-evidence-0"
+      ]
+    },
+    {
+      "id": "research-d01-manage-my-health-2025-2",
+      "field": "impact",
+      "value": {
+        "metric": "Preliminary proportion of registered users affected",
+        "minimum": 6,
+        "maximum": 7,
+        "unit": "percent",
+        "qualifier": "estimated"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "research-d01-manage-my-health-2025-evidence-1"
+      ]
+    },
+    {
+      "id": "research-d01-manage-my-health-2025-3",
+      "field": "claim",
+      "value": {
+        "subject": "Manage My Health",
+        "statement": "13 January update withdrew some earlier potential-impact notifications after further forensic review."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "research-d01-manage-my-health-2025-evidence-2"
+      ]
+    }
+  ],
+  "questionsResolved": [
+    "Source-supported additional observations proposed."
+  ],
+  "questionsUnresolved": [
+    "Final unique patient count; preliminary percentage may be revised. Police update in PR #2 not duplicated."
+  ],
+  "sourceCategoriesChecked": [
+    "issuer or official review",
+    "public reporting where applicable"
+  ],
+  "concerns": [
+    "Unapproved; evidence rights and identity require maintainer review."
+  ]
+}
