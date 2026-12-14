@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h07-red-cross",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h07-20261214",
+  "researchedAt": "2026-12-14T03:30:09.571Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Australian Red Cross Blood Service",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-h07-red-cross-archive",
+      "name": "VCDB (CC BY-SA 4.0)",
+      "url": "https://github.com/vz-risk/VCDB"
+    },
+    {
+      "id": "candidate-h07-red-cross-s0",
+      "name": "www.oaic.gov.au",
+      "url": "https://www.oaic.gov.au/"
+    },
+    {
+      "id": "candidate-h07-red-cross-s1",
+      "name": "www.lifeblood.com.au",
+      "url": "https://www.lifeblood.com.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h07-red-cross-lead",
+      "sourceId": "candidate-h07-red-cross-archive",
+      "sourceRecordId": "7977f68c-2aa3-4d19-99ba-9207a1fdaa24",
+      "url": "https://github.com/vz-risk/VCDB/blob/2c5d47e91c646725835bc9f7bec5b810627561ad/data/json/validated/7977F68C-2AA3-4D19-99BA-9207A1FDAA24.json",
+      "published": null,
+      "observedAt": "2026-12-14T03:30:09.571Z"
+    },
+    {
+      "id": "candidate-h07-red-cross-e0",
+      "sourceId": "candidate-h07-red-cross-s0",
+      "sourceRecordId": "https://www.oaic.gov.au/privacy/privacy-assessments-and-decisions/privacy-decisions/Investigation-inquiry-reports/donateblood.com.au-data-breach-australian-red-cross-blood-service",
+      "url": "https://www.oaic.gov.au/privacy/privacy-assessments-and-decisions/privacy-decisions/Investigation-inquiry-reports/donateblood.com.au-data-breach-australian-red-cross-blood-service",
+      "published": {
+        "earliest": "2017-08-07",
+        "latest": "2017-08-07"
+      },
+      "observedAt": "2026-12-14T03:30:09.571Z"
+    },
+    {
+      "id": "candidate-h07-red-cross-e1",
+      "sourceId": "candidate-h07-red-cross-s1",
+      "sourceRecordId": "https://www.lifeblood.com.au/news-and-stories/media-centre/media-releases/blood-service-apologises-donor-data-leak",
+      "url": "https://www.lifeblood.com.au/news-and-stories/media-centre/media-releases/blood-service-apologises-donor-data-leak",
+      "published": {
+        "earliest": "2016-10-28",
+        "latest": "2016-10-28"
+      },
+      "observedAt": "2026-12-14T03:30:09.571Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h07-red-cross-o0",
+      "field": "classification",
+      "value": "data_breach",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h07-red-cross-e0"
+      ]
+    },
+    {
+      "id": "candidate-h07-red-cross-o1",
+      "field": "occurrence",
+      "value": {
+        "earliest": "2016-09-05",
+        "latest": "2016-09-05"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h07-red-cross-e0"
+      ]
+    },
+    {
+      "id": "candidate-h07-red-cross-o2",
+      "field": "disclosure",
+      "value": {
+        "earliest": "2016-10-28",
+        "latest": "2016-10-28"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h07-red-cross-e0"
+      ]
+    },
+    {
+      "id": "candidate-h07-red-cross-o3",
+      "field": "impact",
+      "value": {
+        "metric": "Prospective donors represented in exposed file",
+        "minimum": 550000,
+        "maximum": 550000,
+        "unit": "people",
+        "qualifier": "estimated"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h07-red-cross-e0"
+      ]
+    },
+    {
+      "id": "candidate-h07-red-cross-o4",
+      "field": "claim",
+      "value": {
+        "subject": "Australian Red Cross Blood Service",
+        "statement": "Contractor accidentally exposed backup; researcher downloaded it and reported exposure. Regulator found no evidence of further unauthorised possession."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h07-red-cross-e0"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Scope review: accidental exposure with confirmed external download, not established malicious attack."
+  ],
+  "concerns": [
+    "VCDB discovery lead attributed under CC BY-SA 4.0; maintainer review required."
+  ]
+}
