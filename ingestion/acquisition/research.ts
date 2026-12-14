@@ -18,6 +18,11 @@ export function buildAcquisitionResearch(raw:unknown,rawDataset:unknown,rawHints
    const identityHints=known.leads.filter(h=>h.sourceRecordId===r.id&&ids.has(h.incidentId));
    return {...base,kind:'historical' as const,metadata:m,identityHints,matchReasons:[],priority:identityHints.length?2:3};
   }
+  if(r.sourceId==='au-oaic-media'){
+   const m=z.object({title:z.string(),url:z.url()}).parse(revision.metadata);
+   const matches=match({names:[],title:m.title,evidence:[{url:m.url,sourceId:r.sourceId,sourceRecordId:r.id}]});
+   return {...base,kind:'news' as const,metadata:{...m,publishedAt:null},identityHints:[],matchReasons:matches.matchReasons,priority:/\b(?:breach|cyber|ransomware|incident)\b/i.test(m.title)?1:4};
+  }
   if(r.sourceId==='nz-ncsc-news'||r.sourceId==='nz-opc-news'){
    const m=news.parse(revision.metadata);
    const matches=match({names:[],title:m.title,evidence:[{url:m.url,sourceId:r.sourceId,sourceRecordId:r.id}]});
