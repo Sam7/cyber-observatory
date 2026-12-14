@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h02-nsw-reconstruction",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h02-20261214",
+  "researchedAt": "2026-12-14T02:36:53.433Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "NSW Reconstruction Authority",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-h02-nsw-reconstruction-s1",
+      "name": "www.nsw.gov.au",
+      "url": "https://www.nsw.gov.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h02-nsw-reconstruction-e1",
+      "sourceId": "candidate-h02-nsw-reconstruction-s1",
+      "sourceRecordId": "https://www.nsw.gov.au/departments-and-agencies/nsw-reconstruction-authority/northern-region/northern-rivers/resilient-homes-program-data-breach",
+      "url": "https://www.nsw.gov.au/departments-and-agencies/nsw-reconstruction-authority/northern-region/northern-rivers/resilient-homes-program-data-breach",
+      "published": {
+        "earliest": "2026-03-26",
+        "latest": "2026-03-26"
+      },
+      "observedAt": "2026-12-14T02:36:53.433Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h02-nsw-reconstruction-o1",
+      "field": "classification",
+      "value": "data_breach",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-nsw-reconstruction-e1"
+      ]
+    },
+    {
+      "id": "candidate-h02-nsw-reconstruction-o2",
+      "field": "claim",
+      "value": {
+        "subject": "incident scope",
+        "statement": "Agency confirmed 2031 people had information uploaded to an unauthorised AI tool by a temporary employee; no evidence of third-party access as of update."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-nsw-reconstruction-e1"
+      ]
+    },
+    {
+      "id": "candidate-h02-nsw-reconstruction-o3",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2026-03-26"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-nsw-reconstruction-e1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Exact earliest disclosure and full scope require review."
+  ],
+  "concerns": [
+    "Assigned VCDB prefix e6829e89. Privacy incident; do not automatically count as malicious attack."
+  ]
+}
