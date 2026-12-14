@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h08-whanganui-dhb",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h08-20261214",
+  "researchedAt": "2026-12-14T04:54:00Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Whanganui District Health Board",
+    "aliases": [],
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "id": "candidate-h08-whanganui-dhb-s",
+      "name": "Softpedia",
+      "url": "https://news.softpedia.com/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h08-whanganui-dhb-e",
+      "sourceId": "candidate-h08-whanganui-dhb-s",
+      "sourceRecordId": "https://news.softpedia.com/news/locky-ransomware-makes-its-first-high-profile-victim-as-it-continues-to-spread-500929.shtml",
+      "url": "https://news.softpedia.com/news/locky-ransomware-makes-its-first-high-profile-victim-as-it-continues-to-spread-500929.shtml",
+      "published": {
+        "earliest": "2016-02-24",
+        "latest": "2016-02-24"
+      },
+      "observedAt": "2026-12-14T04:54:00Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h08-whanganui-dhb-class",
+      "field": "classification",
+      "value": "ransomware",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h08-whanganui-dhb-e"
+      ]
+    },
+    {
+      "id": "candidate-h08-whanganui-dhb-claim",
+      "field": "claim",
+      "value": {
+        "subject": "incident",
+        "statement": "Reporting attributes confirmation of ransomware infection on 23 February to the board ICT manager. Final recovery and payment outcome unknown."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h08-whanganui-dhb-e"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Establish earliest public disclosure and precise occurrence interval; reconcile organisation identity and prior proposals."
+  ],
+  "concerns": [
+    "Historical VCDB lead; archive occurrence date is not automatically accepted."
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h08-country-liberals",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h08-20261214",
+  "researchedAt": "2026-12-14T04:54:00Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Northern Territory Country Liberals",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-h08-country-liberals-s",
+      "name": "ABC News",
+      "url": "https://www.abc.net.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h08-country-liberals-e",
+      "sourceId": "candidate-h08-country-liberals-s",
+      "sourceRecordId": "https://www.abc.net.au/news/2016-05-12/clp-hacked-by-bendigo-18yo/7410284",
+      "url": "https://www.abc.net.au/news/2016-05-12/clp-hacked-by-bendigo-18yo/7410284",
+      "published": {
+        "earliest": "2016-05-12",
+        "latest": "2016-05-12"
+      },
+      "observedAt": "2026-12-14T04:54:00Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h08-country-liberals-class",
+      "field": "classification",
+      "value": "data_theft",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h08-country-liberals-e"
+      ]
+    },
+    {
+      "id": "candidate-h08-country-liberals-claim",
+      "field": "claim",
+      "value": {
+        "subject": "incident",
+        "statement": "Party president reported notification in March 2015; court reporting confirms theft of payment details of 76 members."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h08-country-liberals-e"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Establish earliest public disclosure and precise occurrence interval; reconcile organisation identity and prior proposals."
+  ],
+  "concerns": [
+    "Historical VCDB lead; archive occurrence date is not automatically accepted."
+  ]
+}
