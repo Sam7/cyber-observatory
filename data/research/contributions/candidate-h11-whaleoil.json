@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h11-whaleoil",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h11-20261214",
+  "researchedAt": "2026-12-14T05:03:45.876Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Whale Oil",
+    "aliases": [
+      "Whaleoil"
+    ],
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "id": "candidate-h11-whaleoil-s",
+      "name": "Otago Daily Times",
+      "url": "https://www.odt.co.nz/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h11-whaleoil-e",
+      "sourceId": "candidate-h11-whaleoil-s",
+      "sourceRecordId": "https://www.odt.co.nz/news/national/whale-oil-blogger-forced-to-move-after-death-threats-p2nx0unb",
+      "url": "https://www.odt.co.nz/news/national/whale-oil-blogger-forced-to-move-after-death-threats-p2nx0unb",
+      "published": {
+        "earliest": "2014-01-28",
+        "latest": "2014-01-28"
+      },
+      "observedAt": "2026-12-14T05:03:45.876Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h11-whaleoil-claim",
+      "field": "claim",
+      "value": {
+        "subject": "incident",
+        "statement": "Site operator reported a malicious denial-of-service outage beginning the previous morning. Technical confirmation of distributed origin is absent."
+      },
+      "status": "claimed",
+      "evidenceIds": [
+        "candidate-h11-whaleoil-e"
+      ]
+    },
+    {
+      "id": "candidate-h11-whaleoil-class",
+      "field": "classification",
+      "value": "service_disruption",
+      "status": "claimed",
+      "evidenceIds": [
+        "candidate-h11-whaleoil-e"
+      ]
+    },
+    {
+      "id": "candidate-h11-whaleoil-occ",
+      "field": "occurrence",
+      "value": {
+        "earliest": "2014-01-27",
+        "latest": "2014-01-27"
+      },
+      "status": "claimed",
+      "evidenceIds": [
+        "candidate-h11-whaleoil-e"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Confirm earliest disclosure and final impact; reconcile any concurrent proposals."
+  ],
+  "concerns": [
+    "Historical archive lead; do not treat as approved publication.",
+    "VCDB references concern unrelated Ellie Mae incident; independent contemporaneous report used instead."
+  ]
+}
