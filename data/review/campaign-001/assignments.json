@@ -1,0 +1,5761 @@
+{
+  "version": 1,
+  "archive": {
+    "id": "vcdb",
+    "revision": "2c5d47e91c646725835bc9f7bec5b810627561ad",
+    "archiveSha256": "2a5a68c120b87c8cf90ecb248d80cc8bf8359e65335bbcc19f40d65779340d3a",
+    "licence": "CC-BY-SA-4.0",
+    "sourceUrl": "https://github.com/vz-risk/VCDB",
+    "notice": "Derived index; attribution and share-alike apply. Occurrence dates are not disclosure dates. References and names are withheld pending review; no claim is approved for publication."
+  },
+  "historical": [
+    {
+      "id": "H01",
+      "records": [
+        {
+          "sourceRecordId": "cc95ffd7-d5d0-48b6-9829-2e579836d7d6",
+          "incidentRecordId": "cc95ffd7-d5d0-48b6-9829-2e579836d7d6",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": 10,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "4b6ce41b-ead9-4380-82a6-c937f211be87",
+          "incidentRecordId": "4b6ce41b-ead9-4380-82a6-c937f211be87",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": 8,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "57a79629-6666-4602-ae09-46823531514b",
+          "incidentRecordId": "57a79629-6666-4602-ae09-46823531514b",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": 8,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "1017b49f-689d-41c9-a259-868a1fac33fe",
+          "incidentRecordId": "1017b49f-689d-41c9-a259-868a1fac33fe",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": 7,
+            "day": 29
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "48d172c9-7b85-4f18-a411-5aba8e6ae8a3",
+          "incidentRecordId": "48d172c9-7b85-4f18-a411-5aba8e6ae8a3",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": 7,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "634d33c8-11ea-418d-b675-48aea72b9e79",
+          "incidentRecordId": "634d33c8-11ea-418d-b675-48aea72b9e79",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": 7,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "85fd62ae-92e0-4fb7-b120-1b7591d07a55",
+          "incidentRecordId": "85fd62ae-92e0-4fb7-b120-1b7591d07a55",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": 7,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "8a4bf1ab-e889-40b6-b465-6a05eaff4775",
+          "incidentRecordId": "8a4bf1ab-e889-40b6-b465-6a05eaff4775",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": 7,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "ed03624e-57a3-4b06-a518-0672277345c3",
+          "incidentRecordId": "ed03624e-57a3-4b06-a518-0672277345c3",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": 7,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "f405750a-bcfc-43bc-ad3d-4eb07d079350",
+          "incidentRecordId": "f405750a-bcfc-43bc-ad3d-4eb07d079350",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": 7,
+            "day": 30
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "0b685211-665c-44c5-9246-386b23007039",
+          "incidentRecordId": "0b685211-665c-44c5-9246-386b23007039",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": 6,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "2d3147c5-9c62-4015-ab89-e26cbb3342d6",
+          "incidentRecordId": "2d3147c5-9c62-4015-ab89-e26cbb3342d6",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": 6,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "49e476bc-7b08-41c7-9864-b14a6b0d64ad",
+          "incidentRecordId": "49e476bc-7b08-41c7-9864-b14a6b0d64ad",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": 6,
+            "day": 10
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "8e517982-e4cf-4cae-9a17-50e582f799ff",
+          "incidentRecordId": "8e517982-e4cf-4cae-9a17-50e582f799ff",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": 6,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "e58b4add-251b-48d0-878d-1a70afc63ee0",
+          "incidentRecordId": "e58b4add-251b-48d0-878d-1a70afc63ee0",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": 6,
+            "day": 23
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "ea7203d8-09a3-4ec1-910e-4c09d2bca182",
+          "incidentRecordId": "ea7203d8-09a3-4ec1-910e-4c09d2bca182",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": 6,
+            "day": 16
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "869ea989-d3a2-4743-9440-dee24e8f525c",
+          "incidentRecordId": "869ea989-d3a2-4743-9440-dee24e8f525c",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": 5,
+            "day": 31
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "19d0d290-b4e9-4ba6-b97c-20431f441564",
+          "incidentRecordId": "19d0d290-b4e9-4ba6-b97c-20431f441564",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": 4,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "31bef383-e319-457d-b2e4-09b6db003940",
+          "incidentRecordId": "31bef383-e319-457d-b2e4-09b6db003940",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": 4,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "5b42241f-e673-429c-bcfc-8b5100a2b95d",
+          "incidentRecordId": "5b42241f-e673-429c-bcfc-8b5100a2b95d",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": 4,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "records": [
+        {
+          "sourceRecordId": "0090c11a-1761-42cc-b093-de291f9f1f19",
+          "incidentRecordId": "0090c11a-1761-42cc-b093-de291f9f1f19",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": 2,
+            "day": 4
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "73289d25-cd84-4aef-ae01-0ab17f140b8c",
+          "incidentRecordId": "73289d25-cd84-4aef-ae01-0ab17f140b8c",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": 2,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "931d5210-46f9-4e8c-9001-e37bce36e945",
+          "incidentRecordId": "931d5210-46f9-4e8c-9001-e37bce36e945",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": 2,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "9b96dd27-33b1-4578-89f7-0ea24a8098a3",
+          "incidentRecordId": "9b96dd27-33b1-4578-89f7-0ea24a8098a3",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": 2,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "1ea35431-55b3-4bcf-8cde-666598391645",
+          "incidentRecordId": "1ea35431-55b3-4bcf-8cde-666598391645",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": 1,
+            "day": 11
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "55571f07-ee0d-4753-8d61-d9bb17e71898",
+          "incidentRecordId": "55571f07-ee0d-4753-8d61-d9bb17e71898",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": 1,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "9e2c87b6-5d7b-498f-b1fb-87985bd00a8d",
+          "incidentRecordId": "9e2c87b6-5d7b-498f-b1fb-87985bd00a8d",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": 1,
+            "day": 3
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "94c8755c-1297-4953-863e-f2e5ca82fa34",
+          "incidentRecordId": "94c8755c-1297-4953-863e-f2e5ca82fa34",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "b5eecfbe-9ed8-4b5d-9ab1-1cc957b21c19",
+          "incidentRecordId": "b5eecfbe-9ed8-4b5d-9ab1-1cc957b21c19",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2026,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "0fe0c0f6-fc78-43da-b0cf-3980251cab9b",
+          "incidentRecordId": "0fe0c0f6-fc78-43da-b0cf-3980251cab9b",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2025,
+            "month": 12,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "26fd66e9-c6b2-4a05-9b24-29ad3880f6dd",
+          "incidentRecordId": "26fd66e9-c6b2-4a05-9b24-29ad3880f6dd",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2025,
+            "month": 12,
+            "day": 4
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "bc4bae46-5cbc-41a1-81ba-e0f66a6d7a67",
+          "incidentRecordId": "bc4bae46-5cbc-41a1-81ba-e0f66a6d7a67",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2025,
+            "month": 12,
+            "day": 21
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": [
+            {
+              "leadId": "lead-vcdb-manage-my-health-2025",
+              "sourceRecordId": "bc4bae46-5cbc-41a1-81ba-e0f66a6d7a67",
+              "incidentId": "incident-manage-my-health-2025",
+              "basis": "Name keyword and regulator inquiry reference lead; source date is more precise than the draft."
+            }
+          ]
+        },
+        {
+          "sourceRecordId": "de40ddf5-da97-4e82-8232-7a6caeb02355",
+          "incidentRecordId": "de40ddf5-da97-4e82-8232-7a6caeb02355",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2025,
+            "month": 12,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "eecc6648-c090-4df8-87c7-f7cf000e6ff3",
+          "incidentRecordId": "6512bd43-d9ca-a6e0-2c99-0b0a82652dca",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2025,
+            "month": 12,
+            "day": 1
+          },
+          "sourceStatus": null,
+          "hasNameField": false,
+          "hasReferenceField": false,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "041ba3d9-7972-4618-a4f7-67846d69f0fd",
+          "incidentRecordId": "041ba3d9-7972-4618-a4f7-67846d69f0fd",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2025,
+            "month": 11,
+            "day": 3
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "084bcd77-beb2-4e4f-9a9e-66a1013e2621",
+          "incidentRecordId": "6ea9ab1b-aa0e-fb9e-1909-4440c317e21b",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2025,
+            "month": 8,
+            "day": 21
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "2fd00e97-711e-4b5d-ae8e-e8792b4f4850",
+          "incidentRecordId": "8f14e45f-ceea-167a-5a36-dedd4bea2543",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2025,
+            "month": 8,
+            "day": 10
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": [
+            {
+              "leadId": "lead-vcdb-qantas-2025",
+              "sourceRecordId": "2fd00e97-711e-4b5d-ae8e-e8792b4f4850",
+              "incidentId": "incident-qantas-2025",
+              "basis": "Name keyword lead only; source occurrence is August, later than July disclosure. Determine whether it is a separate incident or a source dating issue."
+            }
+          ]
+        },
+        {
+          "sourceRecordId": "2b427bc4-77a2-46ac-9865-133dd87d0659",
+          "incidentRecordId": "9ea780a0-7fae-11f0-8eb4-737051a97db9",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2025,
+            "month": 6,
+            "day": 30
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "e563ed93-2dfa-4ebe-aca5-52bdcda34b0c",
+          "incidentRecordId": "c4ca4238-a0b9-2382-0dcc-509a6f75849b",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2025,
+            "month": 3,
+            "day": 5
+          },
+          "sourceStatus": null,
+          "hasNameField": false,
+          "hasReferenceField": false,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "e6829e89-173c-46d8-9c3f-831622fac165",
+          "incidentRecordId": "e6829e89-173c-46d8-9c3f-831622fac165",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2025,
+            "month": 3,
+            "day": 12
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "records": [
+        {
+          "sourceRecordId": "d62834dd-a6ab-4e17-90f1-dec6e5f9e109",
+          "incidentRecordId": "d62834dd-a6ab-4e17-90f1-dec6e5f9e109",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2025,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "14461c92-c989-4dec-b67a-48504d42bc5a",
+          "incidentRecordId": "3d1982d0-e0b1-11ef-bb83-fdfe95aef2b7",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2024,
+            "month": 3,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "2551ddd3-5090-4ad4-91df-80860e0107c9",
+          "incidentRecordId": "47536bf0-66e8-11ef-bf5d-c7aac65e2994",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2023,
+            "month": 11,
+            "day": 10
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "0e5dc770-7d87-445a-988f-f108c22589d2",
+          "incidentRecordId": "0e5dc770-7d87-445a-988f-f108c22589d2",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2023,
+            "month": 10,
+            "day": 12
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "52efd1ae-1a07-4f38-8eee-7b191dcae6aa",
+          "incidentRecordId": "4369df70-7f2a-11ee-a021-bbe4713468e2",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2023,
+            "month": 6,
+            "day": 10
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "ef360a0d-0464-42da-9a7c-1b62b71041f5",
+          "incidentRecordId": "7a244100-7f33-11ee-a021-bbe4713468e2",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2023,
+            "month": 6,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "06674ab6-b37d-4d29-910a-34256c29dee7",
+          "incidentRecordId": "50d27f10-b6f1-11ee-90dc-e38f72bce653",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2023,
+            "month": 3,
+            "day": 16
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": [
+            {
+              "leadId": "lead-vcdb-latitude-2023",
+              "sourceRecordId": "06674ab6-b37d-4d29-910a-34256c29dee7",
+              "incidentId": "incident-latitude-2023",
+              "basis": "Name keyword and later reporting lead; investigate differing dates before any identity decision."
+            }
+          ]
+        },
+        {
+          "sourceRecordId": "9871b25f-aaf9-48fc-85fb-d5c851604cd3",
+          "incidentRecordId": "41007120-abe2-11ed-b4d6-0500e8fbd88a",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2022,
+            "month": 10,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "b072227a-c7b1-4f83-9ace-6683ba835ade",
+          "incidentRecordId": "73a3b310-a996-11ed-aa48-c57b469b256d",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2022,
+            "month": 10,
+            "day": 12
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": [
+            {
+              "leadId": "lead-vcdb-medibank-2022",
+              "sourceRecordId": "b072227a-c7b1-4f83-9ace-6683ba835ade",
+              "incidentId": "incident-medibank-2022",
+              "basis": "Name keyword lead; compare source record and independently sourced event context."
+            }
+          ]
+        },
+        {
+          "sourceRecordId": "7406963d-2307-47dc-a079-f55d385e3181",
+          "incidentRecordId": "9239e4c0-3dc6-11ed-8ffa-ebb9abb0c009",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2022,
+            "month": 5,
+            "day": 19
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "d4f56269-e296-4714-8136-6e12a58f058c",
+          "incidentRecordId": "402af260-4e50-11ed-9185-8d15ab5b74e6",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2021,
+            "month": 6,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "174fa23a-5f99-41c7-bc26-ec5c9e080a4f",
+          "incidentRecordId": "d9213970-1417-11ed-af60-614e3bf0813a",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2021,
+            "month": 4,
+            "day": 3
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "6f7c547c-4848-4eaf-a088-33448b4f4360",
+          "incidentRecordId": "ce1fdea0-1ae9-11ec-8477-47d0f236e203",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2021,
+            "month": 2,
+            "day": 10
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "57c49689-dc5a-4844-8c77-3646d35c3ceb",
+          "incidentRecordId": "ee9956a0-0c35-11ed-91ff-0b0a6a79f02d",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2021,
+            "month": 1,
+            "day": null
+          },
+          "sourceStatus": null,
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "0ebf5ca5-c268-4528-aa96-ee0a2bb39bb3",
+          "incidentRecordId": "cf5b7700-1195-11ec-a044-77090c8577a4",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2021,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": [
+            {
+              "leadId": "lead-vcdb-oxfam-au-2021",
+              "sourceRecordId": "0ebf5ca5-c268-4528-aa96-ee0a2bb39bb3",
+              "incidentId": "incident-oxfam-au-2021",
+              "basis": "Oxfam keyword lead and 2021 source occurrence; organisation and event identity require source-level review."
+            }
+          ]
+        },
+        {
+          "sourceRecordId": "94a5dea0-4538-43ee-a81a-c44cf3864768",
+          "incidentRecordId": "07f9d970-53a4-11ed-9bc2-d5a5778fd37b",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2021,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": false,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "c8b7d0c0-baf9-4072-a67b-ead681ee408e",
+          "incidentRecordId": "0bc3fc90-287d-11ed-bdae-91b81469f75a",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2021,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "d888c1cd-8427-4df3-9a6f-b28a2e6c5c5c",
+          "incidentRecordId": "27cd9e80-f6c1-11eb-9352-c36534d585e1",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2020,
+            "month": 10,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "2bf5df47-4aee-409a-a944-ca20a6307613",
+          "incidentRecordId": "bc3fc080-019d-11eb-b177-5f49668a9776",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2020,
+            "month": 8,
+            "day": 31
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "a2756f5c-5501-4f83-bbcd-5314c86d30eb",
+          "incidentRecordId": "edd1fbe0-01a7-11eb-b177-5f49668a9776",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2020,
+            "month": 8,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        }
+      ]
+    },
+    {
+      "id": "H04",
+      "records": [
+        {
+          "sourceRecordId": "cf661764-2268-4be8-bba7-3863f59a16bb",
+          "incidentRecordId": "4f7d4040-0cc2-11ec-a2d0-f3cc343be99c",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2020,
+            "month": 8,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "c5d5a4b2-c21f-4ee7-a2db-2024a26fe7a4",
+          "incidentRecordId": "e5fe7320-f2b2-11ea-8781-7798bdcc4349",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2020,
+            "month": 6,
+            "day": 18
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "12ef8409-22b2-44e0-8c6f-6d71c557ced0",
+          "incidentRecordId": "a260dfa0-a0f9-11ea-878c-ff8a51fa1e8f",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2020,
+            "month": 5,
+            "day": 14
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "13356136-4997-4e4d-91d2-478d19b2fa28",
+          "incidentRecordId": "72c72260-120d-11eb-a3ae-53136ea5d4e6",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2020,
+            "month": 4,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "42140ee2-60a2-4ddf-8eda-6bfb8c2dc357",
+          "incidentRecordId": "309071f0-17cd-11ec-b2e1-af958f712d05",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2020,
+            "month": 2,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "5b936108-a4c7-4d0a-a8d4-6dcb9d84de4d",
+          "incidentRecordId": "4680b990-3cd3-11ec-b63a-33c287a8ec4a",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2020,
+            "month": 1,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "404dfc19-7eb7-478b-a75b-7fcf701dfffb",
+          "incidentRecordId": "4a774680-04b3-11eb-8c43-8ded27596b66",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2020,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "7454f563-233d-4730-b19f-99c9e49e01e1",
+          "incidentRecordId": "36a32ab0-d42a-11eb-a192-c5509024cd4a",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2020,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "b7ac3ef7-c8a1-441c-adc8-5aad052e1d7a",
+          "incidentRecordId": "a0af9dc0-327c-11ec-a962-0f8a4d8d5131",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2020,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "50ef5f45-b628-44b0-9ded-697aa3a625c0",
+          "incidentRecordId": "44324af0-2bf5-11ea-b50d-3fd6f00cf940",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2019,
+            "month": 11,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "9240064a-f12b-41bc-92a9-98d406cbe721",
+          "incidentRecordId": "d0a83240-1362-11ed-af60-614e3bf0813a",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2019,
+            "month": 8,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "40b98e8c-a37a-4e8a-9024-abc317186d8b",
+          "incidentRecordId": "e6dd9320-de0e-11e9-92e6-b7a271e742aa",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2019,
+            "month": 7,
+            "day": 21
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "597150e7-c70c-418a-aac4-b0b523bb5d5b",
+          "incidentRecordId": "c72c0920-0ae2-11ea-a7de-15b14f857e77",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2019,
+            "month": 7,
+            "day": 21
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "5e811c11-e539-4f06-8a3e-3867aac1b0b3",
+          "incidentRecordId": "44a33c60-d8cb-11e9-80ba-0957c6f5f6bb",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2019,
+            "month": 6,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "47012c3d-89f6-4ba5-8079-b155118e12da",
+          "incidentRecordId": "127ab140-1d19-11ea-b436-a7f38e8d15a2",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2019,
+            "month": 5,
+            "day": 24
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "d720cf7e-9b14-4533-a0a3-4dc42c9215c7",
+          "incidentRecordId": "59965820-07bd-11ea-a8b1-672cf95dfdfd",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2019,
+            "month": 5,
+            "day": 24
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "c69d77dd-89ec-47f4-bc31-cf946faacd78",
+          "incidentRecordId": "3f098480-e073-11e9-9b3e-615de4b5b4cd",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2019,
+            "month": 4,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "677e6ac8-300a-4f1d-a867-351e09041239",
+          "incidentRecordId": "cbe7c3b0-e075-11e9-9b3e-615de4b5b4cd",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2019,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "84af8cdd-5a9c-496e-8137-ceabd93b644c",
+          "incidentRecordId": "8984dba0-ce4d-11e9-b4e5-4769cce343a0",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2019,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "f925cea6-82ed-43e1-a1b2-b146b2e6392d",
+          "incidentRecordId": "bdb1ae20-3cdd-11ec-b63a-33c287a8ec4a",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2018,
+            "month": 10,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        }
+      ]
+    },
+    {
+      "id": "H05",
+      "records": [
+        {
+          "sourceRecordId": "f4c99384-b572-4eab-9113-66db42d28e48",
+          "incidentRecordId": "4891e290-b50e-11e8-83b1-efe44b79ad8e",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2018,
+            "month": 8,
+            "day": 15
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "03f9d00c-be6c-4f68-8c98-88556eea4154",
+          "incidentRecordId": "13a57c40-8e8f-11e8-8003-e3ff5269fee2",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2018,
+            "month": 7,
+            "day": 13
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "1a819c38-6123-4d0c-8a8c-3a1f35687baf",
+          "incidentRecordId": "18f0c8e0-8abf-11e8-aafc-8b374e4aa1f3",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2018,
+            "month": 7,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "2356705a-5e51-4ab2-82fa-9bbced466344",
+          "incidentRecordId": "18254940-8ac4-11e8-aafc-8b374e4aa1f3",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2018,
+            "month": 7,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "4edb50c9-d432-4901-adab-a59fd4fb40e9",
+          "incidentRecordId": "9a4cd4a0-a22b-11e8-ae61-0fc7f403e976",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2018,
+            "month": 7,
+            "day": 17
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "8a586304-1b91-4b2a-bb40-6c363d8160a9",
+          "incidentRecordId": "8f039760-8ea7-11e8-a076-fd59426460e5",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2018,
+            "month": 7,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "95d841be-717a-45ab-9e5a-de51a042a595",
+          "incidentRecordId": "ef73a1a0-8a8b-11e8-ba1e-e3857583ba43",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2018,
+            "month": 7,
+            "day": 10
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "9fdc2b1d-8eb6-4409-9d6b-a6e22b0cab2f",
+          "incidentRecordId": "f3604ef0-9b0f-11e8-8050-370b93adfe70",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2018,
+            "month": 7,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "a60166b7-a682-4427-915c-fe5b4bfacaee",
+          "incidentRecordId": "653f4c50-99a9-11e8-bb21-7f662dc72866",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2018,
+            "month": 7,
+            "day": 30
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "bde30a8d-c01a-4b54-b7c6-c66e51235c68",
+          "incidentRecordId": "0d4ced90-89c8-11e8-b658-d333758cf8bc",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2018,
+            "month": 6,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "a3163469-687c-403f-85aa-608dab8c7fe6",
+          "incidentRecordId": "20d659f0-c8e7-11e9-918d-0fca885a1bcc",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2018,
+            "month": 5,
+            "day": 10
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "39ae175d-2b82-42bb-874a-201486cc9af3",
+          "incidentRecordId": "f1453680-d3e4-11e9-ab55-b7fffb94511d",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2018,
+            "month": 3,
+            "day": 15
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "38cb7700-4f33-4af8-84c6-b2449286d07b",
+          "incidentRecordId": "ad35e030-b69d-11e8-b56a-011002460f8b",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2018,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "438693ed-daa8-4969-bfeb-76c3dfe76d08",
+          "incidentRecordId": "b80bab20-9b0e-11e8-8050-370b93adfe70",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2018,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "4d68cd7d-cf1e-421a-99af-e2a869fbbb6d",
+          "incidentRecordId": "c9b2d9c0-8a92-11e8-ba1e-e3857583ba43",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2018,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "504548e1-30d8-4584-a108-503bb6b19473",
+          "incidentRecordId": "690e7200-027e-11e9-aee0-f7420d4f3238",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2018,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": false,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "7110882a-441f-45a6-a493-1fa86298110e",
+          "incidentRecordId": "3bf32960-8c3f-11e8-bc15-3f53b8a95c12",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2018,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "711b7710-630e-426f-bb1a-ae81c6bff150",
+          "incidentRecordId": "3d8706d0-1d06-11ea-b94e-893211cca703",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2018,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "57853e14-1fb0-4db0-94ee-11596bab5a0e",
+          "incidentRecordId": "ca423640-e916-11e9-b01d-8d8474fb7a4b",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": 12,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "1a4f8db9-4f95-4ec7-a68c-82f5e52be10c",
+          "incidentRecordId": "06bc2d20-105d-11ea-9257-5f79bcff5761",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": 11,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": false,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        }
+      ]
+    },
+    {
+      "id": "H06",
+      "records": [
+        {
+          "sourceRecordId": "992e4d85-2ba1-4657-bf35-ff49e15256da",
+          "incidentRecordId": "203641a0-c57d-11e7-96ee-efef26e7cb61",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": 11,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "cb9b836c-587e-4081-be00-6fd0d9e4bff3",
+          "incidentRecordId": "bc678e80-d63a-11e7-af4f-6b5d4514198e",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": 11,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "976bc518-d332-42cc-877e-505facedc489",
+          "incidentRecordId": "32164c10-db78-11e7-b589-fd57f91024a3",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": 9,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "44acbb2b-880b-464a-ae23-dcd12a275c83",
+          "incidentRecordId": "a380aa10-8cbf-11e7-97c0-cfe5b6ac1588",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": 8,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "a6c37c39-c276-4c2e-a92d-938c576e5696",
+          "incidentRecordId": "bf7ff3a0-7c49-11e7-8ec0-e369e9638092",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": 7,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "94d79aaa-c3c1-484f-a52b-172cc0235b5a",
+          "incidentRecordId": "cf9eb700-c963-11e7-93c5-ff5db9c7b572",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": 6,
+            "day": 25
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "a230a7ad-2ff9-4660-9e73-89e17392bba8",
+          "incidentRecordId": "f38952c0-c48f-11e7-9a8b-47d1b690bc01",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": 6,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "52f1d91c-2d55-43bd-8587-f94abeee8cd2",
+          "incidentRecordId": "31a0ee90-9cba-11e7-bdec-d715fa410d81",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": 5,
+            "day": 19
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "5eae933c-9d4a-4aaa-8a58-4699197ff921",
+          "incidentRecordId": "c5d54650-9b39-11e8-8c28-77aa5b8d940e",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": 5,
+            "day": 31
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "342fdd2c-fd90-48ca-94c8-6653849af23e",
+          "incidentRecordId": "c9302500-a921-11e7-a3c5-dbae2580635b",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": 4,
+            "day": 14
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "3a1db545-e41f-4c0b-99ae-d900b15be98a",
+          "incidentRecordId": "141570a0-c5a3-11e7-8053-ff1e84d2b694",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": 4,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "69b1ab5c-0eac-4c7f-a6ca-d24da2fef934",
+          "incidentRecordId": "9bb29070-d56a-11e7-bfad-07ede9e0bc7c",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": 3,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "c139e7b4-b45b-4498-8742-f9677e35c685",
+          "incidentRecordId": "6653fb70-d885-11e8-a65e-ff31a80401c2",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": 3,
+            "day": 16
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": false,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "cdb22f25-9c79-4129-8cc7-dce7f7e94dc5",
+          "incidentRecordId": "e88712c0-d56c-11e7-af4f-6b5d4514198e",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": 3,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "3a6592f7-2296-485a-8494-00873850a210",
+          "incidentRecordId": "63fb5cc0-eab4-11e7-92b6-dfe49f9d7042",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": 2,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "db32f684-1574-49da-921e-98a364064b02",
+          "incidentRecordId": "39fdff10-c58c-11e7-8314-790c8d59abbb",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": 2,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "4fb3c30a-c214-4790-b9c2-f979a5414259",
+          "incidentRecordId": "e2079850-e473-11e7-977c-0b3846f56840",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": 1,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "370ac548-21cf-411f-860e-ce648e93f53b",
+          "incidentRecordId": "62ab1030-6bda-11e7-97f1-7f40b0b1fd66",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "50a6e6a8-7b60-4d3c-9ad7-f724fa2cea63",
+          "incidentRecordId": "6992fbf0-811b-11e7-9cfb-2f8f443557c3",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "6b77e69f-c41f-4e5c-acc3-007492fa4eed",
+          "incidentRecordId": "ae8aa450-8ccf-11e7-811e-83915e56fc98",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        }
+      ]
+    },
+    {
+      "id": "H07",
+      "records": [
+        {
+          "sourceRecordId": "6e9056de-3423-4329-9359-83ab1e5c813e",
+          "incidentRecordId": "cd86aef0-7c60-11e7-8ec0-e369e9638092",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "73a1f677-c856-4b67-aae8-fef4b4410e27",
+          "incidentRecordId": "3d072bc0-996b-11e7-a8f4-3b6b04fdb9a4",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "b77ad340-fc1e-4a10-aa24-877c7fe2c03e",
+          "incidentRecordId": "11dd69c0-b68c-11e8-b56a-011002460f8b",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "b7b7a404-6677-4145-84c4-256cbb2eb1e3",
+          "incidentRecordId": "34c49240-811a-11e7-8520-b5d4bef506ca",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "b8d3ee1d-2ada-418b-b454-12f2caad4c45",
+          "incidentRecordId": "af617680-c55d-11e7-8460-859aaa890f03",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "de47dd19-5371-4ad6-b4ee-08bebe6f4e2f",
+          "incidentRecordId": "edce1120-0cbd-11ec-a2d0-f3cc343be99c",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "fdddd990-779c-40c1-90bf-a25f9d128e98",
+          "incidentRecordId": "8828c060-d907-11e7-be42-df02fe7390b5",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2017,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "c089bb71-80f5-44d0-b725-7ade50601dc1",
+          "incidentRecordId": "5ae72d40-9193-11e8-ad4c-017f2df1a0a0",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": 12,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "c0b60ba0-7383-471c-893a-c3453ce9c12a",
+          "incidentRecordId": "ca75042c-becb-4da3-9dab-6010254caa96",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": 12,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": false,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "10751c52-a272-496a-a493-3ef14cde5268",
+          "incidentRecordId": "7e1ec950-d57b-11e7-af4f-6b5d4514198e",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": 11,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "dd7120f5-0679-4972-ba73-948fa1891958",
+          "incidentRecordId": "bbce3769-1270-4b93-97f8-900cc729283d",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": 11,
+            "day": 3
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "06ed2dcf-b3f7-4ca8-8f11-a70a38808d14",
+          "incidentRecordId": "86414951-4d02-496a-9364-cf464b3eb59b",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": 10,
+            "day": 6
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "e8ab2aae-dc8b-469c-b7d8-a5411e9926c9",
+          "incidentRecordId": "bfb6331d-f8f8-4254-b205-6ceefefb7a4a",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": 10,
+            "day": 24
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "7977f68c-2aa3-4d19-99ba-9207a1fdaa24",
+          "incidentRecordId": "75c3e7f0-df8d-422e-8cf0-d6ff068d72fc",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": 9,
+            "day": 25
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "d034e728-5a8e-4e58-8f6f-8c14c747dfe2",
+          "incidentRecordId": "3a788113-7828-49ab-9393-b947efe0b98b",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": 9,
+            "day": 6
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "1af4c472-b120-4c16-af61-9ae23ae3a230",
+          "incidentRecordId": "2e9073a7-926d-4f0d-b6d5-ca14ad8962e0",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": 8,
+            "day": 4
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "5472b617-6d6d-48fd-b6ed-812a58be00fe",
+          "incidentRecordId": "d53a71cb-335c-4ac2-99b8-bc7a19140314",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": 8,
+            "day": 16
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "bda17667-460a-4b6e-a6f4-42e2397b6dd9",
+          "incidentRecordId": "e96efd00-0849-11e8-8ccf-e3865b9fabe5",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": 8,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "28f6a623-7831-4eb2-b0cb-2ddd777280a6",
+          "incidentRecordId": "fc1b11c8-46b7-4e97-93f7-c36b64a80f52",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": 7,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "9f75b1bb-7a36-4a37-9f48-d81d4f47d0b8",
+          "incidentRecordId": "3d6d6e4a-4f01-4f8f-bd19-9c9bd634af4c",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": 7,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        }
+      ]
+    },
+    {
+      "id": "H08",
+      "records": [
+        {
+          "sourceRecordId": "8589b701-6ae8-4586-bbfc-d4d93f1c3606",
+          "incidentRecordId": "3e9d936e-c78d-45b7-9ea6-30a96131f930",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": 6,
+            "day": 22
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "740426b4-f2cd-42da-9c97-32c8a139e97f",
+          "incidentRecordId": "eecaaad0-cc25-450d-8504-3592e193e353",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": 5,
+            "day": 26
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "29522eac-5cda-4fd4-917c-523a7bc9613f",
+          "incidentRecordId": "b78d0b68-dcd1-452b-a58d-7f8dfcf44c6c",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": 3,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "5e595dee-f4a8-48e9-b75e-a2747386f95f",
+          "incidentRecordId": "fee23aec-0181-49df-a694-b8a839c00011",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": 3,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "6288dab6-752a-4a2f-8e47-f762fb514294",
+          "incidentRecordId": "1c635767-caf8-46ab-a67f-8904b06d84a7",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": 2,
+            "day": 3
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "640c8021-fd12-4b54-99b6-6f1d41f76c65",
+          "incidentRecordId": "4a9c05fa-10cb-4d95-bc8d-9f4c6b8421d7",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": 2,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "eb032555-3271-4826-8a11-0a19cf5b24b0",
+          "incidentRecordId": "8a604000-90fc-4563-9e59-f6ee7edc41a5",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": 2,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "833ee105-b76d-4c64-ab21-84104e405324",
+          "incidentRecordId": "68c984c9-3535-4b5f-bc55-076bb6d5287f",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": 1,
+            "day": 16
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "90276f9c-ec9b-4859-9a4c-b9c315c2a7a1",
+          "incidentRecordId": "90276f9c-ec9b-4859-9a4c-b9c315c2a7a1",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": 1,
+            "day": 22
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "b16adda0-3c6d-491e-b64f-c9c56f1c0a5a",
+          "incidentRecordId": "f8e9958f-1964-43c2-9ffd-18626e762388",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": 1,
+            "day": 20
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "dcc6d6b7-8a14-419b-a965-ffdf282a25cb",
+          "incidentRecordId": "1fec0069-c50e-4f6c-b37c-70fde1097f72",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": 1,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "133730de-213c-4555-8e03-5e1926a8347a",
+          "incidentRecordId": "87f17a1f-ed44-49cc-ac92-7cd4d8ca9437",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "220b4696-c4ed-4f2d-a77f-7fc14d2d3400",
+          "incidentRecordId": "bb6abeac-335b-4237-a0e8-b14a81ce1f1c",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "254cb432-214d-4964-ae40-0f7854acb2d1",
+          "incidentRecordId": "cf35341a-aa79-47d0-a3e3-47629657aa1d",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "371736eb-083c-4e70-b908-c1d462f7f951",
+          "incidentRecordId": "9e19f5f6-a976-40fa-947c-2703bfb4c810",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "725f5972-2d91-4776-9f53-701ac30715f6",
+          "incidentRecordId": "4ca9ba70-0237-11ea-ad43-7952870528d4",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": [
+            {
+              "leadId": "lead-vcdb-tu-ora-2019",
+              "sourceRecordId": "725f5972-2d91-4776-9f53-701ac30715f6",
+              "incidentId": "incident-tu-ora-web-2019",
+              "basis": "Name match only; VCDB occurrence year is 2016 and the 2019 draft is a website incident. Check whether the source describes earlier intrusions, the 2019 event, or both before any identity decision."
+            }
+          ]
+        },
+        {
+          "sourceRecordId": "7b80a37e-a4f2-4e5e-8e03-250136e1bff0",
+          "incidentRecordId": "e72c67a0-0d94-11eb-8a4c-a57973eceafd",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": false,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "7ffae650-692c-4f50-bec3-5880acd14c4a",
+          "incidentRecordId": "71113b6c-4f6e-4eb0-a08e-7124547a0e2e",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "89af6c14-c427-4481-aaa6-e11b02f33f02",
+          "incidentRecordId": "3c297d0d-4b10-4bed-b21e-0e839f247925",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "943c0ef3-004f-42c3-b0bf-dca7b90180dd",
+          "incidentRecordId": "d1f76fe2-469b-44a3-bf64-0f5f09b6a32f",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        }
+      ]
+    },
+    {
+      "id": "H09",
+      "records": [
+        {
+          "sourceRecordId": "9f24456d-0162-4e2e-8760-cc23c1f8b2b0",
+          "incidentRecordId": "976c8221-e0d3-4eac-b91d-c5fdcda9f20d",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "aa1f27b5-250c-42b4-9f1c-5d3be4b58d2e",
+          "incidentRecordId": "d072da10-dae3-11e9-aa50-b778a2874faa",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "b40e7463-d327-4df2-aed6-db6c8a8d90a9",
+          "incidentRecordId": "75e7f5c0-d63b-11e7-af4f-6b5d4514198e",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "b6094c39-9874-496c-a79f-a50c08335304",
+          "incidentRecordId": "06c51486-9b7f-4bd8-b3cb-fc9116fd1b84",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "c5cc749d-f0c0-485f-a2aa-b5c4fcef954d",
+          "incidentRecordId": "09ef25c0-9cb9-11e7-bdec-d715fa410d81",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "d187fdfd-b44f-493f-82ba-275893caff7d",
+          "incidentRecordId": "a9145d97-ad50-42d5-baad-930a025faf36",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2016,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "0f7dc1b2-fe96-481e-a2a8-3eea9d9c5259",
+          "incidentRecordId": "1a1a5de1-7456-4042-9506-918e66c24a6e",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": 12,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "035070a2-4c45-462a-8acd-98b49bb10a25",
+          "incidentRecordId": "035070a2-4c45-462a-8acd-98b49bb10a25",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": 11,
+            "day": 10
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "fe121f16-3a5d-4ebc-b686-636054e13ec6",
+          "incidentRecordId": "b0c25255-a449-4070-8655-489477ed4ed6",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": 11,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "9577412f-7481-4753-a522-089dad775272",
+          "incidentRecordId": "6aff0110-8697-11e7-8e76-6d3ed9e599f7",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": 10,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "2b035732-2a53-47ff-bdbc-961e541a20b4",
+          "incidentRecordId": "b0e1aaf0-46f9-424e-b384-74174da19f7a",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": 8,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": false,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "6c859aad-1308-40a6-8780-d1d1c2783a72",
+          "incidentRecordId": "7dd7fe37-6860-4ed3-bcc0-f9a5db6859e5",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": 7,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "a74c1818-2795-4973-8d45-9056591a2d42",
+          "incidentRecordId": "688bbab0-e3ab-11e7-8742-2bc46bd10713",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": 7,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "d926af5d-04e5-4c27-925b-c1d84eb50eaf",
+          "incidentRecordId": "d5ef1fd3-1bfc-43e8-a77a-8d6e80b6d46c",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": 6,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "7d176688-d6a5-4213-965b-0cbfb0fca2c9",
+          "incidentRecordId": "7d176688-d6a5-4213-965b-0cbfb0fca2c9",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": 3,
+            "day": 12
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "bbf65864-518f-4697-8468-3a2b830e682d",
+          "incidentRecordId": "bbf65864-518f-4697-8468-3a2b830e682d",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": 3,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "d546944b-7479-4d2a-8323-07c22ef77011",
+          "incidentRecordId": "ab2618d1-3b68-4218-904a-8e36ceaad26e",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": 3,
+            "day": 22
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "0de545fe-eb10-442e-9714-13174ef474ae",
+          "incidentRecordId": "c24772e3-bdbb-4fd9-a19c-3a9e516eb120",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": 2,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "f0ac7dbd-d985-430d-9ef5-1e0a2eb1b9f9",
+          "incidentRecordId": "8af649da-b695-4fca-a834-5ad778762125",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": 1,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "03296b10-ebae-490c-826f-fbe4e99a1101",
+          "incidentRecordId": "b3226320-e79b-4748-8b1e-74b2b415a714",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        }
+      ]
+    },
+    {
+      "id": "H10",
+      "records": [
+        {
+          "sourceRecordId": "0601cd9f-a16a-4468-8d86-c7e548640374",
+          "incidentRecordId": "0601cd9f-a16a-4468-8d86-c7e548640374",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "08ebb221-6308-489d-a8e8-3ed46e587697",
+          "incidentRecordId": "08ebb221-6308-489d-a8e8-3ed46e587697",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "15d95d55-ca4d-4f98-a2d8-669c285341f5",
+          "incidentRecordId": "15d95d55-ca4d-4f98-a2d8-669c285341f5",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "1a86dc3e-9217-41b4-83a3-9963d7629dda",
+          "incidentRecordId": "1a86dc3e-9217-41b4-83a3-9963d7629dda",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "2329ae17-57f7-4d56-a94d-d6a50845c549",
+          "incidentRecordId": "0b6a425b-255b-4b1d-a8e7-83877e822d14",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "26854142-bf0d-4ac7-83c0-1b8c35f641e7",
+          "incidentRecordId": "26854142-bf0d-4ac7-83c0-1b8c35f641e7",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "4c9152cb-901c-4088-83a6-7d061c4c96c4",
+          "incidentRecordId": "6e217c8b-e75e-48d2-b5f0-a24c3872363d",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "4cfeea22-7865-4ea5-981b-e56f733b85b9",
+          "incidentRecordId": "4cfeea22-7865-4ea5-981b-e56f733b85b9",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "4fa32e37-4c51-4995-bd80-6817a9ef92b0",
+          "incidentRecordId": "4fa32e37-4c51-4995-bd80-6817a9ef92b0",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "52ab6474-cd1f-4648-92f8-7d65e076de79",
+          "incidentRecordId": "f68e83d2-78c0-4164-b645-59d5c4981b66",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "542b7732-ff31-41d9-9281-86f26b8d1350",
+          "incidentRecordId": "4574ac35-0637-4813-adb9-c6551033c816",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "6ce0d5ad-94b5-40ef-9580-52b7e4871873",
+          "incidentRecordId": "110dda0d-ebf2-4d29-995e-387d26696cf6",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": false,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "75f64dec-5d69-4ab1-8b5a-3baa3163daa4",
+          "incidentRecordId": "9e05f3f9-1ab5-471f-8608-f72c928a42e3",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "7813056a-7108-44d1-9d88-888d839d1dd3",
+          "incidentRecordId": "43c76f90-7c49-11e7-8ec0-e369e9638092",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "8f6b1c8f-0502-464f-9a31-69b2235e9e54",
+          "incidentRecordId": "6262706c-50d3-4881-a2ae-5c1056c91a64",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "9921026b-55bb-4b09-a6a0-57aa5191a4fb",
+          "incidentRecordId": "6199c91f-ae5b-41a3-bbd1-eb20b289cf15",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "9be99edb-4870-4447-bbaf-6f210ef15bda",
+          "incidentRecordId": "74dd050c-e22a-4cd9-9975-faa1171bc46c",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "a75c2a7a-d4bb-42eb-8770-4779f80779ca",
+          "incidentRecordId": "a75c2a7a-d4bb-42eb-8770-4779f80779ca",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "b415b46a-e9a6-4b71-a798-ececb8ee28af",
+          "incidentRecordId": "b415b46a-e9a6-4b71-a798-ececb8ee28af",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "bde4e885-4830-4d7f-a7dd-c794b625cbab",
+          "incidentRecordId": "76da3f83-fed3-4f89-97a7-0affdf39f622",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        }
+      ]
+    },
+    {
+      "id": "H11",
+      "records": [
+        {
+          "sourceRecordId": "d418df86-23de-45af-a114-72b205ffe0a3",
+          "incidentRecordId": "48810c37-ab47-4e5d-917d-5ffa30fd4597",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "ea4e6f1b-02c3-4c9f-91a6-22b282ca17fa",
+          "incidentRecordId": "18e7681d-c6f8-4ff6-bd6a-7d6d64d71284",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "f6f72c90-492c-49c8-aa3a-bde3e2ebaa10",
+          "incidentRecordId": "d93f32f0-995f-11e7-a069-d9175a67bd3e",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2015,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": false,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "93355071-8e52-49f8-9276-92ae669f0fed",
+          "incidentRecordId": "93355071-8e52-49f8-9276-92ae669f0fed",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2014,
+            "month": 11,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "41415a18-3ef9-465b-87d1-7b2ef9faa433",
+          "incidentRecordId": "e08f7aa0-e06c-11e9-9b3e-615de4b5b4cd",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2014,
+            "month": 9,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "8a81bbd2-02b9-4ca7-ba70-bf587b2dacce",
+          "incidentRecordId": "8a81bbd2-02b9-4ca7-ba70-bf587b2dacce",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2014,
+            "month": 8,
+            "day": 7
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "52d417e0-1fe0-4abe-82b0-5d5eaad580a0",
+          "incidentRecordId": "52d417e0-1fe0-4abe-82b0-5d5eaad580a0",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2014,
+            "month": 7,
+            "day": 18
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "8d6ff53f-509d-44b1-9dfc-79e58a18bb96",
+          "incidentRecordId": "8d6ff53f-509d-44b1-9dfc-79e58a18bb96",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2014,
+            "month": 7,
+            "day": 31
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "f673e491-3c16-43b6-aa3a-673b8eff88a5",
+          "incidentRecordId": "f673e491-3c16-43b6-aa3a-673b8eff88a5",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2014,
+            "month": 6,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "48d085f3-90d3-489b-bb3e-3c323ef5d580",
+          "incidentRecordId": "48d085f3-90d3-489b-bb3e-3c323ef5d580",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2014,
+            "month": 5,
+            "day": 22
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "b64b656e-64ea-46dd-a7bc-8baab6595e8b",
+          "incidentRecordId": "b64b656e-64ea-46dd-a7bc-8baab6595e8b",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2014,
+            "month": 5,
+            "day": 3
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "329dc598-fdef-440a-9655-6f4b34c0e95d",
+          "incidentRecordId": "329dc598-fdef-440a-9655-6f4b34c0e95d",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2014,
+            "month": 4,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "5447f473-1fe3-4095-b721-8c5e90994b91",
+          "incidentRecordId": "5447f473-1fe3-4095-b721-8c5e90994b91",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2014,
+            "month": 4,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "dae1a88d-e74f-4589-8f64-1053e291e429",
+          "incidentRecordId": "dae1a88d-e74f-4589-8f64-1053e291e429",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2014,
+            "month": 4,
+            "day": 6
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "4e119ef6-4764-470d-a305-4e2bb7b68cf9",
+          "incidentRecordId": "3318d260-ffe1-11e9-830f-9f9afa6b578d",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2014,
+            "month": 2,
+            "day": 3
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "57991851-e459-4801-ae79-c555dee6edfa",
+          "incidentRecordId": "57991851-e459-4801-ae79-c555dee6edfa",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2014,
+            "month": 1,
+            "day": null
+          },
+          "sourceStatus": null,
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "a93e4696-57af-468b-b6c9-cadc2b7fbaed",
+          "incidentRecordId": "a93e4696-57af-468b-b6c9-cadc2b7fbaed",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2014,
+            "month": 1,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "eceff3c5-1a56-4ef0-9334-8ad1314ff476",
+          "incidentRecordId": "eceff3c5-1a56-4ef0-9334-8ad1314ff476",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2014,
+            "month": 1,
+            "day": 27
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "040a2937-fb99-45e0-b9a5-d35a34ea2143",
+          "incidentRecordId": "040a2937-fb99-45e0-b9a5-d35a34ea2143",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2014,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "2c6ba3b8-3da5-48e4-8173-d2b99831ca4f",
+          "incidentRecordId": "2c6ba3b8-3da5-48e4-8173-d2b99831ca4f",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2014,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        }
+      ]
+    },
+    {
+      "id": "H12",
+      "records": [
+        {
+          "sourceRecordId": "336449aa-a7aa-4582-98d3-432c86eb8a66",
+          "incidentRecordId": "782906c0-ee92-11e7-b683-c1703914e4a4",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2014,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Reviewed",
+          "hasNameField": false,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "42d99ee9-709a-4cb6-ad3d-c5c4e1fb59ef",
+          "incidentRecordId": "42d99ee9-709a-4cb6-ad3d-c5c4e1fb59ef",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2014,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "5c21444f-9269-4f1d-9a9f-b238f80180d5",
+          "incidentRecordId": "5c21444f-9269-4f1d-9a9f-b238f80180d5",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2014,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "62293fe7-e0f4-4167-a49b-a22d3643b97b",
+          "incidentRecordId": "62293fe7-e0f4-4167-a49b-a22d3643b97b",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2014,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "68763e6a-8cbb-45a4-9e29-56ebd99fa592",
+          "incidentRecordId": "68763e6a-8cbb-45a4-9e29-56ebd99fa592",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2014,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "873f218d-d05a-4e3c-9a5f-4c9075d36f64",
+          "incidentRecordId": "873f218d-d05a-4e3c-9a5f-4c9075d36f64",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2014,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": false,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "9f514849-50a4-48ec-9c16-88d562f70cb9",
+          "incidentRecordId": "9f514849-50a4-48ec-9c16-88d562f70cb9",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2014,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "a92e7691-61ce-4aa5-9e17-7e6bc603768f",
+          "incidentRecordId": "a92e7691-61ce-4aa5-9e17-7e6bc603768f",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2014,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "b09f4c80-19aa-4c6d-b024-fd85179a6555",
+          "incidentRecordId": "b09f4c80-19aa-4c6d-b024-fd85179a6555",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2014,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "4db55278-9bcc-4dd9-835c-ce3f331a0491",
+          "incidentRecordId": "4db55278-9bcc-4dd9-835c-ce3f331a0491",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 12,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "078d63fa-b949-4357-8e4d-431d5252183d",
+          "incidentRecordId": "078d63fa-b949-4357-8e4d-431d5252183d",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 11,
+            "day": 20
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "28162ea9-2e4d-4dd1-8cdd-8dd51f3aabf9",
+          "incidentRecordId": "28162ea9-2e4d-4dd1-8cdd-8dd51f3aabf9",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 11,
+            "day": 7
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "616c7beb-4f4c-4673-8177-bad8dc5a9658",
+          "incidentRecordId": "616c7beb-4f4c-4673-8177-bad8dc5a9658",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 11,
+            "day": 19
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "7b88f791-35fd-401c-800d-29f7f4300c7c",
+          "incidentRecordId": "7b88f791-35fd-401c-800d-29f7f4300c7c",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 11,
+            "day": 25
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "d0cc2f4b-6a10-4078-832d-0aefa9beaa20",
+          "incidentRecordId": "d0cc2f4b-6a10-4078-832d-0aefa9beaa20",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 11,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "e7f306c0-2442-43c9-9704-6c93b34f3d6e",
+          "incidentRecordId": "e7f306c0-2442-43c9-9704-6c93b34f3d6e",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 11,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "749ce63c-e923-4ced-9a56-27091bee77b8",
+          "incidentRecordId": "749ce63c-e923-4ced-9a56-27091bee77b8",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 10,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "9ff0e9e9-cb7f-40ae-8d82-1a05911a867f",
+          "incidentRecordId": "9ff0e9e9-cb7f-40ae-8d82-1a05911a867f",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 10,
+            "day": 16
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "b4310e87-4b91-4d51-a35c-d9151fd47325",
+          "incidentRecordId": "b4310e87-4b91-4d51-a35c-d9151fd47325",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 10,
+            "day": 5
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "04490a97-be49-4880-a1be-63069237abd6",
+          "incidentRecordId": "04490a97-be49-4880-a1be-63069237abd6",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 9,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        }
+      ]
+    },
+    {
+      "id": "H13",
+      "records": [
+        {
+          "sourceRecordId": "775d9f9b-7fd4-44cd-8246-13a693ef6d74",
+          "incidentRecordId": "775d9f9b-7fd4-44cd-8246-13a693ef6d74",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 9,
+            "day": 8
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "a2b3b10a-b081-4168-97f6-48b6f6c76dda",
+          "incidentRecordId": "a2b3b10a-b081-4168-97f6-48b6f6c76dda",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 9,
+            "day": 10
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "a2df80e7-5388-4b1f-a2f7-c2061bc32744",
+          "incidentRecordId": "a2df80e7-5388-4b1f-a2f7-c2061bc32744",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 9,
+            "day": 12
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "f04d20b9-0557-4745-8788-ca8839d35df4",
+          "incidentRecordId": "f04d20b9-0557-4745-8788-ca8839d35df4",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 9,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "fbab13a7-0c26-4794-ade3-a25f84fee40d",
+          "incidentRecordId": "fbab13a7-0c26-4794-ade3-a25f84fee40d",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 9,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "5d858868-feff-4ab7-94e2-dcd9c5efafd4",
+          "incidentRecordId": "5d858868-feff-4ab7-94e2-dcd9c5efafd4",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 8,
+            "day": 1
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "a93df8a2-853c-4ea7-bfb3-9d3cf5be5e54",
+          "incidentRecordId": "a93df8a2-853c-4ea7-bfb3-9d3cf5be5e54",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 8,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "ff7c1bb0-1fb6-403b-b675-af40d70ab176",
+          "incidentRecordId": "ff7c1bb0-1fb6-403b-b675-af40d70ab176",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 8,
+            "day": 3
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "b067072c-f6af-48f2-b30a-b4b172798477",
+          "incidentRecordId": "b067072c-f6af-48f2-b30a-b4b172798477",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 7,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "9c8e5c20-25e9-4765-b08d-dc0b907ad2c2",
+          "incidentRecordId": "9c8e5c20-25e9-4765-b08d-dc0b907ad2c2",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 6,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "14d69fdb-e830-4829-b698-503bddb3fef4",
+          "incidentRecordId": "14d69fdb-e830-4829-b698-503bddb3fef4",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 5,
+            "day": 11
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "354150f4-050c-429d-827f-a365d4a01bb6",
+          "incidentRecordId": "354150f4-050c-429d-827f-a365d4a01bb6",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 5,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "925af669-7910-4e5a-a2fa-17b445e34804",
+          "incidentRecordId": "925af669-7910-4e5a-a2fa-17b445e34804",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 5,
+            "day": 16
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "105e4b67-ac51-439d-9fec-c0ac85f7dfa8",
+          "incidentRecordId": "105e4b67-ac51-439d-9fec-c0ac85f7dfa8",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 4,
+            "day": 16
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "3fa37503-0808-4a1c-941e-4f54ffba42fd",
+          "incidentRecordId": "3fa37503-0808-4a1c-941e-4f54ffba42fd",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 4,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "4b8a0f36-987d-44b9-b540-72df2ff76ee0",
+          "incidentRecordId": "4b8a0f36-987d-44b9-b540-72df2ff76ee0",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 4,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "4bc5c5dd-95d8-491f-9839-30cde7fd35a6",
+          "incidentRecordId": "4bc5c5dd-95d8-491f-9839-30cde7fd35a6",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 4,
+            "day": 17
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "dd4b88c2-21a8-4861-b30b-f091504a94af",
+          "incidentRecordId": "dd4b88c2-21a8-4861-b30b-f091504a94af",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 4,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "eacd464c-74b2-4796-84f7-8aa5df44bc34",
+          "incidentRecordId": "eacd464c-74b2-4796-84f7-8aa5df44bc34",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 4,
+            "day": 28
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "9ffddad8-1fc8-4675-8598-ee972f0ec66a",
+          "incidentRecordId": "9ffddad8-1fc8-4675-8598-ee972f0ec66a",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 3,
+            "day": 1
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        }
+      ]
+    },
+    {
+      "id": "H14",
+      "records": [
+        {
+          "sourceRecordId": "ab57f5d7-6568-4e9d-9680-9558a21fecc7",
+          "incidentRecordId": "ab57f5d7-6568-4e9d-9680-9558a21fecc7",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 3,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "cd6f364b-28c6-403a-927f-956e280eebda",
+          "incidentRecordId": "cd6f364b-28c6-403a-927f-956e280eebda",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 3,
+            "day": 1
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "05e8db48-d7d4-4118-9880-b6749d7507b3",
+          "incidentRecordId": "05e8db48-d7d4-4118-9880-b6749d7507b3",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": 1,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "0c96b625-d1c1-4586-b482-fcab6535de06",
+          "incidentRecordId": "0c96b625-d1c1-4586-b482-fcab6535de06",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "1d57a9b8-9261-4909-a210-609152ca1829",
+          "incidentRecordId": "1d57a9b8-9261-4909-a210-609152ca1829",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "253f7278-d6af-4d12-b0d6-f61862562734",
+          "incidentRecordId": "253f7278-d6af-4d12-b0d6-f61862562734",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "2aa876f5-73e2-4492-8ed2-959fe49a309c",
+          "incidentRecordId": "2aa876f5-73e2-4492-8ed2-959fe49a309c",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "2e80c538-83f1-4e0e-891e-0e3929c6d275",
+          "incidentRecordId": "2e80c538-83f1-4e0e-891e-0e3929c6d275",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "3c9b35ea-b0a8-4d2d-a757-52355005bebc",
+          "incidentRecordId": "3c9b35ea-b0a8-4d2d-a757-52355005bebc",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "4434c0ac-ff96-45d1-9175-efc37255ed06",
+          "incidentRecordId": "4434c0ac-ff96-45d1-9175-efc37255ed06",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "4fa4790c-eca8-497c-afe3-4e01edce0e14",
+          "incidentRecordId": "4fa4790c-eca8-497c-afe3-4e01edce0e14",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "5e22c279-bb2c-422b-82f1-7b8d8eb6961d",
+          "incidentRecordId": "5e22c279-bb2c-422b-82f1-7b8d8eb6961d",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "700a72df-9c84-4e16-95a0-f6e0e95583e6",
+          "incidentRecordId": "700a72df-9c84-4e16-95a0-f6e0e95583e6",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "80e107ed-1e0f-4fee-8f18-88ff7d834e86",
+          "incidentRecordId": "80e107ed-1e0f-4fee-8f18-88ff7d834e86",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "89a02785-3b57-4652-9ecd-02f7fb084ae2",
+          "incidentRecordId": "89a02785-3b57-4652-9ecd-02f7fb084ae2",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "93f33578-5f3e-4255-ad6b-73912a227de8",
+          "incidentRecordId": "93f33578-5f3e-4255-ad6b-73912a227de8",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "a5b4d2a7-6823-4afc-8e25-c2e7c5e0dcc4",
+          "incidentRecordId": "a5b4d2a7-6823-4afc-8e25-c2e7c5e0dcc4",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "ab97bf7f-0c86-4614-9dce-faf32a1be721",
+          "incidentRecordId": "ab97bf7f-0c86-4614-9dce-faf32a1be721",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "c439cd1d-c3a0-49ca-97d3-5305c01b71f0",
+          "incidentRecordId": "c439cd1d-c3a0-49ca-97d3-5305c01b71f0",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "c7aafa9e-2a8a-4efd-99ec-0980296eecfc",
+          "incidentRecordId": "c7aafa9e-2a8a-4efd-99ec-0980296eecfc",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        }
+      ]
+    },
+    {
+      "id": "H15",
+      "records": [
+        {
+          "sourceRecordId": "c8b6451f-91ed-4407-8f51-31a68a1c5636",
+          "incidentRecordId": "c8b6451f-91ed-4407-8f51-31a68a1c5636",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "da69dbba-edf2-425f-9bc3-bd52a1a7198a",
+          "incidentRecordId": "da69dbba-edf2-425f-9bc3-bd52a1a7198a",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "edd89e96-8ea3-4753-8e16-95f7a1aa4559",
+          "incidentRecordId": "edd89e96-8ea3-4753-8e16-95f7a1aa4559",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "f08461c9-90bc-4e4f-b159-1cfb6e2d1ac4",
+          "incidentRecordId": "f08461c9-90bc-4e4f-b159-1cfb6e2d1ac4",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "f3c3fda5-85cc-4ecc-9bd2-ee720822ba08",
+          "incidentRecordId": "f3c3fda5-85cc-4ecc-9bd2-ee720822ba08",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2013,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "8d091809-ed6d-413d-b095-ee6496bfa000",
+          "incidentRecordId": "8d091809-ed6d-413d-b095-ee6496bfa000",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2012,
+            "month": 11,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "e0338f1e-4936-4509-a968-64ff21b0cc6f",
+          "incidentRecordId": "e0338f1e-4936-4509-a968-64ff21b0cc6f",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2012,
+            "month": 10,
+            "day": 15
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "c1eb836b-5ad7-4691-8c0d-c2f7a0ef5648",
+          "incidentRecordId": "c1eb836b-5ad7-4691-8c0d-c2f7a0ef5648",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2012,
+            "month": 9,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "4ddf61a5-1c5d-4e74-bd6b-ebcbf6005090",
+          "incidentRecordId": "4ddf61a5-1c5d-4e74-bd6b-ebcbf6005090",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2012,
+            "month": 7,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "2e5670bf-dceb-47c2-89b5-dd386018389d",
+          "incidentRecordId": "2e5670bf-dceb-47c2-89b5-dd386018389d",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2012,
+            "month": 3,
+            "day": 27
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "59479089-d587-4a95-a1e2-b164fb99e23a",
+          "incidentRecordId": "59479089-d587-4a95-a1e2-b164fb99e23a",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2012,
+            "month": 2,
+            "day": 1
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "e671ecba-e440-42c1-8040-766833cfa628",
+          "incidentRecordId": "e671ecba-e440-42c1-8040-766833cfa628",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2012,
+            "month": 2,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "ef0cf986-375a-4483-9b58-e6d62b21df39",
+          "incidentRecordId": "ef0cf986-375a-4483-9b58-e6d62b21df39",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2012,
+            "month": 1,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "1c43cf23-5d00-431b-aefb-f0b3ee86f5db",
+          "incidentRecordId": "1c43cf23-5d00-431b-aefb-f0b3ee86f5db",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2012,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "1ee17bb5-3445-4fc9-995f-f954de6b8526",
+          "incidentRecordId": "1ee17bb5-3445-4fc9-995f-f954de6b8526",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2012,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "3009282c-bc59-43a2-ad32-6385ecee5cd8",
+          "incidentRecordId": "3009282c-bc59-43a2-ad32-6385ecee5cd8",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2012,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "38c620df-b8fe-4554-8ab4-d10e35b42510",
+          "incidentRecordId": "38c620df-b8fe-4554-8ab4-d10e35b42510",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2012,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "3b33fce7-f4a6-4a04-9b9f-2347098845ad",
+          "incidentRecordId": "3b33fce7-f4a6-4a04-9b9f-2347098845ad",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2012,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "4e62dc08-71e6-46b0-ac56-8a9214826281",
+          "incidentRecordId": "4e62dc08-71e6-46b0-ac56-8a9214826281",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2012,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "5a3b22cb-4892-4587-9652-2ca14a888e0e",
+          "incidentRecordId": "5a3b22cb-4892-4587-9652-2ca14a888e0e",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2012,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        }
+      ]
+    },
+    {
+      "id": "H16",
+      "records": [
+        {
+          "sourceRecordId": "79936763-d9e5-4507-83a0-5d4d8149861d",
+          "incidentRecordId": "79936763-d9e5-4507-83a0-5d4d8149861d",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2012,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "7e573571-5da3-4e02-b042-114693e29ea6",
+          "incidentRecordId": "7e573571-5da3-4e02-b042-114693e29ea6",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2012,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "99800b97-2383-45ca-98ea-8dc3290d343d",
+          "incidentRecordId": "99800b97-2383-45ca-98ea-8dc3290d343d",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2012,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "9fcbfbf2-596e-4dbb-9df8-3f993bec5f83",
+          "incidentRecordId": "9fcbfbf2-596e-4dbb-9df8-3f993bec5f83",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2012,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": null,
+          "hasNameField": false,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "b0a1770c-8755-48c7-bf69-16dd16b63630",
+          "incidentRecordId": "b0a1770c-8755-48c7-bf69-16dd16b63630",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2012,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "e6264d27-9ad8-4e7f-93e5-3156d59f473a",
+          "incidentRecordId": "e6264d27-9ad8-4e7f-93e5-3156d59f473a",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2012,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "ec9d5987-24c8-4156-980c-768bd1c6694c",
+          "incidentRecordId": "ec9d5987-24c8-4156-980c-768bd1c6694c",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2012,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "3c4ef8b1-87ca-47cf-9bc1-7ff1aee7e784",
+          "incidentRecordId": "3d07b50c-88c3-4718-9b47-53c2c12a4a99",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2011,
+            "month": 11,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "08bb91e9-69b8-426e-98cf-19f5537718f4",
+          "incidentRecordId": "08bb91e9-69b8-426e-98cf-19f5537718f4",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2011,
+            "month": 1,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "e3407347-100d-4791-9257-3904be529e62",
+          "incidentRecordId": "e3407347-100d-4791-9257-3904be529e62",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2011,
+            "month": 1,
+            "day": 27
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "f2019ed1-ca5d-4a58-974c-f608fac9eb05",
+          "incidentRecordId": "8f48cc2b-f0d8-443e-8a53-51d4a3e7a10c",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2011,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "ceaf53f4-ce36-417c-86e4-dee37ba92884",
+          "incidentRecordId": "72257ac0-4ebd-4cd5-86c8-0096ccdea604",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2009,
+            "month": 4,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": false,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "fb23ac5b-b8f6-4425-a0db-f785f1145592",
+          "incidentRecordId": "f7775b23-7740-4f89-be06-6b51c89658db",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2009,
+            "month": 4,
+            "day": null
+          },
+          "sourceStatus": "Finalized",
+          "hasNameField": false,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "9e74e102-9743-4208-a9ed-b2e829f76e84",
+          "incidentRecordId": "9e74e102-9743-4208-a9ed-b2e829f76e84",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2009,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "4b162a7b-43e7-4687-b726-5cc35e5e9d98",
+          "incidentRecordId": "4b162a7b-43e7-4687-b726-5cc35e5e9d98",
+          "countries": [
+            "NZ"
+          ],
+          "occurrence": {
+            "year": 2007,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        },
+        {
+          "sourceRecordId": "53b9b160-07a5-40b3-ae6c-27435ccd27c2",
+          "incidentRecordId": "aeca6660-9cd4-11e8-875e-27a7b7789f98",
+          "countries": [
+            "AU"
+          ],
+          "occurrence": {
+            "year": 2005,
+            "month": null,
+            "day": null
+          },
+          "sourceStatus": "First pass",
+          "hasNameField": true,
+          "hasReferenceField": true,
+          "reviewStatus": "review_required",
+          "identityHints": []
+        }
+      ]
+    }
+  ],
+  "official": {
+    "id": "O01",
+    "records": [
+      {
+        "revision": "1b1f1f532ad11a0d0fbb25f139d992551e46a96439fb4747d3be81a235079c82",
+        "resolvedIncidentId": null,
+        "resolutionDecisionId": null,
+        "id": "aa293da1717349565073d92accd5a35f953fd88f15ff71496f7080c05b94f31e",
+        "sourceId": "nsw-ipc-notices",
+        "sourceRecordId": "2026-08-20:NSW Environment Protection Authority",
+        "publishedDay": "2026-08-20",
+        "label": "NSW Environment Protection Authority",
+        "url": "https://www.ipc.nsw.gov.au/privacy/MNDB-scheme/public-notifications",
+        "identityScope": "document",
+        "status": "review_required",
+        "possibleOrganisationMatches": [],
+        "matchReasons": []
+      },
+      {
+        "revision": "0f129c6673838e85fb7804fbb83e3ac1989e48017044f6ce24cda0776a77250c",
+        "resolvedIncidentId": null,
+        "resolutionDecisionId": null,
+        "id": "fc010731be544f6ac648d31e7697363891db4deaf88bc28cf799b32ce1b36c16",
+        "sourceId": "nsw-ipc-notices",
+        "sourceRecordId": "2026-06-16:Western NSW Local Health District",
+        "publishedDay": "2026-06-16",
+        "label": "Western NSW Local Health District",
+        "url": "https://www.ipc.nsw.gov.au/privacy/MNDB-scheme/public-notifications",
+        "identityScope": "document",
+        "status": "review_required",
+        "possibleOrganisationMatches": [],
+        "matchReasons": []
+      },
+      {
+        "revision": "e51998b7a66f7b92ec4257f98dae4e0c1e878480dc6335f60860b1ac0a7f07a5",
+        "resolvedIncidentId": null,
+        "resolutionDecisionId": null,
+        "id": "18a3a7c6f222c6b4aa3f4aac1047747e0c20f9e62300f696b5890d8c0bcb92fd",
+        "sourceId": "nz-ncsc-news",
+        "sourceRecordId": "ncsc-news-6c306688427cbbfc1b1c17a73c4ed4d16c4f7dcc77c06cd0719c2c7179e71491",
+        "publishedDay": "2026-05-07",
+        "label": "Canvas data breach affecting some learning institutions",
+        "url": "https://www.ncsc.govt.nz/news/canvas-data-breach-affecting-some-learning-institutions/",
+        "identityScope": "document",
+        "status": "review_required",
+        "possibleOrganisationMatches": [],
+        "matchReasons": []
+      },
+      {
+        "revision": "7dfdfa2a1184b6e5cc936ef3618e790aa3127d5e1b820e3adc8796571306c268",
+        "resolvedIncidentId": null,
+        "resolutionDecisionId": null,
+        "id": "e5b8b2afa7ce62c0335c6614a3a74aef21868ce0a61c4f2700a8b3be91678ef1",
+        "sourceId": "nsw-ipc-notices",
+        "sourceRecordId": "2026-02-17:Westhaven (DCJ)",
+        "publishedDay": "2026-02-17",
+        "label": "Westhaven (DCJ)",
+        "url": "https://www.ipc.nsw.gov.au/privacy/MNDB-scheme/public-notifications",
+        "identityScope": "document",
+        "status": "review_required",
+        "possibleOrganisationMatches": [],
+        "matchReasons": []
+      },
+      {
+        "revision": "de4fafa826d7fabcc673c126661770a6e4097da477fdbf946748390a02177e1f",
+        "resolvedIncidentId": null,
+        "resolutionDecisionId": null,
+        "id": "74b1b0537c25bac814df96a01c8291fb64012a38988640c33091d3168497cbd4",
+        "sourceId": "nsw-ipc-notices",
+        "sourceRecordId": "2026-02-11:Camden Council",
+        "publishedDay": "2026-02-11",
+        "label": "Camden Council",
+        "url": "https://www.ipc.nsw.gov.au/privacy/MNDB-scheme/public-notifications",
+        "identityScope": "document",
+        "status": "review_required",
+        "possibleOrganisationMatches": [],
+        "matchReasons": []
+      },
+      {
+        "revision": "1d63bfc2c57c993937d71d4c215f5e1e15f8201d8dac3ca0588fc0b892fec321",
+        "resolvedIncidentId": null,
+        "resolutionDecisionId": null,
+        "id": "f3a14ea630b448ef030dd50db41a25fedd565227bd1d74c483b67a6999a00913",
+        "sourceId": "nsw-ipc-notices",
+        "sourceRecordId": "2026-02-06:Fairfield City Council",
+        "publishedDay": "2026-02-06",
+        "label": "Fairfield City Council",
+        "url": "https://www.ipc.nsw.gov.au/privacy/MNDB-scheme/public-notifications",
+        "identityScope": "document",
+        "status": "review_required",
+        "possibleOrganisationMatches": [],
+        "matchReasons": []
+      },
+      {
+        "revision": "3d3a0303fe33e78109e3dafa163ce64a93341c448f20f92df82dd525b886e0ca",
+        "resolvedIncidentId": null,
+        "resolutionDecisionId": null,
+        "id": "07ba0a2f9a23acf4515fe7bb0679efbb0812555fc9ccae722adfbed78573ec8e",
+        "sourceId": "nsw-ipc-notices",
+        "sourceRecordId": "2026-01-12:Department of Communities and Justice",
+        "publishedDay": "2026-01-12",
+        "label": "Department of Communities and Justice",
+        "url": "https://www.ipc.nsw.gov.au/privacy/MNDB-scheme/public-notifications",
+        "identityScope": "document",
+        "status": "review_required",
+        "possibleOrganisationMatches": [],
+        "matchReasons": []
+      },
+      {
+        "revision": "945171c897efdc12db67d52c97c3dd773a49594960f1b4898cefefb452431b59",
+        "resolvedIncidentId": null,
+        "resolutionDecisionId": null,
+        "id": "4c4794b3fb7c1fa6858053655858a3beb62702190fc23ef56f4d80faefdb2228",
+        "sourceId": "nz-ncsc-news",
+        "sourceRecordId": "ncsc-news-539c899acbc1c1405e89b1824967d67a74e282f20bde985345111e3ad03f8ff3",
+        "publishedDay": "2026-01-04",
+        "label": "ManageMyHealth (MMH) cyber security breach involving patient information",
+        "url": "https://www.ncsc.govt.nz/news/managemyhealth-mmh-cyber-security-breach-involving-patient-information/",
+        "identityScope": "document",
+        "status": "review_required",
+        "possibleOrganisationMatches": [],
+        "matchReasons": []
+      },
+      {
+        "revision": "6475d40be7e40c46fbd4d070bacecb0bd058ca78d31c43a6c677a1d0cc9afc83",
+        "resolvedIncidentId": null,
+        "resolutionDecisionId": null,
+        "id": "abdc1b3421f203e3a9dac499a34409a5c6339721a21ec177609a0c3991bc5beb",
+        "sourceId": "nz-ncsc-news",
+        "sourceRecordId": "ncsc-news-43e3cb05bd60695621457a8514579ee1c4c738b0ba281addaa97f46af4f45fec",
+        "publishedDay": "2025-11-30",
+        "label": "Are you prepared for a serious cyber security incident?",
+        "url": "https://www.ncsc.govt.nz/news/are-you-prepared-for-a-serious-cyber-security-incident/",
+        "identityScope": "document",
+        "status": "review_required",
+        "possibleOrganisationMatches": [],
+        "matchReasons": []
+      },
+      {
+        "revision": "51da59586385902d02ca8760fd956168e219ff4890c619432617ef2831f58f5c",
+        "resolvedIncidentId": null,
+        "resolutionDecisionId": null,
+        "id": "1c306e5cb744a683b28ca110e8e261bc82aded2e19f023f7ae8e0f5cd74c06df",
+        "sourceId": "nsw-ipc-notices",
+        "sourceRecordId": "2025-10-23:Western Sydney University",
+        "publishedDay": "2025-10-23",
+        "label": "Western Sydney University",
+        "url": "https://www.ipc.nsw.gov.au/privacy/MNDB-scheme/public-notifications",
+        "identityScope": "document",
+        "status": "review_required",
+        "possibleOrganisationMatches": [],
+        "matchReasons": []
+      },
+      {
+        "revision": "6b222f326c348b2b18a3e618925a6ee9fe5e710ac668f0a82ddb1eea6e8c072d",
+        "resolvedIncidentId": null,
+        "resolutionDecisionId": null,
+        "id": "595c0eff8ea486c1def3daa9a01e05f2bacb447400a7524ea392570e4d19064a",
+        "sourceId": "nz-ncsc-news",
+        "sourceRecordId": "ncsc-news-7c23a8578ed1ac1b77afea86d5bbb43fe7e935ef9f8685b8019e6886d909f57a",
+        "publishedDay": "2024-10-09",
+        "label": "NCSC launches new incident response exercise",
+        "url": "https://www.ncsc.govt.nz/news/ncsc-launches-new-incident-response-exercise/",
+        "identityScope": "document",
+        "status": "review_required",
+        "possibleOrganisationMatches": [],
+        "matchReasons": []
+      },
+      {
+        "revision": "b795f9fc213db232cd498241a0834365b8446ee06e1cadb0b1ae20167c8104d1",
+        "resolvedIncidentId": null,
+        "resolutionDecisionId": null,
+        "id": "762664a06411f31b69a4a74777521f070b683686484a6607b9d085cf19fe8f31",
+        "sourceId": "nz-ncsc-news",
+        "sourceRecordId": "ncsc-news-0a54f5eb6a29ca6a29587617d2d893b5cd83f1719a53ba6bb1369e97dffa02bc",
+        "publishedDay": "2024-07-14",
+        "label": "NCSC’s response to the Parliamentary Counsel Office and Parliamentary Service cyber incident",
+        "url": "https://www.ncsc.govt.nz/news/ncscs-response-to-the-parliamentary-counsel-office-and-parliamentary-service-cyber-incident/",
+        "identityScope": "document",
+        "status": "review_required",
+        "possibleOrganisationMatches": [],
+        "matchReasons": []
+      },
+      {
+        "revision": "1366d6e2cc364983a8669748e3d45332c6f6fe32d29a9839a72b203b95a8bf76",
+        "resolvedIncidentId": null,
+        "resolutionDecisionId": null,
+        "id": "26df5d412ca4182a5196dfbe7baac638783e4d5d3e602149d8e049eb62d07d58",
+        "sourceId": "nz-ncsc-news",
+        "sourceRecordId": "ncsc-news-c160158b813f7ba3e58f76af80bab96c38853806fe788ffcfb89d954a4863d54",
+        "publishedDay": "2023-04-27",
+        "label": "Ransomware: Your organisation should be both protected and prepared",
+        "url": "https://www.ncsc.govt.nz/news/ransomware-your-organisation-should-be-both-protected-and-prepared/",
+        "identityScope": "document",
+        "status": "review_required",
+        "possibleOrganisationMatches": [],
+        "matchReasons": []
+      },
+      {
+        "revision": "1a614d1aa3025031f82189b262d65b3ed257accf56d484894a4c44eb9d42bbf9",
+        "resolvedIncidentId": null,
+        "resolutionDecisionId": null,
+        "id": "d9b2ed2c76fddd67a8c552818e989b024f04bc34d87703054edcd173dfd128d0",
+        "sourceId": "nz-ncsc-news",
+        "sourceRecordId": "ncsc-news-e0f8f4d4ec384b4750012a80fb5bf6cac4c15310ac17d4ce84938e5d08ab3fd1",
+        "publishedDay": "2022-12-06",
+        "label": "Response to managed service provider cyber security incident",
+        "url": "https://www.ncsc.govt.nz/news/response-to-managed-service-provider-cyber-security-incident/",
+        "identityScope": "document",
+        "status": "review_required",
+        "possibleOrganisationMatches": [],
+        "matchReasons": []
+      }
+    ]
+  },
+  "draft": {
+    "id": "D01",
+    "incidentIds": [
+      "incident-optus-2022",
+      "incident-medibank-2022",
+      "incident-latitude-2023",
+      "incident-manage-my-health-2025",
+      "incident-waikato-dhb-2021",
+      "incident-rbnz-file-transfer-2020",
+      "incident-uber-2016",
+      "incident-qantas-2025",
+      "incident-oxfam-au-2021",
+      "incident-medlab-2022",
+      "incident-vinomofo-2022",
+      "incident-medisecure-2024",
+      "incident-mercury-it-2022",
+      "incident-tu-ora-web-2019"
+    ]
+  },
+  "recent": [
+    {
+      "id": "R01",
+      "country": "AU",
+      "from": "2026-12-01",
+      "to": "2026-12-07"
+    },
+    {
+      "id": "R02",
+      "country": "AU",
+      "from": "2026-12-08",
+      "to": "2026-12-14"
+    },
+    {
+      "id": "R03",
+      "country": "NZ",
+      "from": "2026-12-01",
+      "to": "2026-12-14"
+    }
+  ]
+}
