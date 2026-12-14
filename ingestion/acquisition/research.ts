@@ -3,7 +3,7 @@ import { inventorySchema } from './store.ts';
 import { CanonicalDatasetSchema } from '../../src/domain/schema.ts';
 import { buildIdentityIndex } from '../reconciliation/candidates.ts';
 import { fingerprintDataset } from '../publication/eligibility.ts';
-const historical=z.object({sourceRecordId:z.string(),incidentRecordId:z.string(),countries:z.array(z.enum(['AU','NZ'])),occurrence:z.object({year:z.number().int().nullable(),month:z.number().int().nullable(),day:z.number().int().nullable()}),hasNameField:z.boolean(),hasReferenceField:z.boolean(),sourceRevision:z.string()});
+const historical=z.object({sourceRecordId:z.string(),incidentRecordId:z.string(),countries:z.array(z.enum(['AU','NZ'])),occurrence:z.object({year:z.number().int().nullable(),month:z.number().int().nullable(),day:z.number().int().nullable()}).nullable(),hasNameField:z.boolean(),hasReferenceField:z.boolean(),sourceRevision:z.string(),structured:z.object({sourceRecordId:z.string(),actions:z.array(z.string()),attributes:z.array(z.string()),industryCode:z.string().nullable()}).nullable().optional()});
 const news=z.object({title:z.string(),url:z.url(),publishedAt:z.iso.datetime()});
 const notice=z.object({agency:z.string(),day:z.iso.date(),url:z.url()});
 const hints=z.object({version:z.literal(1),leads:z.array(z.object({sourceRecordId:z.string(),incidentId:z.string(),basis:z.string()}))});
