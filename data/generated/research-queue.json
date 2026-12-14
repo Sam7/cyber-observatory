@@ -1,73 +1,26 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-13",
+  "asOf": "2026-12-14",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
-  "generationId": "276899c55ee2bf70e7766440eac02d878275c75cb608cbb2f8def7b6b3f879a1",
+  "generationId": "7f62115cdc8ff98cfcfce6f210418d3a4a11c9ca9c14cc4719d0ebd5372b063d",
   "status": "research_draft_only",
   "totalTasks": 14,
   "dueTasks": 10,
   "tasks": [
-    {
-      "taskId": "research-incident-latitude-2023",
-      "incidentId": "incident-latitude-2023",
-      "priority": "historical",
-      "priorityScore": 4,
-      "priorityReasons": [
-        "Disclosure upper bound is 1368 days before the evaluation date",
-        "Quantified impact is unknown in this dataset (+2)",
-        "Incident classification is undocumented in this dataset (+1)",
-        "Earliest disclosure date is unknown (+1)"
-      ],
-      "lifecycle": "pending",
-      "attemptCount": 0,
-      "nextEligible": "2026-12-13",
-      "contextPath": "data/generated/research-context/research-incident-latitude-2023.json"
-    },
-    {
-      "taskId": "research-incident-manage-my-health-2025",
-      "incidentId": "incident-manage-my-health-2025",
-      "priority": "historical",
-      "priorityScore": 4,
-      "priorityReasons": [
-        "Disclosure upper bound is 342 days before the evaluation date",
-        "Quantified impact is unknown in this dataset (+2)",
-        "Incident classification is undocumented in this dataset (+1)",
-        "Earliest disclosure date is unknown (+1)"
-      ],
-      "lifecycle": "pending",
-      "attemptCount": 0,
-      "nextEligible": "2026-12-13",
-      "contextPath": "data/generated/research-context/research-incident-manage-my-health-2025.json"
-    },
-    {
-      "taskId": "research-incident-medlab-2022",
-      "incidentId": "incident-medlab-2022",
-      "priority": "historical",
-      "priorityScore": 2,
-      "priorityReasons": [
-        "Disclosure upper bound is 1508 days before the evaluation date",
-        "Incident classification is undocumented in this dataset (+1)",
-        "Earliest disclosure date is unknown (+1)"
-      ],
-      "lifecycle": "pending",
-      "attemptCount": 0,
-      "nextEligible": "2026-12-13",
-      "contextPath": "data/generated/research-context/research-incident-medlab-2022.json"
-    },
     {
       "taskId": "research-incident-optus-2022",
       "incidentId": "incident-optus-2022",
       "priority": "historical",
       "priorityScore": 4,
       "priorityReasons": [
-        "Disclosure upper bound is 1543 days before the evaluation date",
+        "Disclosure upper bound is 1544 days before the evaluation date",
         "Quantified impact is unknown in this dataset (+2)",
         "Incident classification is undocumented in this dataset (+1)",
         "Earliest disclosure date is unknown (+1)"
       ],
       "lifecycle": "pending",
       "attemptCount": 0,
-      "nextEligible": "2026-12-13",
+      "nextEligible": "2026-12-14",
       "contextPath": "data/generated/research-context/research-incident-optus-2022.json"
     },
     {
@@ -76,13 +29,13 @@
       "priority": "historical",
       "priorityScore": 2,
       "priorityReasons": [
-        "Disclosure upper bound is 2113 days before the evaluation date",
+        "Disclosure upper bound is 2114 days before the evaluation date",
         "Incident classification is undocumented in this dataset (+1)",
         "Earliest disclosure date is unknown (+1)"
       ],
       "lifecycle": "pending",
       "attemptCount": 0,
-      "nextEligible": "2026-12-13",
+      "nextEligible": "2026-12-14",
       "contextPath": "data/generated/research-context/research-incident-oxfam-au-2021.json"
     },
     {
@@ -91,14 +44,14 @@
       "priority": "historical",
       "priorityScore": 4,
       "priorityReasons": [
-        "Disclosure upper bound is 2151 days before the evaluation date",
+        "Disclosure upper bound is 2152 days before the evaluation date",
         "Quantified impact is unknown in this dataset (+2)",
         "Incident classification is undocumented in this dataset (+1)",
         "Earliest disclosure date is unknown (+1)"
       ],
       "lifecycle": "pending",
       "attemptCount": 0,
-      "nextEligible": "2026-12-13",
+      "nextEligible": "2026-12-14",
       "contextPath": "data/generated/research-context/research-incident-rbnz-file-transfer-2020.json"
     },
     {
@@ -107,14 +60,14 @@
       "priority": "historical",
       "priorityScore": 4,
       "priorityReasons": [
-        "Disclosure upper bound is 2675 days before the evaluation date",
+        "Disclosure upper bound is 2676 days before the evaluation date",
         "Quantified impact is unknown in this dataset (+2)",
         "Incident classification is undocumented in this dataset (+1)",
         "Earliest disclosure date is unknown (+1)"
       ],
       "lifecycle": "pending",
       "attemptCount": 0,
-      "nextEligible": "2026-12-13",
+      "nextEligible": "2026-12-14",
       "contextPath": "data/generated/research-context/research-incident-tu-ora-web-2019.json"
     },
     {
@@ -123,12 +76,12 @@
       "priority": "historical",
       "priorityScore": 1,
       "priorityReasons": [
-        "Disclosure upper bound is 3300 days before the evaluation date",
+        "Disclosure upper bound is 3301 days before the evaluation date",
         "Incident classification is undocumented in this dataset (+1)"
       ],
       "lifecycle": "pending",
       "attemptCount": 0,
-      "nextEligible": "2026-12-13",
+      "nextEligible": "2026-12-14",
       "contextPath": "data/generated/research-context/research-incident-uber-2016.json"
     },
     {
@@ -137,13 +90,13 @@
       "priority": "historical",
       "priorityScore": 2,
       "priorityReasons": [
-        "Disclosure upper bound is 1517 days before the evaluation date",
+        "Disclosure upper bound is 1518 days before the evaluation date",
         "Incident classification is undocumented in this dataset (+1)",
         "Earliest disclosure date is unknown (+1)"
       ],
       "lifecycle": "pending",
       "attemptCount": 0,
-      "nextEligible": "2026-12-13",
+      "nextEligible": "2026-12-14",
       "contextPath": "data/generated/research-context/research-incident-vinomofo-2022.json"
     },
     {
@@ -159,8 +112,55 @@
       ],
       "lifecycle": "pending",
       "attemptCount": 0,
-      "nextEligible": "2026-12-13",
+      "nextEligible": "2026-12-14",
       "contextPath": "data/generated/research-context/research-incident-waikato-dhb-2021.json"
+    },
+    {
+      "taskId": "research-incident-latitude-2023",
+      "incidentId": "incident-latitude-2023",
+      "priority": "historical",
+      "priorityScore": 4,
+      "priorityReasons": [
+        "Disclosure upper bound is 1369 days before the evaluation date",
+        "Quantified impact is unknown in this dataset (+2)",
+        "Incident classification is undocumented in this dataset (+1)",
+        "Earliest disclosure date is unknown (+1)"
+      ],
+      "lifecycle": "pending",
+      "attemptCount": 0,
+      "nextEligible": "2026-12-14",
+      "contextPath": "data/generated/research-context/research-incident-latitude-2023.json"
+    },
+    {
+      "taskId": "research-incident-manage-my-health-2025",
+      "incidentId": "incident-manage-my-health-2025",
+      "priority": "historical",
+      "priorityScore": 4,
+      "priorityReasons": [
+        "Disclosure upper bound is 343 days before the evaluation date",
+        "Quantified impact is unknown in this dataset (+2)",
+        "Incident classification is undocumented in this dataset (+1)",
+        "Earliest disclosure date is unknown (+1)"
+      ],
+      "lifecycle": "pending",
+      "attemptCount": 0,
+      "nextEligible": "2026-12-14",
+      "contextPath": "data/generated/research-context/research-incident-manage-my-health-2025.json"
+    },
+    {
+      "taskId": "research-incident-medlab-2022",
+      "incidentId": "incident-medlab-2022",
+      "priority": "historical",
+      "priorityScore": 2,
+      "priorityReasons": [
+        "Disclosure upper bound is 1509 days before the evaluation date",
+        "Incident classification is undocumented in this dataset (+1)",
+        "Earliest disclosure date is unknown (+1)"
+      ],
+      "lifecycle": "pending",
+      "attemptCount": 0,
+      "nextEligible": "2026-12-14",
+      "contextPath": "data/generated/research-context/research-incident-medlab-2022.json"
     }
   ]
 }
