@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-r02-megaport-202612",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-r02-20261214",
+  "researchedAt": "2026-12-14T02:22:00Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Megaport Limited",
+    "aliases": [
+      "Latitude.sh"
+    ],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "megaport-source-0",
+      "name": "ASX",
+      "url": "https://www.asx.com.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "megaport-evidence-0",
+      "sourceId": "megaport-source-0",
+      "sourceRecordId": "https://announcements.asx.com.au/asxpdf/20261209/pdf/077n3ls9tdxg8n.pdf",
+      "url": "https://announcements.asx.com.au/asxpdf/20261209/pdf/077n3ls9tdxg8n.pdf",
+      "published": {
+        "earliest": "2026-12-09",
+        "latest": "2026-12-09"
+      },
+      "observedAt": "2026-12-14T02:22:00Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "megaport-disclosure",
+      "field": "disclosure",
+      "value": {
+        "earliest": "2026-12-08",
+        "latest": "2026-12-09"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "megaport-evidence-0"
+      ]
+    },
+    {
+      "id": "megaport-obs-0",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "megaport-evidence-0"
+      ]
+    },
+    {
+      "id": "megaport-obs-1",
+      "field": "impact",
+      "value": {
+        "metric": "physical servers accessed",
+        "minimum": 20,
+        "maximum": 20,
+        "unit": "servers",
+        "qualifier": "reported"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "megaport-evidence-0"
+      ]
+    },
+    {
+      "id": "megaport-obs-2",
+      "field": "impact",
+      "value": {
+        "metric": "servers compromised",
+        "minimum": 5,
+        "maximum": 5,
+        "unit": "servers",
+        "qualifier": "reported"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "megaport-evidence-0"
+      ]
+    },
+    {
+      "id": "megaport-obs-3",
+      "field": "claim",
+      "value": {
+        "subject": "Megaport Limited",
+        "statement": "Latitude.sh compute environment affected; core Megaport network reported unaffected. Customer database access remains preliminary."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "megaport-evidence-0"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Exact first disclosure: trading halt requested 8 December; detailed notice 9 December. Final scope unknown."
+  ],
+  "concerns": [
+    "Unreviewed research candidate; identity and evidence rights require maintainer review."
+  ]
+}
