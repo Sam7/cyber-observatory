@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-o01-wsu-2025",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-o01-20261214",
+  "researchedAt": "2026-12-14T02:32:20.121Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Western Sydney University",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-o01-wsu-2025-s0",
+      "name": "www.westernsydney.edu.au",
+      "url": "https://www.westernsydney.edu.au/"
+    },
+    {
+      "id": "candidate-o01-wsu-2025-s1",
+      "name": "www.ipc.nsw.gov.au",
+      "url": "https://www.ipc.nsw.gov.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-o01-wsu-2025-e0",
+      "sourceId": "candidate-o01-wsu-2025-s0",
+      "sourceRecordId": "https://www.westernsydney.edu.au/news/cyber-details/october-23-2025",
+      "url": "https://www.westernsydney.edu.au/news/cyber-details/october-23-2025",
+      "published": {
+        "earliest": "2025-10-23",
+        "latest": "2025-10-23"
+      },
+      "observedAt": "2026-12-14T02:32:20.121Z"
+    },
+    {
+      "id": "candidate-o01-wsu-2025-e1",
+      "sourceId": "candidate-o01-wsu-2025-s1",
+      "sourceRecordId": "2025-10-23:Western Sydney University",
+      "url": "https://www.ipc.nsw.gov.au/privacy/MNDB-scheme/public-notifications",
+      "published": null,
+      "observedAt": "2026-12-14T02:32:20.121Z",
+      "locator": "2025-10-23:Western Sydney University"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-o01-wsu-2025-o0",
+      "field": "occurrence",
+      "value": {
+        "earliest": "2025-06-19",
+        "latest": "2025-09-03"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-o01-wsu-2025-e0"
+      ]
+    },
+    {
+      "id": "candidate-o01-wsu-2025-o1",
+      "field": "detection",
+      "value": {
+        "earliest": "2025-08-06",
+        "latest": "2025-08-06"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-o01-wsu-2025-e0"
+      ]
+    },
+    {
+      "id": "candidate-o01-wsu-2025-o2",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2025-10-23"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-o01-wsu-2025-e0"
+      ]
+    },
+    {
+      "id": "candidate-o01-wsu-2025-o3",
+      "field": "classification",
+      "value": "data_theft",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-o01-wsu-2025-e0"
+      ]
+    },
+    {
+      "id": "candidate-o01-wsu-2025-o4",
+      "field": "classification",
+      "value": "third_party_compromise",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-o01-wsu-2025-e0"
+      ]
+    },
+    {
+      "id": "candidate-o01-wsu-2025-o5",
+      "field": "claim",
+      "value": {
+        "subject": "incident",
+        "statement": "University linked two August activity detections to unauthorised access through external systems and confirmed exfiltration from student management system. October fraudulent emails used data from this incident."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-o01-wsu-2025-e0"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Do not combine with prior university incidents; affected population unknown."
+  ],
+  "concerns": [
+    "Primary public evidence; identity, rights and publication require maintainer review."
+  ]
+}
