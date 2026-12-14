@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h08-royal-melbourne-hospital",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h08-20261214",
+  "researchedAt": "2026-12-14T04:54:00Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Royal Melbourne Hospital",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-h08-royal-melbourne-hospital-s",
+      "name": "SBS / AAP",
+      "url": "https://www.sbs.com.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h08-royal-melbourne-hospital-e",
+      "sourceId": "candidate-h08-royal-melbourne-hospital-s",
+      "sourceRecordId": "https://www.sbs.com.au/news/article/vic-hospital-curing-computer-virus-woes/66ou3vpb7",
+      "url": "https://www.sbs.com.au/news/article/vic-hospital-curing-computer-virus-woes/66ou3vpb7",
+      "published": {
+        "earliest": "2016-01-19",
+        "latest": "2016-01-19"
+      },
+      "observedAt": "2026-12-14T04:54:00Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h08-royal-melbourne-hospital-class",
+      "field": "classification",
+      "value": "service_disruption",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h08-royal-melbourne-hospital-e"
+      ]
+    },
+    {
+      "id": "candidate-h08-royal-melbourne-hospital-claim",
+      "field": "claim",
+      "value": {
+        "subject": "incident",
+        "statement": "Melbourne Health reported malware disruption to pathology and restoration of most systems; staff used manual processing. Hospital reported medical record security was not compromised."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h08-royal-melbourne-hospital-e"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Establish earliest public disclosure and precise occurrence interval; reconcile organisation identity and prior proposals."
+  ],
+  "concerns": [
+    "Historical VCDB lead; archive occurrence date is not automatically accepted."
+  ]
+}
