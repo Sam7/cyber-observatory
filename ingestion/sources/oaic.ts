@@ -10,7 +10,7 @@ export function parseOaicLinks(bytes:Uint8Array){
   try{url=new URL(match[1]??match[2],oaicUrl);}catch{continue;}
   if(url.origin!=='https://www.oaic.gov.au'||url.username||url.password||url.search||url.hash||!/^\/news\/media-centre\/[a-z0-9-]+\/?$/.test(url.pathname))continue;
   const title=match[3].replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&#39;|&apos;/g,"'").replace(/&quot;/g,'"').replace(/\s+/g,' ').trim();
-  if(!title||title.length>500||/[<>\u0000-\u001f]/.test(title))continue;
+  if(!title||title.length>500||(/[<>]/.test(title)||Array.from(title).some(char=>char.charCodeAt(0)<32)))continue;
   url.pathname=url.pathname.replace(/\/$/,'');
   const id=createHash('sha256').update(url.href).digest('hex');
   if(!records.has(id))records.set(id,{id,metadata:{url:url.href,title}});
