@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-r03-david-jones-202612",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-r03-20261214",
+  "researchedAt": "2026-12-14T02:25:22.036Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "David Jones",
+    "aliases": [],
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "id": "r03-dj-s1",
+      "name": "David Jones",
+      "url": "https://www.davidjones.com/"
+    },
+    {
+      "id": "r03-dj-s2",
+      "name": "1News",
+      "url": "https://www.1news.co.nz/"
+    },
+    {
+      "id": "r03-dj-s3",
+      "name": "Reuters",
+      "url": "https://www.reuters.com/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "r03-dj-e1",
+      "sourceId": "r03-dj-s1",
+      "sourceRecordId": "https://www.davidjones.com/information/privacy-and-security/cyber-security-notice",
+      "url": "https://www.davidjones.com/information/privacy-and-security/cyber-security-notice",
+      "published": null,
+      "observedAt": "2026-12-14T02:25:22.036Z"
+    },
+    {
+      "id": "r03-dj-e2",
+      "sourceId": "r03-dj-s2",
+      "sourceRecordId": "https://www.1news.co.nz/2026/12/12/david-jones-the-latest-victim-of-cyber-breach-customer-info-exposed/",
+      "url": "https://www.1news.co.nz/2026/12/12/david-jones-the-latest-victim-of-cyber-breach-customer-info-exposed/",
+      "published": {
+        "earliest": "2026-12-12",
+        "latest": "2026-12-12"
+      },
+      "observedAt": "2026-12-14T02:25:22.036Z"
+    },
+    {
+      "id": "r03-dj-e3",
+      "sourceId": "r03-dj-s3",
+      "sourceRecordId": "https://www.reuters.com/legal/litigation/australias-david-jones-reports-cyber-incident-affecting-customer-information-2026-12-11/",
+      "url": "https://www.reuters.com/legal/litigation/australias-david-jones-reports-cyber-incident-affecting-customer-information-2026-12-11/",
+      "published": {
+        "earliest": "2026-12-11",
+        "latest": "2026-12-11"
+      },
+      "observedAt": "2026-12-14T02:25:22.036Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "r03-dj-o1",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2026-12-11"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-dj-e3"
+      ]
+    },
+    {
+      "id": "r03-dj-o2",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "r03-dj-e1"
+      ]
+    },
+    {
+      "id": "r03-dj-o3",
+      "field": "claim",
+      "value": {
+        "subject": "impact",
+        "statement": "Customer contact information, birth dates and purchase history were accessed; credit card details are not stored in the affected system. New Zealand loyalty customers were notified.",
+        "development": "impact"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-dj-e1",
+        "r03-dj-e2"
+      ]
+    },
+    {
+      "id": "r03-dj-o4",
+      "field": "claim",
+      "value": {
+        "subject": "response",
+        "statement": "Company required password resets and temporarily suspended in-store redemption of emailed rewards vouchers.",
+        "development": "response"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-dj-e1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Affected count, access dates and cause unknown."
+  ],
+  "concerns": [
+    "Cross-border AU/NZ incident; coordinate R02 and retain one incident, not one per country."
+  ]
+}
