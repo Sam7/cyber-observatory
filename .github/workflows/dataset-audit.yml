@@ -1,0 +1,28 @@
+name: Dataset operational audit
+on:
+  schedule:
+    - cron: '5 18 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - name: Audit actual dataset and identity queue
+        run: |
+          node scripts/audit-dataset.mjs > audit.json
+          node --input-type=module -e 'import fs from "node:fs"; const a=JSON.parse(fs.readFileSync("audit.json","utf8")); console.log("## Dataset inventory\n"); for(const [k,v] of Object.entries(a.counts)) console.log("- "+k+": "+v); console.log("\n## Draft incident gaps\n"); for(const i of a.draftIncidents) console.log("- "+i.id+": "+(i.gaps.join(", ")||"none measured"));' >> "$GITHUB_STEP_SUMMARY"
+          cat audit.json
+      - name: Verify deployed canonical snapshot
+        run: npm run data:verify:live
