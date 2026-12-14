@@ -5,6 +5,8 @@ import { fingerprintCandidate, reconcileReviewedCandidate } from '../../ingestio
 import { buildSnapshot } from '../../ingestion/publication/snapshot';
 import { buildIncidentPages } from '../../ingestion/publication/static-pages';
 
+import { reconcileCandidateLink } from '../../ingestion/research/candidate-link';
+
 const bytes = Buffer.from('synthetic evidence');
 const hash = createHash('sha256').update(bytes).digest('hex');
 function fixture() {
@@ -39,5 +41,34 @@ describe('reviewed new-incident candidate', () => {
     expect(() => reconcileReviewedCandidate(result.dataset, f.candidate, f.decision, { evidence: bytes }, '2024-01-04T00:00:00Z')).toThrow('stale');
     const updated = { ...f.candidate, baseSnapshot: fingerprintDataset(result.dataset) };
     expect(() => reconcileReviewedCandidate(result.dataset, updated, f.decision, { evidence: bytes }, '2024-01-04T00:00:00Z')).toThrow('existing identity');
+  });
+});
+
+describe('reviewed candidate link to existing incident', () => {
+  function linkFixture() {
+    const f = fixture();
+    const initial = reconcileReviewedCandidate(f.dataset, f.candidate, f.decision, { evidence: bytes }, '2024-01-04T00:00:00Z').dataset;
+    const candidate = { ...f.candidate, contributionId: 'second-report', baseSnapshot: fingerprintDataset(initial), evidence: [{ ...f.candidate.evidence[0], id: 'second-evidence', sourceRecordId: 'second-doc', url: 'https://example.org/second' }], observations: [{ id: 'new-claim', field: 'claim' as const, value: { subject: 'response', statement: 'Synthetic additional response' }, status: 'reported' as const, evidenceIds: ['second-evidence'] }] };
+    const decision = { action: 'link_existing' as const, incidentId: 'incident', contributionId: candidate.contributionId, contributionHash: fingerprintCandidate(candidate), datasetFingerprint: candidate.baseSnapshot, reviewer: 'reviewer', reviewedAt: '2024-01-03T00:00:00Z', rationale: 'Reviewed same event', approvedObservationIds: ['new-claim'], evidenceHashes: { 'second-evidence': hash } };
+    return { initial, candidate, decision };
+  }
+  it('adds a second report without creating a second event or organisation', () => {
+    const f = linkFixture();
+    const result = reconcileCandidateLink(f.initial, f.candidate, f.decision, { 'second-evidence': bytes }, '2024-01-04T00:00:00Z');
+    expect(result.dataset.incidents).toHaveLength(1);
+    expect(result.dataset.organisations).toHaveLength(1);
+    expect(result.dataset.incidents[0].evidenceIds).toContain('second-evidence');
+    expect(result.dataset.incidents[0].claims[0].id).toBe('new-claim');
+    expect(result.audit.originalCandidateHash).toBe(f.decision.contributionHash);
+    expect(result.publication).toBe('not_authorised');
+    expect(f.initial.evidence).toHaveLength(1);
+  });
+  it('rejects unknown target, changed evidence and replay against changed snapshot', () => {
+    const f = linkFixture();
+    const evidence = { 'second-evidence': bytes };
+    expect(() => reconcileCandidateLink(f.initial, f.candidate, { ...f.decision, incidentId: 'missing' }, evidence, '2024-01-04T00:00:00Z')).toThrow('Unknown target');
+    expect(() => reconcileCandidateLink(f.initial, f.candidate, f.decision, { 'second-evidence': Buffer.from('changed') }, '2024-01-04T00:00:00Z')).toThrow('Evidence revision mismatch');
+    const result = reconcileCandidateLink(f.initial, f.candidate, f.decision, evidence, '2024-01-04T00:00:00Z');
+    expect(() => reconcileCandidateLink(result.dataset, f.candidate, f.decision, evidence, '2024-01-04T00:00:00Z')).toThrow('does not match');
   });
 });

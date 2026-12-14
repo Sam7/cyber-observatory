@@ -11,6 +11,8 @@ import { reviewResearch } from './review.ts';
 import { ResearchCandidateSchema, reviewCandidate } from './candidate.ts';
 import { candidateDecisionSchema, fingerprintCandidate, reconcileReviewedCandidate } from './candidate-reconcile.ts';
 
+import { candidateLinkDecisionSchema, reconcileCandidateLink } from './candidate-link.ts';
+
 async function boundedFile(path: string, limit: number): Promise<Buffer> {
   const info = await lstat(path);
   if (!info.isFile() || info.isSymbolicLink() || info.size > limit) throw new Error(`Expected a bounded regular file: ${path}`);
@@ -87,7 +89,8 @@ export async function reconcileResearchCommand(args: string[]) {
   const isCandidate = !!rawContribution && typeof rawContribution === 'object' && 'kind' in rawContribution && rawContribution.kind === 'candidate';
   const contribution = isCandidate ? ResearchCandidateSchema.parse(rawContribution) : ResearchContributionSchema.parse(rawContribution);
   const rawDecision: unknown = JSON.parse((await boundedFile(values['--decision'], 100_000)).toString('utf8'));
-  const decision = isCandidate ? candidateDecisionSchema.parse(rawDecision) : researchDecisionSchema.parse(rawDecision);
+  const linkExisting = isCandidate && !!rawDecision && typeof rawDecision === 'object' && 'action' in rawDecision && rawDecision.action === 'link_existing';
+  const decision = linkExisting ? candidateLinkDecisionSchema.parse(rawDecision) : isCandidate ? candidateDecisionSchema.parse(rawDecision) : researchDecisionSchema.parse(rawDecision);
   if (!/^[a-z0-9][a-z0-9._-]*$/.test(contribution.contributionId)) throw new Error('Contribution ID cannot be represented as a filename');
   const evidenceDir = await realpath(values['--evidence-dir']); const outputDir = await realpath(values['--output-dir']);
   const root = await realpath(resolve(dirname(fileURLToPath(import.meta.url)), '../..'));
@@ -99,7 +102,7 @@ export async function reconcileResearchCommand(args: string[]) {
     total += bytes.byteLength; if (total > 100_000_000) throw new Error('Evidence snapshots exceed aggregate size limit');
     evidenceBytes[id] = bytes;
   }
-  const result = isCandidate ? reconcileReviewedCandidate(rawDataset, contribution, decision, evidenceBytes, new Date().toISOString()) : reconcileReviewedResearch(rawDataset, contribution, decision, evidenceBytes, new Date().toISOString());
+  const result = linkExisting ? reconcileCandidateLink(rawDataset, contribution, decision, evidenceBytes, new Date().toISOString()) : isCandidate ? reconcileReviewedCandidate(rawDataset, contribution, decision, evidenceBytes, new Date().toISOString()) : reconcileReviewedResearch(rawDataset, contribution, decision, evidenceBytes, new Date().toISOString());
   const content = `${JSON.stringify(result, null, 2)}\n`;
   if (Buffer.byteLength(content) > 20_000_000) throw new Error('Research receipt exceeds size limit');
   const target = join(outputDir, `${contribution.contributionId}.json`);
