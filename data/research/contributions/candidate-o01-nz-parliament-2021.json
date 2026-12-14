@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-o01-nz-parliament-2021",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-o01-20261214",
+  "researchedAt": "2026-12-14T02:32:20.121Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Parliamentary Counsel Office",
+    "aliases": [],
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "id": "candidate-o01-nz-parliament-2021-s0",
+      "name": "www.ncsc.govt.nz",
+      "url": "https://www.ncsc.govt.nz/"
+    },
+    {
+      "id": "candidate-o01-nz-parliament-2021-s1",
+      "name": "beehive.govt.nz",
+      "url": "https://beehive.govt.nz/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-o01-nz-parliament-2021-e0",
+      "sourceId": "candidate-o01-nz-parliament-2021-s0",
+      "sourceRecordId": "ncsc-news-0a54f5eb6a29ca6a29587617d2d893b5cd83f1719a53ba6bb1369e97dffa02bc",
+      "url": "https://www.ncsc.govt.nz/news/ncscs-response-to-the-parliamentary-counsel-office-and-parliamentary-service-cyber-incident/",
+      "published": {
+        "earliest": "2024-07-15",
+        "latest": "2024-07-15"
+      },
+      "observedAt": "2026-12-14T02:32:20.121Z"
+    },
+    {
+      "id": "candidate-o01-nz-parliament-2021-e1",
+      "sourceId": "candidate-o01-nz-parliament-2021-s1",
+      "sourceRecordId": "https://beehive.govt.nz/release/parliamentary-network-breached-prc",
+      "url": "https://beehive.govt.nz/release/parliamentary-network-breached-prc",
+      "published": {
+        "earliest": "2024-03-26",
+        "latest": "2024-03-26"
+      },
+      "observedAt": "2026-12-14T02:32:20.121Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-o01-nz-parliament-2021-o0",
+      "field": "detection",
+      "value": {
+        "earliest": "2021-08-01",
+        "latest": "2021-08-31"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-o01-nz-parliament-2021-e0"
+      ]
+    },
+    {
+      "id": "candidate-o01-nz-parliament-2021-o1",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2024-03-26"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-o01-nz-parliament-2021-e1"
+      ]
+    },
+    {
+      "id": "candidate-o01-nz-parliament-2021-o2",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-o01-nz-parliament-2021-e0"
+      ]
+    },
+    {
+      "id": "candidate-o01-nz-parliament-2021-o3",
+      "field": "claim",
+      "value": {
+        "subject": "incident",
+        "statement": "NCSC confirmed compromise of both Parliamentary Counsel Office and Parliamentary Service networks and attributed activity to APT40; attribution is an official assessment."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-o01-nz-parliament-2021-e0"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Exact intrusion dates and data impact unknown; two organisations in one incident, not aliases."
+  ],
+  "concerns": [
+    "Primary public evidence; identity, rights and publication require maintainer review."
+  ]
+}
