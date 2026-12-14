@@ -1,3 +1,4 @@
+import {acquisitionReviews} from './review.ts';
 import {researchProgress} from './progress.ts';
 import { z } from 'zod';
 import { inventorySchema } from './store.ts';
@@ -8,7 +9,7 @@ const historical=z.object({sourceRecordId:z.string(),incidentRecordId:z.string()
 const news=z.object({title:z.string(),url:z.url(),publishedAt:z.iso.datetime()});
 const notice=z.object({agency:z.string(),day:z.iso.date(),url:z.url()});
 const hints=z.object({version:z.literal(1),leads:z.array(z.object({sourceRecordId:z.string(),incidentId:z.string(),basis:z.string()}))});
-export function buildAcquisitionResearch(raw:unknown,rawDataset:unknown,rawHints:unknown,asOf:string,submissions:unknown[]=[]){
+export function buildAcquisitionResearch(raw:unknown,rawDataset:unknown,rawHints:unknown,asOf:string,submissions:unknown[]=[],reviews:unknown={version:1,decisions:[]}){
  const inventory=inventorySchema.parse(raw),dataset=CanonicalDatasetSchema.parse(rawDataset),known=hints.parse(rawHints);
  const day=z.iso.date().parse(asOf), match=buildIdentityIndex(dataset),ids=new Set(dataset.incidents.map(i=>i.id));
  const rows=inventory.records.map(r=>{
@@ -45,10 +46,11 @@ export function buildAcquisitionResearch(raw:unknown,rawDataset:unknown,rawHints
  rows.sort((a,b)=>a.priority-b.priority||a.sourceId.localeCompare(b.sourceId)||a.sourceRecordId.localeCompare(b.sourceRecordId));
  const snapshot=fingerprintDataset(dataset);
  const progress=researchProgress(rows,submissions,snapshot,day);
- const tracked=rows.map((r,i)=>({...r,research:progress[i]}));
+ const dispositions=acquisitionReviews(reviews,rows,ids,day);
+ const tracked=rows.map((r,i)=>({...r,research:dispositions[i]??progress[i]}));
  const due=tracked.filter(r=>r.research.status==='due');
  const historicalRows=due.filter(r=>r.kind==='historical'&&r.priority===3);
  const offset=Math.floor(Date.parse(day)/86400000)%Math.max(1,historicalRows.length);
  const rotating=[...historicalRows.slice(offset),...historicalRows.slice(0,offset)].slice(0,5);
- return {version:1,asOf:day,baseSnapshot:snapshot,counts:{due:due.length,proposalPending:rows.length-due.length,total:rows.length,historical:rows.filter(r=>r.kind==='historical').length,news:rows.filter(r=>r.kind==='news').length,media:rows.filter(r=>r.kind==='media').length,notices:rows.filter(r=>r.kind==='notice').length},recommended:[...due.filter(r=>r.priority===1&&r.kind!=='media').slice(0,10),...due.filter(r=>r.kind==='media').sort((a,b)=>String(b.metadata.seenAt).localeCompare(String(a.metadata.seenAt))).slice(0,10),...due.filter(r=>r.priority===2).slice(0,5),...rotating],records:tracked};
+ return {version:1,asOf:day,baseSnapshot:snapshot,counts:{due:due.length,proposalPending:tracked.filter(r=>r.research.status==='proposal_pending').length,reviewedLinked:tracked.filter(r=>r.research.status==='reviewed_linked').length,reviewedOutOfScope:tracked.filter(r=>r.research.status==='reviewed_out_of_scope').length,total:rows.length,historical:rows.filter(r=>r.kind==='historical').length,news:rows.filter(r=>r.kind==='news').length,media:rows.filter(r=>r.kind==='media').length,notices:rows.filter(r=>r.kind==='notice').length},recommended:[...due.filter(r=>r.priority===1&&r.kind!=='media').slice(0,10),...due.filter(r=>r.kind==='media').sort((a,b)=>String(b.metadata.seenAt).localeCompare(String(a.metadata.seenAt))).slice(0,10),...due.filter(r=>r.priority===2).slice(0,5),...rotating],records:tracked};
 }

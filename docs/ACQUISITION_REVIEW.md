@@ -1,0 +1,5 @@
+# Acquisition review ledger
+
+Maintainers may append reviewed decisions to data/resolution/acquisition-reviews.json through a normal reviewed code PR, never a research-agent PR. Copy the sourceId, sourceRecordId, revision and observedAt from the generated acquisition handoff. Set a unique decisionId, actual UTC reviewedAt, reviewer and rationale. Use linked with an existing canonical draft incidentId, out_of_scope with null incidentId, or reopen with null incidentId. Set supersedes to the preceding decision ID for that source record (null for the first). Do not edit earlier decisions. A changed revision or observation time automatically reopens the record. An explicit reopen overrides proposal holds.
+
+This ledger is a scheduling disposition only: linked does not modify canonical data, create an identity binding, approve evidence or authorize publication. Reviewer identity is not cryptographically authenticated; normal repository review remains necessary. The ledger starts empty, and no real decisions are fabricated. The daily handoff validates the ledger and reports reviewed counts separately from pending proposals.
