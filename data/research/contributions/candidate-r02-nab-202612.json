@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-r02-nab-202612",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-r02-20261214",
+  "researchedAt": "2026-12-14T02:22:00Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "National Australia Bank",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "nab-source-0",
+      "name": "Reuters via CNA",
+      "url": "https://www.channelnewsasia.com/"
+    },
+    {
+      "id": "nab-source-1",
+      "name": "ABC News",
+      "url": "https://www.abc.net.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "nab-evidence-0",
+      "sourceId": "nab-source-0",
+      "sourceRecordId": "https://www.channelnewsasia.com/business/australian-cyber-breaches-mount-in-2026-6603826",
+      "url": "https://www.channelnewsasia.com/business/australian-cyber-breaches-mount-in-2026-6603826",
+      "published": null,
+      "observedAt": "2026-12-14T02:22:00Z"
+    },
+    {
+      "id": "nab-evidence-1",
+      "sourceId": "nab-source-1",
+      "sourceRecordId": "https://www.abc.net.au/news/2026-12-11/cyberhacks-data-breach-briefing-bunnings-woolworths/107488198",
+      "url": "https://www.abc.net.au/news/2026-12-11/cyberhacks-data-breach-briefing-bunnings-woolworths/107488198",
+      "published": {
+        "earliest": "2026-12-11",
+        "latest": "2026-12-11"
+      },
+      "observedAt": "2026-12-14T02:22:00Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "nab-disclosure",
+      "field": "disclosure",
+      "value": {
+        "earliest": "2026-12-09",
+        "latest": "2026-12-09"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "nab-evidence-0",
+        "nab-evidence-1"
+      ]
+    },
+    {
+      "id": "nab-obs-0",
+      "field": "classification",
+      "value": "ddos",
+      "status": "reported",
+      "evidenceIds": [
+        "nab-evidence-1"
+      ]
+    },
+    {
+      "id": "nab-obs-1",
+      "field": "claim",
+      "value": {
+        "subject": "National Australia Bank",
+        "statement": "Bank reported online and mobile banking disruption; no evidence of customer account or data compromise according to Reuters reporting."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "nab-evidence-0"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Exact duration and primary bank notice."
+  ],
+  "concerns": [
+    "Unreviewed research candidate; identity and evidence rights require maintainer review.",
+    "Secondary reporting only; original issuer statement not independently retrieved."
+  ]
+}
