@@ -67,7 +67,9 @@ for(const adapter of adapters.filter(a=>a.id.startsWith('gdelt-'))){
 }
 const vcdb=JSON.parse(await readFile('data/review/vcdb-anz-index.json','utf8'));
 if(vcdb.source.id!=='vcdb'||vcdb.source.licence!=='CC-BY-SA-4.0'||vcdb.candidates.length!==vcdb.counts.candidates)throw new Error('Invalid VCDB review index');
-const result=mergeRecords(inventory,'vcdb',vcdb.candidates.map(c=>({id:c.sourceRecordId,metadata:{...c,sourceRevision:vcdb.source.revision,licence:vcdb.source.licence,sourceUrl:vcdb.source.sourceUrl}})),checkedAt);
+const enriched=await read('vcdb-enrichment.json',null);
+const metadata=new Map((enriched?.sourceRevision===vcdb.source.revision&&enriched.archiveSha256===vcdb.source.archiveSha256?enriched.metadata:[]).map(m=>[m.sourceRecordId,m]));
+const result=mergeRecords(inventory,'vcdb',vcdb.candidates.map(c=>({id:c.sourceRecordId,metadata:{...c,structured:metadata.get(c.sourceRecordId)??null,sourceRevision:vcdb.source.revision,licence:vcdb.source.licence,sourceUrl:vcdb.source.sourceUrl}})),checkedAt);
 inventory=result.inventory;
 sources.push({id:'vcdb',status:'staged_archive',checkedAt,bytes:0,counts:result.counts,revision:vcdb.source.revision,rights:vcdb.source.licence});
 await write('inventory.json',inventory);

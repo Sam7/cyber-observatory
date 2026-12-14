@@ -12,7 +12,7 @@ jobs:
   collect:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
       contents: write
     steps:
@@ -24,6 +24,10 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - run: npm ci --ignore-scripts
+      - name: Refresh pinned VCDB historical enrichment
+        id: vcdb
+        continue-on-error: true
+        run: node scripts/refresh-vcdb.mjs
       - name: Acquire broad source inventory
         id: acquisition
         continue-on-error: true
@@ -53,7 +57,7 @@ jobs:
         if: success() || failure()
         run: npm run data:verify:live
       - name: Report degraded collection
-        if: steps.collect.outcome == 'failure' || steps.acquisition.outcome == 'failure'
+        if: steps.collect.outcome == 'failure' || steps.acquisition.outcome == 'failure' || steps.vcdb.outcome == 'failure'
         run: |
           echo 'One or more sources failed; retained records may be stale.' >> "$GITHUB_STEP_SUMMARY"
           exit 1
