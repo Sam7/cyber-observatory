@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-o01-westhaven-2025",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-o01-20261214",
+  "researchedAt": "2026-12-14T02:32:20.121Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Westhaven Ltd",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-o01-westhaven-2025-s0",
+      "name": "www.westhaven.org.au",
+      "url": "https://www.westhaven.org.au/"
+    },
+    {
+      "id": "candidate-o01-westhaven-2025-s1",
+      "name": "dcj.nsw.gov.au",
+      "url": "https://dcj.nsw.gov.au/"
+    },
+    {
+      "id": "candidate-o01-westhaven-2025-s2",
+      "name": "www.ipc.nsw.gov.au",
+      "url": "https://www.ipc.nsw.gov.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-o01-westhaven-2025-e0",
+      "sourceId": "candidate-o01-westhaven-2025-s0",
+      "sourceRecordId": "https://www.westhaven.org.au/news/data-breach-notification/",
+      "url": "https://www.westhaven.org.au/news/data-breach-notification/",
+      "published": {
+        "earliest": "2026-02-17",
+        "latest": "2026-02-17"
+      },
+      "observedAt": "2026-12-14T02:32:20.121Z"
+    },
+    {
+      "id": "candidate-o01-westhaven-2025-e1",
+      "sourceId": "candidate-o01-westhaven-2025-s1",
+      "sourceRecordId": "https://dcj.nsw.gov.au/about-us/gipa/mandatory-notification-of-data-breach-scheme/public-notification-register.html",
+      "url": "https://dcj.nsw.gov.au/about-us/gipa/mandatory-notification-of-data-breach-scheme/public-notification-register.html",
+      "published": null,
+      "observedAt": "2026-12-14T02:32:20.121Z"
+    },
+    {
+      "id": "candidate-o01-westhaven-2025-e2",
+      "sourceId": "candidate-o01-westhaven-2025-s2",
+      "sourceRecordId": "2026-02-17:Westhaven (DCJ)",
+      "url": "https://www.ipc.nsw.gov.au/privacy/MNDB-scheme/public-notifications",
+      "published": null,
+      "observedAt": "2026-12-14T02:32:20.121Z",
+      "locator": "2026-02-17:Westhaven (DCJ)"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-o01-westhaven-2025-o0",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-o01-westhaven-2025-e0"
+      ]
+    },
+    {
+      "id": "candidate-o01-westhaven-2025-o1",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2026-02-17"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-o01-westhaven-2025-e0"
+      ]
+    },
+    {
+      "id": "candidate-o01-westhaven-2025-o2",
+      "field": "claim",
+      "value": {
+        "subject": "incident",
+        "statement": "Westhaven reports unauthorised access to a staff account and possible downloading of participant information; DCJ describes phishing and approximately 30 days of exposure."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-o01-westhaven-2025-e1"
+      ]
+    },
+    {
+      "id": "candidate-o01-westhaven-2025-o3",
+      "field": "claim",
+      "value": {
+        "subject": "incident",
+        "statement": "IPC lists 17 November 2025 as incident date; DCJ lists October 2025. Treat as potentially same event pending reconciliation."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-o01-westhaven-2025-e2"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Reconcile October and November dates; confirm whether data was downloaded and how many affected."
+  ],
+  "concerns": [
+    "Primary public evidence; identity, rights and publication require maintainer review."
+  ]
+}
