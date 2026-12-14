@@ -1,3 +1,4 @@
+import { opcFeedUrl,parseOpcFeed } from '../sources/nz-opc.ts';
 import { gdeltUrl, parseGdelt } from '../sources/gdelt.ts';
 import { parseNcscNews } from '../sources/ncsc-news.ts';
 import { nswNoticesUrl, parseNswNotices } from '../sources/nsw-ipc-notices.ts';
@@ -9,6 +10,7 @@ export interface Adapter {
   parse: (bytes: Uint8Array) => RecordInput[];
 }
 export const adapters: Adapter[] = [
+  {id:'nz-opc-news',url:opcFeedUrl,rights:'Office of the Privacy Commissioner; CC BY for own material, third-party exclusions; no endorsement',policy:{allowedHosts:['www.privacy.org.nz'],allowedContentTypes:['application/rss+xml','application/xml','text/xml'],maxBytes:1_000_000,timeoutMs:15000,maxRedirects:0,maxRetries:1},parse:parseOpcFeed},
   { id:'nz-ncsc-news', url:'https://www.ncsc.govt.nz/rss/news/', rights:'Crown copyright CC BY 4.0 subject to exclusions; metadata only',
     policy:{allowedHosts:['www.ncsc.govt.nz'],allowedContentTypes:['application/rss+xml'],maxBytes:1_000_000,timeoutMs:15000,maxRedirects:0,maxRetries:1},
     parse: bytes=>parseNcscNews(bytes).items.map(i=>({id:i.sourceRecordId,metadata:{...i}})) },
