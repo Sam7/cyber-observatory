@@ -15,7 +15,7 @@ for(const adapter of adapters){
   const old=previous.sources.find(s=>s.id===adapter.id);
   let bytes=0;
   try {
-    const response=await fetchSource(adapter.url,adapter.policy,{etag:old?.etag??undefined,lastModified:old?.lastModified??undefined});
+    const response=await fetchSource(adapter.url,adapter.policy,{etag:inventory.records.some(r=>r.sourceId===adapter.id)?old?.etag??undefined:undefined,lastModified:inventory.records.some(r=>r.sourceId===adapter.id)?old?.lastModified??undefined:undefined});
     bytes=response.body.byteLength;
     if(response.status===304){
       sources.push({...old,id:adapter.id,checkedAt,lastSuccess:checkedAt,status:'ok',httpStatus:304,bytes,counts:{retrieved:0,added:0,changed:0,unchanged:0}});

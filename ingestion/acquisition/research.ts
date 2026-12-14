@@ -1,0 +1,39 @@
+import { z } from 'zod';
+import { inventorySchema } from './store.ts';
+import { CanonicalDatasetSchema } from '../../src/domain/schema.ts';
+import { buildIdentityIndex } from '../reconciliation/candidates.ts';
+import { fingerprintDataset } from '../publication/eligibility.ts';
+const historical=z.object({sourceRecordId:z.string(),incidentRecordId:z.string(),countries:z.array(z.enum(['AU','NZ'])),occurrence:z.object({year:z.number().int().nullable(),month:z.number().int().nullable(),day:z.number().int().nullable()}),hasNameField:z.boolean(),hasReferenceField:z.boolean(),sourceRevision:z.string()});
+const news=z.object({title:z.string(),url:z.url(),publishedAt:z.iso.datetime()});
+const notice=z.object({agency:z.string(),day:z.iso.date(),url:z.url()});
+const hints=z.object({version:z.literal(1),leads:z.array(z.object({sourceRecordId:z.string(),incidentId:z.string(),basis:z.string()}))});
+export function buildAcquisitionResearch(raw:unknown,rawDataset:unknown,rawHints:unknown,asOf:string){
+ const inventory=inventorySchema.parse(raw),dataset=CanonicalDatasetSchema.parse(rawDataset),known=hints.parse(rawHints);
+ const day=z.iso.date().parse(asOf), match=buildIdentityIndex(dataset),ids=new Set(dataset.incidents.map(i=>i.id));
+ const rows=inventory.records.map(r=>{
+  const revision=r.revisions.at(-1)!;
+  const base={sourceId:r.sourceId,sourceRecordId:r.id,revision:revision.hash};
+  if(r.sourceId==='vcdb'){
+   const m=historical.parse(revision.metadata);
+   const identityHints=known.leads.filter(h=>h.sourceRecordId===r.id&&ids.has(h.incidentId));
+   return {...base,kind:'historical' as const,metadata:m,identityHints,matchReasons:[],priority:identityHints.length?2:3};
+  }
+  if(r.sourceId==='nz-ncsc-news'){
+   const m=news.parse(revision.metadata);
+   const matches=match({names:[],title:m.title,evidence:[{url:m.url,sourceId:r.sourceId,sourceRecordId:r.id}]});
+   const relevant=/\b(?:cyber.?attack|breach|incident|ransomware|compromis\w*|extortion)\b/i.test(m.title);
+   return {...base,kind:'news' as const,metadata:m,identityHints:[],matchReasons:matches.matchReasons,priority:relevant?1:4};
+  }
+  if(r.sourceId==='nsw-ipc-notices'){
+   const m=notice.parse(revision.metadata);
+   const matches=match({names:[m.agency],evidence:[{url:m.url,sourceId:r.sourceId,sourceRecordId:r.id}]});
+   return {...base,kind:'notice' as const,metadata:m,identityHints:[],matchReasons:matches.matchReasons,priority:1};
+  }
+  throw new Error('Unsupported acquisition source: '+r.sourceId);
+ });
+ rows.sort((a,b)=>a.priority-b.priority||a.sourceId.localeCompare(b.sourceId)||a.sourceRecordId.localeCompare(b.sourceRecordId));
+ const historicalRows=rows.filter(r=>r.kind==='historical'&&r.priority===3);
+ const offset=Math.floor(Date.parse(day)/86400000)%Math.max(1,historicalRows.length);
+ const rotating=[...historicalRows.slice(offset),...historicalRows.slice(0,offset)].slice(0,5);
+ return {version:1,asOf:day,baseSnapshot:fingerprintDataset(dataset),counts:{total:rows.length,historical:rows.filter(r=>r.kind==='historical').length,news:rows.filter(r=>r.kind==='news').length,notices:rows.filter(r=>r.kind==='notice').length},recommended:[...rows.filter(r=>r.priority===1).slice(0,10),...rows.filter(r=>r.priority===2).slice(0,5),...rotating],records:rows};
+}
