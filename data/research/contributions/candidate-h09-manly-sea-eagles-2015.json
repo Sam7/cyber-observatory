@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h09-manly-sea-eagles-2015",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h09-20261214",
+  "researchedAt": "2026-12-14T03:52:52.245Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Manly Warringah Sea Eagles",
+    "aliases": [
+      "Manly Sea Eagles"
+    ],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "abc",
+      "name": "ABC News",
+      "url": "https://www.abc.net.au/"
+    },
+    {
+      "id": "wests",
+      "name": "Wests Tigers",
+      "url": "https://www.weststigers.com.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h09-manly-sea-eagles-2015-e0",
+      "sourceId": "abc",
+      "sourceRecordId": "https://www.abc.net.au/news/2015-10-30/taupau-move-to-manly-accidentally-sent-to-candadian-critic/6898294",
+      "url": "https://www.abc.net.au/news/2015-10-30/taupau-move-to-manly-accidentally-sent-to-candadian-critic/6898294",
+      "published": {
+        "earliest": "2015-10-30",
+        "latest": "2015-10-30"
+      },
+      "observedAt": "2026-12-14T03:52:52.245Z"
+    },
+    {
+      "id": "candidate-h09-manly-sea-eagles-2015-e1",
+      "sourceId": "wests",
+      "sourceRecordId": "https://www.weststigers.com.au/news/2015/10/30/martin-taupau-statement/",
+      "url": "https://www.weststigers.com.au/news/2015/10/30/martin-taupau-statement/",
+      "published": {
+        "earliest": "2015-10-30",
+        "latest": "2015-10-30"
+      },
+      "observedAt": "2026-12-14T03:52:52.245Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h09-manly-sea-eagles-2015-o0",
+      "field": "classification",
+      "value": "data_breach",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h09-manly-sea-eagles-2015-e0"
+      ]
+    },
+    {
+      "id": "candidate-h09-manly-sea-eagles-2015-o1",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2015-10-30"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h09-manly-sea-eagles-2015-e0",
+        "candidate-h09-manly-sea-eagles-2015-e1"
+      ]
+    },
+    {
+      "id": "candidate-h09-manly-sea-eagles-2015-o2",
+      "field": "claim",
+      "value": {
+        "subject": "mechanism",
+        "statement": "A confidential player contract was reportedly emailed to an unintended recipient by a UK notary; Wests Tigers stated that the correspondence did not originate from their club."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h09-manly-sea-eagles-2015-e0",
+        "candidate-h09-manly-sea-eagles-2015-e1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Confirm responsible legal entity and whether accidental third-party contract disclosure meets publication eligibility."
+  ],
+  "concerns": [
+    "VCDB 9577412f-7481-4753-a522-089dad775272. No malicious intrusion established; candidate organisation is affected club, not necessarily sender."
+  ]
+}
