@@ -1,0 +1,5 @@
+# Acquisition research handoff
+
+The daily cycle produces data/generated/acquisition-research.json from the persistent acquisition inventory. It contains all source records, canonical snapshot fingerprint, candidate matches and a bounded recommended research selection. Official incident-like titles and register notices are leads, not verified incidents. VCDB occurrence dates remain occurrence dates, and existing manually curated identity hints are not binding decisions. Historical records without names or references require investigation of the pinned upstream record before submitting research.
+
+The existing canonical research queue remains authoritative for contribution task IDs. Use the new inventory alongside it for discovery and identity research; use candidate intake for new incidents. The selection rotates historical records daily but does not track completion; check prior submissions. No automatic publication or source rights changes. Source expansion remains subject to endpoint and rights review.

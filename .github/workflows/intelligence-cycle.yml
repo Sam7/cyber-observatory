@@ -35,6 +35,7 @@ jobs:
       - name: Resolve source leads and refresh research queue
         run: |
           node scripts/source-review.mjs
+          node scripts/acquisition-research.mjs
           npm run research:queue
           npm run research:validate
       - name: Audit canonical inventory
@@ -44,7 +45,7 @@ jobs:
           node --input-type=module -e 'import fs from "node:fs"; const a=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); console.log("## Dataset inventory"); for(const [k,v] of Object.entries(a.counts)) console.log("- "+k+": "+v);' "$RUNNER_TEMP/audit.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Commit collection and research metadata
         run: |
-          git add -- data/acquisition public/data/source-leads.json data/generated/source-review.json data/generated/research-queue.json data/generated/research-context
+          git add -- data/acquisition public/data/source-leads.json data/generated/source-review.json data/generated/acquisition-research.json data/generated/research-queue.json data/generated/research-context
           if git diff --cached --quiet; then exit 0; fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh daily intelligence inputs'
           git push origin HEAD:refs/heads/main
