@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h02-sydney-university",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h02-20261214",
+  "researchedAt": "2026-12-14T02:36:06.571Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "University of Sydney",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-h02-sydney-university-s0",
+      "name": "VCDB (CC BY-SA 4.0)",
+      "url": "https://github.com/vz-risk/VCDB"
+    },
+    {
+      "id": "candidate-h02-sydney-university-s1",
+      "name": "www.sydney.edu.au",
+      "url": "https://www.sydney.edu.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h02-sydney-university-e0",
+      "sourceId": "candidate-h02-sydney-university-s0",
+      "sourceRecordId": "0fe0c0f6-fc78-43da-b0cf-3980251cab9b",
+      "url": "https://github.com/vz-risk/VCDB/blob/2c5d47e91c646725835bc9f7bec5b810627561ad/data/json/validated/0FE0C0F6-FC78-43DA-B0CF-3980251CAB9B.json",
+      "published": null,
+      "observedAt": "2026-12-14T02:36:06.571Z"
+    },
+    {
+      "id": "candidate-h02-sydney-university-e1",
+      "sourceId": "candidate-h02-sydney-university-s1",
+      "sourceRecordId": "https://www.sydney.edu.au/news-opinion/news/2025/12/18/notification-of-cyber-and-data-breach.html",
+      "url": "https://www.sydney.edu.au/news-opinion/news/2025/12/18/notification-of-cyber-and-data-breach.html",
+      "published": {
+        "earliest": "2025-12-18",
+        "latest": "2025-12-18"
+      },
+      "observedAt": "2026-12-14T02:36:06.571Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h02-sydney-university-claim",
+      "field": "claim",
+      "value": {
+        "subject": "University of Sydney",
+        "statement": "University confirmed historical files downloaded from code library; estimates around 10000 current staff and affiliates, 12500 former staff and affiliates and 5000 alumni and students; categories not necessarily disjoint."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-sydney-university-e1"
+      ]
+    },
+    {
+      "id": "candidate-h02-sydney-university-class",
+      "field": "classification",
+      "value": "data_theft",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-sydney-university-e1"
+      ]
+    },
+    {
+      "id": "candidate-h02-sydney-university-date",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2025-12-18"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-sydney-university-e1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Confirm earliest public disclosure, final scope and incident identity."
+  ],
+  "concerns": [
+    "VCDB discovery lead attributed under CC BY-SA 4.0; upstream evidence separately cited; maintainer review required."
+  ]
+}

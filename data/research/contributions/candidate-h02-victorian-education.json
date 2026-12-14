@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h02-victorian-education",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h02-20261214",
+  "researchedAt": "2026-12-14T02:36:06.571Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Department of Education (Victoria)",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-h02-victorian-education-s0",
+      "name": "VCDB (CC BY-SA 4.0)",
+      "url": "https://github.com/vz-risk/VCDB"
+    },
+    {
+      "id": "candidate-h02-victorian-education-s1",
+      "name": "ovic.vic.gov.au",
+      "url": "https://ovic.vic.gov.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h02-victorian-education-e0",
+      "sourceId": "candidate-h02-victorian-education-s0",
+      "sourceRecordId": "55571f07-ee0d-4753-8d61-d9bb17e71898",
+      "url": "https://github.com/vz-risk/VCDB/blob/2c5d47e91c646725835bc9f7bec5b810627561ad/data/json/validated/55571F07-EE0D-4753-8D61-D9BB17E71898.json",
+      "published": null,
+      "observedAt": "2026-12-14T02:36:06.571Z"
+    },
+    {
+      "id": "candidate-h02-victorian-education-e1",
+      "sourceId": "candidate-h02-victorian-education-s1",
+      "sourceRecordId": "https://ovic.vic.gov.au/regulatory-action/investigation-into-the-data-breach-of-student-information-at-the-department-of-education/",
+      "url": "https://ovic.vic.gov.au/regulatory-action/investigation-into-the-data-breach-of-student-information-at-the-department-of-education/",
+      "published": {
+        "earliest": "2026-10-07",
+        "latest": "2026-10-07"
+      },
+      "observedAt": "2026-12-14T02:36:06.571Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h02-victorian-education-claim",
+      "field": "claim",
+      "value": {
+        "subject": "Department of Education (Victoria)",
+        "statement": "Regulator confirmed attacker copied information relating to hundreds of thousands of students; investigation commenced January 2026."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-victorian-education-e1"
+      ]
+    },
+    {
+      "id": "candidate-h02-victorian-education-class",
+      "field": "classification",
+      "value": "data_theft",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-victorian-education-e1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Confirm earliest public disclosure, final scope and incident identity."
+  ],
+  "concerns": [
+    "VCDB discovery lead attributed under CC BY-SA 4.0; upstream evidence separately cited; maintainer review required."
+  ]
+}

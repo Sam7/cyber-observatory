@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h02-prosura",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h02-20261214",
+  "researchedAt": "2026-12-14T02:36:06.571Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Prosura",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-h02-prosura-s0",
+      "name": "VCDB (CC BY-SA 4.0)",
+      "url": "https://github.com/vz-risk/VCDB"
+    },
+    {
+      "id": "candidate-h02-prosura-s1",
+      "name": "www.abc.net.au",
+      "url": "https://www.abc.net.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h02-prosura-e0",
+      "sourceId": "candidate-h02-prosura-s0",
+      "sourceRecordId": "9e2c87b6-5d7b-498f-b1fb-87985bd00a8d",
+      "url": "https://github.com/vz-risk/VCDB/blob/2c5d47e91c646725835bc9f7bec5b810627561ad/data/json/validated/9E2C87B6-5D7B-498F-B1FB-87985BD00A8D.json",
+      "published": null,
+      "observedAt": "2026-12-14T02:36:06.571Z"
+    },
+    {
+      "id": "candidate-h02-prosura-e1",
+      "sourceId": "candidate-h02-prosura-s1",
+      "sourceRecordId": "https://www.abc.net.au/news/2026-01-07/car-excess-insurer-prosura-hit-by-cyber-breach-customer-data/106204198",
+      "url": "https://www.abc.net.au/news/2026-01-07/car-excess-insurer-prosura-hit-by-cyber-breach-customer-data/106204198",
+      "published": {
+        "earliest": "2026-01-07",
+        "latest": "2026-01-07"
+      },
+      "observedAt": "2026-12-14T02:36:06.571Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h02-prosura-claim",
+      "field": "claim",
+      "value": {
+        "subject": "Prosura",
+        "statement": "ABC reports insurer confirmed personal data compromised through unauthorised access."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-prosura-e1"
+      ]
+    },
+    {
+      "id": "candidate-h02-prosura-class",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-prosura-e1"
+      ]
+    },
+    {
+      "id": "candidate-h02-prosura-date",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2026-01-07"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-prosura-e1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Confirm earliest public disclosure, final scope and incident identity."
+  ],
+  "concerns": [
+    "VCDB discovery lead attributed under CC BY-SA 4.0; upstream evidence separately cited; maintainer review required."
+  ]
+}

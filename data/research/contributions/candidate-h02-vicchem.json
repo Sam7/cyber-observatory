@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h02-vicchem",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h02-20261214",
+  "researchedAt": "2026-12-14T02:36:06.571Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Victorian Chemical Company",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-h02-vicchem-s0",
+      "name": "VCDB (CC BY-SA 4.0)",
+      "url": "https://github.com/vz-risk/VCDB"
+    },
+    {
+      "id": "candidate-h02-vicchem-s1",
+      "name": "cybersecurityhunter.com",
+      "url": "https://cybersecurityhunter.com/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h02-vicchem-e0",
+      "sourceId": "candidate-h02-vicchem-s0",
+      "sourceRecordId": "041ba3d9-7972-4618-a4f7-67846d69f0fd",
+      "url": "https://github.com/vz-risk/VCDB/blob/2c5d47e91c646725835bc9f7bec5b810627561ad/data/json/validated/041BA3D9-7972-4618-A4F7-67846D69F0FD.json",
+      "published": null,
+      "observedAt": "2026-12-14T02:36:06.571Z"
+    },
+    {
+      "id": "candidate-h02-vicchem-e1",
+      "sourceId": "candidate-h02-vicchem-s1",
+      "sourceRecordId": "https://cybersecurityhunter.com/vicchem-data-breach-november-2025/",
+      "url": "https://cybersecurityhunter.com/vicchem-data-breach-november-2025/",
+      "published": {
+        "earliest": "2025-11-05",
+        "latest": "2025-11-05"
+      },
+      "observedAt": "2026-12-14T02:36:06.571Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h02-vicchem-claim",
+      "field": "claim",
+      "value": {
+        "subject": "Victorian Chemical Company",
+        "statement": "Secondary reporting describes attacker allegation; no issuer confirmation or proof of encryption."
+      },
+      "status": "claimed",
+      "evidenceIds": [
+        "candidate-h02-vicchem-e1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Confirm earliest public disclosure, final scope and incident identity."
+  ],
+  "concerns": [
+    "VCDB discovery lead attributed under CC BY-SA 4.0; upstream evidence separately cited; maintainer review required.",
+    "Unconfirmed allegation; do not count as confirmed attack."
+  ]
+}

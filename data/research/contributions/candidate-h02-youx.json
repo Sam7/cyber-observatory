@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h02-youx",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h02-20261214",
+  "researchedAt": "2026-12-14T02:36:06.571Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "youX",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-h02-youx-s0",
+      "name": "VCDB (CC BY-SA 4.0)",
+      "url": "https://github.com/vz-risk/VCDB"
+    },
+    {
+      "id": "candidate-h02-youx-s1",
+      "name": "www.youxpowered.com.au",
+      "url": "https://www.youxpowered.com.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h02-youx-e0",
+      "sourceId": "candidate-h02-youx-s0",
+      "sourceRecordId": "73289d25-cd84-4aef-ae01-0ab17f140b8c",
+      "url": "https://github.com/vz-risk/VCDB/blob/2c5d47e91c646725835bc9f7bec5b810627561ad/data/json/validated/73289D25-CD84-4AEF-AE01-0AB17F140B8C.json",
+      "published": null,
+      "observedAt": "2026-12-14T02:36:06.571Z"
+    },
+    {
+      "id": "candidate-h02-youx-e1",
+      "sourceId": "candidate-h02-youx-s1",
+      "sourceRecordId": "https://www.youxpowered.com.au/cyber-incident",
+      "url": "https://www.youxpowered.com.au/cyber-incident",
+      "published": {
+        "earliest": "2026-04-04",
+        "latest": "2026-04-04"
+      },
+      "observedAt": "2026-12-14T02:36:06.571Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h02-youx-claim",
+      "field": "claim",
+      "value": {
+        "subject": "youX",
+        "statement": "Issuer lists initial potential incident update on 9 February and reports regulatory reviews closed by 4 April."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-youx-e1"
+      ]
+    },
+    {
+      "id": "candidate-h02-youx-class",
+      "field": "classification",
+      "value": "other",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-youx-e1"
+      ]
+    },
+    {
+      "id": "candidate-h02-youx-date",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2026-02-09"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-youx-e1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Confirm earliest public disclosure, final scope and incident identity."
+  ],
+  "concerns": [
+    "VCDB discovery lead attributed under CC BY-SA 4.0; upstream evidence separately cited; maintainer review required."
+  ]
+}

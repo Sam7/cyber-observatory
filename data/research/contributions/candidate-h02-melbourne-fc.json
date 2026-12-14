@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h02-melbourne-fc",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h02-20261214",
+  "researchedAt": "2026-12-14T02:36:53.433Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Melbourne Football Club",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-h02-melbourne-fc-s1",
+      "name": "www.melbournefc.com.au",
+      "url": "https://www.melbournefc.com.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h02-melbourne-fc-e1",
+      "sourceId": "candidate-h02-melbourne-fc-s1",
+      "sourceRecordId": "https://www.melbournefc.com.au/news/2057974/club-statement",
+      "url": "https://www.melbournefc.com.au/news/2057974/club-statement",
+      "published": null,
+      "observedAt": "2026-12-14T02:36:53.433Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h02-melbourne-fc-o1",
+      "field": "classification",
+      "value": "data_breach",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-melbourne-fc-e1"
+      ]
+    },
+    {
+      "id": "candidate-h02-melbourne-fc-o2",
+      "field": "claim",
+      "value": {
+        "subject": "incident scope",
+        "statement": "Club acknowledged inappropriate disclosure of sensitive personal information by leadership in February 2026; no cyber intrusion established."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-melbourne-fc-e1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Exact earliest disclosure and full scope require review."
+  ],
+  "concerns": [
+    "Assigned VCDB prefix 0090c11a. Privacy incident; do not automatically count as malicious attack."
+  ]
+}
