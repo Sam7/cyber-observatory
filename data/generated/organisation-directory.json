@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "organisations": [
+    {
+      "id": "org-australian-clinical-labs",
+      "name": "Australian Clinical Labs Limited",
+      "aliases": [
+        "Australian Clinical Labs"
+      ],
+      "sources": [
+        "canonical-draft"
+      ]
+    },
+    {
+      "id": "org-latitude",
+      "name": "Latitude Financial",
+      "aliases": [],
+      "sources": [
+        "canonical-draft"
+      ]
+    },
+    {
+      "id": "org-manage-my-health",
+      "name": "Manage My Health",
+      "aliases": [],
+      "sources": [
+        "canonical-draft"
+      ]
+    },
+    {
+      "id": "org-medibank",
+      "name": "Medibank Private Limited",
+      "aliases": [],
+      "sources": [
+        "canonical-draft"
+      ]
+    },
+    {
+      "id": "org-medisecure",
+      "name": "MediSecure Ltd",
+      "aliases": [
+        "MediSecure"
+      ],
+      "sources": [
+        "canonical-draft",
+        "published"
+      ]
+    },
+    {
+      "id": "org-mercury-it",
+      "name": "Mercury IT",
+      "aliases": [],
+      "sources": [
+        "canonical-draft"
+      ]
+    },
+    {
+      "id": "org-nz-justice",
+      "name": "New Zealand Ministry of Justice",
+      "aliases": [
+        "Te Tāhū o te Ture"
+      ],
+      "sources": [
+        "canonical-draft"
+      ]
+    },
+    {
+      "id": "org-optus",
+      "name": "Optus",
+      "aliases": [],
+      "sources": [
+        "canonical-draft"
+      ]
+    },
+    {
+      "id": "org-oxfam-australia",
+      "name": "Oxfam Australia",
+      "aliases": [],
+      "sources": [
+        "canonical-draft"
+      ]
+    },
+    {
+      "id": "org-qantas-airways",
+      "name": "Qantas Airways Limited",
+      "aliases": [
+        "Qantas"
+      ],
+      "sources": [
+        "canonical-draft"
+      ]
+    },
+    {
+      "id": "org-rbnz",
+      "name": "Reserve Bank of New Zealand",
+      "aliases": [],
+      "sources": [
+        "canonical-draft"
+      ]
+    },
+    {
+      "id": "org-tu-ora",
+      "name": "Tū Ora Compass Health",
+      "aliases": [
+        "Tu Ora Compass Health"
+      ],
+      "sources": [
+        "canonical-draft"
+      ]
+    },
+    {
+      "id": "org-uber-bv",
+      "name": "Uber B.V.",
+      "aliases": [],
+      "sources": [
+        "canonical-draft"
+      ]
+    },
+    {
+      "id": "org-uber-technologies",
+      "name": "Uber Technologies, Inc.",
+      "aliases": [],
+      "sources": [
+        "canonical-draft"
+      ]
+    },
+    {
+      "id": "org-vinomofo",
+      "name": "Vinomofo Pty Ltd",
+      "aliases": [
+        "Vinomofo"
+      ],
+      "sources": [
+        "canonical-draft"
+      ]
+    },
+    {
+      "id": "org-waikato-dhb",
+      "name": "Waikato District Health Board",
+      "aliases": [],
+      "sources": [
+        "canonical-draft",
+        "published"
+      ]
+    }
+  ],
+  "ambiguousNames": []
+}
