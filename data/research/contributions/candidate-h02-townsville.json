@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h02-townsville",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h02-20261214",
+  "researchedAt": "2026-12-14T02:36:53.433Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Townsville University Hospital",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-h02-townsville-s1",
+      "name": "www.couriermail.com.au",
+      "url": "https://www.couriermail.com.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h02-townsville-e1",
+      "sourceId": "candidate-h02-townsville-s1",
+      "sourceRecordId": "https://www.couriermail.com.au/news/townsville/townsville-hospital-finds-no-one-to-blame-for-sickening-patient-data-breach/news-story/e8289b6e0cabd5ccd88c3043551e20ec",
+      "url": "https://www.couriermail.com.au/news/townsville/townsville-hospital-finds-no-one-to-blame-for-sickening-patient-data-breach/news-story/e8289b6e0cabd5ccd88c3043551e20ec",
+      "published": null,
+      "observedAt": "2026-12-14T02:36:53.433Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h02-townsville-o1",
+      "field": "classification",
+      "value": "data_breach",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-townsville-e1"
+      ]
+    },
+    {
+      "id": "candidate-h02-townsville-o2",
+      "field": "claim",
+      "value": {
+        "subject": "incident scope",
+        "statement": "Reporting quotes health service investigation unable to identify source of disclosed confidential maternity records; digital intrusion not established."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-townsville-e1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Exact earliest disclosure and full scope require review."
+  ],
+  "concerns": [
+    "Assigned VCDB prefix 931d5210. Privacy incident; do not automatically count as malicious attack."
+  ]
+}
