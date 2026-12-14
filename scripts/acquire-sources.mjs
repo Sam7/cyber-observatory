@@ -1,3 +1,5 @@
+import { historicalWindows,splitWindow,windowUrl } from '../ingestion/acquisition/windows.ts';
+import { gdeltRawCount } from '../ingestion/sources/gdelt.ts';
 import { readFile,writeFile,mkdir,rename } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { adapters } from '../ingestion/acquisition/registry.ts';
@@ -29,12 +31,47 @@ for(const adapter of adapters){
     sources.push({...old,id:adapter.id,url:adapter.url,rights:adapter.rights,checkedAt,status:'error',bytes,counts:{retrieved:0,added:0,changed:0,unchanged:0},error:String(e.message??e).slice(0,300)});
   }
 }
+const history=await read('gdelt-history.json',{version:1,sources:{}});
+for(const adapter of adapters.filter(a=>a.id.startsWith('gdelt-'))){
+ const roots=historicalWindows(checkedAt);
+ const state=history.sources[adapter.id]??{};
+ const next={};
+ const stats={requests:0,bytes:0,retrieved:0,added:0,changed:0,unchanged:0,errors:0};
+ const key=w=>w.start+'/'+w.end;
+ const visit=async w=>{
+  const k=key(w),old=state[k];
+  if(old?.status==='complete'||old?.status==='saturated_minimum'){next[k]=old;return;}
+  if(old?.status==='split'){
+   next[k]=old;
+   for(const child of splitWindow(w))await visit(child);
+   return;
+  }
+  if(stats.requests>=4)return;
+  stats.requests++;
+  await new Promise(resolve=>setTimeout(resolve,6000));
+  try{
+   const response=await fetchSource(windowUrl(adapter.url,w),adapter.policy);
+   stats.bytes+=response.body.byteLength;
+   const rawCount=gdeltRawCount(response.body);
+   const result=mergeRecords(inventory,adapter.id,adapter.parse(response.body),checkedAt);
+   inventory=result.inventory;
+   for(const field of ['retrieved','added','changed','unchanged'])stats[field]+=result.counts[field];
+   const children=rawCount===250?splitWindow(w):[];
+   next[k]={status:rawCount<250?'complete':children.length?'split':'saturated_minimum',rawCount,checkedAt};
+   for(const child of children)await visit(child);
+  }catch(e){stats.errors++;next[k]={status:'error',checkedAt,error:String(e.message??e).slice(0,300)};}
+ };
+ for(const root of roots)await visit(root);
+ history.sources[adapter.id]=next;
+ sources.push({id:adapter.id+'-history',status:stats.errors?'error':'ok',checkedAt,...stats,windows:Object.values(next).reduce((a,w)=>(a[w.status]=(a[w.status]??0)+1,a),{}),rootWindows:roots.length});
+}
 const vcdb=JSON.parse(await readFile('data/review/vcdb-anz-index.json','utf8'));
 if(vcdb.source.id!=='vcdb'||vcdb.source.licence!=='CC-BY-SA-4.0'||vcdb.candidates.length!==vcdb.counts.candidates)throw new Error('Invalid VCDB review index');
 const result=mergeRecords(inventory,'vcdb',vcdb.candidates.map(c=>({id:c.sourceRecordId,metadata:{...c,sourceRevision:vcdb.source.revision,licence:vcdb.source.licence,sourceUrl:vcdb.source.sourceUrl}})),checkedAt);
 inventory=result.inventory;
 sources.push({id:'vcdb',status:'staged_archive',checkedAt,bytes:0,counts:result.counts,revision:vcdb.source.revision,rights:vcdb.source.licence});
 await write('inventory.json',inventory);
+await write('gdelt-history.json',history);
 await write('health.json',{version:1,checkedAt,totalRecords:inventory.records.length,sources});
 console.log(JSON.stringify({totalRecords:inventory.records.length,sources},null,2));
 if(sources.some(s=>s.status==='error'))process.exitCode=1;
