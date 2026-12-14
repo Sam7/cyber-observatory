@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h04-utas",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h04-followup",
+  "researchedAt": "2026-12-14T02:56:41.342Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "University of Tasmania",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "utas-source",
+      "name": "University of Tasmania",
+      "url": "https://www.utas.edu.au/legal-services/breach-2020"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "utas-evidence",
+      "sourceId": "utas-source",
+      "sourceRecordId": "https://www.utas.edu.au/legal-services/breach-2020",
+      "url": "https://www.utas.edu.au/legal-services/breach-2020",
+      "published": null,
+      "observedAt": "2026-12-14T02:56:41.342Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "utas-classification",
+      "field": "classification",
+      "value": "data_breach",
+      "status": "reported",
+      "evidenceIds": [
+        "utas-evidence"
+      ]
+    },
+    {
+      "id": "utas-claim",
+      "field": "claim",
+      "value": {
+        "subject": "incident",
+        "statement": "Misconfigured SharePoint permissions exposed student information to unauthorised university account holders; some accessed it. University reported no evidence of malicious cause."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "utas-evidence"
+      ]
+    },
+    {
+      "id": "utas-detection",
+      "field": "detection",
+      "value": {
+        "earliest": "2020-08-11",
+        "latest": "2020-08-11"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "utas-evidence"
+      ]
+    },
+    {
+      "id": "utas-disclosure",
+      "field": "disclosure",
+      "value": {
+        "earliest": "2020-09-21",
+        "latest": "2020-09-21"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "utas-evidence"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Exact start and extent of copying unknown; 19,900 potentially affected."
+  ],
+  "concerns": [
+    "Historical archive lead; maintainer identity and publication review required."
+  ]
+}
