@@ -7,6 +7,7 @@ export function gdeltUrl(country:'australia'|'newzealand'){
  return url.href;
 }
 /** Discovery metadata only. No publisher text, titles, images or article retrieval. */
+export function gdeltRawCount(bytes:Uint8Array){return response.parse(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes))).articles.length;}
 export function parseGdelt(bytes:Uint8Array){
  const raw=response.parse(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)));
  const records=new Map<string,{id:string;metadata:Record<string,unknown>}>();
