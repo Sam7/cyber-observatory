@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h05-hawera-2018",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h05-20261214",
+  "researchedAt": "2026-12-14T02:57:46.030Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Hāwera High School",
+    "aliases": [],
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "id": "candidate-h05-hawera-2018-archive",
+      "name": "VCDB (CC BY-SA 4.0)",
+      "url": "https://github.com/vz-risk/VCDB"
+    },
+    {
+      "id": "candidate-h05-hawera-2018-s0",
+      "name": "www.1news.co.nz",
+      "url": "https://www.1news.co.nz/"
+    },
+    {
+      "id": "candidate-h05-hawera-2018-s1",
+      "name": "news.sky.com",
+      "url": "https://news.sky.com/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h05-hawera-2018-lead",
+      "sourceId": "candidate-h05-hawera-2018-archive",
+      "sourceRecordId": "a60166b7-a682-4427-915c-fe5b4bfacaee",
+      "url": "https://github.com/vz-risk/VCDB/blob/2c5d47e91c646725835bc9f7bec5b810627561ad/data/json/validated/a60166b7-a682-4427-915c-fe5b4bfacaee.json",
+      "published": null,
+      "observedAt": "2026-12-14T02:57:46.030Z"
+    },
+    {
+      "id": "candidate-h05-hawera-2018-e0",
+      "sourceId": "candidate-h05-hawera-2018-s0",
+      "sourceRecordId": "https://www.1news.co.nz/2018/08/02/hacker-demands-money-from-taranaki-high-school-prompting-police-probe-and-warnings-from-tech-experts/",
+      "url": "https://www.1news.co.nz/2018/08/02/hacker-demands-money-from-taranaki-high-school-prompting-police-probe-and-warnings-from-tech-experts/",
+      "published": {
+        "earliest": "2018-08-02",
+        "latest": "2018-08-02"
+      },
+      "observedAt": "2026-12-14T02:57:46.030Z"
+    },
+    {
+      "id": "candidate-h05-hawera-2018-e1",
+      "sourceId": "candidate-h05-hawera-2018-s1",
+      "sourceRecordId": "https://news.sky.com/story/your-money-or-your-homework-school-held-to-ransom-in-new-zealand-11456626",
+      "url": "https://news.sky.com/story/your-money-or-your-homework-school-held-to-ransom-in-new-zealand-11456626",
+      "published": {
+        "earliest": "2018-08-01",
+        "latest": "2018-08-01"
+      },
+      "observedAt": "2026-12-14T02:57:46.030Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h05-hawera-2018-o0",
+      "field": "classification",
+      "value": "ransomware",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h05-hawera-2018-e0"
+      ]
+    },
+    {
+      "id": "candidate-h05-hawera-2018-o1",
+      "field": "classification",
+      "value": "service_disruption",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h05-hawera-2018-e0"
+      ]
+    },
+    {
+      "id": "candidate-h05-hawera-2018-o2",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2018-08-01"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h05-hawera-2018-e1"
+      ]
+    },
+    {
+      "id": "candidate-h05-hawera-2018-o3",
+      "field": "impact",
+      "value": {
+        "metric": "Ransom demanded",
+        "minimum": 5000,
+        "maximum": 5000,
+        "unit": "USD",
+        "qualifier": "reported"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h05-hawera-2018-e1"
+      ]
+    },
+    {
+      "id": "candidate-h05-hawera-2018-o4",
+      "field": "claim",
+      "value": {
+        "subject": "Hāwera High School",
+        "statement": "Police confirmed encryption of school network files; school took network offline."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h05-hawera-2018-e0"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Exact initial intrusion, recovery and payment unknown."
+  ],
+  "concerns": [
+    "VCDB discovery lead attributed under CC BY-SA 4.0; independent source observations require maintainer review."
+  ]
+}
