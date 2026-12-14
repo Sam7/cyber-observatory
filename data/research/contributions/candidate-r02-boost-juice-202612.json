@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-r02-boost-juice-202612",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-r02-20261214",
+  "researchedAt": "2026-12-14T02:22:00Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Boost Juice",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "boost-juice-source-0",
+      "name": "ABC News",
+      "url": "https://www.abc.net.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "boost-juice-evidence-0",
+      "sourceId": "boost-juice-source-0",
+      "sourceRecordId": "https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302",
+      "url": "https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302",
+      "published": {
+        "earliest": "2026-12-10",
+        "latest": "2026-12-10"
+      },
+      "observedAt": "2026-12-14T02:22:00Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "boost-juice-disclosure",
+      "field": "disclosure",
+      "value": {
+        "earliest": "2026-12-10",
+        "latest": "2026-12-10"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "boost-juice-evidence-0"
+      ]
+    },
+    {
+      "id": "boost-juice-obs-0",
+      "field": "classification",
+      "value": "third_party_compromise",
+      "status": "reported",
+      "evidenceIds": [
+        "boost-juice-evidence-0"
+      ]
+    },
+    {
+      "id": "boost-juice-obs-1",
+      "field": "impact",
+      "value": {
+        "metric": "customers affected",
+        "minimum": 15000,
+        "maximum": 15000,
+        "unit": "people",
+        "qualifier": "reported"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "boost-juice-evidence-0"
+      ]
+    },
+    {
+      "id": "boost-juice-obs-2",
+      "field": "claim",
+      "value": {
+        "subject": "Boost Juice",
+        "statement": "Retail Zoo spokesperson reported loyalty provider incident affecting customer profile and contact data, not passwords or financial information."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "boost-juice-evidence-0"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Provider identity and original notice unavailable."
+  ],
+  "concerns": [
+    "Unreviewed research candidate; identity and evidence rights require maintainer review.",
+    "Secondary reporting only; original issuer statement not independently retrieved."
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-r02-attorney-general-202612",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-r02-20261214",
+  "researchedAt": "2026-12-14T02:22:00Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Attorney-General's Department",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "attorney-general-source-0",
+      "name": "ABC News",
+      "url": "https://www.abc.net.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "attorney-general-evidence-0",
+      "sourceId": "attorney-general-source-0",
+      "sourceRecordId": "https://www.abc.net.au/news/2026-12-11/cyberhacks-data-breach-briefing-bunnings-woolworths/107488198",
+      "url": "https://www.abc.net.au/news/2026-12-11/cyberhacks-data-breach-briefing-bunnings-woolworths/107488198",
+      "published": {
+        "earliest": "2026-12-11",
+        "latest": "2026-12-11"
+      },
+      "observedAt": "2026-12-14T02:22:00Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "attorney-general-disclosure",
+      "field": "disclosure",
+      "value": {
+        "earliest": "2026-12-10",
+        "latest": "2026-12-11"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "attorney-general-evidence-0"
+      ]
+    },
+    {
+      "id": "attorney-general-obs-0",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "attorney-general-evidence-0"
+      ]
+    },
+    {
+      "id": "attorney-general-obs-1",
+      "field": "claim",
+      "value": {
+        "subject": "Attorney-General's Department",
+        "statement": "Department confirmed exposure of practitioner information in the Family Dispute Resolution register and reported containment."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "attorney-general-evidence-0"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "First disclosure may be 10 December; exact date and population need primary confirmation."
+  ],
+  "concerns": [
+    "Unreviewed research candidate; identity and evidence rights require maintainer review.",
+    "Secondary reporting only; original issuer statement not independently retrieved."
+  ]
+}

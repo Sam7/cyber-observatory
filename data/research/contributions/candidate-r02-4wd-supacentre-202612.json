@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-r02-4wd-supacentre-202612",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-r02-20261214",
+  "researchedAt": "2026-12-14T02:22:00Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "4WD Supacentre",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "4wd-supacentre-source-0",
+      "name": "ABC News",
+      "url": "https://www.abc.net.au/"
+    },
+    {
+      "id": "4wd-supacentre-source-1",
+      "name": "Notion Digital Forensics",
+      "url": "https://notiondigitalforensics.com.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "4wd-supacentre-evidence-0",
+      "sourceId": "4wd-supacentre-source-0",
+      "sourceRecordId": "https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302",
+      "url": "https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302",
+      "published": {
+        "earliest": "2026-12-10",
+        "latest": "2026-12-10"
+      },
+      "observedAt": "2026-12-14T02:22:00Z"
+    },
+    {
+      "id": "4wd-supacentre-evidence-1",
+      "sourceId": "4wd-supacentre-source-1",
+      "sourceRecordId": "https://notiondigitalforensics.com.au/majorevent/",
+      "url": "https://notiondigitalforensics.com.au/majorevent/",
+      "published": null,
+      "observedAt": "2026-12-14T02:22:00Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "4wd-supacentre-disclosure",
+      "field": "disclosure",
+      "value": {
+        "earliest": "2026-12-09",
+        "latest": "2026-12-10"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "4wd-supacentre-evidence-0",
+        "4wd-supacentre-evidence-1"
+      ]
+    },
+    {
+      "id": "4wd-supacentre-obs-0",
+      "field": "claim",
+      "value": {
+        "subject": "4WD Supacentre",
+        "statement": "Company statement reported possible checkout payment and contact data exposure between 30 November and 9 December; website taken offline as precaution."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "4wd-supacentre-evidence-0"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Exact first disclosure and number affected; original notice not independently retrieved."
+  ],
+  "concerns": [
+    "Unreviewed research candidate; identity and evidence rights require maintainer review.",
+    "Secondary reporting only; original issuer statement not independently retrieved."
+  ]
+}

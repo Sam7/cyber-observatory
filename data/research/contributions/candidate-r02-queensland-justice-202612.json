@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-r02-queensland-justice-202612",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-r02-20261214",
+  "researchedAt": "2026-12-14T02:22:00Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Queensland Department of Justice",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "queensland-justice-source-0",
+      "name": "ABC News",
+      "url": "https://www.abc.net.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "queensland-justice-evidence-0",
+      "sourceId": "queensland-justice-source-0",
+      "sourceRecordId": "https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302",
+      "url": "https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302",
+      "published": {
+        "earliest": "2026-12-10",
+        "latest": "2026-12-10"
+      },
+      "observedAt": "2026-12-14T02:22:00Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "queensland-justice-disclosure",
+      "field": "disclosure",
+      "value": {
+        "earliest": "2026-12-10",
+        "latest": "2026-12-10"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "queensland-justice-evidence-0"
+      ]
+    },
+    {
+      "id": "queensland-justice-obs-0",
+      "field": "claim",
+      "value": {
+        "subject": "Queensland Department of Justice",
+        "statement": "Government told ABC it was investigating possible information access by a malicious actor; no evidence at that time linking it to the recently disclosed Microsoft vulnerability."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "queensland-justice-evidence-0"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Exact scope, method and primary notice."
+  ],
+  "concerns": [
+    "Unreviewed research candidate; identity and evidence rights require maintainer review.",
+    "Secondary reporting only; original issuer statement not independently retrieved."
+  ]
+}

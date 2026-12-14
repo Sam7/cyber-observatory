@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-r02-origin-1bill-202612",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-r02-20261214",
+  "researchedAt": "2026-12-14T02:22:00Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "1Bill",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "origin-1bill-source-0",
+      "name": "ASX",
+      "url": "https://www.asx.com.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "origin-1bill-evidence-0",
+      "sourceId": "origin-1bill-source-0",
+      "sourceRecordId": "https://announcements.asx.com.au/asxpdf/20261214/pdf/077szg01ttlq1v.pdf",
+      "url": "https://announcements.asx.com.au/asxpdf/20261214/pdf/077szg01ttlq1v.pdf",
+      "published": {
+        "earliest": "2026-12-14",
+        "latest": "2026-12-14"
+      },
+      "observedAt": "2026-12-14T02:22:00Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "origin-1bill-disclosure",
+      "field": "disclosure",
+      "value": {
+        "earliest": "2026-12-14",
+        "latest": "2026-12-14"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "origin-1bill-evidence-0"
+      ]
+    },
+    {
+      "id": "origin-1bill-obs-0",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "origin-1bill-evidence-0"
+      ]
+    },
+    {
+      "id": "origin-1bill-obs-1",
+      "field": "claim",
+      "value": {
+        "subject": "1Bill",
+        "statement": "Origin reported access to subsidiary customer systems detected through security testing; systems taken offline as precaution."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "origin-1bill-evidence-0"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Extent of access, affected data and detection date unknown."
+  ],
+  "concerns": [
+    "Unreviewed research candidate; identity and evidence rights require maintainer review."
+  ]
+}
