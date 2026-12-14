@@ -2,6 +2,8 @@ import { readFile } from 'node:fs/promises';
 import { PublishedManifestSchema, PublishedIndexSchema } from '../src/domain/published-snapshot.ts';
 import { discoverWikimedia } from '../ingestion/organisations/logo-discovery.ts';
 
+import { loadSimpleIconsIndex } from '../ingestion/organisations/simple-icons.ts';
+
 const args = process.argv.slice(2);
 if (args.length > 1 || (args.length && !/^--limit=[1-9][0-9]*$/.test(args[0]))) {
   throw new Error('Usage: node scripts/discover-organisation-logos.mjs [--limit=10]');
@@ -20,17 +22,23 @@ for (const incident of index.incidents) {
     organisations.set(org.id, { id: org.id, name: org.name });
   }
 }
+let catalogue;
+let catalogueError = null;
+try { catalogue = await loadSimpleIconsIndex(); }
+catch (error) { catalogueError = String(error); process.exitCode = 1; }
 const results = [];
 for (const org of [...organisations.values()].sort((a,b) => a.id.localeCompare(b.id)).slice(0, limit)) {
+  const catalogueCandidates = catalogue?.(org) ?? [];
   try {
     const candidates = await discoverWikimedia(org);
-    results.push({ ...org, status: 'review_required', candidates });
+    results.push({ ...org, status: 'review_required', candidates, catalogueCandidates });
   } catch (error) {
-    results.push({ ...org, status: 'lookup_failed', error: String(error) });
+    results.push({ ...org, status: 'lookup_failed', error: String(error), catalogueCandidates });
     process.exitCode = 1;
   }
 }
-console.log(JSON.stringify({ schemaVersion: 1, datasetVersion: manifest.datasetVersion,
+console.log(JSON.stringify({ schemaVersion: 2, catalogueError, datasetVersion: manifest.datasetVersion,
   totalOrganisations: organisations.size, attempted: results.length,
   withLogoCandidates: results.filter(r => r.candidates?.some(c => c.logos.length)).length,
+  withCatalogueCandidates: results.filter(r => r.catalogueCandidates.length).length,
   results }, null, 2));
