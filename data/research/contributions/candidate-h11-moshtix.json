@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h11-moshtix",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h11-20261214",
+  "researchedAt": "2026-12-14T05:03:45.876Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Moshtix",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-h11-moshtix-s",
+      "name": "Music Feeds",
+      "url": "https://musicfeeds.com.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h11-moshtix-e",
+      "sourceId": "candidate-h11-moshtix-s",
+      "sourceRecordId": "https://musicfeeds.com.au/news/moshtix-respond-to-suspected-splendour-ticket-hacking/",
+      "url": "https://musicfeeds.com.au/news/moshtix-respond-to-suspected-splendour-ticket-hacking/",
+      "published": {
+        "earliest": "2014-05-02",
+        "latest": "2014-05-02"
+      },
+      "observedAt": "2026-12-14T05:03:45.876Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h11-moshtix-claim",
+      "field": "claim",
+      "value": {
+        "subject": "incident",
+        "statement": "Issuer confirmed incorrect ticket prices and fees and cancellation of affected orders; hacking was suspected but not confirmed in the statement."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h11-moshtix-e"
+      ]
+    },
+    {
+      "id": "candidate-h11-moshtix-occ",
+      "field": "occurrence",
+      "value": {
+        "earliest": "2014-05-02",
+        "latest": "2014-05-02"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h11-moshtix-e"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Confirm earliest disclosure and final impact; reconcile any concurrent proposals.",
+    "Establish whether unauthorised access actually occurred."
+  ],
+  "concerns": [
+    "Historical archive lead; do not treat as approved publication."
+  ]
+}
