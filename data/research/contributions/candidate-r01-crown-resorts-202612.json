@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-r01-crown-resorts-202612",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-r01-20261214",
+  "researchedAt": "2026-12-14T02:20:00Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Crown Resorts",
+    "aliases": [
+      "Crown Rewards"
+    ],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "crown-resorts-s1",
+      "name": "Crown Resorts",
+      "url": "https://www.crownresorts.com.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "crown-resorts-e1",
+      "sourceId": "crown-resorts-s1",
+      "sourceRecordId": "https://www.crownresorts.com.au/media-centre/announcements/security-incident-update",
+      "url": "https://www.crownresorts.com.au/media-centre/announcements/security-incident-update",
+      "locator": "Third-party incident update",
+      "published": {
+        "earliest": "2026-12-03",
+        "latest": "2026-12-03"
+      },
+      "observedAt": "2026-12-14T02:20:00Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "crown-resorts-o1",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2026-12-03"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "crown-resorts-e1"
+      ]
+    },
+    {
+      "id": "crown-resorts-o2",
+      "field": "classification",
+      "value": "third_party_compromise",
+      "status": "reported",
+      "evidenceIds": [
+        "crown-resorts-e1"
+      ]
+    },
+    {
+      "id": "crown-resorts-o3",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "crown-resorts-e1"
+      ]
+    },
+    {
+      "id": "crown-resorts-o4",
+      "field": "claim",
+      "value": {
+        "subject": "impact",
+        "statement": "Crown reported unauthorised access at a provider to customer information collected during rewards registration or card reprinting; the provider incident also affected other organisations globally.",
+        "development": "impact"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "crown-resorts-e1"
+      ]
+    },
+    {
+      "id": "crown-resorts-o5",
+      "field": "claim",
+      "value": {
+        "subject": "response",
+        "statement": "Crown reported direct notifications, referral to AFP and ACSC and identity protection support.",
+        "development": "response"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "crown-resorts-e1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Provider identity, earlier public disclosure, affected count and possible overlap with other provider incidents need review."
+  ],
+  "concerns": [
+    "Notice is an update; first disclosure may predate it."
+  ]
+}
