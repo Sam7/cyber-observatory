@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h01-reynella-2026",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h01-20261214",
+  "researchedAt": "2026-12-14T02:33:48.056Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Reynella East College",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-h01-reynella-2026-s1",
+      "name": "Cyber Daily",
+      "url": "https://www.cyberdaily.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h01-reynella-2026-e1",
+      "sourceId": "candidate-h01-reynella-2026-s1",
+      "sourceRecordId": "https://www.cyberdaily.au/security/13731-parents-warned-after-cyber-security-breach-at-south-australia-s-reynella-east-college",
+      "url": "https://www.cyberdaily.au/security/13731-parents-warned-after-cyber-security-breach-at-south-australia-s-reynella-east-college",
+      "published": {
+        "earliest": "2026-06-11",
+        "latest": "2026-06-11"
+      },
+      "observedAt": "2026-12-14T02:33:48.056Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h01-reynella-2026-o1",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2026-06-11"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h01-reynella-2026-e1"
+      ]
+    },
+    {
+      "id": "candidate-h01-reynella-2026-o2",
+      "field": "classification",
+      "value": "service_disruption",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h01-reynella-2026-e1"
+      ]
+    },
+    {
+      "id": "candidate-h01-reynella-2026-o3",
+      "field": "claim",
+      "value": {
+        "subject": "incident scope",
+        "statement": "Education department letter dated June 9 reported school computer systems disrupted and specialist recovery underway."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h01-reynella-2026-e1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Exact first public disclosure, full impact and any unverified incident details require further review."
+  ],
+  "concerns": [
+    "Assigned VCDB record prefix 8e517982; independent source used, not archive summary.",
+    "Candidate only; publication eligibility and identity require maintainer review."
+  ]
+}
