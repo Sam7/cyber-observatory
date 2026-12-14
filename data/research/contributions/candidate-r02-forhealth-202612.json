@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-r02-forhealth-202612",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-r02-20261214",
+  "researchedAt": "2026-12-14T02:22:00Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "ForHealth Group",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "forhealth-source-0",
+      "name": "ForHealth",
+      "url": "https://www.forhealth.com.au/"
+    },
+    {
+      "id": "forhealth-source-1",
+      "name": "techAU",
+      "url": "https://techau.com.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "forhealth-evidence-0",
+      "sourceId": "forhealth-source-0",
+      "sourceRecordId": "https://www.forhealth.com.au/notification-of-cyber-incident/",
+      "url": "https://www.forhealth.com.au/notification-of-cyber-incident/",
+      "published": null,
+      "observedAt": "2026-12-14T02:22:00Z"
+    },
+    {
+      "id": "forhealth-evidence-1",
+      "sourceId": "forhealth-source-1",
+      "sourceRecordId": "https://techau.com.au/australias-worst-cyber-month-on-record-more-than-25-organisations-hit-in-just-10-days/",
+      "url": "https://techau.com.au/australias-worst-cyber-month-on-record-more-than-25-organisations-hit-in-just-10-days/",
+      "published": {
+        "earliest": "2026-12-10",
+        "latest": "2026-12-10"
+      },
+      "observedAt": "2026-12-14T02:22:00Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "forhealth-disclosure",
+      "field": "disclosure",
+      "value": {
+        "earliest": "2026-12-08",
+        "latest": "2026-12-10"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "forhealth-evidence-0",
+        "forhealth-evidence-1"
+      ]
+    },
+    {
+      "id": "forhealth-obs-0",
+      "field": "detection",
+      "value": {
+        "earliest": "2026-12-08",
+        "latest": "2026-12-08"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "forhealth-evidence-0"
+      ]
+    },
+    {
+      "id": "forhealth-obs-1",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "forhealth-evidence-0"
+      ]
+    },
+    {
+      "id": "forhealth-obs-2",
+      "field": "claim",
+      "value": {
+        "subject": "ForHealth Group",
+        "statement": "Issuer reported preliminary access to some personal information, containment and normal clinic operations."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "forhealth-evidence-0"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Exact first confirmed disclosure; earlier unverified claim may predate window; scope and attribution unknown."
+  ],
+  "concerns": [
+    "Unreviewed research candidate; identity and evidence rights require maintainer review."
+  ]
+}
