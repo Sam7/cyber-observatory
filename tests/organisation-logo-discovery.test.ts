@@ -33,6 +33,20 @@ describe('organisation logo discovery', () => {
     expect(await discoverWikimedia({ id: 'missing', name: 'Missing' }, read)).toEqual([]);
     expect(read).toHaveBeenCalledTimes(1);
   });
+  it('does not request Commons titles containing controls or title separators', async () => {
+    const read = vi.fn(async (url: string) => {
+      const action = new URL(url).searchParams.get('action');
+      if (action === 'wbsearchentities') return { search: [{ id: 'Q1' }] };
+      if (action === 'wbgetentities') return { entities: { Q1: { claims: { P154: [
+        { mainsnak: { datavalue: { value: 'Bad' + String.fromCharCode(0) + '.svg' } } },
+        { mainsnak: { datavalue: { value: 'Bad|Other.svg' } } },
+      ] } } } };
+      throw new Error('Unexpected Commons request');
+    });
+    const result = await discoverWikimedia({ id: 'example', name: 'Example' }, read);
+    expect(result[0].logos).toEqual([]);
+    expect(read).toHaveBeenCalledTimes(2);
+  });
   it('rejects malformed responses', async () => {
     await expect(discoverWikimedia({ id: 'bad', name: 'Bad' }, async () => ({ search: [{ id: 'invalid' }] }))).rejects.toThrow();
   });
