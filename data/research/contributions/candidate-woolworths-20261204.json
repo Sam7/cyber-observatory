@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-woolworths-20261204",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "manual-cycle-20261214",
+  "researchedAt": "2026-12-14T00:41:40.744Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Woolworths Group",
+    "aliases": [
+      "Woolworths Group Limited"
+    ],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "woolworths-group-public",
+      "name": "Woolworths Group",
+      "url": "https://www.woolworthsgroup.com.au/"
+    },
+    {
+      "id": "asx-public-announcements",
+      "name": "ASX market announcements",
+      "url": "https://announcements.asx.com.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-wwg-20261204",
+      "sourceId": "woolworths-group-public",
+      "sourceRecordId": "https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/4-december-cyber-security-update.html",
+      "url": "https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/4-december-cyber-security-update.html",
+      "published": {
+        "earliest": "2026-12-04",
+        "latest": "2026-12-04"
+      },
+      "observedAt": "2026-12-14T00:41:40.744Z"
+    },
+    {
+      "id": "ev-wwg-20261214",
+      "sourceId": "asx-public-announcements",
+      "sourceRecordId": "https://announcements.asx.com.au/asxpdf/20261214/pdf/077t1md67r9rgq.pdf",
+      "url": "https://announcements.asx.com.au/asxpdf/20261214/pdf/077t1md67r9rgq.pdf",
+      "published": {
+        "earliest": "2026-12-14",
+        "latest": "2026-12-14"
+      },
+      "observedAt": "2026-12-14T00:41:40.744Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "wwg4-disclosure",
+      "field": "disclosure",
+      "value": {
+        "earliest": "2026-12-04",
+        "latest": "2026-12-04"
+      },
+      "evidenceIds": [
+        "ev-wwg-20261204"
+      ],
+      "status": "reported"
+    },
+    {
+      "id": "wwg4-access",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "evidenceIds": [
+        "ev-wwg-20261204"
+      ],
+      "status": "reported"
+    },
+    {
+      "id": "wwg4-database",
+      "field": "claim",
+      "value": {
+        "subject": "customer database",
+        "statement": "Company reported unauthorised access to a database holding approximately 14 million Australian customer and member records; affected count was still being assessed."
+      },
+      "evidenceIds": [
+        "ev-wwg-20261204"
+      ],
+      "status": "reported"
+    },
+    {
+      "id": "wwg4-identity",
+      "field": "claim",
+      "value": {
+        "subject": "incident relationship",
+        "statement": "The 14 December market update distinguishes the incidents reported on 4 and 8 December."
+      },
+      "evidenceIds": [
+        "ev-wwg-20261214"
+      ],
+      "status": "reported"
+    }
+  ],
+  "unresolvedQuestions": [
+    "Actual affected record count; occurrence start; relationship to second incident; attribution."
+  ],
+  "concerns": [
+    "Do not equate database size with affected count. Review alongside 8 December candidate; do not merge solely on organisation."
+  ]
+}
