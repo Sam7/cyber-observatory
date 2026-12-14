@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-r03-niff-202612",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-r03-20261214",
+  "researchedAt": "2026-12-14T02:25:00.306Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "National Infrastructure Funding and Financing",
+    "aliases": [
+      "NIFF"
+    ],
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "id": "r03-niff-s1",
+      "name": "RNZ via Newstalk ZB",
+      "url": "https://www.newstalkzb.co.nz/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "r03-niff-e1",
+      "sourceId": "r03-niff-s1",
+      "sourceRecordId": "https://z-umbraco-nzb-frontend-lin-as-ae-pr.azurewebsites.net/news/national/hidden-gambling-links-scrubbed-from-government-website-after-alarm-raised/",
+      "url": "https://z-umbraco-nzb-frontend-lin-as-ae-pr.azurewebsites.net/news/national/hidden-gambling-links-scrubbed-from-government-website-after-alarm-raised/",
+      "published": {
+        "earliest": "2026-12-03",
+        "latest": "2026-12-03"
+      },
+      "observedAt": "2026-12-14T02:25:00.306Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "r03-niff-o1",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2026-12-03"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-niff-e1"
+      ]
+    },
+    {
+      "id": "r03-niff-o2",
+      "field": "classification",
+      "value": "other",
+      "status": "reported",
+      "evidenceIds": [
+        "r03-niff-e1"
+      ]
+    },
+    {
+      "id": "r03-niff-o3",
+      "field": "impact",
+      "value": {
+        "metric": "unrelated hidden links discovered on homepage",
+        "minimum": 41,
+        "maximum": 41,
+        "unit": "links",
+        "qualifier": "reported"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-niff-e1"
+      ]
+    },
+    {
+      "id": "r03-niff-o4",
+      "field": "claim",
+      "value": {
+        "subject": "response",
+        "statement": "Agency removed links after notification by RNZ and said it was investigating the possible breach.",
+        "development": "response"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-niff-e1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Whether unauthorised access occurred, provider involvement and duration unknown."
+  ],
+  "concerns": [
+    "Website integrity incident; not a confirmed data breach."
+  ]
+}

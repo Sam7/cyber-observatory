@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-r03-nzme-202612",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-r03-20261214",
+  "researchedAt": "2026-12-14T02:25:00.306Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "NZME",
+    "aliases": [
+      "New Zealand Media and Entertainment",
+      "New Zealand Herald"
+    ],
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "id": "r03-nzme-s1",
+      "name": "Chris Lynch Media",
+      "url": "https://www.chrislynchmedia.com/"
+    },
+    {
+      "id": "r03-nzme-s2",
+      "name": "1News",
+      "url": "https://www.1news.co.nz/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "r03-nzme-e1",
+      "sourceId": "r03-nzme-s1",
+      "sourceRecordId": "https://www.chrislynchmedia.com/news-items/herald-shuts-down-online-comments-after-subscriber-systems-breached/",
+      "url": "https://www.chrislynchmedia.com/news-items/herald-shuts-down-online-comments-after-subscriber-systems-breached/",
+      "published": {
+        "earliest": "2026-12-04",
+        "latest": "2026-12-04"
+      },
+      "observedAt": "2026-12-14T02:25:00.306Z"
+    },
+    {
+      "id": "r03-nzme-e2",
+      "sourceId": "r03-nzme-s2",
+      "sourceRecordId": "https://www.1news.co.nz/2026/12/08/explainer-whats-behind-all-the-cyber-hack-attacks-on-nz-media/",
+      "url": "https://www.1news.co.nz/2026/12/08/explainer-whats-behind-all-the-cyber-hack-attacks-on-nz-media/",
+      "published": {
+        "earliest": "2026-12-08",
+        "latest": "2026-12-08"
+      },
+      "observedAt": "2026-12-14T02:25:00.306Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "r03-nzme-o1",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2026-12-04"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-nzme-e1"
+      ]
+    },
+    {
+      "id": "r03-nzme-o2",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "r03-nzme-e1"
+      ]
+    },
+    {
+      "id": "r03-nzme-o3",
+      "field": "claim",
+      "value": {
+        "subject": "response",
+        "statement": "Chief executive reported access to subscriber systems and temporary suspension of commenting.",
+        "development": "response"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-nzme-e1"
+      ]
+    },
+    {
+      "id": "r03-nzme-o4",
+      "field": "claim",
+      "value": {
+        "subject": "impact",
+        "statement": "Company believed payment details remained safe; some subscription access issues were subsequently reported.",
+        "development": "impact"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-nzme-e2"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Earlier December 3 report not directly accessible; exact affected count, data extraction and access dates unknown."
+  ],
+  "concerns": [
+    "Company statement relayed through news reports; no direct public notice retrieved."
+  ]
+}

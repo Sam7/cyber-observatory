@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-r03-mbie-202612",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-r03-20261214",
+  "researchedAt": "2026-12-14T02:25:00.306Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Ministry of Business, Innovation and Employment",
+    "aliases": [
+      "MBIE"
+    ],
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "id": "r03-mbie-s1",
+      "name": "Casinos.com reporting RNZ interview",
+      "url": "https://www.casinos.com/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "r03-mbie-e1",
+      "sourceId": "r03-mbie-s1",
+      "sourceRecordId": "https://www.casinos.com/nz/news/mbie-web-address-redirected-visitors-to-online-gambling-site",
+      "url": "https://www.casinos.com/nz/news/mbie-web-address-redirected-visitors-to-online-gambling-site",
+      "published": {
+        "earliest": "2026-12-10",
+        "latest": "2026-12-10"
+      },
+      "observedAt": "2026-12-14T02:25:00.306Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "r03-mbie-o1",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2026-12-10"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-mbie-e1"
+      ]
+    },
+    {
+      "id": "r03-mbie-o2",
+      "field": "detection",
+      "value": {
+        "earliest": null,
+        "latest": "2026-12-02"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-mbie-e1"
+      ]
+    },
+    {
+      "id": "r03-mbie-o3",
+      "field": "classification",
+      "value": "other",
+      "status": "reported",
+      "evidenceIds": [
+        "r03-mbie-e1"
+      ]
+    },
+    {
+      "id": "r03-mbie-o4",
+      "field": "claim",
+      "value": {
+        "subject": "website integrity",
+        "statement": "An obsolete test web address redirected to a gambling website; ministry suspected reuse of an old cloud address and was investigating."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-mbie-e1"
+      ]
+    },
+    {
+      "id": "r03-mbie-o5",
+      "field": "claim",
+      "value": {
+        "subject": "response",
+        "statement": "Ministry reported removing the address on December 2; RNZ observed continued redirects on December 3 and 7, and an error on December 8.",
+        "development": "response"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-mbie-e1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Root cause, first redirect date and any compromise of ministry systems unknown."
+  ],
+  "concerns": [
+    "Secondary reporting of RNZ interview only; direct RNZ access blocked. Distinct from NIFF unless evidence establishes a link."
+  ]
+}

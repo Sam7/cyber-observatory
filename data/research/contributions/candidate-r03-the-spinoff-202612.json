@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-r03-the-spinoff-202612",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-r03-20261214",
+  "researchedAt": "2026-12-14T02:25:00.306Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "The Spinoff",
+    "aliases": [],
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "id": "r03-the-spinoff-s1",
+      "name": "The Spinoff",
+      "url": "https://thespinoff.co.nz/"
+    },
+    {
+      "id": "r03-the-spinoff-s2",
+      "name": "The Spinoff FAQ",
+      "url": "https://thespinoff.co.nz/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "r03-the-spinoff-e1",
+      "sourceId": "r03-the-spinoff-s1",
+      "sourceRecordId": "https://thespinoff.co.nz/business/04-12-2026/the-spinoff-is-latest-media-company-to-be-hit-by-cyber-attack",
+      "url": "https://thespinoff.co.nz/business/04-12-2026/the-spinoff-is-latest-media-company-to-be-hit-by-cyber-attack",
+      "published": {
+        "earliest": "2026-12-04",
+        "latest": "2026-12-04"
+      },
+      "observedAt": "2026-12-14T02:25:00.306Z"
+    },
+    {
+      "id": "r03-the-spinoff-e2",
+      "sourceId": "r03-the-spinoff-s2",
+      "sourceRecordId": "https://thespinoff.co.nz/FAQs-2026",
+      "url": "https://thespinoff.co.nz/FAQs-2026",
+      "published": null,
+      "observedAt": "2026-12-14T02:25:00.306Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "r03-the-spinoff-o1",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2026-12-04"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-the-spinoff-e1"
+      ]
+    },
+    {
+      "id": "r03-the-spinoff-o2",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "r03-the-spinoff-e1"
+      ]
+    },
+    {
+      "id": "r03-the-spinoff-o3",
+      "field": "impact",
+      "value": {
+        "metric": "potentially affected user accounts",
+        "minimum": 2,
+        "maximum": 2,
+        "unit": "percent",
+        "qualifier": "estimated"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-the-spinoff-e1",
+        "r03-the-spinoff-e2"
+      ]
+    },
+    {
+      "id": "r03-the-spinoff-o4",
+      "field": "claim",
+      "value": {
+        "subject": "scope",
+        "statement": "Potential exposure includes usernames, email addresses, donation history and partial card numbers; full card numbers and security codes were not accessed, and passwords are not stored.",
+        "development": "impact"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-the-spinoff-e1",
+        "r03-the-spinoff-e2"
+      ]
+    },
+    {
+      "id": "r03-the-spinoff-o5",
+      "field": "claim",
+      "value": {
+        "subject": "response",
+        "statement": "The publisher reported remediation and, in its December 7 update, individual notifications and notification of privacy and cybersecurity authorities.",
+        "development": "response"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-the-spinoff-e1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Absolute account count, occurrence dates, actor and mechanism unknown."
+  ],
+  "concerns": [
+    "Possible automation mentioned by publisher does not establish AI involvement."
+  ]
+}

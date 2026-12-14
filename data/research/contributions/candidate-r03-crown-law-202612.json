@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-r03-crown-law-202612",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-r03-20261214",
+  "researchedAt": "2026-12-14T02:25:00.306Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Crown Law",
+    "aliases": [
+      "Crown Law Office"
+    ],
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "id": "r03-crown-law-s1",
+      "name": "1News",
+      "url": "https://www.1news.co.nz/"
+    },
+    {
+      "id": "r03-crown-law-s2",
+      "name": "Newstalk ZB",
+      "url": "https://www.newstalkzb.co.nz/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "r03-crown-law-e1",
+      "sourceId": "r03-crown-law-s1",
+      "sourceRecordId": "https://tvnz-1-news-prod.cdn.arcpublishing.com/2026/12/10/unauthorised-access-crown-law-confirms-it-was-hacked/",
+      "url": "https://tvnz-1-news-prod.cdn.arcpublishing.com/2026/12/10/unauthorised-access-crown-law-confirms-it-was-hacked/",
+      "published": {
+        "earliest": "2026-12-10",
+        "latest": "2026-12-10"
+      },
+      "observedAt": "2026-12-14T02:25:00.306Z"
+    },
+    {
+      "id": "r03-crown-law-e2",
+      "sourceId": "r03-crown-law-s2",
+      "sourceRecordId": "https://z-umbraco-nzb-frontend-lin-as-ae-pr.azurewebsites.net/on-air/mike-hosking-breakfast/audio/mark-mitchell-caretaker-national-security-and-intelligence-associate-minister-on-the-cyber-attack-on-crown-law/",
+      "url": "https://z-umbraco-nzb-frontend-lin-as-ae-pr.azurewebsites.net/on-air/mike-hosking-breakfast/audio/mark-mitchell-caretaker-national-security-and-intelligence-associate-minister-on-the-cyber-attack-on-crown-law/",
+      "published": {
+        "earliest": "2026-12-11",
+        "latest": "2026-12-11"
+      },
+      "observedAt": "2026-12-14T02:25:00.306Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "r03-crown-law-o1",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2026-12-10"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-crown-law-e1"
+      ]
+    },
+    {
+      "id": "r03-crown-law-o2",
+      "field": "occurrence",
+      "value": {
+        "earliest": "2026-11-01",
+        "latest": "2026-11-30"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-crown-law-e1"
+      ]
+    },
+    {
+      "id": "r03-crown-law-o3",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "r03-crown-law-e1"
+      ]
+    },
+    {
+      "id": "r03-crown-law-o4",
+      "field": "claim",
+      "value": {
+        "subject": "response",
+        "statement": "Agency said it contained the incident, engaged external specialists and notified authorities.",
+        "development": "response"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-crown-law-e1"
+      ]
+    },
+    {
+      "id": "r03-crown-law-o5",
+      "field": "claim",
+      "value": {
+        "subject": "unconfirmed media report",
+        "statement": "Newstalk ZB reported approximately 40 GB taken including sensitive legal advice; the agency has not confirmed that scope."
+      },
+      "status": "claimed",
+      "evidenceIds": [
+        "r03-crown-law-e2"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Exact dates, volume and confidential material exposure remain unconfirmed."
+  ],
+  "concerns": [
+    "Do not treat media estimate as agency-confirmed impact."
+  ]
+}
