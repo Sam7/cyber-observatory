@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h08-health-mbs-pbs",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h08-20261214",
+  "researchedAt": "2026-12-14T04:54:00Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Australian Department of Health",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-h08-health-mbs-pbs-s",
+      "name": "OAIC",
+      "url": "https://www.oaic.gov.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h08-health-mbs-pbs-e",
+      "sourceId": "candidate-h08-health-mbs-pbs-s",
+      "sourceRecordId": "https://www.oaic.gov.au/privacy/privacy-assessments-and-decisions/privacy-decisions/Investigation-inquiry-reports/mbspbs-data-publication",
+      "url": "https://www.oaic.gov.au/privacy/privacy-assessments-and-decisions/privacy-decisions/Investigation-inquiry-reports/mbspbs-data-publication",
+      "published": {
+        "earliest": "2018-03-23",
+        "latest": "2018-03-23"
+      },
+      "observedAt": "2026-12-14T04:54:00Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h08-health-mbs-pbs-class",
+      "field": "classification",
+      "value": "data_breach",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h08-health-mbs-pbs-e"
+      ]
+    },
+    {
+      "id": "candidate-h08-health-mbs-pbs-claim",
+      "field": "claim",
+      "value": {
+        "subject": "incident",
+        "statement": "Regulator investigation confirms publication on 1 August 2016 of a claims dataset with inadequate protection of provider identifiers. Do not infer confirmed malicious theft."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h08-health-mbs-pbs-e"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Establish earliest public disclosure and precise occurrence interval; reconcile organisation identity and prior proposals."
+  ],
+  "concerns": [
+    "Historical VCDB lead; archive occurrence date is not automatically accepted."
+  ]
+}
