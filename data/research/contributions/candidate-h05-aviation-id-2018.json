@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h05-aviation-id-2018",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h05-20261214",
+  "researchedAt": "2026-12-14T02:57:46.030Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Aviation ID Australia",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-h05-aviation-id-2018-archive",
+      "name": "VCDB (CC BY-SA 4.0)",
+      "url": "https://github.com/vz-risk/VCDB"
+    },
+    {
+      "id": "candidate-h05-aviation-id-2018-s0",
+      "name": "www.abc.net.au",
+      "url": "https://www.abc.net.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h05-aviation-id-2018-lead",
+      "sourceId": "candidate-h05-aviation-id-2018-archive",
+      "sourceRecordId": "4d68cd7d-cf1e-421a-99af-e2a869fbbb6d",
+      "url": "https://github.com/vz-risk/VCDB/blob/2c5d47e91c646725835bc9f7bec5b810627561ad/data/json/validated/4d68cd7d-cf1e-421a-99af-e2a869fbbb6d.json",
+      "published": null,
+      "observedAt": "2026-12-14T02:57:46.030Z"
+    },
+    {
+      "id": "candidate-h05-aviation-id-2018-e0",
+      "sourceId": "candidate-h05-aviation-id-2018-s0",
+      "sourceRecordId": "https://www.abc.net.au/news/2018-07-12/afp-investigating-airport-security-card-data-hack/9981796",
+      "url": "https://www.abc.net.au/news/2018-07-12/afp-investigating-airport-security-card-data-hack/9981796",
+      "published": {
+        "earliest": "2018-07-12",
+        "latest": "2018-07-12"
+      },
+      "observedAt": "2026-12-14T02:57:46.030Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h05-aviation-id-2018-o0",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h05-aviation-id-2018-e0"
+      ]
+    },
+    {
+      "id": "candidate-h05-aviation-id-2018-o1",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2018-07-12"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h05-aviation-id-2018-e0"
+      ]
+    },
+    {
+      "id": "candidate-h05-aviation-id-2018-o2",
+      "field": "claim",
+      "value": {
+        "subject": "Aviation ID Australia",
+        "statement": "Managing director confirmed unauthorised website access; identity document information potentially exposed, exact data accessed unknown."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h05-aviation-id-2018-e0"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Exact occurrence and number affected unknown."
+  ],
+  "concerns": [
+    "VCDB discovery lead attributed under CC BY-SA 4.0; independent source observations require maintainer review."
+  ]
+}
