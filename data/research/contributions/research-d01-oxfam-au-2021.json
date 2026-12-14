@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "contributionId": "research-d01-oxfam-au-2021",
+  "taskId": "research-incident-oxfam-au-2021",
+  "incidentId": "incident-oxfam-au-2021",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-d01-20261214",
+  "researchedAt": "2026-12-14T02:30:31.630Z",
+  "method": "chatgpt",
+  "outcome": "partial",
+  "sources": [],
+  "evidence": [],
+  "observations": [
+    {
+      "id": "research-d01-oxfam-au-2021-0",
+      "field": "classification",
+      "value": "data_breach",
+      "status": "reported",
+      "evidenceIds": [
+        "oaic-oxfam-2025"
+      ]
+    },
+    {
+      "id": "research-d01-oxfam-au-2021-1",
+      "field": "claim",
+      "value": {
+        "subject": "Oxfam Australia",
+        "statement": "Regulator records supporter warning on 4 February 2021, distinct from notification to regulators on 26 February; enforceable undertaking accepted 20 December 2024 without finding of statutory breach."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "oaic-oxfam-2025"
+      ]
+    }
+  ],
+  "questionsResolved": [
+    "Source-supported additional observations proposed."
+  ],
+  "questionsUnresolved": [
+    "Whether supporter warning was public; earliest public disclosure."
+  ],
+  "sourceCategoriesChecked": [
+    "public issuer or regulator documents",
+    "public reporting where applicable"
+  ],
+  "concerns": [
+    "Unapproved; maintainer must verify evidence rights and identity."
+  ]
+}
