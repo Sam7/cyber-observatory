@@ -19,3 +19,7 @@ The command reads the published index, deduplicates stable organisation IDs, and
 5. Integrate bounded incremental collection into the daily workflow only after live coverage and security tests. Preserve last good assets and report degraded collection.
 
 The initial increment is intentionally manual and read-only. The candidate report is not evidence of an incident or a verified association.
+
+## Second increment: pinned GitHub catalogue
+
+The same manual command now loads Simple Icons once at an explicit commit and indexes exact titles and `aliases.aka`. It retains collisions, declared asset licence metadata and upstream source strings as untrusted provenance only; it never follows those URLs. Report version 2 adds `catalogueCandidates`, `withCatalogueCandidates` and `catalogueError`. A failed catalogue does not prevent Wikimedia discovery, and vice versa. No icon path is guessed: asset selection and verification remain a later gate. Additional catalogues and shared identity/rights approval remain outstanding.

@@ -23,7 +23,8 @@ const commonsResponse = z.object({ query: z.object({ pages: z.array(z.object({
   })).optional(),
 })) }) });
 
-export type OrganisationInput = { id: string; name: string; aliases?: string[] };
+import { normaliseName, type OrganisationInput } from './candidates.ts';
+export { normaliseName } from './candidates.ts';
 export type JsonReader = (url: string, policy: FetchPolicy) => Promise<unknown>;
 const readJson: JsonReader = async (url, policy) => {
   const result = await fetchSource(url, policy);
@@ -38,9 +39,6 @@ function api(host: string, params: Record<string, string>) {
 }
 const wiki = 'www.wikidata.org';
 const commons = 'commons.wikimedia.org';
-export function normaliseName(name: string) {
-  return name.normalize('NFKC').trim().replace(/\s+/gu, ' ').toLowerCase();
-}
 function values(claims: z.infer<typeof statement>[] = []) {
   return [...new Set(claims.filter(s => s.rank !== 'deprecated')
     .map(s => s.mainsnak.datavalue?.value)
