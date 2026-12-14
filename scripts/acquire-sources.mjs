@@ -13,6 +13,7 @@ const checkedAt=new Date().toISOString();
 const sources=[];
 for(const adapter of adapters){
   const old=previous.sources.find(s=>s.id===adapter.id);
+  if(adapter.id.startsWith('gdelt-')) await new Promise(resolve=>setTimeout(resolve,6000));
   let bytes=0;
   try {
     const response=await fetchSource(adapter.url,adapter.policy,{etag:inventory.records.some(r=>r.sourceId===adapter.id)?old?.etag??undefined:undefined,lastModified:inventory.records.some(r=>r.sourceId===adapter.id)?old?.lastModified??undefined:undefined});
@@ -23,7 +24,7 @@ for(const adapter of adapters){
     }
     const result=mergeRecords(inventory,adapter.id,adapter.parse(response.body),checkedAt);
     inventory=result.inventory;
-    sources.push({id:adapter.id,url:adapter.url,rights:adapter.rights,checkedAt,lastSuccess:checkedAt,status:'ok',httpStatus:200,bytes,bodyHash:createHash('sha256').update(response.body).digest('hex'),etag:response.etag,lastModified:response.lastModified,counts:result.counts});
+    sources.push({id:adapter.id,url:adapter.url,rights:adapter.rights,checkedAt,lastSuccess:checkedAt,status:'ok',httpStatus:200,bytes,bodyHash:createHash('sha256').update(response.body).digest('hex'),etag:response.etag,lastModified:response.lastModified,counts:result.counts,...(adapter.id.startsWith('gdelt-')?{coverage:'bounded_query_not_exhaustive'}:{})});
   } catch(e){
     sources.push({...old,id:adapter.id,url:adapter.url,rights:adapter.rights,checkedAt,status:'error',bytes,counts:{retrieved:0,added:0,changed:0,unchanged:0},error:String(e.message??e).slice(0,300)});
   }
