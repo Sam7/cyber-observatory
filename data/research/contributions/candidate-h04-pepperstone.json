@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h04-pepperstone",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h04-followup",
+  "researchedAt": "2026-12-14T02:56:41.342Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Pepperstone",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "pepperstone-source",
+      "name": "Financial Commission",
+      "url": "https://financialcommission.org/2020/08/07/pepperstone-reassures-customers-following-data-breach/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "pepperstone-evidence",
+      "sourceId": "pepperstone-source",
+      "sourceRecordId": "https://financialcommission.org/2020/08/07/pepperstone-reassures-customers-following-data-breach/",
+      "url": "https://financialcommission.org/2020/08/07/pepperstone-reassures-customers-following-data-breach/",
+      "published": null,
+      "observedAt": "2026-12-14T02:56:41.342Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "pepperstone-classification",
+      "field": "classification",
+      "value": "third_party_compromise",
+      "status": "reported",
+      "evidenceIds": [
+        "pepperstone-evidence"
+      ]
+    },
+    {
+      "id": "pepperstone-claim",
+      "field": "claim",
+      "value": {
+        "subject": "incident",
+        "statement": "Financial Commission reports vendor compromise enabled access to some customer information around 20 July 2020."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "pepperstone-evidence"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Original company notice not retrieved; number affected and exact legal entity uncertain."
+  ],
+  "concerns": [
+    "Historical archive lead; maintainer identity and publication review required."
+  ]
+}
