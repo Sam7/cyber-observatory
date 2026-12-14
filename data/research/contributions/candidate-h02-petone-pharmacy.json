@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h02-petone-pharmacy",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h02-20261214",
+  "researchedAt": "2026-12-14T02:36:53.433Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Unichem Petone",
+    "aliases": [],
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "id": "candidate-h02-petone-pharmacy-s1",
+      "name": "dailytelegraph.co.nz",
+      "url": "https://dailytelegraph.co.nz/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h02-petone-pharmacy-e1",
+      "sourceId": "candidate-h02-petone-pharmacy-s1",
+      "sourceRecordId": "https://dailytelegraph.co.nz/news/pharmacys-ai-built-website-exposes-patients-private-medical-details/",
+      "url": "https://dailytelegraph.co.nz/news/pharmacys-ai-built-website-exposes-patients-private-medical-details/",
+      "published": {
+        "earliest": "2026-06-24",
+        "latest": "2026-06-24"
+      },
+      "observedAt": "2026-12-14T02:36:53.433Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h02-petone-pharmacy-o1",
+      "field": "classification",
+      "value": "data_breach",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-petone-pharmacy-e1"
+      ]
+    },
+    {
+      "id": "candidate-h02-petone-pharmacy-o2",
+      "field": "claim",
+      "value": {
+        "subject": "incident scope",
+        "statement": "Secondary report quotes owner attributing exposure of 29 patients' information to website configuration error; AI-assisted development reported, causal role not established."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-petone-pharmacy-e1"
+      ]
+    },
+    {
+      "id": "candidate-h02-petone-pharmacy-o3",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2026-06-24"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-petone-pharmacy-e1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Exact earliest disclosure and full scope require review."
+  ],
+  "concerns": [
+    "Assigned VCDB prefix b5eecfbe. Privacy incident; do not automatically count as malicious attack."
+  ]
+}
