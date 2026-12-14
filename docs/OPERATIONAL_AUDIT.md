@@ -1,0 +1,7 @@
+# Operational dataset review
+
+Run node scripts/audit-dataset.mjs from the repository root. The daily Dataset operational audit workflow runs at 18:05 UTC, after scheduled discovery and queue generation, and can be dispatched manually. It validates the actual checked-in public snapshot, recomputes source identity review from current inputs, reports per-incident gaps and draft/public differences, and verifies the hosted canonical release. The full JSON is in the job log; the summary shows counts and gaps. No changes are made to public data or approvals.
+
+This is an inventory, not a completeness or precision measurement. Missing dates or impacts may be genuinely unknown. Source leads are not incidents. Review sourceReview.leads and draftIncidents to prioritize real research. A missing generated source-review file does not block the audit because it is recomputed.
+
+Before unattended publication, recover the genuine prior release approval input and retained evidence bytes from the original operator, or independently re-review the existing incidents and retain rights-permitted evidence. Keep those inputs protected, then exercise assemble-release and data:publish in dry-run mode. Do not fabricate approval records from the public snapshot. Identity corrections and withdrawal handling still need integration. The audit deliberately does not enable writes or claim that the live dataset is complete.
