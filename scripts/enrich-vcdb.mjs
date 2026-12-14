@@ -1,0 +1,12 @@
+import { readFile,writeFile,mkdir,rename } from 'node:fs/promises';
+import { discoverVcdbLeads } from '../ingestion/reconciliation/vcdb-discovery.ts';
+const [archive]=process.argv.slice(2);
+if(!archive||process.argv.length!==3)throw new Error('Usage: node scripts/enrich-vcdb.mjs <checksum-verified local archive>');
+const read=async p=>JSON.parse(await readFile(p,'utf8'));
+const index=await read('data/review/vcdb-anz-index.json');
+const result=await discoverVcdbLeads(archive,index,await read('data/review/canonical-draft.json'),true);
+await mkdir('data/acquisition',{recursive:true});
+const path='data/acquisition/vcdb-enrichment.json';
+await writeFile(path+'.tmp',JSON.stringify({...result,licence:index.source.licence,sourceUrl:index.source.sourceUrl,attribution:'VERIS Community Database / Verizon RISK Team'},null,2)+'\n');
+await rename(path+'.tmp',path);
+console.log(JSON.stringify({records:result.metadata.length,leads:result.leads.length,publication:'not authorised'}));

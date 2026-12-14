@@ -1,3 +1,4 @@
+import { extractVcdbMetadata } from '../sources/vcdb-metadata.ts';
 import { createHash } from 'node:crypto';
 import { readFile, stat } from 'node:fs/promises';
 import { z } from 'zod';
@@ -9,7 +10,7 @@ import { fingerprintDataset } from '../publication/eligibility.ts';
 const normalise = (value: string) => value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim().replace(/\s+/g, ' ');
 const victimField = z.object({ victim: z.object({ victim_id: z.string().nullish() }).optional() });
 
-export async function discoverVcdbLeads(path: string, rawIndex: unknown, rawDataset: unknown) {
+export async function discoverVcdbLeads(path: string, rawIndex: unknown, rawDataset: unknown, includeMetadata = false) {
   const index = VcdbIndexSchema.parse(rawIndex);
   const dataset = CanonicalDatasetSchema.parse(rawDataset);
   const info = await stat(path);
@@ -24,6 +25,7 @@ export async function discoverVcdbLeads(path: string, rawIndex: unknown, rawData
   const expected = new Map(index.candidates.map(item => [item.sourceRecordId.toLowerCase(), item]));
   const seen = new Set<string>();
   const matches = new Set<string>();
+  const metadata: {sourceRecordId:string;actions:readonly string[];attributes:readonly string[];industryCode:string|null}[] = [];
   let entries = 0; let totalBytes = 0;
   const prefix = `VCDB-${index.source.revision}/data/json/validated/`;
   const zip = await openZip(path);
@@ -39,6 +41,7 @@ export async function discoverVcdbLeads(path: string, rawIndex: unknown, rawData
         seen.add(sourceId); totalBytes += entry.uncompressedSize;
         if (entry.uncompressedSize > 1_000_000 || totalBytes > 150_000_000) throw new Error('Archive data exceeds limits');
         const raw: unknown = JSON.parse((await readEntry(zip, entry)).toString('utf8'));
+        if (includeMetadata) metadata.push({sourceRecordId:sourceId,...extractVcdbMetadata(raw)});
         const victim = normalise(victimField.parse(raw).victim?.victim_id ?? '');
         for (const pattern of patterns) if (` ${victim} `.includes(` ${pattern.name} `)) matches.add(`${pattern.incidentId}\t${sourceId}`);
         zip.readEntry();
@@ -52,6 +55,7 @@ export async function discoverVcdbLeads(path: string, rawIndex: unknown, rawData
     indexFingerprint: createHash('sha256').update(JSON.stringify(index)).digest('hex'),
     datasetFingerprint: fingerprintDataset(dataset), indexedCandidates: expected.size,
     leads: [...matches].sort().map(pair => { const [incidentId, sourceRecordId] = pair.split('\t'); return { incidentId, sourceRecordId, reviewStatus: 'review_required' as const }; }),
+    metadata: metadata.sort((a,b)=>a.sourceRecordId.localeCompare(b.sourceRecordId)),
     caveat: 'Name matches are review leads, not incident identity or publication approval. Source names and references are withheld.',
   };
 }
