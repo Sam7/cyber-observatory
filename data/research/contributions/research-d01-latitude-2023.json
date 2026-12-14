@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "contributionId": "research-d01-latitude-2023",
+  "taskId": "research-incident-latitude-2023",
+  "incidentId": "incident-latitude-2023",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-d01-20261214",
+  "researchedAt": "2026-12-14T02:30:53.152Z",
+  "method": "chatgpt",
+  "outcome": "partial",
+  "sources": [
+    {
+      "id": "research-d01-latitude-2023-evidence-0-source",
+      "name": "www.latitudefinancial.com.au",
+      "url": "https://www.latitudefinancial.com.au/"
+    },
+    {
+      "id": "research-d01-latitude-2023-evidence-2-source",
+      "name": "investors.latitudefinancial.com.au",
+      "url": "https://investors.latitudefinancial.com.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "research-d01-latitude-2023-evidence-0",
+      "sourceId": "research-d01-latitude-2023-evidence-0-source",
+      "sourceRecordId": "https://www.latitudefinancial.com.au/about-us/media-releases/cybercrime-update-27-03-2023.html",
+      "url": "https://www.latitudefinancial.com.au/about-us/media-releases/cybercrime-update-27-03-2023.html",
+      "published": {
+        "earliest": "2023-03-27",
+        "latest": "2023-03-27"
+      },
+      "observedAt": "2026-12-14T02:30:53.152Z"
+    },
+    {
+      "id": "research-d01-latitude-2023-evidence-2",
+      "sourceId": "research-d01-latitude-2023-evidence-2-source",
+      "sourceRecordId": "https://investors.latitudefinancial.com.au/DownloadFile.axd?file=%2FReport%2FComNews%2F20230818%2F02698843.pdf#page=6",
+      "url": "https://investors.latitudefinancial.com.au/DownloadFile.axd?file=%2FReport%2FComNews%2F20230818%2F02698843.pdf#page=6",
+      "published": {
+        "earliest": "2023-08-18",
+        "latest": "2023-08-18"
+      },
+      "observedAt": "2026-12-14T02:30:53.152Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "research-d01-latitude-2023-0",
+      "field": "classification",
+      "value": "data_theft",
+      "status": "reported",
+      "evidenceIds": [
+        "research-d01-latitude-2023-evidence-0"
+      ]
+    },
+    {
+      "id": "research-d01-latitude-2023-1",
+      "field": "classification",
+      "value": "credential_compromise",
+      "status": "reported",
+      "evidenceIds": [
+        "latitude-notice-2023"
+      ]
+    },
+    {
+      "id": "research-d01-latitude-2023-2",
+      "field": "disclosure",
+      "value": {
+        "earliest": "2023-03-16",
+        "latest": "2023-03-16"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "latitude-notice-2023"
+      ]
+    },
+    {
+      "id": "research-d01-latitude-2023-3",
+      "field": "occurrence",
+      "value": {
+        "earliest": "2023-03-12",
+        "latest": "2023-03-12"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "research-d01-latitude-2023-evidence-2"
+      ]
+    },
+    {
+      "id": "research-d01-latitude-2023-4",
+      "field": "impact",
+      "value": {
+        "metric": "Australian and New Zealand driver licence numbers stolen",
+        "minimum": 7900000,
+        "maximum": 7900000,
+        "unit": "licence numbers",
+        "qualifier": "estimated"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "research-d01-latitude-2023-evidence-0"
+      ]
+    },
+    {
+      "id": "research-d01-latitude-2023-5",
+      "field": "impact",
+      "value": {
+        "metric": "Passport numbers stolen",
+        "minimum": 53000,
+        "maximum": 53000,
+        "unit": "passport numbers",
+        "qualifier": "estimated"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "research-d01-latitude-2023-evidence-0"
+      ]
+    },
+    {
+      "id": "research-d01-latitude-2023-6",
+      "field": "impact",
+      "value": {
+        "metric": "Additional historical records stolen",
+        "minimum": 6100000,
+        "maximum": 6100000,
+        "unit": "records",
+        "qualifier": "estimated"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "research-d01-latitude-2023-evidence-0"
+      ]
+    }
+  ],
+  "questionsResolved": [
+    "Source-supported additional observations proposed."
+  ],
+  "questionsUnresolved": [
+    "Do not sum record categories as unique people."
+  ],
+  "sourceCategoriesChecked": [
+    "issuer or official review",
+    "public reporting where applicable"
+  ],
+  "concerns": [
+    "Unapproved; evidence rights and identity require maintainer review."
+  ]
+}
