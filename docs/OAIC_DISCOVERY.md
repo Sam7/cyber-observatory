@@ -1,0 +1,5 @@
+# OAIC media centre pilot
+
+Source: https://www.oaic.gov.au/news/media-centre (reviewed 14 December 2026). The visible archive lists 243 results, ten per page at review time. This pilot reads the first page only. No stable RSS or pagination interface has been verified. Copyright: https://www.oaic.gov.au/about-the-OAIC/copyright — CC BY 4.0 subject to exclusions. Attribution: Office of the Australian Information Commissioner website – www.oaic.gov.au; © Commonwealth of Australia.
+
+Only official media-centre document URLs and link labels are retained. Dates are not inferred from retrieval time. No article body, images or external links are retained. The parser is a bounded link extractor, not a general HTML parser; live markup compatibility is unverified. Empty or changed layouts fail closed. Regulatory announcements, aggregate reports and privacy investigations are not automatically cyber incidents. See https://www.oaic.gov.au/news for the regulator's explanation that it does not generally disclose a list of notifying organisations. No historical completeness claim or publication approval is made.
