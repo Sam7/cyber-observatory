@@ -8,6 +8,7 @@ export const reviewSchema = z.strictObject({
   reviewedAt: z.iso.datetime({ offset: true }), notes: z.string().trim().min(1),
   evidenceIds: z.array(id), primaryEvidenceIds: z.array(id),
   rightsReviewed: z.boolean(), identityReviewed: z.boolean(),
+  fingerprintScope: z.enum(['dataset-v1', 'incident-v1']).optional(),
   datasetFingerprint: z.string().regex(/^[a-f0-9]{64}$/),
 });
 const inputSchema = z.strictObject({ dataset: CanonicalDatasetSchema, reviews: z.array(reviewSchema) });
@@ -25,6 +26,32 @@ function stable(value: unknown): string {
 export function fingerprintDataset(input: CanonicalDataset): string {
   const dataset = CanonicalDatasetSchema.parse(input);
   return createHash('sha256').update(stable(dataset)).digest('hex');
+}
+
+/** Fingerprint only the incident and its complete canonical evidence dependencies.
+ * The version tag separates this digest from legacy dataset approvals.
+ * External identity decisions must be reviewed before materializing canonical changes.
+ */
+export function fingerprintIncident(input: CanonicalDataset, incidentId: string): string {
+  const dataset = CanonicalDatasetSchema.parse(input);
+  return fingerprintValidatedIncident(dataset, incidentId);
+}
+
+function fingerprintValidatedIncident(dataset: CanonicalDataset, incidentId: string): string {
+  const incident = dataset.incidents.find(item => item.id === incidentId);
+  if (!incident) throw new Error('Unknown incident for fingerprint');
+  const refs = new Set([
+    ...incident.evidenceIds, ...incident.parties.flatMap(p => [...p.evidenceIds, ...(p.sector?.evidenceIds ?? [])]),
+    ...incident.claims.flatMap(c => c.evidenceIds), ...incident.geographies.flatMap(g => g.evidenceIds),
+    ...incident.impacts.flatMap(i => i.evidenceIds), ...(incident.classifications ?? []).flatMap(c => c.evidenceIds),
+    ...Object.values(incident.dateEvidence ?? {}).flatMap(ids => ids ?? []),
+  ]);
+  const evidence = dataset.evidence.filter(item => refs.has(item.id)).sort((a,b) => a.id.localeCompare(b.id));
+  const sourceIds = new Set(evidence.map(item => item.sourceId));
+  const organisationIds = new Set(incident.parties.map(item => item.organisationId));
+  const sources = dataset.sources.filter(item => sourceIds.has(item.id)).sort((a,b) => a.id.localeCompare(b.id));
+  const organisations = dataset.organisations.filter(item => organisationIds.has(item.id)).sort((a,b) => a.id.localeCompare(b.id));
+  return createHash('sha256').update(stable({ scope: 'incident-v1', schemaVersion: dataset.schemaVersion, incident, evidence, sources, organisations })).digest('hex');
 }
 
 /** This evaluates explicit human reviews; it does not independently verify facts or rights. */
@@ -51,7 +78,7 @@ export function evaluatePublication(input: PublicationInput): { eligible: string
     if (!review) reasons.push('missing_review');
     else {
       if (review.decision !== 'approve') reasons.push('not_approved');
-      if (review.datasetFingerprint !== hash) reasons.push('snapshot_changed');
+      if (review.datasetFingerprint !== (review.fingerprintScope === 'incident-v1' ? fingerprintValidatedIncident(dataset, incident.id) : hash)) reasons.push('snapshot_changed');
       if (!review.rightsReviewed) reasons.push('rights_not_reviewed');
       if (!review.identityReviewed) reasons.push('identity_not_reviewed');
       const referenced = new Set([...incident.evidenceIds, ...incident.parties.flatMap(p => p.evidenceIds), ...incident.claims.flatMap(c => c.evidenceIds), ...incident.geographies.flatMap(g => g.evidenceIds), ...incident.impacts.flatMap(i => i.evidenceIds)]);

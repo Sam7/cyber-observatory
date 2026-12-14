@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { evaluatePublication, fingerprintDataset } from '../../ingestion/publication/eligibility';
+import { evaluatePublication, fingerprintDataset, fingerprintIncident } from '../../ingestion/publication/eligibility';
 const sample = () => { const input = ({
   dataset: {
     schemaVersion: 1 as const,
@@ -69,4 +69,45 @@ it('holds a known date until its field-specific evidence is recorded', () => {
   Object.assign(input.dataset.incidents[0], { dateEvidence: undefined });
   input.reviews[0].datasetFingerprint = fingerprintDataset(input.dataset);
   expect(evaluatePublication(input).review[0].reasons).toContain('date_evidence_missing');
+});
+
+describe('incident-scoped publication approval', () => {
+  function scoped() {
+    const input = sample();
+    const review = { ...input.reviews[0], fingerprintScope: 'incident-v1' as const, datasetFingerprint: fingerprintIncident(input.dataset, 'incident') };
+    return { ...input, reviews: [review] };
+  }
+  it('preserves approval when unrelated incidents and evidence are added', () => {
+    const input = scoped();
+    input.dataset.sources.push({ id: 'other-source', name: 'Other', url: 'https://example.net/' });
+    input.dataset.evidence.push({ ...input.dataset.evidence[0], id: 'other-evidence', sourceId: 'other-source' });
+    input.dataset.organisations.push({ id: 'other-org', name: 'Other', aliases: [] });
+    input.dataset.incidents.push({ ...structuredClone(input.dataset.incidents[0]), id: 'other-incident', evidenceIds: ['other-evidence'], dateEvidence: { disclosure: ['other-evidence'] }, parties: [{ organisationId: 'other-org', role: 'victim', evidenceIds: ['other-evidence'] }] });
+    const result = evaluatePublication(input);
+    expect(result.eligible).toEqual(['incident']);
+    expect(result.review).toEqual([{ incidentId: 'other-incident', reasons: ['missing_review'] }]);
+  });
+  it('invalidates changes to any referenced dependency', () => {
+    const changes = [
+      (input: ReturnType<typeof scoped>) => { input.dataset.organisations[0].name = 'Renamed'; },
+      (input: ReturnType<typeof scoped>) => { input.dataset.sources[0].name = 'Renamed'; },
+      (input: ReturnType<typeof scoped>) => { input.dataset.evidence[0].contentHash = 'b'.repeat(64); },
+      (input: ReturnType<typeof scoped>) => { input.dataset.incidents[0].disclosure.latest = '2024-01-02'; },
+    ];
+    for (const change of changes) {
+      const input = scoped(); change(input);
+      expect(evaluatePublication(input).review[0].reasons).toContain('snapshot_changed');
+    }
+  });
+  it('does not reinterpret legacy approvals or accept a digest from another scope', () => {
+    const legacy = sample();
+    expect(evaluatePublication(legacy).eligible).toEqual(['incident']);
+    const input = scoped();
+    input.reviews[0].datasetFingerprint = fingerprintDataset(input.dataset);
+    expect(evaluatePublication(input).review[0].reasons).toContain('snapshot_changed');
+  });
+  it('still requires rights and identity approval', () => {
+    const input = scoped(); input.reviews[0].rightsReviewed = false; input.reviews[0].identityReviewed = false;
+    expect(evaluatePublication(input).review[0].reasons).toEqual(['rights_not_reviewed', 'identity_not_reviewed']);
+  });
 });
