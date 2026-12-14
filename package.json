@@ -32,7 +32,8 @@
     "research:schema": "node scripts/research-schema.mjs",
     "research:validate": "node scripts/research-validate.mjs",
     "research:reconcile": "node scripts/research-reconcile.mjs",
-    "research:prepare": "node scripts/research-prepare.mjs"
+    "research:prepare": "node scripts/research-prepare.mjs",
+    "data:review:sources": "node scripts/source-review.mjs"
   },
   "keywords": [],
   "author": "",

@@ -15,11 +15,8 @@ export const ResearchCandidateSchema = z.strictObject({
   unresolvedQuestions: z.array(text).max(20), concerns: z.array(text).max(20),
 });
 
-const normaliseName = (value: string) => value.normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase();
+import { buildIdentityIndex } from '../reconciliation/candidates.ts';
 const safeUrl = (value: string) => { const url = new URL(value); if (url.protocol !== 'https:' || url.username || url.password) throw new Error('Unsafe source URL'); };
-// A simple PDF page selector locates content in one document. Other fragments
-// can identify distinct application routes and must remain significant.
-const documentUrl = (value: string) => { const url = new URL(value); if (/\.pdf$/i.test(url.pathname) && /^#page=\d+$/i.test(url.hash)) url.hash = ''; return url.href; };
 
 /** Candidate intake provides exact-name leads, not a merge, new identity or approval. */
 export function reviewCandidate(raw: unknown, rawDataset: unknown, knownIds: readonly string[] = [], knownContent: readonly string[] = []) {
@@ -44,16 +41,6 @@ export function reviewCandidate(raw: unknown, rawDataset: unknown, knownIds: rea
     if (observation.field === 'impact') ImpactSchema.parse({ ...observation.value, evidenceIds: observation.evidenceIds });
     if (observation.supersedesObservationId) throw new Error('Candidate cannot supersede a canonical observation');
   }
-  const names = new Set([item.organisation.name, ...item.organisation.aliases].map(normaliseName));
-  const matchingOrgs = new Set(dataset.organisations.filter(org => [org.name, ...org.aliases].some(name => names.has(normaliseName(name)))).map(org => org.id));
-  const urls = new Set(item.evidence.map(entry => documentUrl(entry.url)));
-  const sourceRecords = new Set(item.evidence.map(entry => JSON.stringify([entry.sourceId, entry.sourceRecordId])));
-  const linkedEvidence = new Map(dataset.evidence.map(entry => [entry.id, entry]));
-  const matchReasons = dataset.incidents.flatMap(incident => {
-    const refs = new Set([...incident.evidenceIds, ...incident.parties.flatMap(party => party.evidenceIds), ...incident.claims.flatMap(claim => claim.evidenceIds), ...incident.impacts.flatMap(impact => impact.evidenceIds), ...incident.geographies.flatMap(geo => geo.evidenceIds)]);
-    const linked = [...refs].map(ref => linkedEvidence.get(ref)!);
-    const reasons = [incident.parties.some(party => matchingOrgs.has(party.organisationId)) && 'organisation_name', linked.some(entry => urls.has(documentUrl(entry.url))) && 'evidence_url', linked.some(entry => sourceRecords.has(JSON.stringify([entry.sourceId, entry.sourceRecordId]))) && 'source_record'].filter((value): value is string => Boolean(value));
-    return reasons.length ? [{ incidentId: incident.id, reasons }] : [];
-  }).sort((a, b) => a.incidentId.localeCompare(b.incidentId));
-  return { contributionId: item.contributionId, contentFingerprint, taskId: null, incidentId: null, stale: item.baseSnapshot !== fingerprintDataset(dataset), observations: item.observations.length, possibleOrganisationMatches: [...matchingOrgs].sort(), possibleMatches: matchReasons.map(match => match.incidentId), matchReasons, status: 'identity_and_maintainer_review_required' as const, publication: 'not_authorised' as const };
+  const { possibleOrganisationMatches, matchReasons } = buildIdentityIndex(dataset)({ names: [item.organisation.name, ...item.organisation.aliases], evidence: item.evidence });
+  return { contributionId: item.contributionId, contentFingerprint, taskId: null, incidentId: null, stale: item.baseSnapshot !== fingerprintDataset(dataset), observations: item.observations.length, possibleOrganisationMatches, possibleMatches: matchReasons.map(match => match.incidentId), matchReasons, status: 'identity_and_maintainer_review_required' as const, publication: 'not_authorised' as const };
 }
