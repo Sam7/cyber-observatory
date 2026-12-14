@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-r03-mfat-202612",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-r03-20261214",
+  "researchedAt": "2026-12-14T02:25:00.306Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Ministry of Foreign Affairs and Trade",
+    "aliases": [
+      "MFAT"
+    ],
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "id": "r03-mfat-s1",
+      "name": "MFAT",
+      "url": "https://www.mfat.govt.nz/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "r03-mfat-e1",
+      "sourceId": "r03-mfat-s1",
+      "sourceRecordId": "https://www.mfat.govt.nz/en/media-and-resources/contract-management-system-cyber-incident",
+      "url": "https://www.mfat.govt.nz/en/media-and-resources/contract-management-system-cyber-incident",
+      "published": {
+        "earliest": "2026-12-02",
+        "latest": "2026-12-02"
+      },
+      "observedAt": "2026-12-14T02:25:00.306Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "r03-mfat-o1",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2026-12-02"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-mfat-e1"
+      ]
+    },
+    {
+      "id": "r03-mfat-o2",
+      "field": "detection",
+      "value": {
+        "earliest": "2026-11-22",
+        "latest": "2026-11-22"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-mfat-e1"
+      ]
+    },
+    {
+      "id": "r03-mfat-o3",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "r03-mfat-e1"
+      ]
+    },
+    {
+      "id": "r03-mfat-o4",
+      "field": "claim",
+      "value": {
+        "subject": "scope",
+        "statement": "Externally operated development cooperation contract system contained partner contacts, contract details and some banking details; other ministry systems were reported unaffected.",
+        "development": "impact"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-mfat-e1"
+      ]
+    },
+    {
+      "id": "r03-mfat-o5",
+      "field": "claim",
+      "value": {
+        "subject": "response",
+        "statement": "Ministry stopped further access and notified potentially affected delivery partners.",
+        "development": "response"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "r03-mfat-e1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Provider identity, affected count and whether data was copied remain unknown."
+  ],
+  "concerns": []
+}
