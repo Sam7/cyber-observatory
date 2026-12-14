@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-r01-dan-murphys-202612",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-r01-20261214",
+  "researchedAt": "2026-12-14T02:20:00Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Dan Murphy's",
+    "aliases": [
+      "My Dan's"
+    ],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "dan-murphys-s1",
+      "name": "ABC News",
+      "url": "https://www.abc.net.au/news/"
+    },
+    {
+      "id": "dan-murphys-s2",
+      "name": "Cyber Daily",
+      "url": "https://www.cyberdaily.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "dan-murphys-e1",
+      "sourceId": "dan-murphys-s1",
+      "sourceRecordId": "https://www.abc.net.au/news/2026-12-03/dan-murphys-my-dans-customer-information-data-breach/107459406",
+      "url": "https://www.abc.net.au/news/2026-12-03/dan-murphys-my-dans-customer-information-data-breach/107459406",
+      "locator": "Company spokesperson and customer notification reporting",
+      "published": {
+        "earliest": "2026-12-03",
+        "latest": "2026-12-03"
+      },
+      "observedAt": "2026-12-14T02:20:00Z"
+    },
+    {
+      "id": "dan-murphys-e2",
+      "sourceId": "dan-murphys-s2",
+      "sourceRecordId": "https://www.cyberdaily.au/security/14535-teetotalled-dan-murphy-s-confirms-data-breach-impacting-more-than-27-000-customers",
+      "url": "https://www.cyberdaily.au/security/14535-teetotalled-dan-murphy-s-confirms-data-breach-impacting-more-than-27-000-customers",
+      "locator": "Company spokesperson and reported estimate",
+      "published": {
+        "earliest": "2026-12-04",
+        "latest": "2026-12-04"
+      },
+      "observedAt": "2026-12-14T02:20:00Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "dan-murphys-o1",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2026-12-03"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "dan-murphys-e1"
+      ]
+    },
+    {
+      "id": "dan-murphys-o2",
+      "field": "detection",
+      "value": {
+        "earliest": "2026-12-02",
+        "latest": "2026-12-02"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "dan-murphys-e1",
+        "dan-murphys-e2"
+      ]
+    },
+    {
+      "id": "dan-murphys-o3",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "dan-murphys-e1",
+        "dan-murphys-e2"
+      ]
+    },
+    {
+      "id": "dan-murphys-o4",
+      "field": "claim",
+      "value": {
+        "subject": "impact",
+        "statement": "Company spokesperson said fewer than 0.5 percent of loyalty members may be affected and payment details and passwords were not compromised.",
+        "development": "impact"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "dan-murphys-e1",
+        "dan-murphys-e2"
+      ]
+    },
+    {
+      "id": "dan-murphys-o5",
+      "field": "claim",
+      "value": {
+        "subject": "response",
+        "statement": "Company reported securing the system and notifying affected customers.",
+        "development": "response"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "dan-murphys-e1",
+        "dan-murphys-e2"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Exact affected count and direct public company notice not located; customer emails reported on 2 December."
+  ],
+  "concerns": [
+    "Do not extrapolate a headcount from historic membership figures. Distinct from the 8 December Woolworths shared-system outage."
+  ]
+}

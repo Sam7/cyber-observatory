@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-r01-cabrini-health-202612",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-r01-20261214",
+  "researchedAt": "2026-12-14T02:20:00Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Cabrini Health",
+    "aliases": [
+      "Cabrini"
+    ],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "cabrini-health-s1",
+      "name": "Cabrini Health",
+      "url": "https://www.cabrini.com.au/"
+    },
+    {
+      "id": "cabrini-health-s2",
+      "name": "Cabrini Health",
+      "url": "https://www.cabrini.com.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "cabrini-health-e1",
+      "sourceId": "cabrini-health-s1",
+      "sourceRecordId": "https://www.cabrini.com.au/cyber-incident-detected-and-under-investigation/",
+      "url": "https://www.cabrini.com.au/cyber-incident-detected-and-under-investigation/",
+      "locator": "Initial notice",
+      "published": {
+        "earliest": "2026-12-03",
+        "latest": "2026-12-03"
+      },
+      "observedAt": "2026-12-14T02:20:00Z"
+    },
+    {
+      "id": "cabrini-health-e2",
+      "sourceId": "cabrini-health-s2",
+      "sourceRecordId": "https://www.cabrini.com.au/cyber-incident-update-11-december/",
+      "url": "https://www.cabrini.com.au/cyber-incident-update-11-december/",
+      "locator": "Investigation completion update",
+      "published": {
+        "earliest": "2026-12-11",
+        "latest": "2026-12-11"
+      },
+      "observedAt": "2026-12-14T02:20:00Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "cabrini-health-o1",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2026-12-03"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "cabrini-health-e1"
+      ]
+    },
+    {
+      "id": "cabrini-health-o2",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "cabrini-health-e2"
+      ]
+    },
+    {
+      "id": "cabrini-health-o3",
+      "field": "claim",
+      "value": {
+        "subject": "impact",
+        "statement": "The completed investigation identified access to one staff account and information used in administering patient health information; core patient records were not accessed according to Cabrini.",
+        "development": "impact"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "cabrini-health-e2"
+      ]
+    },
+    {
+      "id": "cabrini-health-o4",
+      "field": "claim",
+      "value": {
+        "subject": "response",
+        "statement": "Cabrini reported containment, notification of ACSC and OAIC, and direct contact with affected people.",
+        "development": "response"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "cabrini-health-e2"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Number of affected individuals and initial access mechanism unknown."
+  ],
+  "concerns": []
+}

@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-r01-doordash-202612",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-r01-20261214",
+  "researchedAt": "2026-12-14T02:20:00Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "DoorDash Inc.",
+    "aliases": [
+      "DoorDash"
+    ],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "doordash-s1",
+      "name": "DoorDash",
+      "url": "https://help.doordash.com/"
+    },
+    {
+      "id": "doordash-s2",
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/"
+    },
+    {
+      "id": "doordash-s3",
+      "name": "Bloomberg",
+      "url": "https://news.bloomberglaw.com/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "doordash-e1",
+      "sourceId": "doordash-s1",
+      "sourceRecordId": "https://help.doordash.com/en-au/dashers/article/dx-november-2026-security-incident",
+      "url": "https://help.doordash.com/en-au/dashers/article/dx-november-2026-security-incident",
+      "locator": "Australian help centre notice",
+      "published": null,
+      "observedAt": "2026-12-14T02:20:00Z"
+    },
+    {
+      "id": "doordash-e2",
+      "sourceId": "doordash-s2",
+      "sourceRecordId": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
+      "url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
+      "locator": "Contemporary reporting of notification",
+      "published": {
+        "earliest": "2026-12-03",
+        "latest": "2026-12-03"
+      },
+      "observedAt": "2026-12-14T02:20:00Z"
+    },
+    {
+      "id": "doordash-e3",
+      "sourceId": "doordash-s3",
+      "sourceRecordId": "https://news.bloomberglaw.com/privacy-and-data-security/doordash-says-ai-used-to-hack-customers-in-us-canada-australia",
+      "url": "https://news.bloomberglaw.com/privacy-and-data-security/doordash-says-ai-used-to-hack-customers-in-us-canada-australia",
+      "locator": "Australian and New Zealand scope",
+      "published": {
+        "earliest": "2026-12-04",
+        "latest": "2026-12-04"
+      },
+      "observedAt": "2026-12-14T02:20:00Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "doordash-o1",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2026-12-04"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "doordash-e2",
+        "doordash-e3"
+      ]
+    },
+    {
+      "id": "doordash-o2",
+      "field": "detection",
+      "value": {
+        "earliest": "2026-11-01",
+        "latest": "2026-11-30"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "doordash-e1"
+      ]
+    },
+    {
+      "id": "doordash-o3",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "doordash-e1"
+      ]
+    },
+    {
+      "id": "doordash-o4",
+      "field": "claim",
+      "value": {
+        "subject": "AI involvement",
+        "statement": "DoorDash stated its investigation identified automated AI tools used by unauthorised actors; specific tools and their contribution were not established in the notice."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "doordash-e1"
+      ]
+    },
+    {
+      "id": "doordash-o5",
+      "field": "claim",
+      "value": {
+        "subject": "impact",
+        "statement": "Contact and delivery location information was affected; some delivery worker activity information may also have been accessed. Australian and New Zealand users were among those affected.",
+        "development": "impact"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "doordash-e1",
+        "doordash-e3"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Australian affected count, precise first disclosure date and access dates unknown."
+  ],
+  "concerns": [
+    "Cross-border incident: coordinate R03 and do not create separate incidents for each country."
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-r01-village-roadshow-theme-parks-202612",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-r01-20261214",
+  "researchedAt": "2026-12-14T02:20:00Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Village Roadshow Theme Parks",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "village-roadshow-theme-parks-s1",
+      "name": "Australasian Leisure Management",
+      "url": "https://www.ausleisure.com.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "village-roadshow-theme-parks-e1",
+      "sourceId": "village-roadshow-theme-parks-s1",
+      "sourceRecordId": "https://www.ausleisure.com.au/news/village-roadshow-theme-parks-confirms-customer-data-exposure-in-accesso-cyber-security-incident",
+      "url": "https://www.ausleisure.com.au/news/village-roadshow-theme-parks-confirms-customer-data-exposure-in-accesso-cyber-security-incident",
+      "locator": "Trade press reporting customer communication",
+      "published": {
+        "earliest": "2026-12-05",
+        "latest": "2026-12-05"
+      },
+      "observedAt": "2026-12-14T02:20:00Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "village-roadshow-theme-parks-o1",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2026-12-05"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "village-roadshow-theme-parks-e1"
+      ]
+    },
+    {
+      "id": "village-roadshow-theme-parks-o2",
+      "field": "occurrence",
+      "value": {
+        "earliest": "2026-11-22",
+        "latest": "2026-11-22"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "village-roadshow-theme-parks-e1"
+      ]
+    },
+    {
+      "id": "village-roadshow-theme-parks-o3",
+      "field": "classification",
+      "value": "third_party_compromise",
+      "status": "reported",
+      "evidenceIds": [
+        "village-roadshow-theme-parks-e1"
+      ]
+    },
+    {
+      "id": "village-roadshow-theme-parks-o4",
+      "field": "claim",
+      "value": {
+        "subject": "impact",
+        "statement": "Customer communication reported unauthorised access to online ticket purchase records at accesso, with contact information and some ticket barcodes potentially involved; no evidence of payment or banking data according to provider.",
+        "development": "impact"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "village-roadshow-theme-parks-e1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Direct notice, affected count and relationship to earlier accesso incidents at other attractions require verification."
+  ],
+  "concerns": [
+    "Potential shared upstream incident with SEA LIFE and other accesso customers; do not count separately without identity review."
+  ]
+}

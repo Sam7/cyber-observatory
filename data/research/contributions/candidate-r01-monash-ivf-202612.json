@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-r01-monash-ivf-202612",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-r01-20261214",
+  "researchedAt": "2026-12-14T02:20:00Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Monash IVF Group Limited",
+    "aliases": [
+      "Monash IVF"
+    ],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "monash-ivf-s1",
+      "name": "Monash IVF",
+      "url": "https://monashivf.com/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "monash-ivf-e1",
+      "sourceId": "monash-ivf-s1",
+      "sourceRecordId": "https://monashivf.com/statement-from-monash-ivf/",
+      "url": "https://monashivf.com/statement-from-monash-ivf/",
+      "locator": "Statements dated 3, 4, 8 and 11 December 2026",
+      "published": null,
+      "observedAt": "2026-12-14T02:20:00Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "monash-ivf-o1",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2026-12-03"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "monash-ivf-e1"
+      ]
+    },
+    {
+      "id": "monash-ivf-o2",
+      "field": "detection",
+      "value": {
+        "earliest": "2026-12-01",
+        "latest": "2026-12-02"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "monash-ivf-e1"
+      ]
+    },
+    {
+      "id": "monash-ivf-o3",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "monash-ivf-e1"
+      ]
+    },
+    {
+      "id": "monash-ivf-o4",
+      "field": "classification",
+      "value": "social_engineering",
+      "status": "reported",
+      "evidenceIds": [
+        "monash-ivf-e1"
+      ]
+    },
+    {
+      "id": "monash-ivf-o5",
+      "field": "claim",
+      "value": {
+        "subject": "data scope",
+        "statement": "Company reported copying of some sensitive health and treatment information, via two access pathways; total affected population remains under investigation.",
+        "development": "impact"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "monash-ivf-e1"
+      ]
+    },
+    {
+      "id": "monash-ivf-o6",
+      "field": "impact",
+      "value": {
+        "metric": "patients with confirmed financial information affected as of 8 December",
+        "minimum": 53,
+        "maximum": 53,
+        "unit": "patients",
+        "qualifier": "reported"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "monash-ivf-e1"
+      ]
+    },
+    {
+      "id": "monash-ivf-o7",
+      "field": "claim",
+      "value": {
+        "subject": "response",
+        "statement": "Company reported an interim NSW Supreme Court injunction on 11 December and ongoing individual notifications.",
+        "development": "response"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "monash-ivf-e1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Total affected population, exact access dates and relationship between the two pathways remain unresolved."
+  ],
+  "concerns": [
+    "Treat the two pathways as one company-reported incident pending identity review. The rolling notice has multiple dated sections."
+  ]
+}
