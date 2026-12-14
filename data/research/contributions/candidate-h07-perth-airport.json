@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h07-perth-airport",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h07-20261214",
+  "researchedAt": "2026-12-14T03:30:09.571Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Perth Airport",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-h07-perth-airport-archive",
+      "name": "VCDB (CC BY-SA 4.0)",
+      "url": "https://github.com/vz-risk/VCDB"
+    },
+    {
+      "id": "candidate-h07-perth-airport-s0",
+      "name": "www.nine.com.au",
+      "url": "https://www.nine.com.au/"
+    },
+    {
+      "id": "candidate-h07-perth-airport-s1",
+      "name": "thewest.com.au",
+      "url": "https://thewest.com.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h07-perth-airport-lead",
+      "sourceId": "candidate-h07-perth-airport-archive",
+      "sourceRecordId": "de47dd19-5371-4ad6-b4ee-08bebe6f4e2f",
+      "url": "https://github.com/vz-risk/VCDB/blob/2c5d47e91c646725835bc9f7bec5b810627561ad/data/json/validated/de47dd19-5371-4ad6-b4ee-08bebe6f4e2f.json",
+      "published": null,
+      "observedAt": "2026-12-14T03:30:09.571Z"
+    },
+    {
+      "id": "candidate-h07-perth-airport-e0",
+      "sourceId": "candidate-h07-perth-airport-s0",
+      "sourceRecordId": "https://www.nine.com.au/australia-news/perth-airport-hacked-vietnamese-man-20171211-p5w31w.html",
+      "url": "https://www.nine.com.au/australia-news/perth-airport-hacked-vietnamese-man-20171211-p5w31w.html",
+      "published": {
+        "earliest": "2017-12-11",
+        "latest": "2017-12-11"
+      },
+      "observedAt": "2026-12-14T03:30:09.571Z"
+    },
+    {
+      "id": "candidate-h07-perth-airport-e1",
+      "sourceId": "candidate-h07-perth-airport-s1",
+      "sourceRecordId": "https://thewest.com.au/news/wa/significant-amount-of-sensitive-security-data-stolen-in-perth-airport-hacking-ng-b88686393z",
+      "url": "https://thewest.com.au/news/wa/significant-amount-of-sensitive-security-data-stolen-in-perth-airport-hacking-ng-b88686393z",
+      "published": {
+        "earliest": "2017-12-11",
+        "latest": "2017-12-11"
+      },
+      "observedAt": "2026-12-14T03:30:09.571Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h07-perth-airport-o0",
+      "field": "classification",
+      "value": "data_theft",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h07-perth-airport-e0"
+      ]
+    },
+    {
+      "id": "candidate-h07-perth-airport-o1",
+      "field": "occurrence",
+      "value": {
+        "earliest": "2016-03-01",
+        "latest": "2016-03-31"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h07-perth-airport-e1"
+      ]
+    },
+    {
+      "id": "candidate-h07-perth-airport-o2",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2017-12-11"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h07-perth-airport-e0"
+      ]
+    },
+    {
+      "id": "candidate-h07-perth-airport-o3",
+      "field": "claim",
+      "value": {
+        "subject": "Perth Airport",
+        "statement": "Airport CEO confirmed intrusion detected in 2016 and theft of corporate documents. Public reporting in 2017 describes prosecution, not a new attack."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h07-perth-airport-e0"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Archive year conflicts with contemporaneous reporting; exact earliest disclosure and document count unknown."
+  ],
+  "concerns": [
+    "VCDB discovery lead attributed under CC BY-SA 4.0; maintainer review required."
+  ]
+}

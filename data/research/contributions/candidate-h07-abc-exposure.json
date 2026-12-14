@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h07-abc-exposure",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h07-20261214",
+  "researchedAt": "2026-12-14T03:30:09.571Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Australian Broadcasting Corporation",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-h07-abc-exposure-archive",
+      "name": "VCDB (CC BY-SA 4.0)",
+      "url": "https://github.com/vz-risk/VCDB"
+    },
+    {
+      "id": "candidate-h07-abc-exposure-s0",
+      "name": "www.abc.net.au",
+      "url": "https://www.abc.net.au/"
+    },
+    {
+      "id": "candidate-h07-abc-exposure-s1",
+      "name": "www.abc.net.au",
+      "url": "https://www.abc.net.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h07-abc-exposure-lead",
+      "sourceId": "candidate-h07-abc-exposure-archive",
+      "sourceRecordId": "fdddd990-779c-40c1-90bf-a25f9d128e98",
+      "url": "https://github.com/vz-risk/VCDB/blob/2c5d47e91c646725835bc9f7bec5b810627561ad/data/json/validated/fdddd990-779c-40c1-90bf-a25f9d128e98.json",
+      "published": null,
+      "observedAt": "2026-12-14T03:30:09.571Z"
+    },
+    {
+      "id": "candidate-h07-abc-exposure-e0",
+      "sourceId": "candidate-h07-abc-exposure-s0",
+      "sourceRecordId": "https://www.abc.net.au/about/media-centre/statements-and-responses/abc-data-exposure/103720546",
+      "url": "https://www.abc.net.au/about/media-centre/statements-and-responses/abc-data-exposure/103720546",
+      "published": {
+        "earliest": "2017-11-17",
+        "latest": "2017-11-17"
+      },
+      "observedAt": "2026-12-14T03:30:09.571Z"
+    },
+    {
+      "id": "candidate-h07-abc-exposure-e1",
+      "sourceId": "candidate-h07-abc-exposure-s1",
+      "sourceRecordId": "https://www.abc.net.au/news/2017-11-17/abc-data-leaked-online-discovered-by-ukrainian-firm/9159022",
+      "url": "https://www.abc.net.au/news/2017-11-17/abc-data-leaked-online-discovered-by-ukrainian-firm/9159022",
+      "published": {
+        "earliest": "2017-11-17",
+        "latest": "2017-11-17"
+      },
+      "observedAt": "2026-12-14T03:30:09.571Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h07-abc-exposure-o0",
+      "field": "classification",
+      "value": "data_breach",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h07-abc-exposure-e1"
+      ]
+    },
+    {
+      "id": "candidate-h07-abc-exposure-o1",
+      "field": "detection",
+      "value": {
+        "earliest": "2017-11-16",
+        "latest": "2017-11-16"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h07-abc-exposure-e0"
+      ]
+    },
+    {
+      "id": "candidate-h07-abc-exposure-o2",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2017-11-17"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h07-abc-exposure-e0"
+      ]
+    },
+    {
+      "id": "candidate-h07-abc-exposure-o3",
+      "field": "claim",
+      "value": {
+        "subject": "Australian Broadcasting Corporation",
+        "statement": "ABC confirmed notification of exposure; reporting describes misconfigured cloud storage discovered by researchers."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h07-abc-exposure-e1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Scope review: no malicious access established; duration and affected individuals unknown."
+  ],
+  "concerns": [
+    "VCDB discovery lead attributed under CC BY-SA 4.0; maintainer review required."
+  ]
+}
