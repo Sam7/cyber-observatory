@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h11-queensland-police",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h11-20261214",
+  "researchedAt": "2026-12-14T05:03:45.876Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Queensland Police Service",
+    "aliases": [
+      "QPS"
+    ],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-h11-queensland-police-s",
+      "name": "ABC News",
+      "url": "https://www.abc.net.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h11-queensland-police-e",
+      "sourceId": "candidate-h11-queensland-police-s",
+      "sourceRecordId": "https://www.abc.net.au/news/2020-09-01/queensland-police-officer-who-leaked-wife-address-wins-appeal/12617810",
+      "url": "https://www.abc.net.au/news/2020-09-01/queensland-police-officer-who-leaked-wife-address-wins-appeal/12617810",
+      "published": {
+        "earliest": "2020-09-01",
+        "latest": "2020-09-01"
+      },
+      "observedAt": "2026-12-14T05:03:45.876Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h11-queensland-police-claim",
+      "field": "claim",
+      "value": {
+        "subject": "incident",
+        "statement": "Court reporting records guilty pleas to nine computer hacking counts involving police database access in 2013–2014; confidential information was disclosed without authority."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h11-queensland-police-e"
+      ]
+    },
+    {
+      "id": "candidate-h11-queensland-police-class",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h11-queensland-police-e"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Confirm earliest disclosure and final impact; reconcile any concurrent proposals."
+  ],
+  "concerns": [
+    "Historical archive lead; do not treat as approved publication."
+  ]
+}
