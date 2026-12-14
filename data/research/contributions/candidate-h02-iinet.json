@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h02-iinet",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h02-20261214",
+  "researchedAt": "2026-12-14T02:36:06.571Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "iiNet",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-h02-iinet-s0",
+      "name": "VCDB (CC BY-SA 4.0)",
+      "url": "https://github.com/vz-risk/VCDB"
+    },
+    {
+      "id": "candidate-h02-iinet-s1",
+      "name": "company-announcements.afr.com",
+      "url": "https://company-announcements.afr.com/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h02-iinet-e0",
+      "sourceId": "candidate-h02-iinet-s0",
+      "sourceRecordId": "eecc6648-c090-4df8-87c7-f7cf000e6ff3",
+      "url": "https://github.com/vz-risk/VCDB/blob/2c5d47e91c646725835bc9f7bec5b810627561ad/data/json/validated/EECC6648-C090-4DF8-87C7-F7CF000E6FF3.json",
+      "published": null,
+      "observedAt": "2026-12-14T02:36:06.571Z"
+    },
+    {
+      "id": "candidate-h02-iinet-e1",
+      "sourceId": "candidate-h02-iinet-s1",
+      "sourceRecordId": "https://company-announcements.afr.com/asx/tpg/339c838b-7c88-11f0-a14a-aaf2b0bbb5d6.pdf",
+      "url": "https://company-announcements.afr.com/asx/tpg/339c838b-7c88-11f0-a14a-aaf2b0bbb5d6.pdf",
+      "published": {
+        "earliest": "2025-08-19",
+        "latest": "2025-08-19"
+      },
+      "observedAt": "2026-12-14T02:36:06.571Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h02-iinet-claim",
+      "field": "claim",
+      "value": {
+        "subject": "iiNet",
+        "statement": "TPG confirmed incident on 16 August 2025; preliminary stolen employee credentials. Archive December date conflicts with issuer notice."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-iinet-e1"
+      ]
+    },
+    {
+      "id": "candidate-h02-iinet-class",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-iinet-e1"
+      ]
+    },
+    {
+      "id": "candidate-h02-iinet-date",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2025-08-19"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-iinet-e1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Confirm earliest public disclosure, final scope and incident identity."
+  ],
+  "concerns": [
+    "VCDB discovery lead attributed under CC BY-SA 4.0; upstream evidence separately cited; maintainer review required."
+  ]
+}
