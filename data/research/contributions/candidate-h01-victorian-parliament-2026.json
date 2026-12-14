@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h01-victorian-parliament-2026",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h01-20261214",
+  "researchedAt": "2026-12-14T02:33:48.056Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Parliament of Victoria",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-h01-victorian-parliament-2026-s1",
+      "name": "ABC News",
+      "url": "https://www.abc.net.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h01-victorian-parliament-2026-e1",
+      "sourceId": "candidate-h01-victorian-parliament-2026-s1",
+      "sourceRecordId": "https://www.abc.net.au/news/2026-07-30/email-inadvertently-shares-identities-of-cult-survivors-victoria/106975620",
+      "url": "https://www.abc.net.au/news/2026-07-30/email-inadvertently-shares-identities-of-cult-survivors-victoria/106975620",
+      "published": {
+        "earliest": "2026-07-30",
+        "latest": "2026-07-30"
+      },
+      "observedAt": "2026-12-14T02:33:48.056Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h01-victorian-parliament-2026-o1",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2026-07-30"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h01-victorian-parliament-2026-e1"
+      ]
+    },
+    {
+      "id": "candidate-h01-victorian-parliament-2026-o2",
+      "field": "classification",
+      "value": "data_breach",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h01-victorian-parliament-2026-e1"
+      ]
+    },
+    {
+      "id": "candidate-h01-victorian-parliament-2026-o3",
+      "field": "claim",
+      "value": {
+        "subject": "incident scope",
+        "statement": "Committee chair acknowledged an administrative email error exposing approximately 330 addresses on July 29, not July 30 as recorded in VCDB. No system intrusion established."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h01-victorian-parliament-2026-e1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Exact first public disclosure, full impact and any unverified incident details require further review."
+  ],
+  "concerns": [
+    "Assigned VCDB record prefix f405750a; independent source used, not archive summary.",
+    "Candidate only; publication eligibility and identity require maintainer review."
+  ]
+}
