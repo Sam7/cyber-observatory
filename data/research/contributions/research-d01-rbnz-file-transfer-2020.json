@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "contributionId": "research-d01-rbnz-file-transfer-2020",
+  "taskId": "research-incident-rbnz-file-transfer-2020",
+  "incidentId": "incident-rbnz-file-transfer-2020",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-d01-20261214",
+  "researchedAt": "2026-12-14T02:30:53.152Z",
+  "method": "chatgpt",
+  "outcome": "partial",
+  "sources": [
+    {
+      "id": "research-d01-rbnz-file-transfer-2020-evidence-0-source",
+      "name": "www.scoop.co.nz",
+      "url": "https://www.scoop.co.nz/"
+    },
+    {
+      "id": "research-d01-rbnz-file-transfer-2020-evidence-1-source",
+      "name": "www.rbnz.govt.nz",
+      "url": "https://www.rbnz.govt.nz/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "research-d01-rbnz-file-transfer-2020-evidence-0",
+      "sourceId": "research-d01-rbnz-file-transfer-2020-evidence-0-source",
+      "sourceRecordId": "https://www.scoop.co.nz/stories/BU2101/S00023/reserve-bank-responding-to-illegal-breach-of-data-system.htm",
+      "url": "https://www.scoop.co.nz/stories/BU2101/S00023/reserve-bank-responding-to-illegal-breach-of-data-system.htm",
+      "published": {
+        "earliest": "2021-01-10",
+        "latest": "2021-01-10"
+      },
+      "observedAt": "2026-12-14T02:30:53.152Z"
+    },
+    {
+      "id": "research-d01-rbnz-file-transfer-2020-evidence-1",
+      "sourceId": "research-d01-rbnz-file-transfer-2020-evidence-1-source",
+      "sourceRecordId": "https://www.rbnz.govt.nz/news-and-events/news/2021/05/reserve-bank-taking-action-to-respond-to-data-breach-reports",
+      "url": "https://www.rbnz.govt.nz/news-and-events/news/2021/05/reserve-bank-taking-action-to-respond-to-data-breach-reports",
+      "published": null,
+      "observedAt": "2026-12-14T02:30:53.152Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "research-d01-rbnz-file-transfer-2020-0",
+      "field": "disclosure",
+      "value": {
+        "earliest": "2021-01-10",
+        "latest": "2021-01-10"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "research-d01-rbnz-file-transfer-2020-evidence-0"
+      ]
+    },
+    {
+      "id": "research-d01-rbnz-file-transfer-2020-1",
+      "field": "classification",
+      "value": "third_party_compromise",
+      "status": "reported",
+      "evidenceIds": [
+        "research-d01-rbnz-file-transfer-2020-evidence-0"
+      ]
+    },
+    {
+      "id": "research-d01-rbnz-file-transfer-2020-2",
+      "field": "impact",
+      "value": {
+        "metric": "Estimated final response cost including internal resources",
+        "minimum": 3500000,
+        "maximum": 3500000,
+        "unit": "NZD",
+        "qualifier": "estimated"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "research-d01-rbnz-file-transfer-2020-evidence-1"
+      ]
+    }
+  ],
+  "questionsResolved": [
+    "Source-supported additional observations proposed."
+  ],
+  "questionsUnresolved": [
+    "Affected population unknown."
+  ],
+  "sourceCategoriesChecked": [
+    "issuer or official review",
+    "public reporting where applicable"
+  ],
+  "concerns": [
+    "Unapproved; evidence rights and identity require maintainer review."
+  ]
+}
