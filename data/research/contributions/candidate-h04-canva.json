@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h04-canva",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h04",
+  "researchedAt": "2026-12-14T02:37:34.761Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Canva",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "canva-source",
+      "name": "Canva",
+      "url": "https://www.canva.com/help/incident-may24/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "canva-evidence",
+      "sourceId": "canva-source",
+      "sourceRecordId": "https://www.canva.com/help/incident-may24/",
+      "url": "https://www.canva.com/help/incident-may24/",
+      "published": null,
+      "observedAt": "2026-12-14T02:37:34.761Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "canva-classification",
+      "field": "classification",
+      "value": "data_breach",
+      "status": "reported",
+      "evidenceIds": [
+        "canva-evidence"
+      ]
+    },
+    {
+      "id": "canva-occurrence",
+      "field": "occurrence",
+      "value": {
+        "earliest": "2019-05-24",
+        "latest": "2019-05-24"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "canva-evidence"
+      ]
+    },
+    {
+      "id": "canva-claim",
+      "field": "claim",
+      "value": {
+        "subject": "incident",
+        "statement": "Canva reports detecting an attack on 24 May 2019 and subsequently invalidating affected passwords."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "canva-evidence"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Two assigned VCDB records appear to describe the same event; confirm exact scope."
+  ],
+  "concerns": [
+    "Historical archive lead; maintainer identity and publication review required."
+  ]
+}

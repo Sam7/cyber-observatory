@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h04-mybudget",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h04",
+  "researchedAt": "2026-12-14T02:37:34.761Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "MyBudget Pty Ltd",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "mybudget-source",
+      "name": "ASIC",
+      "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2021-releases/21-174mr-mybudget-applies-for-afs-licence-following-asic-investigation"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "mybudget-evidence",
+      "sourceId": "mybudget-source",
+      "sourceRecordId": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2021-releases/21-174mr-mybudget-applies-for-afs-licence-following-asic-investigation",
+      "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2021-releases/21-174mr-mybudget-applies-for-afs-licence-following-asic-investigation",
+      "published": null,
+      "observedAt": "2026-12-14T02:37:34.761Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "mybudget-classification",
+      "field": "classification",
+      "value": "ransomware",
+      "status": "reported",
+      "evidenceIds": [
+        "mybudget-evidence"
+      ]
+    },
+    {
+      "id": "mybudget-occurrence",
+      "field": "occurrence",
+      "value": {
+        "earliest": "2020-05-01",
+        "latest": "2020-05-31"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "mybudget-evidence"
+      ]
+    },
+    {
+      "id": "mybudget-claim",
+      "field": "claim",
+      "value": {
+        "subject": "incident",
+        "statement": "ASIC reports 13,000 clients could not access online accounts for at least seven days in May 2020."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "mybudget-evidence"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Data exfiltration and exact onset remain uncertain."
+  ],
+  "concerns": [
+    "Historical archive lead; maintainer identity and publication review required."
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h04-service-nsw",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h04",
+  "researchedAt": "2026-12-14T02:37:34.761Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Service NSW",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "service-nsw-source",
+      "name": "Audit Office of New South Wales",
+      "url": "https://www.audit.nsw.gov.au/our-work/reports/service-nsws-handling-of-personal-information"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "service-nsw-evidence",
+      "sourceId": "service-nsw-source",
+      "sourceRecordId": "https://www.audit.nsw.gov.au/our-work/reports/service-nsws-handling-of-personal-information",
+      "url": "https://www.audit.nsw.gov.au/our-work/reports/service-nsws-handling-of-personal-information",
+      "published": null,
+      "observedAt": "2026-12-14T02:37:34.761Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "service-nsw-classification",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "service-nsw-evidence"
+      ]
+    },
+    {
+      "id": "service-nsw-occurrence",
+      "field": "occurrence",
+      "value": {
+        "earliest": "2020-03-01",
+        "latest": "2020-04-30"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "service-nsw-evidence"
+      ]
+    },
+    {
+      "id": "service-nsw-claim",
+      "field": "claim",
+      "value": {
+        "subject": "incident",
+        "statement": "Audit identified two likely related email compromise events and 47 affected staff accounts; public disclosure was 14 May 2020."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "service-nsw-evidence"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Original 186,000 estimate was revised; agency updates report approximately 103,000–104,000. Confirm event grouping."
+  ],
+  "concerns": [
+    "Historical archive lead; maintainer identity and publication review required."
+  ]
+}
