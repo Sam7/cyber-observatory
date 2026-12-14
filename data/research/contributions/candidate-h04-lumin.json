@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h04-lumin",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h04-followup",
+  "researchedAt": "2026-12-14T02:56:41.342Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Lumin PDF",
+    "aliases": [],
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "id": "lumin-source",
+      "name": "Have I Been Pwned",
+      "url": "https://haveibeenpwned.com/Breach/Luminpdf"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "lumin-evidence",
+      "sourceId": "lumin-source",
+      "sourceRecordId": "https://haveibeenpwned.com/Breach/Luminpdf",
+      "url": "https://haveibeenpwned.com/Breach/Luminpdf",
+      "published": null,
+      "observedAt": "2026-12-14T02:56:41.342Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "lumin-classification",
+      "field": "classification",
+      "value": "data_breach",
+      "status": "reported",
+      "evidenceIds": [
+        "lumin-evidence"
+      ]
+    },
+    {
+      "id": "lumin-claim",
+      "field": "claim",
+      "value": {
+        "subject": "incident",
+        "statement": "Public breach catalogue reports April 2019 database exposure and approximately 15.5 million affected email addresses."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "lumin-evidence"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Separate ransomware event not independently established; NZ legal entity and total records need corroboration. No leaked data accessed."
+  ],
+  "concerns": [
+    "Historical archive lead; maintainer identity and publication review required."
+  ]
+}
