@@ -1,0 +1,17 @@
+import { parseNcscNews } from '../sources/ncsc-news.ts';
+import { nswNoticesUrl, parseNswNotices } from '../sources/nsw-ipc-notices.ts';
+import type { FetchPolicy } from '../http/fetch.ts';
+
+export interface RecordInput { id: string; metadata: Record<string, unknown> }
+export interface Adapter {
+  id: string; url: string; policy: FetchPolicy; rights: string;
+  parse: (bytes: Uint8Array) => RecordInput[];
+}
+export const adapters: Adapter[] = [
+  { id:'nz-ncsc-news', url:'https://www.ncsc.govt.nz/rss/news/', rights:'Crown copyright CC BY 4.0 subject to exclusions; metadata only',
+    policy:{allowedHosts:['www.ncsc.govt.nz'],allowedContentTypes:['application/rss+xml'],maxBytes:1_000_000,timeoutMs:15000,maxRedirects:0,maxRetries:1},
+    parse: bytes=>parseNcscNews(bytes).items.map(i=>({id:i.sourceRecordId,metadata:{...i}})) },
+  { id:'nsw-ipc-notices',url:nswNoticesUrl,rights:'Public register metadata only; underlying notice rights require review',
+    policy:{allowedHosts:['www.ipc.nsw.gov.au'],allowedContentTypes:['text/html'],maxBytes:500_000,timeoutMs:15000,maxRedirects:0,maxRetries:1},
+    parse:bytes=>parseNswNotices(bytes).map(i=>({id:i.day+':'+i.agency,metadata:{...i,url:nswNoticesUrl}})) },
+];
