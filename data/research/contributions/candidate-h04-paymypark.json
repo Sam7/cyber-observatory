@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h04-paymypark",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h04-followup",
+  "researchedAt": "2026-12-14T02:56:41.342Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "PayMyPark",
+    "aliases": [],
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "id": "paymypark-source",
+      "name": "Insurance Business",
+      "url": "https://www.insurancebusinessmag.com/nz/news/cyber/parking-payment-app-hit-by-ransomware-attack-216698.aspx"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "paymypark-evidence",
+      "sourceId": "paymypark-source",
+      "sourceRecordId": "https://www.insurancebusinessmag.com/nz/news/cyber/parking-payment-app-hit-by-ransomware-attack-216698.aspx",
+      "url": "https://www.insurancebusinessmag.com/nz/news/cyber/parking-payment-app-hit-by-ransomware-attack-216698.aspx",
+      "published": null,
+      "observedAt": "2026-12-14T02:56:41.342Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "paymypark-classification",
+      "field": "classification",
+      "value": "ransomware",
+      "status": "reported",
+      "evidenceIds": [
+        "paymypark-evidence"
+      ]
+    },
+    {
+      "id": "paymypark-claim",
+      "field": "claim",
+      "value": {
+        "subject": "incident",
+        "statement": "Reporting quotes app creator Arthur D Riley confirming ransomware and investigation; company had not identified personal data breach."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "paymypark-evidence"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Archive January date conflicts with March reporting; exact onset unknown."
+  ],
+  "concerns": [
+    "Historical archive lead; maintainer identity and publication review required."
+  ]
+}
