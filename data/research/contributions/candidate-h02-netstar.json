@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h02-netstar",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h02-20261214",
+  "researchedAt": "2026-12-14T02:36:06.571Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Netstar Australia",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-h02-netstar-s0",
+      "name": "VCDB (CC BY-SA 4.0)",
+      "url": "https://github.com/vz-risk/VCDB"
+    },
+    {
+      "id": "candidate-h02-netstar-s1",
+      "name": "www.insurancebusinessmag.com",
+      "url": "https://www.insurancebusinessmag.com/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h02-netstar-e0",
+      "sourceId": "candidate-h02-netstar-s0",
+      "sourceRecordId": "de40ddf5-da97-4e82-8232-7a6caeb02355",
+      "url": "https://github.com/vz-risk/VCDB/blob/2c5d47e91c646725835bc9f7bec5b810627561ad/data/json/validated/DE40DDF5-DA97-4E82-8232-7A6CAEB02355.json",
+      "published": null,
+      "observedAt": "2026-12-14T02:36:06.571Z"
+    },
+    {
+      "id": "candidate-h02-netstar-e1",
+      "sourceId": "candidate-h02-netstar-s1",
+      "sourceRecordId": "https://www.insurancebusinessmag.com/au/news/cyber/netstar-australia-listed-on-ransomware-site-after-alleged-data-theft-560966.aspx",
+      "url": "https://www.insurancebusinessmag.com/au/news/cyber/netstar-australia-listed-on-ransomware-site-after-alleged-data-theft-560966.aspx",
+      "published": {
+        "earliest": "2026-01-05",
+        "latest": "2026-01-05"
+      },
+      "observedAt": "2026-12-14T02:36:06.571Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h02-netstar-claim",
+      "field": "claim",
+      "value": {
+        "subject": "Netstar Australia",
+        "statement": "Media reports attacker allegation of data theft in December 2025; no independent confirmation of compromise or encryption."
+      },
+      "status": "claimed",
+      "evidenceIds": [
+        "candidate-h02-netstar-e1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Confirm earliest public disclosure, final scope and incident identity."
+  ],
+  "concerns": [
+    "VCDB discovery lead attributed under CC BY-SA 4.0; upstream evidence separately cited; maintainer review required.",
+    "Unconfirmed allegation; do not count as confirmed attack."
+  ]
+}
