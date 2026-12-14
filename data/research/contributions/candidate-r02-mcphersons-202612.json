@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-r02-mcphersons-202612",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-r02-20261214",
+  "researchedAt": "2026-12-14T02:22:00Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "McPherson's Limited",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "mcphersons-source-0",
+      "name": "Reuters via CNA",
+      "url": "https://www.channelnewsasia.com/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "mcphersons-evidence-0",
+      "sourceId": "mcphersons-source-0",
+      "sourceRecordId": "https://www.channelnewsasia.com/business/australian-cyber-breaches-mount-in-2026-6603826",
+      "url": "https://www.channelnewsasia.com/business/australian-cyber-breaches-mount-in-2026-6603826",
+      "published": null,
+      "observedAt": "2026-12-14T02:22:00Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "mcphersons-disclosure",
+      "field": "disclosure",
+      "value": {
+        "earliest": "2026-12-10",
+        "latest": "2026-12-10"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "mcphersons-evidence-0"
+      ]
+    },
+    {
+      "id": "mcphersons-obs-0",
+      "field": "detection",
+      "value": {
+        "earliest": "2026-12-09",
+        "latest": "2026-12-09"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "mcphersons-evidence-0"
+      ]
+    },
+    {
+      "id": "mcphersons-obs-1",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "mcphersons-evidence-0"
+      ]
+    },
+    {
+      "id": "mcphersons-obs-2",
+      "field": "claim",
+      "value": {
+        "subject": "McPherson's Limited",
+        "statement": "Company reported IT disruption preventing fulfilment of orders placed since detection."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "mcphersons-evidence-0"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Original ASX filing and data exposure scope."
+  ],
+  "concerns": [
+    "Unreviewed research candidate; identity and evidence rights require maintainer review.",
+    "Secondary reporting only; original issuer statement not independently retrieved."
+  ]
+}
