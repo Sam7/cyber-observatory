@@ -1,3 +1,4 @@
+import { gdeltUrl, parseGdelt } from '../sources/gdelt.ts';
 import { parseNcscNews } from '../sources/ncsc-news.ts';
 import { nswNoticesUrl, parseNswNotices } from '../sources/nsw-ipc-notices.ts';
 import type { FetchPolicy } from '../http/fetch.ts';
@@ -14,4 +15,9 @@ export const adapters: Adapter[] = [
   { id:'nsw-ipc-notices',url:nswNoticesUrl,rights:'Public register metadata only; underlying notice rights require review',
     policy:{allowedHosts:['www.ipc.nsw.gov.au'],allowedContentTypes:['text/html'],maxBytes:500_000,timeoutMs:15000,maxRedirects:0,maxRetries:1},
     parse:bytes=>parseNswNotices(bytes).map(i=>({id:i.day+':'+i.agency,metadata:{...i,url:nswNoticesUrl}})) },
+  ...(['australia','newzealand'] as const).map(country=>({
+    id:'gdelt-'+country,url:gdeltUrl(country),rights:'GDELT attribution; discovery metadata only; publisher rights reserved',
+    policy:{allowedHosts:['api.gdeltproject.org'],allowedContentTypes:['application/json'],maxBytes:2_000_000,timeoutMs:30000,maxRedirects:0,maxRetries:0},
+    parse:parseGdelt
+  })),
 ];

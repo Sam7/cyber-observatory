@@ -24,6 +24,11 @@ export function buildAcquisitionResearch(raw:unknown,rawDataset:unknown,rawHints
    const relevant=/\b(?:cyber.?attack|breach|incident|ransomware|compromis\w*|extortion)\b/i.test(m.title);
    return {...base,kind:'news' as const,metadata:m,identityHints:[],matchReasons:matches.matchReasons,priority:relevant?1:4};
   }
+  if(r.sourceId==='gdelt-australia'||r.sourceId==='gdelt-newzealand'){
+   const m=z.object({url:z.url(),seenAt:z.iso.datetime(),domain:z.string(),sourceCountry:z.string(),language:z.string()}).parse(revision.metadata);
+   const matches=match({names:[],evidence:[{url:m.url,sourceId:r.sourceId,sourceRecordId:r.id}]});
+   return {...base,kind:'media' as const,metadata:m,identityHints:[],matchReasons:matches.matchReasons,priority:1};
+  }
   if(r.sourceId==='nsw-ipc-notices'){
    const m=notice.parse(revision.metadata);
    const matches=match({names:[m.agency],evidence:[{url:m.url,sourceId:r.sourceId,sourceRecordId:r.id}]});
@@ -35,5 +40,5 @@ export function buildAcquisitionResearch(raw:unknown,rawDataset:unknown,rawHints
  const historicalRows=rows.filter(r=>r.kind==='historical'&&r.priority===3);
  const offset=Math.floor(Date.parse(day)/86400000)%Math.max(1,historicalRows.length);
  const rotating=[...historicalRows.slice(offset),...historicalRows.slice(0,offset)].slice(0,5);
- return {version:1,asOf:day,baseSnapshot:fingerprintDataset(dataset),counts:{total:rows.length,historical:rows.filter(r=>r.kind==='historical').length,news:rows.filter(r=>r.kind==='news').length,notices:rows.filter(r=>r.kind==='notice').length},recommended:[...rows.filter(r=>r.priority===1).slice(0,10),...rows.filter(r=>r.priority===2).slice(0,5),...rotating],records:rows};
+ return {version:1,asOf:day,baseSnapshot:fingerprintDataset(dataset),counts:{total:rows.length,historical:rows.filter(r=>r.kind==='historical').length,news:rows.filter(r=>r.kind==='news').length,media:rows.filter(r=>r.kind==='media').length,notices:rows.filter(r=>r.kind==='notice').length},recommended:[...rows.filter(r=>r.priority===1&&r.kind!=='media').slice(0,10),...rows.filter(r=>r.kind==='media').sort((a,b)=>String(b.metadata.seenAt).localeCompare(String(a.metadata.seenAt))).slice(0,10),...rows.filter(r=>r.priority===2).slice(0,5),...rotating],records:rows};
 }
