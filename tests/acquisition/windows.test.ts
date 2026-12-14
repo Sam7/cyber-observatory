@@ -8,6 +8,11 @@ describe('historical search windows',()=>{
   expect(windows[11].start).toBe('2026-09-21T00:00:00.000Z');
   expect(windows[0].start).toBe(windows[1].end);
  });
+ it('keeps checkpoints stable throughout a UTC week',()=>{
+  expect(historicalWindows('2026-12-15T01:00:00Z')).toEqual(historicalWindows('2026-12-14T01:00:00Z'));
+  const next=historicalWindows('2026-12-21T01:00:00Z');
+  expect(next.slice(1)).toEqual(historicalWindows('2026-12-14T01:00:00Z').slice(0,11));
+ });
  it('splits saturated windows and stops below an hour',()=>{
   const w=historicalWindows('2026-12-14T01:00:00Z')[0];
   const [a,b]=splitWindow(w);

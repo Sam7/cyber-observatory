@@ -61,9 +61,10 @@ for(const adapter of adapters.filter(a=>a.id.startsWith('gdelt-'))){
    for(const child of children)await visit(child);
   }catch(e){stats.errors++;next[k]={status:'error',checkedAt,error:String(e.message??e).slice(0,300)};}
  };
- for(const root of roots)await visit(root);
+ // Oldest first prevents the oldest available week from expiring before collection.
+ for(const root of [...roots].reverse())await visit(root);
  history.sources[adapter.id]=next;
- sources.push({id:adapter.id+'-history',status:stats.errors?'error':'ok',checkedAt,...stats,windows:Object.values(next).reduce((a,w)=>(a[w.status]=(a[w.status]??0)+1,a),{}),rootWindows:roots.length});
+ sources.push({id:adapter.id+'-history',status:stats.errors?'error':'ok',checkedAt,...stats,windows:Object.values(next).reduce((a,w)=>(a[w.status]=(a[w.status]??0)+1,a),{}),rootWindows:roots.length,pendingRoots:roots.filter(w=>!next[key(w)]).length});
 }
 const vcdb=JSON.parse(await readFile('data/review/vcdb-anz-index.json','utf8'));
 if(vcdb.source.id!=='vcdb'||vcdb.source.licence!=='CC-BY-SA-4.0'||vcdb.candidates.length!==vcdb.counts.candidates)throw new Error('Invalid VCDB review index');
