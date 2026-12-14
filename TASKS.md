@@ -46,6 +46,14 @@ Other backlog work is deferred from v0.1 unless it blocks one of these steps.
 - **OPS-003 — Vercel deployment** | READY | Dependencies: OPS-001, SEC-001. Document and validate static deployment, bot-author and workflow trigger behaviour and secure fallback; obtain authorisation before deployment.
 - **OPS-004 — Open-source contribution** | READY | Dependencies: OPS-001. Establish verified contributor workflow, private security reporting, dependency updates and owner-selected software licence separate from data rights.
 
+## P1 — quantitative threat activity (separate from incident publication)
+
+- **TEL-001 — Cloudflare Radar feasibility and rights** | READY | Dependencies: none. [Issue #44](https://github.com/Sam7/cyber-observatory/issues/44). Verify real authenticated WAF and DDoS telemetry, destination roles, units, denominators, history, coverage, limits and redistribution rights; document metric-specific go/no-go with reproducible evidence.
+- **TEL-002 — Telemetry ingestion and static publication** | BLOCKED | Dependencies: TEL-001 successful feasibility/rights gate. [Issue #45](https://github.com/Sam7/cyber-observatory/issues/45). Implement independent strict schemas, daily history, provider-correct window projections, source health and safe scheduled publication; verify real data, idempotency, failure recovery and hosted runs.
+- **TEL-003 — Threat Activity globe workspace** | BLOCKED | Dependencies: TEL-002. [Issue #46](https://github.com/Sam7/cyber-observatory/issues/46). Integrate real static telemetry with Impact/Threat Activity/Threat Actors modes, supported geography and time controls, accessible trends and detail panels; verify desktop/mobile, performance and incident regressions.
+
+Additional providers are deferred; these tasks do not displace the v0.1 release order.
+
 ## P2 — explicitly deferred
 
 - **INT-001 — International expansion** | READY | Dependencies: DAT-003, DAT-004, OPS-002. Only after ANZ coverage is strong, assess a jurisdiction's sources and rights, add coverage metadata and demonstrate a tested vertical slice without implying global completeness.
