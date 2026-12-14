@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-r01-regis-healthcare-202612",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-r01-20261214",
+  "researchedAt": "2026-12-14T02:20:00Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Regis Healthcare Limited",
+    "aliases": [
+      "Regis"
+    ],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "regis-healthcare-s1",
+      "name": "Regis Healthcare ASX announcement",
+      "url": "https://www.asx.com.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "regis-healthcare-e1",
+      "sourceId": "regis-healthcare-s1",
+      "sourceRecordId": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03171181-3A708329#page=1",
+      "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03171181-3A708329#page=1",
+      "locator": "Board-authorised announcement, page 1",
+      "published": {
+        "earliest": "2026-12-04",
+        "latest": "2026-12-04"
+      },
+      "observedAt": "2026-12-14T02:20:00Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "regis-healthcare-o1",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2026-12-04"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "regis-healthcare-e1"
+      ]
+    },
+    {
+      "id": "regis-healthcare-o2",
+      "field": "occurrence",
+      "value": {
+        "earliest": "2026-12-01",
+        "latest": "2026-12-01"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "regis-healthcare-e1"
+      ]
+    },
+    {
+      "id": "regis-healthcare-o3",
+      "field": "claim",
+      "value": {
+        "subject": "impact",
+        "statement": "Regis reported limited employee, resident and visitor data affected; its investigation had not identified affected clinical or financial information and care continued.",
+        "development": "impact"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "regis-healthcare-e1"
+      ]
+    },
+    {
+      "id": "regis-healthcare-o4",
+      "field": "claim",
+      "value": {
+        "subject": "response",
+        "statement": "Regis notified cyber security, privacy and law enforcement authorities.",
+        "development": "response"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "regis-healthcare-e1"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Exact data categories, affected population and access mechanism unknown."
+  ],
+  "concerns": []
+}
