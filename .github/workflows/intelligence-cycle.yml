@@ -24,6 +24,10 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - run: npm ci --ignore-scripts
+      - name: Acquire broad source inventory
+        id: acquisition
+        continue-on-error: true
+        run: node scripts/acquire-sources.mjs
       - name: Collect official sources
         id: collect
         continue-on-error: true
@@ -40,7 +44,7 @@ jobs:
           node --input-type=module -e 'import fs from "node:fs"; const a=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); console.log("## Dataset inventory"); for(const [k,v] of Object.entries(a.counts)) console.log("- "+k+": "+v);' "$RUNNER_TEMP/audit.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Commit collection and research metadata
         run: |
-          git add -- public/data/source-leads.json data/generated/source-review.json data/generated/research-queue.json data/generated/research-context
+          git add -- data/acquisition public/data/source-leads.json data/generated/source-review.json data/generated/research-queue.json data/generated/research-context
           if git diff --cached --quiet; then exit 0; fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh daily intelligence inputs'
           git push origin HEAD:refs/heads/main
@@ -48,7 +52,7 @@ jobs:
         if: success() || failure()
         run: npm run data:verify:live
       - name: Report degraded collection
-        if: steps.collect.outcome == 'failure'
+        if: steps.collect.outcome == 'failure' || steps.acquisition.outcome == 'failure'
         run: |
           echo 'One or more sources failed; retained records may be stale.' >> "$GITHUB_STEP_SUMMARY"
           exit 1
