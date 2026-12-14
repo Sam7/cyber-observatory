@@ -2,8 +2,9 @@ import { spawnSync } from 'node:child_process';
 
 const branch = process.env.VERCEL_GIT_COMMIT_REF ?? '';
 const previous = process.env.VERCEL_GIT_PREVIOUS_SHA ?? '';
-if (branch.startsWith('research/')) {
-  console.log('Research proposals are reviewed through GitHub.');
+if (branch !== 'main') {
+  // Defense in depth: the Git deployment filter prevents preview deployments.
+  console.log('Only main is eligible for Vercel builds.');
   process.exitCode = 0;
 } else if (/^[a-f0-9]{40}$/.test(previous)) {
   // Vercel builds when the previous deployment is unknown, outside its shallow clone,
