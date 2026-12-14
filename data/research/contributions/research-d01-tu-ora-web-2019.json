@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "contributionId": "research-d01-tu-ora-web-2019",
+  "taskId": "research-incident-tu-ora-web-2019",
+  "incidentId": "incident-tu-ora-web-2019",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-d01-20261214",
+  "researchedAt": "2026-12-14T02:30:53.152Z",
+  "method": "chatgpt",
+  "outcome": "partial",
+  "sources": [
+    {
+      "id": "research-d01-tu-ora-web-2019-evidence-1-source",
+      "name": "www.1news.co.nz",
+      "url": "https://www.1news.co.nz/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "research-d01-tu-ora-web-2019-evidence-1",
+      "sourceId": "research-d01-tu-ora-web-2019-evidence-1-source",
+      "sourceRecordId": "https://www.1news.co.nz/2019/10/04/private-medical-data-of-one-million-people-potentially-breached-after-hacking-of-tu-ora-compass-healths-website/",
+      "url": "https://www.1news.co.nz/2019/10/04/private-medical-data-of-one-million-people-potentially-breached-after-hacking-of-tu-ora-compass-healths-website/",
+      "published": {
+        "earliest": "2019-10-05",
+        "latest": "2019-10-05"
+      },
+      "observedAt": "2026-12-14T02:30:53.152Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "research-d01-tu-ora-web-2019-0",
+      "field": "occurrence",
+      "value": {
+        "earliest": "2019-08-05",
+        "latest": "2019-08-05"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "times-age-tu-ora-2019"
+      ]
+    },
+    {
+      "id": "research-d01-tu-ora-web-2019-1",
+      "field": "classification",
+      "value": "service_disruption",
+      "status": "reported",
+      "evidenceIds": [
+        "times-age-tu-ora-2019"
+      ]
+    },
+    {
+      "id": "research-d01-tu-ora-web-2019-2",
+      "field": "impact",
+      "value": {
+        "metric": "Affiliated Wairarapa practice websites unavailable",
+        "minimum": 4,
+        "maximum": 4,
+        "unit": "websites",
+        "qualifier": "reported"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "times-age-tu-ora-2019"
+      ]
+    },
+    {
+      "id": "research-d01-tu-ora-web-2019-3",
+      "field": "claim",
+      "value": {
+        "subject": "Tu Ora",
+        "statement": "October investigation identified earlier attacks dating back to 2016; potential patient exposure cannot be attributed solely to August website incident."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "research-d01-tu-ora-web-2019-evidence-1"
+      ]
+    }
+  ],
+  "questionsResolved": [
+    "Source-supported additional observations proposed."
+  ],
+  "questionsUnresolved": [
+    "Earliest public disclosure and actual patient access unknown."
+  ],
+  "sourceCategoriesChecked": [
+    "issuer or official review",
+    "public reporting where applicable"
+  ],
+  "concerns": [
+    "Unapproved; evidence rights and identity require maintainer review."
+  ]
+}
