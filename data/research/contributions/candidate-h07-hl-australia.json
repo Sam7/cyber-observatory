@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h07-hl-australia",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h07-20261214",
+  "researchedAt": "2026-12-14T03:30:09.571Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "H&L Australia",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-h07-hl-australia-archive",
+      "name": "VCDB (CC BY-SA 4.0)",
+      "url": "https://github.com/vz-risk/VCDB"
+    },
+    {
+      "id": "candidate-h07-hl-australia-s0",
+      "name": "www.abc.net.au",
+      "url": "https://www.abc.net.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h07-hl-australia-lead",
+      "sourceId": "candidate-h07-hl-australia-archive",
+      "sourceRecordId": "28f6a623-7831-4eb2-b0cb-2ddd777280a6",
+      "url": "https://github.com/vz-risk/VCDB/blob/2c5d47e91c646725835bc9f7bec5b810627561ad/data/json/validated/28F6A623-7831-4EB2-B0CB-2DDD777280A6.json",
+      "published": null,
+      "observedAt": "2026-12-14T03:30:09.571Z"
+    },
+    {
+      "id": "candidate-h07-hl-australia-e0",
+      "sourceId": "candidate-h07-hl-australia-s0",
+      "sourceRecordId": "https://www.abc.net.au/news/2016-09-22/point-of-sale-software-company-hacked/7868598",
+      "url": "https://www.abc.net.au/news/2016-09-22/point-of-sale-software-company-hacked/7868598",
+      "published": {
+        "earliest": "2016-09-22",
+        "latest": "2016-09-22"
+      },
+      "observedAt": "2026-12-14T03:30:09.571Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h07-hl-australia-o0",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h07-hl-australia-e0"
+      ]
+    },
+    {
+      "id": "candidate-h07-hl-australia-o1",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2016-09-22"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h07-hl-australia-e0"
+      ]
+    },
+    {
+      "id": "candidate-h07-hl-australia-o2",
+      "field": "claim",
+      "value": {
+        "subject": "H&L Australia",
+        "statement": "CEO confirmed compromise of CRM server holding marketing and client information; denied financial data theft. ALH denied compromise of its customer data."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h07-hl-australia-e0"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Archive July occurrence unverified; exact intrusion date and extent unknown."
+  ],
+  "concerns": [
+    "VCDB discovery lead attributed under CC BY-SA 4.0; maintainer review required."
+  ]
+}
