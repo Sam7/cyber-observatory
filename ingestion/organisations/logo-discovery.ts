@@ -70,7 +70,7 @@ export async function discoverWikimedia(org: OrganisationInput, read: JsonReader
     const logos = [];
     for (const filename of values(claims.P154).slice(0, 2)) {
       // Prevent a statement from expanding the requested title list.
-      if (filename.includes('|') || /[\u0000-\u001f]/u.test(filename)) continue;
+      if (filename.includes('|') || Array.from(filename).some(character => character.charCodeAt(0) < 32)) continue;
       const result = commonsResponse.parse(await read(api(commons, {
         action: 'query', formatversion: '2', titles: 'File:' + filename,
         prop: 'imageinfo', iiprop: 'url|mime|size|sha1|timestamp|extmetadata',
