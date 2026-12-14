@@ -19,7 +19,7 @@ jobs:
           node-version: '24'
       - run: npm ci
       - run: npx vitest run tests/telemetry
-      - run: node scripts/telemetry-collect.mjs
+      - run: node scripts/telemetry-history.mjs
         env:
           CLOUDFLARE_RADAR_API_TOKEN: ${{ secrets.CLOUDFLARE_RADAR_API_TOKEN }}
       - if: always()
