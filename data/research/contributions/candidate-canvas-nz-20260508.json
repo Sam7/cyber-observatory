@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-canvas-nz-20260508",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "manual-cycle-20261214",
+  "researchedAt": "2026-12-14T00:41:40.744Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Canvas learning management system",
+    "aliases": [],
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "id": "nz-ncsc-public",
+      "name": "New Zealand National Cyber Security Centre",
+      "url": "https://www.ncsc.govt.nz/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-canvas-ncsc-20260508",
+      "sourceId": "nz-ncsc-public",
+      "sourceRecordId": "https://www.ncsc.govt.nz/news/canvas-data-breach-affecting-some-learning-institutions/",
+      "url": "https://www.ncsc.govt.nz/news/canvas-data-breach-affecting-some-learning-institutions/",
+      "published": {
+        "earliest": "2026-05-08",
+        "latest": "2026-05-08"
+      },
+      "observedAt": "2026-12-14T00:41:40.744Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "canvas-nz-breach",
+      "field": "classification",
+      "value": "data_breach",
+      "evidenceIds": [
+        "ev-canvas-ncsc-20260508"
+      ],
+      "status": "reported"
+    },
+    {
+      "id": "canvas-nz-impact",
+      "field": "claim",
+      "value": {
+        "subject": "affected institutions",
+        "statement": "NCSC reported that some New Zealand education providers were affected by a breach of the Canvas platform."
+      },
+      "evidenceIds": [
+        "ev-canvas-ncsc-20260508"
+      ],
+      "status": "reported"
+    }
+  ],
+  "unresolvedQuestions": [
+    "Identify responsible legal organisation, affected institutions, original disclosure date and global incident identity."
+  ],
+  "concerns": [
+    "Proposed organisation is a platform name, not verified legal entity. Source feed date differs from local article date; do not infer incident date."
+  ]
+}

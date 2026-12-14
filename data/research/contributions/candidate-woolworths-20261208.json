@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-woolworths-20261208",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "manual-cycle-20261214",
+  "researchedAt": "2026-12-14T00:41:40.744Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Woolworths Group",
+    "aliases": [
+      "Woolworths Group Limited"
+    ],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "asx-public-announcements",
+      "name": "ASX market announcements",
+      "url": "https://announcements.asx.com.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-wwg-20261208",
+      "sourceId": "asx-public-announcements",
+      "sourceRecordId": "https://announcements.asx.com.au/asxpdf/20261208/pdf/077ly3k78h6261.pdf",
+      "url": "https://announcements.asx.com.au/asxpdf/20261208/pdf/077ly3k78h6261.pdf",
+      "published": {
+        "earliest": "2026-12-08",
+        "latest": "2026-12-08"
+      },
+      "observedAt": "2026-12-14T00:41:40.744Z"
+    },
+    {
+      "id": "ev-wwg-20261214",
+      "sourceId": "asx-public-announcements",
+      "sourceRecordId": "https://announcements.asx.com.au/asxpdf/20261214/pdf/077t1md67r9rgq.pdf",
+      "url": "https://announcements.asx.com.au/asxpdf/20261214/pdf/077t1md67r9rgq.pdf",
+      "published": {
+        "earliest": "2026-12-14",
+        "latest": "2026-12-14"
+      },
+      "observedAt": "2026-12-14T00:41:40.744Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "wwg8-disclosure",
+      "field": "disclosure",
+      "value": {
+        "earliest": "2026-12-08",
+        "latest": "2026-12-08"
+      },
+      "evidenceIds": [
+        "ev-wwg-20261208"
+      ],
+      "status": "reported"
+    },
+    {
+      "id": "wwg8-disruption",
+      "field": "classification",
+      "value": "service_disruption",
+      "evidenceIds": [
+        "ev-wwg-20261208",
+        "ev-wwg-20261214"
+      ],
+      "status": "reported"
+    },
+    {
+      "id": "wwg8-sales",
+      "field": "claim",
+      "value": {
+        "subject": "sales impact",
+        "statement": "Company estimated approximately AUD 180 million in lost group sales from the second incident through 13 December, including approximately AUD 140 million in Australian Food.",
+        "development": "impact"
+      },
+      "evidenceIds": [
+        "ev-wwg-20261214"
+      ],
+      "status": "reported"
+    },
+    {
+      "id": "wwg8-recovery",
+      "field": "claim",
+      "value": {
+        "subject": "service restoration",
+        "statement": "On 14 December online commerce remained closed and restoration had begun without a full restoration timeline.",
+        "development": "recovery"
+      },
+      "evidenceIds": [
+        "ev-wwg-20261214"
+      ],
+      "status": "reported"
+    }
+  ],
+  "unresolvedQuestions": [
+    "Relationship to first incident; attacker identity; exact recovery date."
+  ],
+  "concerns": [
+    "Same organisation as 4 December candidate; company explicitly describes a second incident. Identity review required. Sales impact is not total financial loss."
+  ]
+}
