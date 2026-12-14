@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h04-nsw-police",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h04-followup",
+  "researchedAt": "2026-12-14T02:56:41.342Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "NSW Police Force",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "nsw-police-source",
+      "name": "NSW Parliament",
+      "url": "https://www.parliament.nsw.gov.au/parliamentary-business/questions-answers-tracking-details?id=55190"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "nsw-police-evidence",
+      "sourceId": "nsw-police-source",
+      "sourceRecordId": "https://www.parliament.nsw.gov.au/parliamentary-business/questions-answers-tracking-details?id=55190",
+      "url": "https://www.parliament.nsw.gov.au/parliamentary-business/questions-answers-tracking-details?id=55190",
+      "published": null,
+      "observedAt": "2026-12-14T02:56:41.342Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "nsw-police-classification",
+      "field": "classification",
+      "value": "data_breach",
+      "status": "reported",
+      "evidenceIds": [
+        "nsw-police-evidence"
+      ]
+    },
+    {
+      "id": "nsw-police-claim",
+      "field": "claim",
+      "value": {
+        "subject": "incident",
+        "statement": "Minister confirmed an administrative email disclosure involving more than 150 complainants; apology and internal review were planned."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "nsw-police-evidence"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Administrative disclosure, not established malicious cyberattack; publication scope requires review."
+  ],
+  "concerns": [
+    "Historical archive lead; maintainer identity and publication review required."
+  ]
+}
