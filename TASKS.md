@@ -31,6 +31,8 @@ Other backlog work is deferred from v0.1 unless it blocks one of these steps.
 
 ## P1 — depth and operations
 
+- **ORG-001 — Organisation branding discovery** | IN_PROGRESS | Manual Wikimedia candidate discovery and fixture tests added; live coverage, CI verification, reviewed identity and rights, pinned GitHub adapters, asset processing and publication remain outstanding. See [branding design](docs/ORGANISATION_BRANDING.md).
+
 - **UX-002 — Historical analysis** | IN_PROGRESS | Dependencies: UX-001, DAT-003. Show dated trends with coverage and missingness; test period boundaries and filtered counts.
 - **DAT-005 — Actor profiles** | READY | Dependencies: DAT-004. Present aliases and sourced attribution separately from claims and unknown origin; test disputes.
 - **UX-003 — Accessibility and responsive review** | IN_PROGRESS | Dependencies: MAP-002. Test keyboard, screen reader alternatives, contrast, motion and mobile; resolve identified barriers.
