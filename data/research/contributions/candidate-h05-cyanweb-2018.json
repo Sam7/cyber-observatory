@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h05-cyanweb-2018",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h05-20261214",
+  "researchedAt": "2026-12-14T02:57:46.030Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Cyanweb Solutions",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-h05-cyanweb-2018-archive",
+      "name": "VCDB (CC BY-SA 4.0)",
+      "url": "https://github.com/vz-risk/VCDB"
+    },
+    {
+      "id": "candidate-h05-cyanweb-2018-s0",
+      "name": "cybersecurityhunter.com",
+      "url": "https://cybersecurityhunter.com/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h05-cyanweb-2018-lead",
+      "sourceId": "candidate-h05-cyanweb-2018-archive",
+      "sourceRecordId": "bde30a8d-c01a-4b54-b7c6-c66e51235c68",
+      "url": "https://github.com/vz-risk/VCDB/blob/2c5d47e91c646725835bc9f7bec5b810627561ad/data/json/validated/bde30a8d-c01a-4b54-b7c6-c66e51235c68.json",
+      "published": null,
+      "observedAt": "2026-12-14T02:57:46.030Z"
+    },
+    {
+      "id": "candidate-h05-cyanweb-2018-e0",
+      "sourceId": "candidate-h05-cyanweb-2018-s0",
+      "sourceRecordId": "https://cybersecurityhunter.com/cyanweb-solutions-cyber-incident-july-2018/",
+      "url": "https://cybersecurityhunter.com/cyanweb-solutions-cyber-incident-july-2018/",
+      "published": null,
+      "observedAt": "2026-12-14T02:57:46.030Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h05-cyanweb-2018-o0",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h05-cyanweb-2018-e0"
+      ]
+    },
+    {
+      "id": "candidate-h05-cyanweb-2018-o1",
+      "field": "claim",
+      "value": {
+        "subject": "Cyanweb Solutions",
+        "statement": "Retrospective reporting citing a company advisory describes destruction of hosted data and backups; copying of data not established."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h05-cyanweb-2018-e0"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Original CRN report inaccessible; date on retrospective page may be incident date rather than publication; final client impact unknown."
+  ],
+  "concerns": [
+    "VCDB discovery lead attributed under CC BY-SA 4.0; independent source observations require maintainer review."
+  ]
+}

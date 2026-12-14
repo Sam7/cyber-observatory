@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h05-pexa-subscriber-2018",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h05-20261214",
+  "researchedAt": "2026-12-14T02:57:46.030Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "PEXA (affected subscriber incident)",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-h05-pexa-subscriber-2018-archive",
+      "name": "VCDB (CC BY-SA 4.0)",
+      "url": "https://github.com/vz-risk/VCDB"
+    },
+    {
+      "id": "candidate-h05-pexa-subscriber-2018-s0",
+      "name": "www.pexa-group.com",
+      "url": "https://www.pexa-group.com/"
+    },
+    {
+      "id": "candidate-h05-pexa-subscriber-2018-s1",
+      "name": "lplc.com.au",
+      "url": "https://lplc.com.au/"
+    },
+    {
+      "id": "candidate-h05-pexa-subscriber-2018-s2",
+      "name": "www.itnews.com.au",
+      "url": "https://www.itnews.com.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h05-pexa-subscriber-2018-lead",
+      "sourceId": "candidate-h05-pexa-subscriber-2018-archive",
+      "sourceRecordId": "504548e1-30d8-4584-a108-503bb6b19473",
+      "url": "https://github.com/vz-risk/VCDB/blob/2c5d47e91c646725835bc9f7bec5b810627561ad/data/json/validated/504548e1-30d8-4584-a108-503bb6b19473.json",
+      "published": null,
+      "observedAt": "2026-12-14T02:57:46.030Z"
+    },
+    {
+      "id": "candidate-h05-pexa-subscriber-2018-e0",
+      "sourceId": "candidate-h05-pexa-subscriber-2018-s0",
+      "sourceRecordId": "https://www.pexa-group.com/content-hub/news/statement-from-acting-ceo-james-ruddock/",
+      "url": "https://www.pexa-group.com/content-hub/news/statement-from-acting-ceo-james-ruddock/",
+      "published": {
+        "earliest": "2018-06-23",
+        "latest": "2018-06-23"
+      },
+      "observedAt": "2026-12-14T02:57:46.030Z"
+    },
+    {
+      "id": "candidate-h05-pexa-subscriber-2018-e1",
+      "sourceId": "candidate-h05-pexa-subscriber-2018-s1",
+      "sourceRecordId": "https://lplc.com.au/uploads/main/News-and-Alerts/Pexa-email-eft.pdf#page=1",
+      "url": "https://lplc.com.au/uploads/main/News-and-Alerts/Pexa-email-eft.pdf#page=1",
+      "published": null,
+      "observedAt": "2026-12-14T02:57:46.030Z"
+    },
+    {
+      "id": "candidate-h05-pexa-subscriber-2018-e2",
+      "sourceId": "candidate-h05-pexa-subscriber-2018-s2",
+      "sourceRecordId": "https://www.itnews.com.au/news/pexa-account-compromise-sees-family-lose-home-sale-funds-495249",
+      "url": "https://www.itnews.com.au/news/pexa-account-compromise-sees-family-lose-home-sale-funds-495249",
+      "published": {
+        "earliest": "2018-06-22",
+        "latest": "2018-06-22"
+      },
+      "observedAt": "2026-12-14T02:57:46.030Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h05-pexa-subscriber-2018-o0",
+      "field": "classification",
+      "value": "credential_compromise",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h05-pexa-subscriber-2018-e0"
+      ]
+    },
+    {
+      "id": "candidate-h05-pexa-subscriber-2018-o1",
+      "field": "detection",
+      "value": {
+        "earliest": "2018-06-18",
+        "latest": "2018-06-18"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h05-pexa-subscriber-2018-e0"
+      ]
+    },
+    {
+      "id": "candidate-h05-pexa-subscriber-2018-o2",
+      "field": "disclosure",
+      "value": {
+        "earliest": null,
+        "latest": "2018-06-22"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h05-pexa-subscriber-2018-e2"
+      ]
+    },
+    {
+      "id": "candidate-h05-pexa-subscriber-2018-o3",
+      "field": "impact",
+      "value": {
+        "metric": "Settlement funds diverted before recovery",
+        "minimum": 250000,
+        "maximum": 250000,
+        "unit": "AUD",
+        "qualifier": "reported"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h05-pexa-subscriber-2018-e1"
+      ]
+    },
+    {
+      "id": "candidate-h05-pexa-subscriber-2018-o4",
+      "field": "claim",
+      "value": {
+        "subject": "PEXA (affected subscriber incident)",
+        "statement": "PEXA states practitioner email and subscriber account were compromised, not its platform. Candidate concerns the specific settlement diversion, not all subscriber fraud cases."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h05-pexa-subscriber-2018-e0"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Actual conveyancer identity unknown; PEXA is associated platform, not asserted direct victim; net loss unresolved."
+  ],
+  "concerns": [
+    "VCDB discovery lead attributed under CC BY-SA 4.0; independent source observations require maintainer review."
+  ]
+}
