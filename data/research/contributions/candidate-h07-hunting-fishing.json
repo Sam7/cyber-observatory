@@ -4,7 +4,7 @@
   "contributionId": "candidate-h07-hunting-fishing",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h07-20261214",
-  "researchedAt": "2026-12-14T03:30:09.571Z",
+  "researchedAt": "2026-12-15T01:29:19Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Hunting & Fishing New Zealand",
@@ -19,7 +19,7 @@
     },
     {
       "id": "candidate-h07-hunting-fishing-s0",
-      "name": "cybersecurityhunter.com",
+      "name": "CyberSecurity Hunter: Hunting & Fishing New Zealand data breach",
       "url": "https://cybersecurityhunter.com/"
     }
   ],
@@ -38,7 +38,9 @@
       "sourceRecordId": "https://cybersecurityhunter.com/hunting-fishing-new-zealand-data-breach-july-2016/",
       "url": "https://cybersecurityhunter.com/hunting-fishing-new-zealand-data-breach-july-2016/",
       "published": null,
-      "observedAt": "2026-12-14T03:30:09.571Z"
+      "observedAt": "2026-12-14T03:30:09.571Z",
+      "title": "CyberSecurity Hunter: Hunting & Fishing New Zealand data breach",
+      "locator": "Page explicitly labels the event 'Media report, unconfirmed'; summary cites a reported website notice, about 20 suspicious transactions, and no established stolen-data scope."
     }
   ],
   "observations": [
@@ -47,18 +49,19 @@
       "field": "claim",
       "value": {
         "subject": "Hunting & Fishing New Zealand",
-        "statement": "Retrospective report cites contemporaneous reporting of website compromise and customer warning; payment data theft not established."
+        "statement": "A retrospective page explicitly labels this a media report, unconfirmed, and summarizes reports of a July 2016 website takedown/customer warning and about 20 suspicious transactions. No inspectable primary notice, confirmed exposure, stolen data, or compromise mechanism was established."
       },
-      "status": "reported",
+      "status": "claimed",
       "evidenceIds": [
         "candidate-h07-hunting-fishing-e0"
       ]
     }
   ],
   "unresolvedQuestions": [
-    "Original notice not inspected; secondary-only lead, exact date and scope unknown."
+    "Deferred: the original Hunting & Fishing notice and cited Newshub/NZ Herald reports were not inspectable in this review, so the event and exposure scope remain unconfirmed. Revisit only if an accessible original notice or independently inspectable contemporaneous report is found."
   ],
   "concerns": [
+    "Disposition: deferred, labelled lead for editorial review and excluded from confirmed counts. Stop research pending an inspectable first-party notice or contemporaneous report.",
     "VCDB discovery lead attributed under CC BY-SA 4.0; maintainer review required."
   ]
 }
