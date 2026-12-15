@@ -40,8 +40,8 @@ it('retains an exact closed UTC target window and rejects incomplete provider co
       top_0: [{ targetCountryAlpha2: 'AU', value: '1.5' }],
     },
   });
-  await expect(collectCountryActivity(now, 'fixture', reply('2026-12-14T23:45:00Z'))).resolves.toMatchObject({
-    distributions: [{ from: '2026-12-08', to: '2026-12-14', rows: [{ country: 'AUS', share: 1.5 }] }],
+  await expect(collectCountryActivity(now, 'fixture', reply('2026-12-14T23:00:00Z'))).resolves.toMatchObject({
+    distributions: [{ from: '2026-12-08', to: '2026-12-14', observedThrough: '2026-12-14T23:00:00.000Z', rows: [{ country: 'AUS', share: 1.5 }] }],
   });
   await expect(collectCountryActivity(now, 'fixture', reply('2026-12-14T22:45:00Z'))).rejects.toThrow('closed UTC window');
 });
