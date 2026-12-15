@@ -4,7 +4,7 @@
   "contributionId": "candidate-h06-blackburn-high-school-2017",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h06-20261214",
-  "researchedAt": "2026-12-14T03:29:00Z",
+  "researchedAt": "2026-12-15T01:37:15Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Blackburn High School",
@@ -14,12 +14,12 @@
   "sources": [
     {
       "id": "3aw",
-      "name": "3AW",
+      "name": "3AW: Rumour File update: Blackburn High parent tells of 'hack'",
       "url": "https://www.3aw.com.au/"
     },
     {
       "id": "guardian",
-      "name": "The Guardian / AAP",
+      "name": "The Guardian / AAP: Hackers steal Melbourne high school's data and impersonate principal in credit card scam",
       "url": "https://www.theguardian.com/"
     }
   ],
@@ -29,8 +29,13 @@
       "sourceId": "3aw",
       "sourceRecordId": "https://www.3aw.com.au/podcast/rumour-file-update-blackburn-high-parent-tells-of-hack/",
       "url": "https://www.3aw.com.au/podcast/rumour-file-update-blackburn-high-parent-tells-of-hack/",
-      "published": null,
-      "observedAt": "2026-12-14T03:29:00Z"
+      "published": {
+        "earliest": "2017-05-24",
+        "latest": "2017-05-24"
+      },
+      "observedAt": "2026-12-15T01:37:15Z",
+      "title": "3AW: Rumour File update: Blackburn High parent tells of 'hack'",
+      "locator": "Reproduces the school's statement: on Friday 19 May it discovered information had been illegally downloaded, contacted police and secured systems; emails purporting to be from the principal followed and the school issued a notice."
     },
     {
       "id": "candidate-h06-blackburn-high-school-2017-e1",
@@ -41,7 +46,9 @@
         "earliest": "2017-05-24",
         "latest": "2017-05-24"
       },
-      "observedAt": "2026-12-14T03:29:00Z"
+      "observedAt": "2026-12-15T01:37:15Z",
+      "title": "The Guardian / AAP: Hackers steal Melbourne high school's data and impersonate principal in credit card scam",
+      "locator": "24 May 2017: Department spokesperson confirms unauthorised information access and work with police; article says current and past student details were posted online and reports parent concern about credit-card phishing."
     }
   ],
   "observations": [
@@ -94,18 +101,34 @@
       "field": "claim",
       "value": {
         "subject": "response",
-        "statement": "School statement reported police notification and system containment after discovery; impersonation emails were sent to parents."
+        "statement": "The school's statement reproduced by 3AW says it discovered illegal downloads on 19 May, contacted police, secured the system, and issued a notice after emails impersonating the principal were sent to parents. AAP reports current and former student information was posted online and the Department confirmed unauthorised access; the number affected and first access date remain unknown."
       },
       "status": "reported",
       "evidenceIds": [
-        "candidate-h06-blackburn-high-school-2017-e0"
+        "candidate-h06-blackburn-high-school-2017-e0",
+        "candidate-h06-blackburn-high-school-2017-e1"
+      ]
+    },
+    {
+      "id": "candidate-h06-blackburn-high-school-2017-o5",
+      "field": "claim",
+      "value": {
+        "subject": "phishing emails",
+        "statement": "A parent told 3AW that the emails asked parents for credit-card details and believed some parents may have provided them; actual submissions or financial loss are not established."
+      },
+      "status": "claimed",
+      "evidenceIds": [
+        "candidate-h06-blackburn-high-school-2017-e0",
+        "candidate-h06-blackburn-high-school-2017-e1"
       ]
     }
   ],
   "unresolvedQuestions": [
-    "Exact number affected, initial access date and mechanism, and financial losses remain unknown."
+    "Number of current or former students/families affected, first unauthorised access date and access mechanism remain unknown. Parent claims that credit-card details were submitted and any resulting loss are unverified."
   ],
   "concerns": [
-    "School statement reproduced by broadcaster; no standalone school notice located. Distinguish Camberwell High School incident. VCDB lead 52f1d91c-2d55-43bd-8587-f94abeee8cd2."
+    "Disposition: ready for maintainer review. The school statement is reproduced by 3AW; the school directed requests to the Department, whose spokesperson confirmed unauthorised access to AAP.",
+    "Keep separate from the later Camberwell High School incident. Do not assert actual parent card submissions or loss from an unverified parent account.",
+    "VCDB lead 52f1d91c-2d55-43bd-8587-f94abeee8cd2."
   ]
 }
