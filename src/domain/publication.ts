@@ -25,11 +25,15 @@ export function latestDatedEvidence(ids: readonly string[], evidence: ReadonlyMa
 }
 
 /** Only an explicitly classified, confirmed assertion can appear as a material development. */
-export function latestMaterialDevelopment(claims: readonly z.infer<typeof ClaimSchema>[], evidence: Parameters<typeof latestDatedEvidence>[1], sources: Parameters<typeof latestDatedEvidence>[2]) {
+export function materialDevelopments(claims: readonly z.infer<typeof ClaimSchema>[], evidence: Parameters<typeof latestDatedEvidence>[1], sources: Parameters<typeof latestDatedEvidence>[2]) {
   const superseded = new Set(claims.map(claim => claim.supersedesClaimId));
   return claims.flatMap(claim => {
     if (!claim.development || claim.status !== 'confirmed' || superseded.has(claim.id)) return [];
     const document = latestDatedEvidence(claim.evidenceIds, evidence, sources);
     return document ? [{ id: claim.id, kind: claim.development, statement: claim.statement, evidence: document }] : [];
-  }).sort((a, b) => b.evidence.day.localeCompare(a.evidence.day) || a.id.localeCompare(b.id))[0];
+  }).sort((a, b) => b.evidence.day.localeCompare(a.evidence.day) || a.id.localeCompare(b.id));
+}
+
+export function latestMaterialDevelopment(...input: Parameters<typeof materialDevelopments>) {
+  return materialDevelopments(...input)[0];
 }

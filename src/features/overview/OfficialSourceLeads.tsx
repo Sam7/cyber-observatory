@@ -1,42 +1,65 @@
 import { useEffect, useState } from 'react';
-import { z } from 'zod';
+import { loadOfficialNotices } from '../../data/loadOfficialNotices';
+import { officialNoticeLink, officialSources, type OfficialNotices } from '../../domain/official-notices';
 import styles from './DailyOverview.module.css';
 
-const names = { 'nz-ncsc-news': 'New Zealand NCSC', 'nsw-ipc-notices': 'NSW privacy notification register' };
-const schema = z.object({ version: z.literal(1), sources: z.array(z.object({
-  id: z.enum(['nz-ncsc-news', 'nsw-ipc-notices']), checkedAt: z.string(), lastSuccess: z.string().nullable(),
-  status: z.enum(['ok', 'error']), records: z.array(z.object({ id: z.string(), day: z.string(), label: z.string(), url: z.string() })).max(250),
-})).max(2) });
-type Feed = z.infer<typeof schema>;
-function safeLink(url: string, source: keyof typeof names) {
-  try {
-    const parsed = new URL(url);
-    if (parsed.protocol !== 'https:' || parsed.username || parsed.password || parsed.port) return undefined;
-    if (source === 'nz-ncsc-news' && parsed.hostname === 'www.ncsc.govt.nz' && parsed.pathname.startsWith('/news/')) return parsed.href;
-    if (source === 'nsw-ipc-notices' && parsed.href === 'https://www.ipc.nsw.gov.au/privacy/MNDB-scheme/public-notifications') return parsed.href;
-  } catch { return undefined; }
-  return undefined;
-}
-export function OfficialSourceLeads() {
-  const [feed, setFeed] = useState<Feed | null>(null);
-  const [failed, setFailed] = useState(false);
+type State = { feed: OfficialNotices; fallback: boolean } | 'loading' | 'unavailable';
+const staleAfter = 48 * 60 * 60 * 1000;
+
+export function OfficialSourceLeads({ now, healthOnly = false }: { now: number; healthOnly?: boolean }) {
+  const [state, setState] = useState<State>('loading');
   useEffect(() => {
     const controller = new AbortController();
-    fetch(import.meta.env.BASE_URL + 'data/source-leads.json', { signal: controller.signal })
-      .then(response => { if (!response.ok) throw new Error('Source feed unavailable'); return response.json(); })
-      .then(data => setFeed(schema.parse(data)))
-      .catch(() => { if (!controller.signal.aborted) setFailed(true); });
+    const base = import.meta.env.BASE_URL;
+    const endpoint = import.meta.env.VITE_OFFICIAL_NOTICES_URL as string | undefined;
+    const withTimeout = () => AbortSignal.any([controller.signal, AbortSignal.timeout(8000)]);
+    async function load() {
+      try {
+        const feed = await loadOfficialNotices(base, endpoint, withTimeout());
+        if (!controller.signal.aborted) setState({ feed, fallback: false });
+      } catch {
+        if (controller.signal.aborted) return;
+        if (endpoint) {
+          try {
+            const feed = await loadOfficialNotices(base, undefined, withTimeout());
+            if (!controller.signal.aborted) setState({ feed, fallback: true });
+            return;
+          } catch {
+            if (controller.signal.aborted) return;
+          }
+        }
+        setState('unavailable');
+      }
+    }
+    void load();
     return () => controller.abort();
   }, []);
-  return <section className={styles.panel} aria-labelledby="official-source-heading">
-    <div className={styles.panelHead}><div><h2 id="official-source-heading">Automatically collected notices</h2><p>Official source leads · not confirmed cyber incidents or included in incident counts.</p></div></div>
-    {failed ? <p role="status">Source feed unavailable.</p> : !feed ? <p role="status">Loading official notices…</p> : !feed.sources.length ? <p>Awaiting the first automated source collection.</p> : feed.sources.map(source => <div key={source.id}>
-      <h3>{names[source.id]}</h3>
-      <p>{source.status === 'error' ? 'Latest check failed; retained results may be stale. ' : ''}{source.lastSuccess ? 'Last successful check: ' + source.lastSuccess.slice(0, 10) + ' UTC.' : 'No successful check yet.'}</p>
-      {source.records.length ? <ul className={styles.records}>{source.records.slice(0, 12).map(item => {
-        const href = safeLink(item.url, source.id);
-        return <li key={item.id}>{href ? <a href={href}><div><strong>{item.label}</strong><small>{item.day} · Official source</small></div><span aria-hidden="true">↗</span></a> : <span>{item.day} · {item.label}</span>}</li>;
-      })}</ul> : <p>No collected notices available.</p>}
-    </div>)}
+
+  const sources = typeof state === 'object' ? state.feed.sources : [];
+  const notices = sources.flatMap(source => source.records.map(item => ({ ...item, source: source.id })))
+    .sort((a, b) => b.day.localeCompare(a.day) || a.source.localeCompare(b.source) || a.id.localeCompare(b.id)).slice(0, 5);
+  return <section className={`${styles.panel} ${healthOnly ? '' : styles.officialPanel}`} aria-labelledby="official-source-heading">
+    <div className={styles.panelHead}><div>
+      <h2 id="official-source-heading">{healthOnly ? 'Official source freshness' : 'Official notices'}</h2>
+      <p>{healthOnly ? 'Collection health for discovery sources' : 'Source notices · separate from reviewed incident counts'}</p>
+    </div></div>
+    {state === 'loading' && <p className={styles.empty} role="status">Loading official sources…</p>}
+    {state === 'unavailable' && <p className={styles.empty} role="status">Official sources unavailable.</p>}
+    {!healthOnly && notices.length > 0 && <ul className={styles.records}>{notices.map(item => <li key={item.source + ':' + item.id}>
+      <a href={officialNoticeLink(item.url, item.source)}><div><strong>{item.label}</strong><small>{officialSources[item.source]}</small></div>
+        <time className={styles.when} dateTime={item.day}>{item.day}</time></a>
+    </li>)}</ul>}
+    {typeof state === 'object' && <>
+      {!healthOnly && !notices.length && <p className={styles.empty}>No collected notices in this release.</p>}
+      {state.fallback && <p className={styles.chartNote}>Live notices unavailable. Showing the bundled release.</p>}
+      <dl className={styles.sourceHealth}>{sources.map(source => {
+        const stale = source.lastSuccess && now - Date.parse(source.lastSuccess) > staleAfter;
+        return <div key={source.id}><dt>{officialSources[source.id]}</dt><dd>
+          {source.lastSuccess ? <>Last success <time dateTime={source.lastSuccess}>{source.lastSuccess.slice(0, 10)} UTC</time></> : 'No successful check'}
+          {source.status === 'error' ? ' · latest check failed' : stale ? ' · stale' : ''}
+          {healthOnly && <> · checked <time dateTime={source.checkedAt}>{source.checkedAt.slice(0, 10)} UTC</time></>}
+        </dd></div>;
+      })}</dl>
+    </>}
   </section>;
 }

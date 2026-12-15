@@ -71,6 +71,18 @@
 .trend li div { display: flex; align-items: end; justify-content: center; background: #142336; border-bottom: 1px solid #3d5369; }
 .trend i { display: block; width: 72%; background: var(--development); }
 .overview :focus-visible { outline: 2px solid var(--signal); outline-offset: -2px; }
+.heading h1 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; color: #fff4e7; }
+.briefBar { display: flex; align-items: stretch; flex-wrap: wrap; gap: 1px; margin-bottom: 16px; background: var(--rule); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.briefBar > div { flex: 1 1 120px; display: grid; gap: 3px; padding: 10px 16px; background: var(--panel); }
+.briefBar strong { color: #ffc896; font-variant-numeric: tabular-nums; font-size: 1.45rem; line-height: 1; }
+.briefBar span, .period legend { color: var(--muted); font-size: .75rem; }
+.period { display: flex; gap: 5px; align-items: center; padding: 4px 12px 9px; margin: 0; border: 0; }
+.period legend { padding: 4px 2px 0; }
+.period button { min-height: 44px; padding-inline: 12px; border: 1px solid #597083; border-radius: 6px; background: var(--panel); color: #e9f4fc; cursor: pointer; }
+.period button[aria-pressed=true] { color: #23180f; background: #ffc896; border-color: #ffc896; }
+.sourceHealth { display: grid; gap: 8px; padding: 12px 19px; margin: 0; background: #0c1723; font-size: .75rem; }
+.sourceHealth dt { color: #e9f4fc; font-weight: 650; }
+.sourceHealth dd { color: var(--muted); margin: 2px 0 0; }
 @media (max-width: 760px) {
   .overview { padding-top: 23px; }
   .grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
@@ -83,6 +95,11 @@
   .panelHead, .records a { padding-left: 13px; padding-right: 13px; }
   .empty, .chartNote, .archiveLabel { padding-left: 13px; padding-right: 13px; }
   .when { font-size: .67rem; gap: 6px; }
+  .search { margin-bottom: 12px; }
+  .overview { display: flex; flex-direction: column; }
+  .search { order: 1; margin-top: 12px; }
+  .disclosurePanel, .developmentPanel { order: -2; }
+  .officialPanel { order: -1; }
 }
 @media (max-width: 360px) {
   .heading { flex-wrap: wrap; }

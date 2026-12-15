@@ -2,7 +2,7 @@ import { hasSupportedCoverage } from '../domain/publication';
 import { publishedOrganisations, validatePublishedRelationships } from '../domain/published-invariants';
 import { PublishedDetailsSchema, PublishedIndexSchema, PublishedManifestSchema, type PublishedDetails, type PublishedIndex, type PublishedManifest } from '../domain/published-snapshot';
 const encoder = new TextEncoder();
-async function hash(bytes: Uint8Array): Promise<string> {
+export async function hash(bytes: Uint8Array): Promise<string> {
   const input = Uint8Array.from(bytes);
   const digest = await crypto.subtle.digest('SHA-256', input);
   return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
@@ -19,7 +19,7 @@ async function readBody(response: Response, maxBytes: number): Promise<Uint8Arra
   for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.length; }
   return bytes;
 }
-async function readJson(url: string, signal: AbortSignal, maxBytes: number): Promise<{ bytes: Uint8Array; json: unknown }> {
+export async function readJson(url: string, signal: AbortSignal, maxBytes: number): Promise<{ bytes: Uint8Array; json: unknown }> {
   const response = await fetch(url, { signal, redirect: 'error' });
   if (!response.ok) throw new Error(`Data request failed (${response.status})`);
   const bytes = await readBody(response, maxBytes);

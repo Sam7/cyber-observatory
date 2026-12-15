@@ -1,0 +1,4 @@
+# Publication assets are addressed by the hash of their exact UTF-8 bytes.
+public/data/index-*.json text eol=lf
+public/data/details-*.json text eol=lf
+data/generated/organisation-directory.json text eol=lf

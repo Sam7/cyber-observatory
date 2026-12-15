@@ -2,6 +2,7 @@ import type { PublishedDetails, PublishedIndex } from '../../domain/published-sn
 import styles from './IncidentDetail.module.css';
 import { incidentTypeLabels } from '../../domain/incident-type';
 import { incidentKnowledge, undisclosedFinding } from '../../domain/incident-knowledge';
+import { materialDevelopments } from '../../domain/publication';
 import type { ReactNode } from 'react';
 type Incident = PublishedDetails['incidents'][number];
 type Summary = PublishedIndex['incidents'][number];
@@ -26,6 +27,8 @@ export function IncidentDetail({ incident, summary, details, guidance }: { incid
   const evidence = details.evidence.filter(item => references.has(item.id));
   const numbers = new Map(evidence.map((item, index) => [item.id, index + 1]));
   const knowledge = incidentKnowledge(incident.claims);
+  const developments = materialDevelopments(incident.claims, new Map(evidence.map(item => [item.id, item])), new Map(details.sources.map(source => [source.id, source.name])));
+  const developmentIds = new Set(developments.map(item => item.id));
   const links = (ids: string[]) => <span className={styles.references}> Evidence: {ids.map((id, index) => <span key={id}>{index > 0 && ', '}<a href={`#evidence-${id}`} aria-label={`View evidence source ${numbers.get(id)}`}>{numbers.get(id)}</a></span>)}</span>;
   const dateEvidence = (field: 'disclosure' | 'occurrence' | 'detection') => incident.dateEvidence?.[field] ? links(incident.dateEvidence[field]!) : incident[field] ? <span className={styles.note}> · Date-specific source not recorded</span> : null;
   const sourceName = (item: Evidence) => details.sources.find(source => source.id === item.sourceId)?.name ?? 'Source';
@@ -33,8 +36,13 @@ export function IncidentDetail({ incident, summary, details, guidance }: { incid
   return <>
     <p className="eyebrow">EVIDENCE / SNAPSHOT RECORD</p><h3>{summary.organisations.map(org => org.name).join(' · ') || 'Incident'}</h3>
     <dl><dt>Disclosure</dt><dd>{dateLabel(incident.disclosure)}{dateEvidence('disclosure')}</dd><dt>Occurrence</dt><dd>{dateLabel(incident.occurrence)}{dateEvidence('occurrence')}</dd><dt>Detection</dt><dd>{dateLabel(incident.detection)}{dateEvidence('detection')}</dd><dt>Status</dt><dd>{incident.status.replaceAll('_', ' ')}</dd></dl>
+    {developments.length > 0 && <><h4>Reviewed developments</h4><ol className={styles.list}>
+      {developments.map(item => <li key={item.id}><time dateTime={item.evidence.day}>{item.evidence.day}</time> · {item.kind}
+        <p>{item.statement}{links([item.evidence.id])}</p>
+      </li>)}
+    </ol></>}
     <h4>What is known</h4>
-    {knowledge.other.map(claim => <p key={claim.id}>{statement(claim)}</p>)}
+    {knowledge.other.filter(claim => !developmentIds.has(claim.id)).map(claim => <p key={claim.id}>{statement(claim)}</p>)}
     <dl className={styles.knowledge}>{knowledge.topics.map(topic => <div key={topic.subject}>
       <dt>{topic.label}</dt>
       <dd>{topic.claims.length ? topic.claims.map(claim => <p key={claim.id}>{statement(claim)}</p>) : undisclosedFinding}</dd>

@@ -31,13 +31,25 @@ export function selectPublishedRecords(incidents: Incident[], generatedAt: strin
 }
 /** Do not assign an uncertain disclosure to a particular month. */
 export function publishedMonthlyCounts(records: Incident[]): { month: string; count: number }[] {
+  return disclosureCounts(records, day => day.slice(0, 7)).map(({ period, count }) => ({ month: period, count }));
+}
+
+export function publishedWeeklyCounts(records: Incident[]): { week: string; count: number }[] {
+  return disclosureCounts(records, day => {
+    const date = new Date(day + 'T00:00:00Z');
+    date.setUTCDate(date.getUTCDate() - (date.getUTCDay() + 6) % 7);
+    return date.toISOString().slice(0, 10);
+  }).map(({ period, count }) => ({ week: period, count }));
+}
+
+function disclosureCounts(records: Incident[], periodFor: (day: string) => string): { period: string; count: number }[] {
   const counts = new Map<string, number>();
   for (const { disclosure } of records) {
     if (!disclosure?.earliest || disclosure.earliest !== disclosure.latest) continue;
-    const month = disclosure.earliest.slice(0, 7);
-    counts.set(month, (counts.get(month) ?? 0) + 1);
+    const period = periodFor(disclosure.earliest);
+    counts.set(period, (counts.get(period) ?? 0) + 1);
   }
-  return [...counts].sort(([a], [b]) => a.localeCompare(b)).map(([month, count]) => ({ month, count }));
+  return [...counts].sort(([a], [b]) => a.localeCompare(b)).map(([period, count]) => ({ period, count }));
 }
 
 /** Count an incident once per affected sector; unclassified parties remain visible. */

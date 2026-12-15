@@ -1,6 +1,11 @@
 name: Private telemetry validation
 on:
   workflow_dispatch:
+    inputs:
+      annual:
+        description: Validate the experimental 364-day window separately
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -19,7 +24,7 @@ jobs:
           node-version: '24'
       - run: npm ci
       - run: npx vitest run tests/telemetry
-      - run: node scripts/telemetry-history.mjs
+      - run: node scripts/telemetry-history.mjs ${{ inputs.annual && '--annual' || '' }}
         env:
           CLOUDFLARE_RADAR_API_TOKEN: ${{ secrets.CLOUDFLARE_RADAR_API_TOKEN }}
       - if: always()

@@ -1,5 +1,6 @@
 import styles from './CoverageView.module.css';
 import { snapshotDay } from '../explore/published';
+import { OfficialSourceLeads } from '../overview/OfficialSourceLeads';
 
 type Coverage =
   | { mode: 'pilot'; asOf: string | null; recordCount: number | null; countries: [string, 'pilot' | 'incidental'][]; failed: boolean }
@@ -18,7 +19,7 @@ export function CoverageView({ coverage }: { coverage: Coverage }) {
       <div className={styles.metrics}>
         <div><span>{pilot ? 'PILOT RECORDS' : 'SNAPSHOT INCIDENTS'}</span><strong>{coverage.recordCount}</strong><small>{pilot ? 'Unreviewed sample, not a production count' : 'Records in this snapshot, not all attacks'}</small></div>
         <div><span>{pilot ? 'PILOT AS OF' : 'SNAPSHOT GENERATED'}</span><strong>{date ?? 'Unknown'}</strong><small>{pilot ? 'Manually curated; not live' : 'Generation date in UTC, not source freshness'}</small></div>
-        <div><span>SOURCE FRESHNESS</span><strong>Not recorded</strong><small>Individual source check times are unavailable</small></div>
+        <div><span>{pilot ? 'SOURCE FRESHNESS' : 'INCIDENT SOURCE FRESHNESS'}</span><strong>Not recorded</strong><small>{pilot ? 'Individual source check times are unavailable' : 'Official discovery checks are listed separately below'}</small></div>
       </div>
       <div className={styles.columns}><div><h3>Geographic scope</h3>
         <p>{pilot ? 'This sample has limited, uneven geographic coverage. Labels describe the pilot, not the location of an intrusion.' : coverage.description}</p>
@@ -29,6 +30,7 @@ export function CoverageView({ coverage }: { coverage: Coverage }) {
         <h3>What is not available yet</h3><p>A source-by-source health history, completeness estimate and independently verified coverage denominator are not provided in this snapshot.</p>
         {!pilot && <p className={styles.version}>Dataset version: {coverage.version}</p>}
       </div></div>
+      {!pilot && <OfficialSourceLeads now={Date.now()} healthOnly />}
     </>}
   </section>;
 }

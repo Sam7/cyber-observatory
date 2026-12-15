@@ -1,5 +1,9 @@
 # Design
 
+## Automated overview and globe
+
+The daily overview derives date ranges, counts, linked developments, sector summaries and the official-notices rail from validated sources. Source health runs independently of the reviewed incident release. Weekly or monthly disclosure counts describe exactly dated records, with known gaps and no automatic growth headline. Explore keeps incident geography and Cloudflare activity in separate modes. The MapLibre globe has optional low-resolution Earth relief and an imagery-free style. See the [UX delivery plan](UX-DELIVERY-PLAN.md) and [operations notes](AUTOMATED-BRIEF-OPERATIONS.md).
+
 ## v0.1 daily overview
 
 The home view is the daily brief. It places disclosures and reviewed developments together, with source dates, archived coverage and a six month disclosure count beside them. Archive search opens the Incidents view across both countries and all dates. Historical fallback rows have a separate label and the calendar chart gives way to a plain-language coverage statement when there is no dated data in its window. The shared navigation opens incidents, the interactive map, trends, coverage, briefings and help. Older explorer links keep their filters. On mobile, all navigation links remain discoverable and the brief leads with records and evidence.

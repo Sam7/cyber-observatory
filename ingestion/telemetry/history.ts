@@ -34,7 +34,7 @@ async function immutable(root:string,body:string){
   const hash=digest(body),target=join(root,hash+'.json'),temp=join(root,'.'+randomUUID());
   try{
     await writeFile(temp,body,{flag:'wx',mode:0o600});
-    try{await link(temp,target);}catch(e){if((e as NodeJS.ErrnoException).code!=='EEXIST')throw e;if(await readFile(target,'utf8')!==body)throw new Error('Corrupt immutable object');}
+    try{await link(temp,target);}catch(e){if((e as NodeJS.ErrnoException).code!=='EEXIST')throw e;if(await readFile(target,'utf8')!==body)throw new Error('Corrupt immutable object',{cause:e});}
   }finally{await unlink(temp).catch(()=>{});}
   return hash;
 }

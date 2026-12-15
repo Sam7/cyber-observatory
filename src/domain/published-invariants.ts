@@ -1,5 +1,5 @@
 import { CanonicalDatasetSchema } from './schema.ts';
-import { latestDatedEvidence, latestMaterialDevelopment } from './publication.ts';
+import { latestDatedEvidence, materialDevelopments } from './publication.ts';
 import type { PublishedDetails, PublishedIndex } from './published-snapshot.ts';
 
 /** Check identities visible in the compact index before displaying them. */
@@ -26,6 +26,8 @@ export function validatePublishedRelationships(index: PublishedIndex, details: P
     const incident = incidents.get(summary.id);
     if (!incident) continue;
     if (summary.latestEvidence && JSON.stringify(summary.latestEvidence) !== JSON.stringify(latestDatedEvidence(incident.evidenceIds, evidence, sourceNames))) throw new Error('Snapshot evidence summary disagrees with details');
-    if (summary.latestDevelopment && JSON.stringify(summary.latestDevelopment) !== JSON.stringify(latestMaterialDevelopment(incident.claims, evidence, sourceNames))) throw new Error('Snapshot material development disagrees with details');
+    const developments = materialDevelopments(incident.claims, evidence, sourceNames);
+    if (summary.latestDevelopment && JSON.stringify(summary.latestDevelopment) !== JSON.stringify(developments[0])) throw new Error('Snapshot material development disagrees with details');
+    if (summary.developments && JSON.stringify(summary.developments) !== JSON.stringify(developments)) throw new Error('Snapshot development timeline disagrees with details');
   }
 }
