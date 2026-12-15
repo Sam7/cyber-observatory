@@ -4,7 +4,7 @@
   "contributionId": "candidate-h07-nzno",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h07-20261214",
-  "researchedAt": "2026-12-14T03:30:09.571Z",
+  "researchedAt": "2026-12-15T01:29:19Z",
   "method": "chatgpt",
   "organisation": {
     "name": "New Zealand Nurses Organisation",
@@ -19,13 +19,18 @@
     },
     {
       "id": "candidate-h07-nzno-s0",
-      "name": "www.nzno.org.nz",
+      "name": "NZNO: Terms of Reference for the Independent Review into a cyber incident (attachment currently unavailable)",
       "url": "https://www.nzno.org.nz/"
     },
     {
       "id": "candidate-h07-nzno-s1",
-      "name": "securitybrief.co.nz",
+      "name": "SecurityBrief: 'Tens of thousands' of contact info released as NZNO falls to Yahoo phishing scam",
       "url": "https://securitybrief.co.nz/"
+    },
+    {
+      "id": "candidate-h07-nzno-s2",
+      "name": "NZNO official news page: Investigation into cyber incident begins",
+      "url": "https://www.nzno.org.nz/resources/nursing_reports/pgrid/4779/pid/4779/ev/1/categoryid/21/categoryname/about_us/about_us/contact_us/pageid/50"
     }
   ],
   "evidence": [
@@ -43,7 +48,9 @@
       "sourceRecordId": "https://www.nzno.org.nz/Portals/0/Files/Documents/Activities/Media/2016-11-08%20Cyber%20Incident%20Review%20TOR%20FINAL%20%28002%29.pdf",
       "url": "https://www.nzno.org.nz/Portals/0/Files/Documents/Activities/Media/2016-11-08%20Cyber%20Incident%20Review%20TOR%20FINAL%20%28002%29.pdf",
       "published": null,
-      "observedAt": "2026-12-14T03:30:09.571Z"
+      "observedAt": "2026-12-14T03:30:09.571Z",
+      "title": "NZNO Terms of Reference for the Independent Review into a cyber incident",
+      "locator": "Background, page 1: indexed copy states an email with the membership list was sent to a Yahoo address at 11:50 a.m. on 1 Nov 2016; current attachment URL returns a page-not-found response."
     },
     {
       "id": "candidate-h07-nzno-e1",
@@ -54,7 +61,19 @@
         "earliest": "2016-11-08",
         "latest": "2016-11-08"
       },
-      "observedAt": "2026-12-14T03:30:09.571Z"
+      "observedAt": "2026-12-14T03:30:09.571Z",
+      "title": "SecurityBrief: 'Tens of thousands' of contact info released as NZNO falls to Yahoo phishing scam",
+      "locator": "8 Nov 2016: reports impersonation of the chief executive, NZNO membership of 47,000 and a released-address count described as tens of thousands."
+    },
+    {
+      "id": "candidate-h07-nzno-e2",
+      "sourceId": "candidate-h07-nzno-s2",
+      "sourceRecordId": "https://www.nzno.org.nz/resources/nursing_reports/pgrid/4779/pid/4779/ev/1/categoryid/21/categoryname/about_us/about_us/contact_us/pageid/50",
+      "url": "https://www.nzno.org.nz/resources/nursing_reports/pgrid/4779/pid/4779/ev/1/categoryid/21/categoryname/about_us/about_us/contact_us/pageid/50",
+      "title": "NZNO official news page: Investigation into cyber incident begins",
+      "locator": "Official index page links the Terms of Reference for the 1 Nov 2016 cyber incident review; the attachment is currently unavailable.",
+      "published": null,
+      "observedAt": "2026-12-15T01:29:19Z"
     }
   ],
   "observations": [
@@ -96,18 +115,21 @@
       "field": "claim",
       "value": {
         "subject": "New Zealand Nurses Organisation",
-        "statement": "Membership contact list sent to an impersonator; organisation had 47000 members but not all had supplied email addresses."
+        "statement": "NZNO's Terms of Reference state that a membership list containing first and last names and email addresses was sent to a Yahoo address at 11:50 a.m. on 1 November 2016. SecurityBrief reports 47,000 total members but describes released email addresses as 'tens of thousands'; the exact number of addresses and people represented is unknown."
       },
       "status": "reported",
       "evidenceIds": [
+        "candidate-h07-nzno-e0",
         "candidate-h07-nzno-e1"
       ]
     }
   ],
   "unresolvedQuestions": [
-    "Exact number of exposed individuals and addresses unknown."
+    "Exact number of addresses and distinct people represented is unknown. NZNO's Terms of Reference attachment is linked from the official page but currently unavailable; the indexed document text remains the specific source for the 11:50 a.m. detail."
   ],
   "concerns": [
+    "Disposition: ready for maintainer review. Do not use total membership of 47,000 as an exposed-record count.",
+    "The source PDF link currently returns page not found; the official NZNO page still identifies and links the review attachment.",
     "VCDB discovery lead attributed under CC BY-SA 4.0; maintainer review required."
   ]
 }
