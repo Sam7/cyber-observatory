@@ -3,8 +3,8 @@
   "kind": "candidate",
   "contributionId": "candidate-h08-royal-melbourne-hospital",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
-  "runId": "campaign-001-h08-20261214",
-  "researchedAt": "2026-12-14T04:54:00Z",
+  "runId": "campaign-001-h08-20261215",
+  "researchedAt": "2026-12-15T01:11:05Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Royal Melbourne Hospital",
@@ -15,7 +15,12 @@
     {
       "id": "candidate-h08-royal-melbourne-hospital-s",
       "name": "SBS / AAP",
-      "url": "https://www.sbs.com.au/"
+      "url": "https://www.sbs.com.au/news/article/vic-hospital-curing-computer-virus-woes/66ou3vpb7"
+    },
+    {
+      "id": "candidate-h08-royal-melbourne-hospital-s2",
+      "name": "iTnews",
+      "url": "https://www.itnews.com.au/news/malware-attacks-melbourne-health-systems-413792"
     }
   ],
   "evidence": [
@@ -28,7 +33,18 @@
         "earliest": "2016-01-19",
         "latest": "2016-01-19"
       },
-      "observedAt": "2026-12-14T04:54:00Z"
+      "observedAt": "2026-12-15T01:11:05Z"
+    },
+    {
+      "id": "candidate-h08-royal-melbourne-hospital-e2",
+      "sourceId": "candidate-h08-royal-melbourne-hospital-s2",
+      "sourceRecordId": "https://www.itnews.com.au/news/malware-attacks-melbourne-health-systems-413792",
+      "url": "https://www.itnews.com.au/news/malware-attacks-melbourne-health-systems-413792",
+      "published": {
+        "earliest": "2016-01-19",
+        "latest": "2016-01-19"
+      },
+      "observedAt": "2026-12-15T01:11:05Z"
     }
   ],
   "observations": [
@@ -46,18 +62,33 @@
       "field": "claim",
       "value": {
         "subject": "incident",
-        "statement": "Melbourne Health reported malware disruption to pathology and restoration of most systems; staff used manual processing. Hospital reported medical record security was not compromised."
+        "statement": "Melbourne Health, which managed the Royal Melbourne Hospital, reported a malware/virus disruption beginning Friday afternoon 15 January and moving through hospital systems over the weekend. Pathology staff used manual processing; most systems were back up by 19 January. The hospital said medical record security was not compromised. No malware family or intrusion source is attributed in this candidate."
       },
       "status": "reported",
       "evidenceIds": [
-        "candidate-h08-royal-melbourne-hospital-e"
+        "candidate-h08-royal-melbourne-hospital-e",
+        "candidate-h08-royal-melbourne-hospital-e2"
+      ]
+    },
+    {
+      "id": "candidate-h08-royal-melbourne-hospital-occurrence",
+      "field": "occurrence",
+      "value": {
+        "earliest": "2016-01-15",
+        "latest": "2016-01-19"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h08-royal-melbourne-hospital-e",
+        "candidate-h08-royal-melbourne-hospital-e2"
       ]
     }
   ],
   "unresolvedQuestions": [
-    "Establish earliest public disclosure and precise occurrence interval; reconcile organisation identity and prior proposals."
+    "Confirm the historical operating entity name and its relationship to today's Royal Melbourne Hospital identity in the organisation directory; no exact match was found.",
+    "Exact number of infected computers and full containment/recovery date remain unresolved; do not combine this event with reports about other Melbourne Health network hospitals without a source link."
   ],
   "concerns": [
-    "Historical VCDB lead; archive occurrence date is not automatically accepted."
+    "SBS/AAP attributes the status and patient-record statement to Melbourne Health; iTnews corroborates the initial pathology disruption. No actor attribution is supported."
   ]
 }

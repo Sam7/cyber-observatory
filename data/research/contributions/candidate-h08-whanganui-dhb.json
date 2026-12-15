@@ -3,8 +3,8 @@
   "kind": "candidate",
   "contributionId": "candidate-h08-whanganui-dhb",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
-  "runId": "campaign-001-h08-20261214",
-  "researchedAt": "2026-12-14T04:54:00Z",
+  "runId": "campaign-001-h08-20261215",
+  "researchedAt": "2026-12-15T01:11:05Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Whanganui District Health Board",
@@ -15,7 +15,7 @@
     {
       "id": "candidate-h08-whanganui-dhb-s",
       "name": "Softpedia",
-      "url": "https://news.softpedia.com/"
+      "url": "https://news.softpedia.com/news/locky-ransomware-makes-its-first-high-profile-victim-as-it-continues-to-spread-500929.shtml"
     }
   ],
   "evidence": [
@@ -28,7 +28,7 @@
         "earliest": "2016-02-24",
         "latest": "2016-02-24"
       },
-      "observedAt": "2026-12-14T04:54:00Z"
+      "observedAt": "2026-12-15T01:11:05Z"
     }
   ],
   "observations": [
@@ -46,7 +46,19 @@
       "field": "claim",
       "value": {
         "subject": "incident",
-        "statement": "Reporting attributes confirmation of ransomware infection on 23 February to the board ICT manager. Final recovery and payment outcome unknown."
+        "statement": "Softpedia reported on 24 February 2016 that Whanganui DHB ICT manager Barry Morris confirmed Locky ransomware infection at one hospital, with the incident starting the previous day, 23 February. At that time the board had not paid ransom. Later recovery and payment status are unknown in the sources reviewed."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h08-whanganui-dhb-e"
+      ]
+    },
+    {
+      "id": "candidate-h08-whanganui-dhb-occurrence",
+      "field": "occurrence",
+      "value": {
+        "earliest": "2016-02-23",
+        "latest": "2016-02-23"
       },
       "status": "reported",
       "evidenceIds": [
@@ -55,9 +67,11 @@
     }
   ],
   "unresolvedQuestions": [
-    "Establish earliest public disclosure and precise occurrence interval; reconcile organisation identity and prior proposals."
+    "No accessible first-party DHB incident notice or contemporaneous NZ government record was located; the named ICT manager's confirmation is reported through Softpedia.",
+    "Confirm the hospital facility name and any later recovery or ransom status only if a contemporary primary record is found; otherwise retain those facts as unknown."
   ],
   "concerns": [
-    "Historical VCDB lead; archive occurrence date is not automatically accepted."
+    "The event is supported by contemporaneous reporting of a direct ICT-manager confirmation, but no primary page was located in this review.",
+    "Do not attribute the event to a named actor; ransom was unpaid as of the 24 February report, with final outcome unknown."
   ]
 }

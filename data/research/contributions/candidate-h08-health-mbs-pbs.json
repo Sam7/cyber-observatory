@@ -3,8 +3,8 @@
   "kind": "candidate",
   "contributionId": "candidate-h08-health-mbs-pbs",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
-  "runId": "campaign-001-h08-20261214",
-  "researchedAt": "2026-12-14T04:54:00Z",
+  "runId": "campaign-001-h08-20261215",
+  "researchedAt": "2026-12-15T01:11:05Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Australian Department of Health",
@@ -15,7 +15,7 @@
     {
       "id": "candidate-h08-health-mbs-pbs-s",
       "name": "OAIC",
-      "url": "https://www.oaic.gov.au/"
+      "url": "https://www.oaic.gov.au/privacy/privacy-assessments-and-decisions/privacy-decisions/Investigation-inquiry-reports/mbspbs-data-publication"
     }
   ],
   "evidence": [
@@ -28,7 +28,7 @@
         "earliest": "2018-03-23",
         "latest": "2018-03-23"
       },
-      "observedAt": "2026-12-14T04:54:00Z"
+      "observedAt": "2026-12-15T01:11:05Z"
     }
   ],
   "observations": [
@@ -46,7 +46,19 @@
       "field": "claim",
       "value": {
         "subject": "incident",
-        "statement": "Regulator investigation confirms publication on 1 August 2016 of a claims dataset with inadequate protection of provider identifiers. Do not infer confirmed malicious theft."
+        "statement": "OAIC's 2018 investigation says the Department published the 10% MBS/PBS claims dataset publicly on 1 August 2016; it was suspended on 8 September after researchers decrypted provider numbers and notified the Department. OAIC found APP breaches in the release process and insufficient provider de-identification. It did not conclude patients were reasonably identifiable under the Privacy Act, although the OAIC said limited patient re-identification may have occurred but could not be verified. The dataset represented approximately 2.5 million people and had about 1,500 downloads while online. The intended publication was not a malicious intrusion."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h08-health-mbs-pbs-e"
+      ]
+    },
+    {
+      "id": "candidate-h08-health-mbs-pbs-publication-window",
+      "field": "disclosure",
+      "value": {
+        "earliest": "2016-08-01",
+        "latest": "2016-09-08"
       },
       "status": "reported",
       "evidenceIds": [
@@ -55,9 +67,11 @@
     }
   ],
   "unresolvedQuestions": [
-    "Establish earliest public disclosure and precise occurrence interval; reconcile organisation identity and prior proposals."
+    "No verified count of people actually re-identified; OAIC's decision explicitly leaves any patient re-identification unverified.",
+    "Confirm current canonical organisation identity for the 2016 Department of Health; no exact organisation match was found in the directory snapshot."
   ],
   "concerns": [
-    "Historical VCDB lead; archive occurrence date is not automatically accepted."
+    "Keep provider-identifier disclosure and patient-identifiability conclusions distinct: OAIC found the former but did not conclude patients were reasonably identifiable for Privacy Act purposes.",
+    "Do not describe the event as an attack or state that 2.5 million people were identified; that is the approximate dataset sample population, not a confirmed re-identification count."
   ]
 }
