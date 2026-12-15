@@ -3,6 +3,7 @@ import { developmentLabels } from '../../domain/publication';
 import { AnzOutline } from '../map/AnzOutline';
 import { incidentView, writeView, type ViewState } from '../explore/view';
 import { briefDay, buildBrief, type BriefRecord } from './brief';
+import { OfficialSourceLeads } from './OfficialSourceLeads';
 
 import styles from './DailyOverview.module.css';
 
@@ -94,7 +95,7 @@ export function DailyOverview({ mode, asOf, records, view, onChange }: {
         {visible < trackRecord.length && <button className={styles.more} type="button" onClick={() => setVisible(value => value + 20)}>Show more incidents</button>}
       </section>
       </div><div className={styles.context}>
-      {mode === 'published' && <a className={styles.sourceLink} {...link({ appView: 'coverage' })}>Official notices and source coverage <span aria-hidden="true">↗</span></a>}
+      {mode === 'published' && <OfficialSourceLeads now={now.getTime()} coverageLink={<a className={styles.sourceLink} {...link({ appView: 'coverage' })}>Official notices and source coverage <span aria-hidden="true">↗</span></a>} />}
       {mode === 'published' && sectors.length > 0 && <section className={styles.panel} aria-labelledby="brief-sectors">
         <div className={styles.panelHead}><div><h2 id="brief-sectors">Affected sectors</h2><p>{recent.length} dated disclosures · sectors can overlap</p></div></div>
         <ul className={styles.records}>{sectors.slice(0, 5).map(([sector, count]) => <li key={sector}>

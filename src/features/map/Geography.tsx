@@ -8,6 +8,7 @@ import { camera, resolveRegionHit, selectableCountry, type PilotCountry } from '
 import countries from './countries.json';
 import nzRegions from './nz-regions.json';
 import { auState, auStates } from '../explore/auStates';
+import type { CountryImpact } from './IncidentImpact';
 import styles from './Geography.module.css';
 
 const worldUrl = new URL('../../../data/world.json', import.meta.url).href;
@@ -31,15 +32,20 @@ function destinationFor(country: string) {
 }
 function viewDestination(country: string, region: string | null, width: number, published: boolean) {
   if (country === 'ALL' && published) {
-    return { center: [152, -27] as [number, number], zoom: width > 600 ? 1.72 : width > 420 ? 1.2 : .82 };
+    return { center: [152, -27] as [number, number], zoom: width > 600 ? 1.91 : width > 420 ? 1.2 : .92 };
   }
   const target = country === 'NZL' && region ? nzRegions.find(item => item.code === region) : undefined;
   return target ? { center: target.center as [number, number], zoom: 4 } : destinationFor(country);
 }
 
-type Props = { country: PilotCountry; region: string | null; onCountryChange: (country: PilotCountry) => void; onRegionChange: (region: string | null) => void; covered?: readonly string[]; published?: boolean; activity?: { country: string; share: number }[] };
+type Props = { country: PilotCountry; region: string | null; onCountryChange: (country: PilotCountry) => void; onRegionChange: (region: string | null) => void; covered?: readonly string[]; published?: boolean; activity?: { country: string; share: number }[]; impact?: CountryImpact[] };
 
-function fillColour(country: string, covered: readonly string[], published: boolean, activity: Props['activity']): maplibregl.ExpressionSpecification {
+function fillColour(country: string, covered: readonly string[], published: boolean, activity: Props['activity'], impact: Props['impact']): maplibregl.ExpressionSpecification {
+  if (impact) {
+    const counts = Object.fromEntries(impact.map(row => [row.country, row.count]));
+    const count: maplibregl.ExpressionSpecification = ['coalesce', ['get', ['get', 'iso'], ['literal', counts]], -1];
+    return ['step', count, '#1c313a', 0, '#204c58', 1, '#2d7e88', 5, '#41a8b0', 15, '#71c8ca'];
+  }
   if (!activity) return colour(country, covered, published);
   if (!activity.length) return ['literal', '#1c313a'];
   const shares = Object.fromEntries(activity.map(row => [row.country, row.share]));
@@ -48,7 +54,7 @@ function fillColour(country: string, covered: readonly string[], published: bool
 }
 
 /** Geographic coverage is descriptive and never represents inferred attack origins. */
-export function Geography({ country, region, onCountryChange, onRegionChange, covered = PILOT_COVERAGE, published = false, activity }: Props) {
+export function Geography({ country, region, onCountryChange, onRegionChange, covered = PILOT_COVERAGE, published = false, activity, impact }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const instance = useRef<LibreMap | null>(null);
   const callback = useRef(onCountryChange);
@@ -57,6 +63,7 @@ export function Geography({ country, region, onCountryChange, onRegionChange, co
   const currentRegion = useRef(region);
   const currentCoverage = useRef(covered);
   const currentActivity = useRef(activity);
+  const currentImpact = useRef(impact);
   const requestedNz = useRef(false);
   const requestedAu = useRef(false);
   const [failed, setFailed] = useState(false);
@@ -73,14 +80,15 @@ export function Geography({ country, region, onCountryChange, onRegionChange, co
   useEffect(() => { setAmbiguous(false); }, [country, region]);
   useEffect(() => {
     currentActivity.current = activity;
+    currentImpact.current = impact;
     const map = instance.current;
-    if (map?.getLayer('countries-fill')) map.setPaintProperty('countries-fill', 'fill-color', fillColour(country, covered, published, activity));
-  }, [activity, country, covered, published]);
+    if (map?.getLayer('countries-fill')) map.setPaintProperty('countries-fill', 'fill-color', fillColour(country, covered, published, activity, impact));
+  }, [activity, impact, country, covered, published]);
   useEffect(() => {
     const map = instance.current;
     if (!map?.getLayer('earth-relief')) return;
     map.setLayoutProperty('earth-relief', 'visibility', showRelief ? 'visible' : 'none');
-    map.setPaintProperty('countries-fill', 'fill-opacity', showRelief ? .47 : .95);
+    map.setPaintProperty('countries-fill', 'fill-opacity', showRelief ? .58 : .95);
   }, [showRelief]);
   useEffect(() => {
     current.current = country;
@@ -154,7 +162,7 @@ export function Geography({ country, region, onCountryChange, onRegionChange, co
         } });
       }
       map.addSource('countries', { type: 'geojson', data: worldUrl });
-      map.addLayer({ id: 'countries-fill', type: 'fill', source: 'countries', paint: { 'fill-color': fillColour(current.current, currentCoverage.current, published, currentActivity.current), 'fill-opacity': showRelief ? .47 : .95 } });
+      map.addLayer({ id: 'countries-fill', type: 'fill', source: 'countries', paint: { 'fill-color': fillColour(current.current, currentCoverage.current, published, currentActivity.current, currentImpact.current), 'fill-opacity': showRelief ? .58 : .95 } });
       map.addLayer({ id: 'countries-border', type: 'line', source: 'countries', paint: { 'line-color': borderColour(current.current), 'line-opacity': 0.9, 'line-width': 1 } });
       requestedNz.current = !currentActivity.current && current.current === 'NZL';
       requestedAu.current = !currentActivity.current && current.current === 'AUS';
@@ -209,12 +217,12 @@ export function Geography({ country, region, onCountryChange, onRegionChange, co
 
   return <section className={styles.panel} data-published={published} aria-labelledby="geography-heading">
     <div className={styles.heading}><h2 id="geography-heading">{activity ? 'Threat activity geography' : published ? 'Incident geography' : 'Explore the pilot'}</h2></div>
-    <div className={styles.mapFrame}>
-      <div className={styles.map} ref={container} data-map-ready={ready ? 'true' : 'false'} data-region-ready={regionReady ? 'true' : 'false'} data-au-ready={auReady ? 'true' : 'false'} role="group" aria-label={activity ? 'Interactive threat activity globe' : published ? 'Interactive globe showing countries listed in snapshot coverage. Use the country selector for keyboard navigation.' : 'Interactive globe with pilot coverage in Australia and incidental evidence in New Zealand. Use the country selector for keyboard navigation.'} />
-      {published && !reliefFailed && <button type="button" className={styles.relief} aria-pressed={showRelief} disabled={!ready} onClick={() => setRelief(value => !value)}>Earth relief</button>}
+    <div className={styles.mapFrame} data-map-failed={failed}>
+      <div className={styles.map} ref={container} data-map-ready={ready ? 'true' : 'false'} data-region-ready={regionReady ? 'true' : 'false'} data-au-ready={auReady ? 'true' : 'false'} role="group" aria-label={activity ? 'Interactive threat activity globe' : impact ? 'Interactive globe showing documented affected countries. Use the country selector or incident impact table for keyboard navigation.' : published ? 'Interactive globe showing countries listed in snapshot coverage. Use the country selector for keyboard navigation.' : 'Interactive globe with pilot coverage in Australia and incidental evidence in New Zealand. Use the country selector for keyboard navigation.'} />
+      {published && !failed && !reliefFailed && <button type="button" className={styles.relief} aria-pressed={showRelief} disabled={!ready} onClick={() => setRelief(value => !value)}>Earth relief</button>}
       {failed && <p className={styles.error} role="status">The map or its boundaries could not load. Use the country and region controls to explore.</p>}
     </div>
-    <p className={styles.description}>{activity ? 'Country shading shows the selected Cloudflare distribution. Brighter countries have a higher share. Unlisted countries are unknown.' : published ? 'Shading indicates inclusion in the snapshot coverage statement. Select a country on the globe or with the controls below.' : 'Select a country on the globe, or use the buttons below. Only Australia and New Zealand have pilot coverage.'} Drag to rotate and use the controls to zoom.</p>
+    <p className={styles.description}>{activity ? 'Country shading shows the selected Cloudflare distribution. Brighter countries have a higher share. Unlisted countries are unknown.' : impact ? 'Shading shows the number of incident records with documented impact in each country. The table gives exact counts.' : published ? 'Shading indicates inclusion in the snapshot coverage statement. Select a country on the globe or with the controls below.' : 'Select a country on the globe, or use the buttons below. Only Australia and New Zealand have pilot coverage.'} Drag to rotate and use the controls to zoom.</p>
     {ambiguous && <p className={styles.ambiguous} role="status">This point overlaps more than one displayed boundary. Use the region selector to choose explicitly.</p>}
     <div className={styles.controls} aria-label="Choose geography">
       {([['AUS', 'Australia'], ['NZL', 'New Zealand'], ['ALL', 'Global overview']] as const).map(([value, label]) => <button key={value} type="button" aria-pressed={country === value} onClick={() => callback.current(value)}>{label}</button>)}
@@ -222,7 +230,7 @@ export function Geography({ country, region, onCountryChange, onRegionChange, co
       {!threatMode && country === 'NZL' && <label className={styles.countryPicker}>Choose NZ region <select value={region ?? ''} onChange={event => regionCallback.current(event.target.value || null)}><option value="">All New Zealand</option>{region && !nzRegions.some(item => item.code === region) && <option value={region}>Unavailable region: {region}</option>}{nzRegions.map(item => <option key={item.code} value={item.code}>{item.name}</option>)}</select></label>}
       {!threatMode && country === 'AUS' && <label className={styles.countryPicker}>Choose Australian state or territory <select value={region ?? ''} onChange={event => regionCallback.current(event.target.value || null)}><option value="">All Australia</option>{auStates.map(item => <option key={item.code} value={`AU-STE-${item.code}`}>{item.name}</option>)}</select></label>}
     </div>
-    <ul className={styles.legend} aria-label={activity ? 'Activity legend' : 'Coverage legend'}>{activity ? <><li><i className={styles.activityScale} /> Lower to higher share</li><li><i className={styles.unmonitored} /> Unlisted</li></> : published ? <><li><i className={styles.pilot} /> Listed in snapshot coverage</li><li><i className={styles.unmonitored} /> Not listed</li></> : <><li><i className={styles.pilot} /> Australian pilot</li><li><i className={styles.incidental} /> New Zealand incidental evidence</li><li><i className={styles.unmonitored} /> Not monitored</li></>}</ul>
+    <ul className={styles.legend} aria-label={activity ? 'Activity legend' : impact ? 'Incident impact legend' : 'Coverage legend'}>{activity ? <><li><i className={styles.activityScale} /> Lower to higher share</li><li><i className={styles.unmonitored} /> Unlisted</li></> : impact ? <><li><i className={styles.impactScale} /> Fewer to more matching records</li><li><i className={styles.unmonitored} /> Outside snapshot scope</li></> : published ? <><li><i className={styles.pilot} /> Listed in snapshot coverage</li><li><i className={styles.unmonitored} /> Not listed</li></> : <><li><i className={styles.pilot} /> Australian pilot</li><li><i className={styles.incidental} /> New Zealand incidental evidence</li><li><i className={styles.unmonitored} /> Not monitored</li></>}</ul>
     <p className={styles.note}>{published ? 'Not listed does not mean no incidents. ' : 'The pilot is incomplete; unmonitored does not mean no incidents. '}Country shapes are low-resolution Natural Earth data. Australian states use generalised ABS 2021 statistical boundaries; NZ regions use simplified 2025 boundaries including territorial waters. Boundaries are preliminary and may contain geometry errors; use the selectors near borders. <a href={`${import.meta.env.BASE_URL}geography/ATTRIBUTION.md`}>Map credits and boundaries</a>.{showRelief && ' Earth relief: NASA Blue Marble.'}</p>
   </section>;
 }

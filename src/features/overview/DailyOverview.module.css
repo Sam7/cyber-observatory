@@ -80,7 +80,7 @@
 .trackUpdates li > div { font-size: .76rem; color: #d2c0f6; }
 .trackUpdates p { margin: 4px 0 0; font-size: .87rem; color: #d7e4ee; }
 .emptyAction { background: transparent; border: 0; color: #b9eaf4; min-height: 44px; cursor: pointer; text-decoration: underline; }
-.sourceLink { padding: 12px 14px; border: 1px solid var(--rule); border-radius: 7px; font-size: .85rem; }
+.sourceLink { display: block; padding: 12px 19px; border-top: 1px solid var(--rule); font-size: .85rem; }
 .more { margin: 12px 19px; color: #e9f4fc; background: var(--panel-raised); border: 1px solid #597083; border-radius: 5px; min-height: 44px; padding-inline: 12px; cursor: pointer; }
 .heading h1 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; color: #fff4e7; }
 .briefBar { display: flex; align-items: stretch; flex-wrap: wrap; gap: 1px; margin-bottom: 16px; background: var(--rule); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }

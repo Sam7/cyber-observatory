@@ -18,6 +18,9 @@ if (process.env.VITE_OFFICIAL_NOTICES_URL === '/fixture/notices/') {
     await interceptProjection(page, '/fixture/notices/', 'notices', { version: 1, sources: [source] });
     await page.goto('/');
     await expect(page.getByText('2 records in this snapshot')).toBeVisible();
+    const freshness = page.getByRole('region', { name: 'Official source freshness' });
+    await expect(freshness).toContainText('Last success 2026-12-15 UTC');
+    await expect(freshness.getByText('Synthetic notice for testing')).toHaveCount(0);
     await page.getByRole('link', { name: /Official notices and source coverage/ }).click();
     await expect(page.getByRole('link', { name: /Synthetic notice for testing/ })).toBeVisible();
     await interceptProjection(page, '/fixture/notices/', 'notices', {
@@ -28,6 +31,9 @@ if (process.env.VITE_OFFICIAL_NOTICES_URL === '/fixture/notices/') {
     await expect(page.getByRole('link', { name: /Synthetic notice for testing/ })).toBeVisible();
     await expect(page.getByText(/latest check failed/)).toBeVisible();
     await expect(page.getByRole('link', { name: /Synthetic notice for testing/ })).toHaveCount(1);
+    await page.goto('/');
+    await expect(freshness).toContainText('Last success 2026-12-15 UTC · latest check failed');
+    await expect(page.getByText('2 records in this snapshot')).toBeVisible();
   });
 }
 

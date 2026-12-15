@@ -108,7 +108,7 @@ test('loads a verified published index and fetches evidence only on selection', 
   await expect(page.getByRole('group', { name: /Interactive globe/ })).toHaveCount(0);
   expect(mapRequests).toBe(0);
   await explorePane(page, 'Map');
-  await expect(page.getByRole('group', { name: /Interactive globe showing countries/ }).getByRole('button', { name: 'Zoom in' })).toBeVisible();
+  await expect(page.getByRole('group', { name: /Interactive globe showing documented affected countries/ }).getByRole('button', { name: 'Zoom in' })).toBeVisible();
   expect(mapRequests).toBe(1);
   await explorePane(page, 'List');
   await expect(page.getByText('Research prototype.')).toHaveCount(0);
@@ -125,6 +125,10 @@ test('loads a verified published index and fetches evidence only on selection', 
   await nav.getByRole('link', { name: 'Trends' }).click();
   const trend = page.getByRole('region', { name: 'Disclosures by month' });
   await expect(trend).toContainText('2024-01');
+  await expect(page.getByRole('region', { name: 'Disclosure date coverage' })).toContainText('Exact date');
+  await trend.getByRole('combobox', { name: 'Group disclosures' }).selectOption('week');
+  await expect(page.getByRole('region', { name: 'Disclosures by week' }).getByRole('columnheader', { name: 'Week starting' })).toBeVisible();
+  await page.getByRole('combobox', { name: 'Group disclosures' }).selectOption('month');
   await page.getByRole('combobox', { name: 'Disclosure period' }).selectOption('year:2024');
   await expect(page).toHaveURL(/year=2024/);
   await expect(trend).toContainText('1 OF 1 SELECTED');

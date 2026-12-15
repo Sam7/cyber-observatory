@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react';
 import { loadOfficialNotices } from '../../data/loadOfficialNotices';
 import { productionFeed } from '../../data/loadProjection';
 import { officialNoticeLink, officialSources, type OfficialNotices } from '../../domain/official-notices';
+import type { ReactNode } from 'react';
 import styles from './DailyOverview.module.css';
 
 type State = { feed: OfficialNotices; fallback: boolean } | 'loading' | 'unavailable';
 const staleAfter = 48 * 60 * 60 * 1000;
 
-export function OfficialSourceLeads({ now }: { now: number }) {
+export function OfficialSourceLeads({ now, coverageLink }: { now: number; coverageLink?: ReactNode }) {
   const [state, setState] = useState<State>('loading');
   useEffect(() => {
     const controller = new AbortController();
@@ -37,12 +38,12 @@ export function OfficialSourceLeads({ now }: { now: number }) {
   }, []);
 
   const sources = typeof state === 'object' ? state.feed.sources : [];
-  const notices = sources.flatMap(source => source.records.map(item => ({ ...item, source: source.id })))
+  const notices = coverageLink ? [] : sources.flatMap(source => source.records.map(item => ({ ...item, source: source.id })))
     .sort((a, b) => b.day.localeCompare(a.day) || a.source.localeCompare(b.source) || a.id.localeCompare(b.id)).slice(0, 5);
   return <section className={styles.panel} aria-labelledby="official-source-heading">
     <div className={styles.panelHead}><div>
-      <h2 id="official-source-heading">Official notices</h2>
-      <p>Source notices · separate from reviewed incident counts</p>
+      <h2 id="official-source-heading">{coverageLink ? 'Official source freshness' : 'Official notices'}</h2>
+      <p>{coverageLink ? 'Last successful checks for official notices' : 'Source notices · separate from reviewed incident counts'}</p>
     </div></div>
     {state === 'loading' && <p className={styles.empty} role="status">Loading official sources…</p>}
     {state === 'unavailable' && <p className={styles.empty} role="status">Official sources unavailable.</p>}
@@ -51,7 +52,7 @@ export function OfficialSourceLeads({ now }: { now: number }) {
         <time className={styles.when} dateTime={item.day}>{item.day}</time></a>
     </li>)}</ul>}
     {typeof state === 'object' && <>
-      {!notices.length && <p className={styles.empty}>No collected notices in this release.</p>}
+      {!coverageLink && !notices.length && <p className={styles.empty}>No collected notices in this release.</p>}
       {state.fallback && <p className={styles.chartNote}>Live notices unavailable. Showing the bundled release.</p>}
       <dl className={styles.sourceHealth}>{sources.map(source => {
         const stale = source.lastSuccess && now - Date.parse(source.lastSuccess) > staleAfter;
@@ -62,5 +63,6 @@ export function OfficialSourceLeads({ now }: { now: number }) {
         </dd></div>;
       })}</dl>
     </>}
+    {coverageLink}
   </section>;
 }

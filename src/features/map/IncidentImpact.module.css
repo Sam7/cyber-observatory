@@ -1,0 +1,28 @@
+.impact {
+  margin-block: 16px;
+  padding: 19px;
+  min-width: 0;
+  background: #101c29;
+  border: 1px solid #354f64;
+  border-radius: 10px;
+}
+
+.impactHead { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+.impactHead h2 { color: #b0f1ed; font-size: 1.2rem; }
+.impactHead a { display: flex; align-items: center; min-height: 44px; }
+.impact p { margin: 6px 0 12px; color: #afc4d5; font-size: .8rem; }
+.impact table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+.impact caption { color: #e0ecf8; font-weight: 650; text-align: left; margin-bottom: 6px; }
+.impact :is(th, td) { padding: 6px 0; border-bottom: 1px solid #2e4355; text-align: left; font-size: .83rem; }
+.impact :is(th, td):last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.impact button {
+  min-height: 44px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 1px solid #4e7486;
+  background: #14293a;
+  color: #e5f6ff;
+}
+.impact button[aria-pressed=true] { background: #a4e5db; color: #102b2c; border-color: #a4e5db; }
+.impactRecords { margin: 12px 0 0; padding: 0; list-style: none; }
+.impactRecords a { display: flex; align-items: center; min-height: 44px; border-top: 1px solid #2e4355; overflow-wrap: anywhere; }
