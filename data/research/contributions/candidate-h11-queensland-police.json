@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h11-queensland-police",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h11-20261214",
+  "researchedAt": "2026-12-15T01:00:40Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Queensland Police Service",
+    "aliases": [
+      "QPS"
+    ],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-h11-queensland-police-s",
+      "name": "ABC News",
+      "url": "https://www.abc.net.au/"
+    },
+    {
+      "id": "candidate-h11-queensland-police-qld-source",
+      "name": "Queensland Judgments",
+      "url": "https://www.queenslandjudgments.com.au/caselaw/qca/2021/166"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h11-queensland-police-e",
+      "sourceId": "candidate-h11-queensland-police-s",
+      "sourceRecordId": "https://www.abc.net.au/news/2020-09-01/queensland-police-officer-who-leaked-wife-address-wins-appeal/12617810",
+      "url": "https://www.abc.net.au/news/2020-09-01/queensland-police-officer-who-leaked-wife-address-wins-appeal/12617810",
+      "published": {
+        "earliest": "2020-09-01",
+        "latest": "2020-09-01"
+      },
+      "observedAt": "2026-12-14T05:03:45.876Z"
+    },
+    {
+      "id": "candidate-h11-queensland-police-qld-e",
+      "sourceId": "candidate-h11-queensland-police-qld-source",
+      "sourceRecordId": "https://www.queenslandjudgments.com.au/caselaw/qca/2021/166",
+      "url": "https://www.queenslandjudgments.com.au/caselaw/qca/2021/166",
+      "title": "Commissioner of Police v Punchard [2021] QCA 166",
+      "locator": "Official Queensland Court of Appeal judgment delivered 2021-08-13: records nine guilty pleas, offences dated 2013-07-30 to 2014-07-17, address disclosure on 2014-02-03, original sentence and appeal setting aside the 2020 District Court orders.",
+      "published": {
+        "earliest": "2021-08-13",
+        "latest": "2021-08-13"
+      },
+      "observedAt": "2026-12-15T01:00:40Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h11-queensland-police-claim",
+      "field": "claim",
+      "value": {
+        "subject": "incident",
+        "statement": "The Queensland Court of Appeal records that Neil Punchard pleaded guilty to nine counts of unauthorised restricted-computer use committed between 30 July 2013 and 17 July 2014; the offences included disclosure of a person’s address without authority. On 13 August 2021 the Court allowed the Commissioner’s appeal and set aside the District Court’s 1 September 2020 resentencing orders."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h11-queensland-police-e",
+        "candidate-h11-queensland-police-qld-e"
+      ]
+    },
+    {
+      "id": "candidate-h11-queensland-police-class",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h11-queensland-police-qld-e"
+      ]
+    },
+    {
+      "id": "candidate-h11-queensland-police-occ",
+      "field": "occurrence",
+      "value": {
+        "earliest": "2013-07-30",
+        "latest": "2014-07-17"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h11-queensland-police-qld-e"
+      ]
+    },
+    {
+      "id": "candidate-h11-queensland-police-outcome",
+      "field": "claim",
+      "value": {
+        "subject": "court outcome",
+        "statement": "The Magistrates Court imposed two months’ imprisonment wholly suspended for 18 months on each of the nine counts. The District Court later replaced those orders with community service and no recorded convictions; the Court of Appeal allowed the Commissioner’s appeal on 13 August 2021 and set the District Court orders aside."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h11-queensland-police-qld-e"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Confirm whether the final appeal order restored the original sentence in full and whether any subsequent appellate order changed it; no later order was found in this search.",
+    "Reconcile whether any other H11 proposal represents the same series of nine unauthorised accesses."
+  ],
+  "concerns": [
+    "Ready for maintainer review: the official Queensland Court of Appeal judgment confirms nine guilty pleas, the bounded offence period, unauthorised access/disclosure and the 2021 appellate disposition. Keep the affected person unnamed and omit private address details.",
+    "The record concerns an insider misuse of access to Queensland Police systems. Do not imply external compromise of QPS infrastructure.",
+    "No matching organisation ID or incident was found in the generated directory/current repository; retain QPS as proposed organisation for identity review."
+  ]
+}

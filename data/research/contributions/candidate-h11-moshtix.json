@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-h11-moshtix",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "campaign-001-h11-20261214",
+  "researchedAt": "2026-12-15T00:57:59Z",
+  "method": "chatgpt",
+  "organisation": {
+    "name": "Moshtix",
+    "aliases": [],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "candidate-h11-moshtix-s",
+      "name": "Music Feeds",
+      "url": "https://musicfeeds.com.au/"
+    },
+    {
+      "id": "candidate-h11-moshtix-td-source",
+      "name": "Tone Deaf",
+      "url": "https://tonedeaf.thebrag.com/how-hackers-caused-splendour-in-the-grass-2014-ticketing-chaos-brought-down-moshtix/"
+    },
+    {
+      "id": "candidate-h11-moshtix-primary-source",
+      "name": "Moshtix CEO public update (linked by Tone Deaf; page unavailable on review)",
+      "url": "https://moshtix.com.au/v2/news/musicnews/an-update-from-moshtix-ceo-regarding-splendour-in-the-grass-on-sale/28096"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-h11-moshtix-e",
+      "sourceId": "candidate-h11-moshtix-s",
+      "sourceRecordId": "https://musicfeeds.com.au/news/moshtix-respond-to-suspected-splendour-ticket-hacking/",
+      "url": "https://musicfeeds.com.au/news/moshtix-respond-to-suspected-splendour-ticket-hacking/",
+      "published": {
+        "earliest": "2014-05-02",
+        "latest": "2014-05-02"
+      },
+      "observedAt": "2026-12-14T05:03:45.876Z"
+    },
+    {
+      "id": "candidate-h11-moshtix-td-e",
+      "sourceId": "candidate-h11-moshtix-td-source",
+      "sourceRecordId": "https://tonedeaf.thebrag.com/how-hackers-caused-splendour-in-the-grass-2014-ticketing-chaos-brought-down-moshtix/",
+      "url": "https://tonedeaf.thebrag.com/how-hackers-caused-splendour-in-the-grass-2014-ticketing-chaos-brought-down-moshtix/",
+      "title": "How Hackers Caused Splendour Ticketing Chaos & Brought Down Moshtix",
+      "locator": "Published 2014-05-08; reproduces CEO’s 7 May statement: unauthorized configuration access 9:10–9:37 am on 2 May changed prices/fees; 13 discounted orders and 422 customers with incorrect fees were refunded. CEO said no payment-system access or customer data viewed/downloaded.",
+      "published": {
+        "earliest": "2014-05-08",
+        "latest": "2014-05-08"
+      },
+      "observedAt": "2026-12-15T00:57:59Z"
+    },
+    {
+      "id": "candidate-h11-moshtix-primary-e",
+      "sourceId": "candidate-h11-moshtix-primary-source",
+      "sourceRecordId": "https://moshtix.com.au/v2/news/musicnews/an-update-from-moshtix-ceo-regarding-splendour-in-the-grass-on-sale/28096",
+      "url": "https://moshtix.com.au/v2/news/musicnews/an-update-from-moshtix-ceo-regarding-splendour-in-the-grass-on-sale/28096",
+      "title": "An update from Moshtix CEO regarding Splendour in the Grass on-sale",
+      "locator": "Linked by Tone Deaf as Moshtix CEO Harley Evans’s public statement; inaccessible during this review. Tone Deaf reports it was issued on 2014-05-07.",
+      "published": null,
+      "observedAt": "2026-12-15T00:57:59Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "candidate-h11-moshtix-claim",
+      "field": "claim",
+      "value": {
+        "subject": "incident",
+        "statement": "On 2 May 2014, Moshtix CEO Harley Evans later confirmed that an unauthorised user accessed the event-configuration area of the ticketing system from 9:10 to 9:37 am and changed ticket prices and credit-card fees. The initial statement called the issue technical; the later CEO statement said the changes were deliberate and unauthorised. Tone Deaf reproduced that public statement; the original Moshtix page is currently unavailable."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h11-moshtix-e",
+        "candidate-h11-moshtix-td-e",
+        "candidate-h11-moshtix-primary-e"
+      ]
+    },
+    {
+      "id": "candidate-h11-moshtix-occ",
+      "field": "occurrence",
+      "value": {
+        "earliest": "2014-05-02",
+        "latest": "2014-05-02"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h11-moshtix-e"
+      ]
+    },
+    {
+      "id": "candidate-h11-moshtix-class",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h11-moshtix-td-e",
+        "candidate-h11-moshtix-primary-e"
+      ]
+    },
+    {
+      "id": "candidate-h11-moshtix-impact",
+      "field": "claim",
+      "value": {
+        "subject": "impact and data access",
+        "statement": "Moshtix’s CEO reported 13 discounted orders and 422 customers with incorrect fees; affected orders/charges were refunded. The access was limited to event configuration, with no access to payment systems and no customer confidential information viewed or downloaded, according to the CEO’s statement."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h11-moshtix-td-e",
+        "candidate-h11-moshtix-primary-e"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "Can Moshtix’s original 7 May CEO statement or a retained first-party copy be retrieved for independent primary-source inspection?",
+    "Did police or later Moshtix reporting establish who used the account and how the credentials were obtained?",
+    "Confirm whether any other H11 proposal concerns this same 2 May 2014 Splendour ticketing event."
+  ],
+  "concerns": [
+    "Ready for maintainer review: issuer CEO statement reproduced contemporaneously by Tone Deaf supports unauthorized access to event configuration. Keep the accessed scope bounded; the issuer reported no payment-system access or customer confidential information viewed/downloaded.",
+    "No actor or credential origin established. The Moshtix primary URL was linked in the report but unavailable during this review; do not infer an attribution.",
+    "No matching Moshtix organisation ID or incident was found in the generated directory/current repository. Retain organisation identity for maintainer review."
+  ]
+}
