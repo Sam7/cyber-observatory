@@ -2,8 +2,17 @@ import { createHash } from 'node:crypto';
 import { metrics,query } from './registry.ts';
 import { parseRadar } from './parse.ts';
 export class RadarCollectionError extends Error {
-  constructor(public readonly metricId:string,public readonly stage:string,public readonly status?:number,public readonly issues?:string[]){
-    super('Radar collection failed');this.name='RadarCollectionError';
+  readonly metricId:string;
+  readonly stage:string;
+  readonly status:number|undefined;
+  readonly issues:string[]|undefined;
+  constructor(metricId:string,stage:string,status?:number,issues?:string[]){
+    super('Radar collection failed');
+    this.name='RadarCollectionError';
+    this.metricId=metricId;
+    this.stage=stage;
+    this.status=status;
+    this.issues=issues;
   }
 }
 export async function collect(day:string,days:number,token:string,fetcher:typeof fetch=fetch,sleep=(ms:number)=>new Promise<void>(r=>setTimeout(r,ms))){

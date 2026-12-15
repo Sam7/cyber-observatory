@@ -10,7 +10,7 @@ try{
     catch(e){
       failed++;
       console.error(JSON.stringify({day,days,status:'failed',...(e instanceof RadarCollectionError?{metric:e.metricId,stage:e.stage,httpStatus:e.status,issues:e.issues}:{stage:'unexpected_collection_error'})}));
-      if(e instanceof RadarCollectionError&&[401,403,429].includes(e.status))break;
+      if(e instanceof RadarCollectionError&&e.status!==undefined&&[401,403,429].includes(e.status))break;
     }
   }
   if(failed||batches.length!==windows.length)throw new Error('Incomplete collection');
