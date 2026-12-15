@@ -4,7 +4,7 @@
   "contributionId": "candidate-h07-hl-australia",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h07-20261214",
-  "researchedAt": "2026-12-14T03:30:09.571Z",
+  "researchedAt": "2026-12-15T01:29:19Z",
   "method": "chatgpt",
   "organisation": {
     "name": "H&L Australia",
@@ -19,7 +19,7 @@
     },
     {
       "id": "candidate-h07-hl-australia-s0",
-      "name": "www.abc.net.au",
+      "name": "ABC News: Data stolen from POS software provider whose clients include Woolworths-owned pubs",
       "url": "https://www.abc.net.au/"
     }
   ],
@@ -41,7 +41,9 @@
         "earliest": "2016-09-22",
         "latest": "2016-09-22"
       },
-      "observedAt": "2026-12-14T03:30:09.571Z"
+      "observedAt": "2026-12-14T03:30:09.571Z",
+      "title": "ABC News: Data stolen from POS software provider whose clients include Woolworths-owned pubs",
+      "locator": "22 Sep 2016 report: H&L confirmed its CRM server containing marketing material and its client list was hacked; CEO said no credit-card or bank details were stolen."
     }
   ],
   "observations": [
@@ -71,7 +73,19 @@
       "field": "claim",
       "value": {
         "subject": "H&L Australia",
-        "statement": "CEO confirmed compromise of CRM server holding marketing and client information; denied financial data theft. ALH denied compromise of its customer data."
+        "statement": "H&L confirmed its CRM server containing marketing material and its client list had been hacked; its CEO said no financial details were stolen. This was the provider's CRM, not evidence that client point-of-sale systems or their customers' transaction data were compromised."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h07-hl-australia-e0"
+      ]
+    },
+    {
+      "id": "candidate-h07-hl-australia-o3",
+      "field": "occurrence",
+      "value": {
+        "earliest": null,
+        "latest": null
       },
       "status": "reported",
       "evidenceIds": [
@@ -80,9 +94,10 @@
     }
   ],
   "unresolvedQuestions": [
-    "Archive July occurrence unverified; exact intrusion date and extent unknown."
+    "Exact intrusion date, exposure duration and record count are unknown; the archive's July date is not independently supported."
   ],
   "concerns": [
+    "Disposition: ready for maintainer review. Keep the H&L CRM incident separate from client POS systems and Woolworths/ALH customer data.",
     "VCDB discovery lead attributed under CC BY-SA 4.0; maintainer review required."
   ]
 }
