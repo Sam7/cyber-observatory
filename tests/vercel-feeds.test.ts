@@ -1,4 +1,6 @@
 import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import ts from 'typescript';
 import { loadFeed, publishFeed, readFeedAsset, type FeedStore } from '../ingestion/publication/vercel-feeds';
 import { collectCountryActivity } from '../ingestion/telemetry/country-activity';
 import { GET as refresh } from '../api/refresh-feeds';
@@ -50,4 +52,15 @@ it('requires an authenticated cron request before calling providers', async () =
   const response = await refresh(new Request('https://example.test/api/refresh-feeds'));
   expect(response.status).toBe(401);
   expect(response.headers.get('cache-control')).toBe('no-store');
+});
+
+it('emits import paths for the JavaScript files packaged by Vercel', () => {
+  const config = ts.readConfigFile('tsconfig.json', ts.sys.readFile);
+  const { options, errors } = ts.convertCompilerOptionsFromJson(config.config.compilerOptions, '.');
+  expect(errors).toEqual([]);
+  for (const fileName of ['api/feeds.ts', 'api/refresh-feeds.ts', 'ingestion/publication/vercel-feeds.ts']) {
+    const { outputText } = ts.transpileModule(readFileSync(fileName, 'utf8'), { fileName, compilerOptions: options });
+    expect(outputText).toMatch(/from ['"]\.\.?\/[^'"]+\.js['"]/);
+    expect(outputText).not.toMatch(/from ['"]\.\.?\/[^'"]+\.ts['"]/);
+  }
 });

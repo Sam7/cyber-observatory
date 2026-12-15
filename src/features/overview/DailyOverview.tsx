@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { developmentLabels } from '../../domain/publication';
 import { AnzOutline } from '../map/AnzOutline';
 import { incidentView, writeView, type ViewState } from '../explore/view';
 import { briefDay, buildBrief, type BriefRecord } from './brief';
@@ -8,7 +9,6 @@ import styles from './DailyOverview.module.css';
 const dateFormatter = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const formatDay = (day: string) => dateFormatter.format(new Date(`${day}T00:00:00Z`));
 const countries = [{ code: 'AUS', name: 'Australia' }, { code: 'NZL', name: 'New Zealand' }];
-const developmentLabels = { impact: 'Impact update', response: 'Response update', recovery: 'Recovery update', correction: 'Correction' };
 
 function RecordDate({ record }: { record: BriefRecord }) {
   const day = record.disclosure?.earliest === record.disclosure?.latest ? record.disclosure?.earliest : null;

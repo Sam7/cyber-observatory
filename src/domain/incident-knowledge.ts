@@ -9,12 +9,15 @@ const topics = [
 ] as const;
 
 /** Only an explicit editorial subject can place a claim in these rows. */
-export function incidentKnowledge(claims: readonly Claim[]) {
+export function incidentKnowledge(claims: readonly Claim[], timelineIds: ReadonlySet<string>) {
   const superseded = new Set(claims.flatMap(claim => claim.supersedesClaimId ? [claim.supersedesClaimId] : []));
   const active = claims.filter(claim => !superseded.has(claim.id));
   return {
-    topics: topics.map(topic => ({ ...topic, claims: active.filter(claim => claim.subject === topic.subject) })),
-    other: active.filter(claim => !topics.some(topic => topic.subject === claim.subject)),
+    topics: topics.map(topic => {
+      const matching = active.filter(claim => claim.subject === topic.subject);
+      return { ...topic, claims: matching.filter(claim => !timelineIds.has(claim.id)), inTimeline: matching.some(claim => timelineIds.has(claim.id)) };
+    }),
+    other: active.filter(claim => !timelineIds.has(claim.id) && !topics.some(topic => topic.subject === claim.subject)),
     history: claims.filter(claim => superseded.has(claim.id)),
   };
 }

@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import type { ClaimSchema, EvidenceSchema } from './schema';
 
+export const developmentLabels = { impact: 'Impact update', response: 'Response update', recovery: 'Recovery update', correction: 'Correction' };
+
 /** Coverage is a statement about the snapshot, not a list of every affected country. */
 export const CoverageSchema = z.strictObject({
   description: z.string().trim().min(1),
