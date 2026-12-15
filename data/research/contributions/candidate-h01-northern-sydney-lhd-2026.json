@@ -4,7 +4,7 @@
   "contributionId": "candidate-h01-northern-sydney-lhd-2026",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h01-20261214",
-  "researchedAt": "2026-12-14T02:33:48.056Z",
+  "researchedAt": "2026-12-15T02:26:58Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Northern Sydney Local Health District",
@@ -14,8 +14,13 @@
   "sources": [
     {
       "id": "candidate-h01-northern-sydney-lhd-2026-s1",
-      "name": "NSW Police via Mirage News",
-      "url": "https://www.miragenews.com/"
+      "name": "NSW Police statement republished by Mirage News",
+      "url": "https://www.miragenews.com/nurse-charged-by-cybercrime-squad-in-data-1716161/"
+    },
+    {
+      "id": "candidate-h01-northern-sydney-lhd-2026-s2",
+      "name": "Information Age (Australian Computer Society)",
+      "url": "https://ia.acs.org.au/article/2026/nsw-nurse-charged-over-alleged-data-breach.html"
     }
   ],
   "evidence": [
@@ -28,7 +33,18 @@
         "earliest": "2026-07-25",
         "latest": "2026-07-25"
       },
-      "observedAt": "2026-12-14T02:33:48.056Z"
+      "observedAt": "2026-12-15T02:26:58Z"
+    },
+    {
+      "id": "candidate-h01-northern-sydney-lhd-2026-e2",
+      "sourceId": "candidate-h01-northern-sydney-lhd-2026-s2",
+      "sourceRecordId": "https://ia.acs.org.au/article/2026/nsw-nurse-charged-over-alleged-data-breach.html",
+      "url": "https://ia.acs.org.au/article/2026/nsw-nurse-charged-over-alleged-data-breach.html",
+      "published": {
+        "earliest": "2026-07-30",
+        "latest": "2026-07-30"
+      },
+      "observedAt": "2026-12-15T02:26:58Z"
     }
   ],
   "observations": [
@@ -50,7 +66,8 @@
       "value": "unauthorised_access",
       "status": "claimed",
       "evidenceIds": [
-        "candidate-h01-northern-sydney-lhd-2026-e1"
+        "candidate-h01-northern-sydney-lhd-2026-e1",
+        "candidate-h01-northern-sydney-lhd-2026-e2"
       ]
     },
     {
@@ -58,19 +75,52 @@
       "field": "claim",
       "value": {
         "subject": "incident scope",
-        "statement": "Police announced a charge following alleged unauthorised access to patient data; investigation of further sharing continued. No conviction established."
+        "statement": "NSW Police said it received a report on 22 July 2026 that a NSW Health employee had allegedly accessed and downloaded patient data without authorisation. Police executed a warrant on 23 July, seized devices said to contain patient details and charged an employee of Northern Sydney Local Health District on 25 July. The police statement said the employee was due to appear at Manly Local Court on 19 August on conditional bail. The allegation is not a conviction; the amount of data, number of patients and any further sharing remain unverified."
       },
       "status": "claimed",
       "evidenceIds": [
         "candidate-h01-northern-sydney-lhd-2026-e1"
       ]
+    },
+    {
+      "id": "candidate-h01-northern-sydney-lhd-2026-o4",
+      "field": "impact",
+      "value": {
+        "metric": "Patients whose data was allegedly accessed or downloaded",
+        "minimum": null,
+        "maximum": null,
+        "unit": "patients",
+        "qualifier": "unknown"
+      },
+      "status": "claimed",
+      "evidenceIds": [
+        "candidate-h01-northern-sydney-lhd-2026-e1"
+      ]
+    },
+    {
+      "id": "candidate-h01-northern-sydney-lhd-2026-o5",
+      "field": "claim",
+      "value": {
+        "subject": "employer response and incident framing",
+        "statement": "Northern Sydney Local Health District told Information Age that the staff member was stood down and no longer had access to NSW Health systems or facilities. The district said this was not a cybersecurity attack. Attribute these statements to the district; they do not establish the alleged scope or a court outcome.",
+        "development": "response"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h01-northern-sydney-lhd-2026-e2"
+      ]
     }
   ],
   "unresolvedQuestions": [
-    "Exact first public disclosure, full impact and any unverified incident details require further review."
+    "Official court disposition after the scheduled 19 August 2026 Manly Local Court appearance was not located by 15 December; do not infer conviction, dismissal or continuing proceedings without an authoritative record.",
+    "The alleged access date, number of patients/records and whether information was shared beyond the employee remain unknown.",
+    "The district's exact detection date is not stated; police receipt of a report on 22 July is not used as the detection date.",
+    "Confirm Northern Sydney Local Health District's organisation identity; no exact directory/canonical match was found."
   ],
   "concerns": [
-    "Assigned VCDB record prefix 48d172c9; independent source used, not archive summary.",
-    "Candidate only; publication eligibility and identity require maintainer review."
+    "Assigned VCDB record prefix 48d172c9. The record is a police charge allegation and is kept as an unconfirmed lead for editorial review, excluded from confirmed incident counts.",
+    "Do not identify the employee or imply guilt; no conviction or official post-appearance outcome was found.",
+    "NSW Police primary statement is republished via Mirage News; employer response is quoted by Information Age.",
+    "Re-reviewed 2026-12-15; move on pending an official court disposition or verified patient-data scope."
   ]
 }
