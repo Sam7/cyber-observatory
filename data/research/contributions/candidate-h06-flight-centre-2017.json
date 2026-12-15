@@ -4,7 +4,7 @@
   "contributionId": "candidate-h06-flight-centre-2017",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h06-20261214",
-  "researchedAt": "2026-12-14T03:29:00Z",
+  "researchedAt": "2026-12-15T01:37:15Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Flight Centre Travel Group Ltd",
@@ -14,17 +14,17 @@
   "sources": [
     {
       "id": "oaic",
-      "name": "Office of the Australian Information Commissioner",
+      "name": "OAIC: Flight Centre found to have interfered with privacy",
       "url": "https://www.oaic.gov.au/"
     },
     {
       "id": "abc",
-      "name": "ABC News",
+      "name": "ABC News: Flight Centre says human error behind customer information leak",
       "url": "https://www.abc.net.au/"
     },
     {
       "id": "itnews",
-      "name": "iTnews",
+      "name": "iTnews: Flight Centre hackathon behind 2017 breach, exposed 6918 customers' data",
       "url": "https://www.itnews.com.au/"
     }
   ],
@@ -38,7 +38,9 @@
         "earliest": "2020-12-07",
         "latest": "2020-12-07"
       },
-      "observedAt": "2026-12-14T03:29:00Z"
+      "observedAt": "2026-12-15T01:37:15Z",
+      "title": "OAIC: Flight Centre found to have interfered with privacy",
+      "locator": "7 Dec 2020: OAIC says almost 7,000 customers' personal information was available to design-jam participants for 36 hours; Commissioner found disclosure without consent and failures to take reasonable security steps."
     },
     {
       "id": "candidate-h06-flight-centre-2017-e1",
@@ -49,7 +51,9 @@
         "earliest": "2017-07-13",
         "latest": "2017-07-13"
       },
-      "observedAt": "2026-12-14T03:29:00Z"
+      "observedAt": "2026-12-15T01:37:15Z",
+      "title": "ABC News: Flight Centre says human error behind customer information leak",
+      "locator": "13 Jul 2017: Flight Centre described the release to third-party suppliers as human error, said it contained the information when aware, and said suppliers gave assurances they did not retain copies."
     },
     {
       "id": "candidate-h06-flight-centre-2017-e2",
@@ -60,7 +64,9 @@
         "earliest": "2020-12-07",
         "latest": "2020-12-07"
       },
-      "observedAt": "2026-12-14T03:29:00Z"
+      "observedAt": "2026-12-15T01:37:15Z",
+      "title": "iTnews: Flight Centre hackathon behind 2017 breach, exposed 6918 customers' data",
+      "locator": "7 Dec 2020: quotes the OAIC determination for the March 2017 three-day design jam, 6,918 individuals, 4,011 credit-card details and 5,092 passport numbers; do not add these field counts because they overlap."
     }
   ],
   "observations": [
@@ -101,7 +107,7 @@
       "id": "candidate-h06-flight-centre-2017-o3",
       "field": "impact",
       "value": {
-        "metric": "affected individuals",
+        "metric": "Individuals whose personal information was disclosed to design-jam participants",
         "minimum": 6918,
         "maximum": 6918,
         "unit": "people",
@@ -109,6 +115,7 @@
       },
       "status": "reported",
       "evidenceIds": [
+        "candidate-h06-flight-centre-2017-e0",
         "candidate-h06-flight-centre-2017-e2"
       ]
     },
@@ -117,19 +124,34 @@
       "field": "claim",
       "value": {
         "subject": "mechanism",
-        "statement": "Personal information was inadvertently included in a dataset provided to external participants at a product development event."
+        "statement": "OAIC found Flight Centre disclosed customer personal information to design-jam participants without consent; the exposed dataset included credit-card and passport details. The event ran over three days in March 2017 and the information was available for 36 hours before the error was found."
       },
       "status": "reported",
       "evidenceIds": [
         "candidate-h06-flight-centre-2017-e0",
         "candidate-h06-flight-centre-2017-e2"
       ]
+    },
+    {
+      "id": "candidate-h06-flight-centre-2017-o5",
+      "field": "claim",
+      "value": {
+        "subject": "Flight Centre",
+        "statement": "Flight Centre said there was no evidence of misuse and that it received assurances from participants/suppliers that copies were destroyed; this is the company's reported response, not independently established."
+      },
+      "status": "claimed",
+      "evidenceIds": [
+        "candidate-h06-flight-centre-2017-e1",
+        "candidate-h06-flight-centre-2017-e2"
+      ]
     }
   ],
   "unresolvedQuestions": [
-    "Confirm precise occurrence dates from full determination and eligibility of accidental digital disclosure."
+    "The exact three calendar dates in March are not given in the reviewed sources. Any misuse beyond the company's reported checks and participant assurances remains unknown. Decide how this accidental disclosure fits the project's incident scope."
   ],
   "concerns": [
-    "Not a demonstrated malicious attack. VCDB lead 370ac548-21cf-411f-860e-ce648e93f53b."
+    "Disposition: ready for maintainer review. OAIC found a privacy interference from accidental disclosure; do not describe it as malicious intrusion.",
+    "The 4,011 card-detail and 5,092 passport-detail figures overlap and are not additive; retain only 6,918 affected individuals.",
+    "VCDB lead 370ac548-21cf-411f-860e-ce648e93f53b."
   ]
 }
