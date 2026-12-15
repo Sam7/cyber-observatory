@@ -4,18 +4,20 @@
   "contributionId": "candidate-h02-nsw-reconstruction",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h02-20261214",
-  "researchedAt": "2026-12-14T02:36:53.433Z",
+  "researchedAt": "2026-12-15T01:58:01Z",
   "method": "chatgpt",
   "organisation": {
     "name": "NSW Reconstruction Authority",
-    "aliases": [],
+    "aliases": [
+      "Reconstruction Authority (NSW)"
+    ],
     "country": "AU"
   },
   "sources": [
     {
       "id": "candidate-h02-nsw-reconstruction-s1",
-      "name": "www.nsw.gov.au",
-      "url": "https://www.nsw.gov.au/"
+      "name": "NSW Government / NSW Reconstruction Authority",
+      "url": "https://www.nsw.gov.au/departments-and-agencies/nsw-reconstruction-authority/northern-region/northern-rivers/resilient-homes-program-data-breach"
     }
   ],
   "evidence": [
@@ -24,11 +26,13 @@
       "sourceId": "candidate-h02-nsw-reconstruction-s1",
       "sourceRecordId": "https://www.nsw.gov.au/departments-and-agencies/nsw-reconstruction-authority/northern-region/northern-rivers/resilient-homes-program-data-breach",
       "url": "https://www.nsw.gov.au/departments-and-agencies/nsw-reconstruction-authority/northern-region/northern-rivers/resilient-homes-program-data-breach",
+      "title": "Resilient Homes Program data breach",
+      "locator": "26 March 2026 update and FAQ",
       "published": {
         "earliest": "2026-03-26",
         "latest": "2026-03-26"
       },
-      "observedAt": "2026-12-14T02:36:53.433Z"
+      "observedAt": "2026-12-15T01:58:01Z"
     }
   ],
   "observations": [
@@ -45,8 +49,9 @@
       "id": "candidate-h02-nsw-reconstruction-o2",
       "field": "claim",
       "value": {
-        "subject": "incident scope",
-        "statement": "Agency confirmed 2031 people had information uploaded to an unauthorised AI tool by a temporary employee; no evidence of third-party access as of update."
+        "subject": "incident mechanism",
+        "statement": "The NSW Reconstruction Authority states this was not a cyber-attack: a former temporary employee uploaded a spreadsheet containing personal information to ChatGPT, an unauthorised third-party AI platform. The Authority says its internal security systems were not compromised.",
+        "development": "incident"
       },
       "status": "reported",
       "evidenceIds": [
@@ -57,8 +62,48 @@
       "id": "candidate-h02-nsw-reconstruction-o3",
       "field": "disclosure",
       "value": {
-        "earliest": null,
+        "earliest": "2025-12-09",
         "latest": "2026-03-26"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-nsw-reconstruction-e1"
+      ]
+    },
+    {
+      "id": "candidate-h02-nsw-reconstruction-occurrence",
+      "field": "occurrence",
+      "value": {
+        "earliest": "2025-03-12",
+        "latest": "2025-03-15"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-nsw-reconstruction-e1"
+      ]
+    },
+    {
+      "id": "candidate-h02-nsw-reconstruction-impact",
+      "field": "impact",
+      "value": {
+        "metric": "People with some data uploaded from Resilient Homes Program applications",
+        "minimum": 2031,
+        "maximum": 2031,
+        "unit": "people",
+        "qualifier": "reported"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-nsw-reconstruction-e1"
+      ]
+    },
+    {
+      "id": "candidate-h02-nsw-reconstruction-data",
+      "field": "claim",
+      "value": {
+        "subject": "information and third-party access",
+        "statement": "The Authority lists names, contact and residential addresses, dates of birth, sensitive health information, and limited financial commentary (not bank or financial details). It says no driver licence, Medicare, passport or Tax File Numbers were disclosed, and as of its 26 March 2026 update it had no evidence the uploaded data was public online or accessed by a third party.",
+        "development": "impact"
       },
       "status": "reported",
       "evidenceIds": [
@@ -67,9 +112,9 @@
     }
   ],
   "unresolvedQuestions": [
-    "Exact earliest disclosure and full scope require review."
+    "The exact earliest public disclosure is bounded by the page's 9 December 2025 prior-update entry and 26 March 2026 current update; confirm first publication if that distinction matters. User-level notification and data types vary; do not infer an identical data set for each of 2,031 people. Further third-party access after the 26 March 2026 update is unknown."
   ],
   "concerns": [
-    "Assigned VCDB prefix e6829e89. Privacy incident; do not automatically count as malicious attack."
+    "Assigned VCDB lead prefix e6829e89. Disposition: ready for maintainer review as an accidental data disclosure, not a cyber-attack or system compromise (the agency explicitly says no). No matching organisation ID was found in the current directory; confirm the legal identity and project scope before any canonical import."
   ]
 }
