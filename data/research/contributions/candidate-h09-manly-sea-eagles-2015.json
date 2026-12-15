@@ -3,8 +3,8 @@
   "kind": "candidate",
   "contributionId": "candidate-h09-manly-sea-eagles-2015",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
-  "runId": "campaign-001-h09-20261214",
-  "researchedAt": "2026-12-14T03:52:52.245Z",
+  "runId": "campaign-001-h09-20261215",
+  "researchedAt": "2026-12-15T01:11:05Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Manly Warringah Sea Eagles",
@@ -17,12 +17,17 @@
     {
       "id": "abc",
       "name": "ABC News",
-      "url": "https://www.abc.net.au/"
+      "url": "https://www.abc.net.au/news/2015-10-30/taupau-move-to-manly-accidentally-sent-to-candadian-critic/6898294"
     },
     {
       "id": "wests",
-      "name": "Wests Tigers",
-      "url": "https://www.weststigers.com.au/"
+      "name": "Wests Tigers — Martin Taupau statement",
+      "url": "https://www.weststigers.com.au/news/2015/10/30/martin-taupau-statement/"
+    },
+    {
+      "id": "nrl",
+      "name": "NRL.com",
+      "url": "https://www.nrl.com/news/2015/11/02/taupau-focus-with-kiwis-not-manly/"
     }
   ],
   "evidence": [
@@ -35,7 +40,7 @@
         "earliest": "2015-10-30",
         "latest": "2015-10-30"
       },
-      "observedAt": "2026-12-14T03:52:52.245Z"
+      "observedAt": "2026-12-15T01:11:05Z"
     },
     {
       "id": "candidate-h09-manly-sea-eagles-2015-e1",
@@ -46,7 +51,18 @@
         "earliest": "2015-10-30",
         "latest": "2015-10-30"
       },
-      "observedAt": "2026-12-14T03:52:52.245Z"
+      "observedAt": "2026-12-15T01:11:05Z"
+    },
+    {
+      "id": "candidate-h09-manly-sea-eagles-2015-e2",
+      "sourceId": "nrl",
+      "sourceRecordId": "https://www.nrl.com/news/2015/11/02/taupau-focus-with-kiwis-not-manly/",
+      "url": "https://www.nrl.com/news/2015/11/02/taupau-focus-with-kiwis-not-manly/",
+      "published": {
+        "earliest": "2015-11-02",
+        "latest": "2015-11-02"
+      },
+      "observedAt": "2026-12-15T01:11:05Z"
     }
   ],
   "observations": [
@@ -69,7 +85,8 @@
       "status": "reported",
       "evidenceIds": [
         "candidate-h09-manly-sea-eagles-2015-e0",
-        "candidate-h09-manly-sea-eagles-2015-e1"
+        "candidate-h09-manly-sea-eagles-2015-e1",
+        "candidate-h09-manly-sea-eagles-2015-e2"
       ]
     },
     {
@@ -77,19 +94,37 @@
       "field": "claim",
       "value": {
         "subject": "mechanism",
-        "statement": "A confidential player contract was reportedly emailed to an unintended recipient by a UK notary; Wests Tigers stated that the correspondence did not originate from their club."
+        "statement": "ABC reports that the recipient said a British notary public accidentally emailed him Taupau's contract documents. NRL.com independently describes an accidental send to a Canadian theatre critic instead of Manly's CEO. Wests Tigers said the confidential correspondence did not originate from its club; the originating sender and precise document contents are not established by the reviewed sources."
       },
       "status": "reported",
       "evidenceIds": [
         "candidate-h09-manly-sea-eagles-2015-e0",
+        "candidate-h09-manly-sea-eagles-2015-e1",
+        "candidate-h09-manly-sea-eagles-2015-e2"
+      ]
+    },
+    {
+      "id": "candidate-h09-manly-sea-eagles-2015-o3",
+      "field": "claim",
+      "value": {
+        "subject": "club response",
+        "statement": "Wests Tigers confirmed Taupau's release and stated that the confidential correspondence reported in media did not originate from the club.",
+        "development": "response"
+      },
+      "status": "reported",
+      "evidenceIds": [
         "candidate-h09-manly-sea-eagles-2015-e1"
       ]
     }
   ],
   "unresolvedQuestions": [
-    "Confirm responsible legal entity and whether accidental third-party contract disclosure meets publication eligibility."
+    "Confirm the legal entity represented by the Manly Warringah Sea Eagles name and its role as sender or intended recipient; the reviewed reports do not identify the sender.",
+    "The precise contract contents, any personal data beyond the player's employment agreement, the number of copies or recipients, and any remediation are unknown.",
+    "The available evidence describes an accidental email error, not malicious access or cyber intrusion; maintainer should decide whether this confidentiality disclosure fits the Observatory's incident scope."
   ],
   "concerns": [
-    "VCDB 9577412f-7481-4753-a522-089dad775272. No malicious intrusion established; candidate organisation is affected club, not necessarily sender."
+    "VCDB 9577412f-7481-4753-a522-089dad775272. No malicious intrusion is established.",
+    "Do not attribute the accidental send to Manly or Wests Tigers. Wests Tigers expressly said the correspondence was not from its club; the British notary identification is reported through the recipient's account.",
+    "No match to a canonical incident or organisation was found in the reviewed directory snapshot. The stable candidate identity is preserved as a lead; name similarity is not merge approval."
   ]
 }
