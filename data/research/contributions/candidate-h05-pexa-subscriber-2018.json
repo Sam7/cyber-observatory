@@ -117,7 +117,7 @@
       "id": "candidate-h05-pexa-subscriber-2018-o3",
       "field": "impact",
       "value": {
-        "metric": "Settlement proceeds diverted before recovery",
+        "metric": "Settlement proceeds diverted",
         "minimum": 250000,
         "maximum": 250000,
         "unit": "AUD",
