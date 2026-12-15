@@ -4,7 +4,7 @@
   "contributionId": "candidate-h07-red-cross",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h07-20261214",
-  "researchedAt": "2026-12-14T03:30:09.571Z",
+  "researchedAt": "2026-12-15T01:29:19Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Australian Red Cross Blood Service",
@@ -19,12 +19,12 @@
     },
     {
       "id": "candidate-h07-red-cross-s0",
-      "name": "www.oaic.gov.au",
+      "name": "OAIC: DonateBlood.com.au data breach (Australian Red Cross Blood Service)",
       "url": "https://www.oaic.gov.au/"
     },
     {
       "id": "candidate-h07-red-cross-s1",
-      "name": "www.lifeblood.com.au",
+      "name": "Australian Red Cross Lifeblood: Blood service apologises for donor data leak",
       "url": "https://www.lifeblood.com.au/"
     }
   ],
@@ -46,7 +46,9 @@
         "earliest": "2017-08-07",
         "latest": "2017-08-07"
       },
-      "observedAt": "2026-12-14T03:30:09.571Z"
+      "observedAt": "2026-12-14T03:30:09.571Z",
+      "title": "OAIC: DonateBlood.com.au data breach (Australian Red Cross Blood Service)",
+      "locator": "Investigation findings: file placed on public-facing server 5 Sep 2016; vulnerability scanner accessed/downloaded it 25 Oct; approximately 550,000 prospective-donor records; OAIC found one person downloaded it."
     },
     {
       "id": "candidate-h07-red-cross-e1",
@@ -57,7 +59,9 @@
         "earliest": "2016-10-28",
         "latest": "2016-10-28"
       },
-      "observedAt": "2026-12-14T03:30:09.571Z"
+      "observedAt": "2026-12-14T03:30:09.571Z",
+      "title": "Australian Red Cross Lifeblood: Blood service apologises for donor data leak",
+      "locator": "28 Oct 2016: organisation says it became aware on 26 Oct that a third-party website provider had placed a backup in an insecure environment; approximately 550,000 registration records."
     }
   ],
   "observations": [
@@ -114,7 +118,19 @@
       "field": "claim",
       "value": {
         "subject": "Australian Red Cross Blood Service",
-        "statement": "Contractor accidentally exposed backup; researcher downloaded it and reported exposure. Regulator found no evidence of further unauthorised possession."
+        "statement": "A Precedent employee accidentally placed the backup on a public-facing server on 5 September 2016. OAIC reports a vulnerability-scanning individual accessed and downloaded it on 25 October; the Blood Service said it became aware on 26 October. OAIC found one person downloaded the file and no evidence of other downloads before then; this does not establish malicious use."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h07-red-cross-e0"
+      ]
+    },
+    {
+      "id": "candidate-h07-red-cross-o5",
+      "field": "detection",
+      "value": {
+        "earliest": "2016-10-25",
+        "latest": "2016-10-25"
       },
       "status": "reported",
       "evidenceIds": [
@@ -123,9 +139,10 @@
     }
   ],
   "unresolvedQuestions": [
-    "Scope review: accidental exposure with confirmed external download, not established malicious attack."
+    "Exact date the public file was removed and any access beyond the identified 25 Oct download are unknown; no malicious use is established."
   ],
   "concerns": [
+    "Disposition: ready for maintainer review. Preserve the accidental third-party exposure and the confirmed researcher download without recasting the event as malicious intrusion.",
     "VCDB discovery lead attributed under CC BY-SA 4.0; maintainer review required."
   ]
 }

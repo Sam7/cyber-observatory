@@ -4,7 +4,7 @@
   "contributionId": "candidate-h07-abc-exposure",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h07-20261214",
-  "researchedAt": "2026-12-14T03:30:09.571Z",
+  "researchedAt": "2026-12-15T01:29:19Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Australian Broadcasting Corporation",
@@ -19,12 +19,12 @@
     },
     {
       "id": "candidate-h07-abc-exposure-s0",
-      "name": "www.abc.net.au",
+      "name": "ABC statement: ABC data exposure",
       "url": "https://www.abc.net.au/"
     },
     {
       "id": "candidate-h07-abc-exposure-s1",
-      "name": "www.abc.net.au",
+      "name": "ABC News: ABC Commercial data leak, including database backups",
       "url": "https://www.abc.net.au/"
     }
   ],
@@ -46,7 +46,9 @@
         "earliest": "2017-11-17",
         "latest": "2017-11-17"
       },
-      "observedAt": "2026-12-14T03:30:09.571Z"
+      "observedAt": "2026-12-14T03:30:09.571Z",
+      "title": "ABC statement: ABC data exposure",
+      "locator": "Posted 17 Nov 2017: ABC says it was notified on 16 Nov and its technology teams responded."
     },
     {
       "id": "candidate-h07-abc-exposure-e1",
@@ -57,7 +59,9 @@
         "earliest": "2017-11-17",
         "latest": "2017-11-17"
       },
-      "observedAt": "2026-12-14T03:30:09.571Z"
+      "observedAt": "2026-12-14T03:30:09.571Z",
+      "title": "ABC News: ABC Commercial data leak, including database backups",
+      "locator": "17 Nov 2017 report: 1,800 daily database backups; employee names, email addresses and hashed passwords; public S3 access; unsecured duration and access count unanswered."
     }
   ],
   "observations": [
@@ -99,7 +103,7 @@
       "field": "claim",
       "value": {
         "subject": "Australian Broadcasting Corporation",
-        "statement": "ABC confirmed notification of exposure; reporting describes misconfigured cloud storage discovered by researchers."
+        "statement": "ABC confirmed it was notified of a data exposure on 16 November 2017. ABC News reported a publicly accessible ABC Commercial cache containing about 1,800 daily database backups and employee names, email addresses and hashed passwords; the unsecured duration and number of other accesses were not established."
       },
       "status": "reported",
       "evidenceIds": [
@@ -108,9 +112,10 @@
     }
   ],
   "unresolvedQuestions": [
-    "Scope review: no malicious access established; duration and affected individuals unknown."
+    "Duration of public accessibility, number of people represented, and whether any person besides the reporting researcher accessed the files remain unknown."
   ],
   "concerns": [
+    "Disposition: ready for maintainer review. Exposure is supported; unauthorised access by a malicious actor and a people-affected total are not established.",
     "VCDB discovery lead attributed under CC BY-SA 4.0; maintainer review required."
   ]
 }

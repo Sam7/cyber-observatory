@@ -4,7 +4,7 @@
   "contributionId": "candidate-h07-perth-airport",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h07-20261214",
-  "researchedAt": "2026-12-14T03:30:09.571Z",
+  "researchedAt": "2026-12-15T01:29:19Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Perth Airport",
@@ -19,12 +19,12 @@
     },
     {
       "id": "candidate-h07-perth-airport-s0",
-      "name": "www.nine.com.au",
+      "name": "Nine News: Perth Airport hacked; Vietnamese man",
       "url": "https://www.nine.com.au/"
     },
     {
       "id": "candidate-h07-perth-airport-s1",
-      "name": "thewest.com.au",
+      "name": "The West Australian: 'Significant amount' of sensitive security data stolen in Perth Airport hacking",
       "url": "https://thewest.com.au/"
     }
   ],
@@ -46,7 +46,8 @@
         "earliest": "2017-12-11",
         "latest": "2017-12-11"
       },
-      "observedAt": "2026-12-14T03:30:09.571Z"
+      "observedAt": "2026-12-14T03:30:09.571Z",
+      "title": "Nine News: Perth Airport hacked; Vietnamese man"
     },
     {
       "id": "candidate-h07-perth-airport-e1",
@@ -57,7 +58,9 @@
         "earliest": "2017-12-11",
         "latest": "2017-12-11"
       },
-      "observedAt": "2026-12-14T03:30:09.571Z"
+      "observedAt": "2026-12-14T03:30:09.571Z",
+      "title": "The West Australian: 'Significant amount' of sensitive security data stolen in Perth Airport hacking",
+      "locator": "11 Dec 2017: reports contractor credentials used in March 2016, building plans and physical-security details taken, Airport detection/referral, and CEO's stated concern that credit-card data was sought."
     }
   ],
   "observations": [
@@ -99,7 +102,7 @@
       "field": "claim",
       "value": {
         "subject": "Perth Airport",
-        "statement": "Airport CEO confirmed intrusion detected in 2016 and theft of corporate documents. Public reporting in 2017 describes prosecution, not a new attack."
+        "statement": "The West Australian reported that third-party contractor credentials were used to access Perth Airport systems in March 2016. The Prime Minister's cybersecurity adviser described theft of building schematics and physical-security details; Perth Airport detected and referred the breach, and its CEO said the actor appeared to seek credit-card data. This 2017 article reports the earlier incident, not a new attack."
       },
       "status": "reported",
       "evidenceIds": [
@@ -108,9 +111,10 @@
     }
   ],
   "unresolvedQuestions": [
-    "Archive year conflicts with contemporaneous reporting; exact earliest disclosure and document count unknown."
+    "Exact access dates within March, first public disclosure date and number of documents remain unknown; no primary Airport or court record was located in this review."
   ],
   "concerns": [
+    "Disposition: ready for maintainer review. Treat the March 2016 event and December 2017 prosecution reporting as one incident.",
     "VCDB discovery lead attributed under CC BY-SA 4.0; maintainer review required."
   ]
 }
