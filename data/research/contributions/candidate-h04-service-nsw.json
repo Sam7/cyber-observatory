@@ -81,8 +81,8 @@
       "id": "service-nsw-occurrence",
       "field": "occurrence",
       "value": {
-        "earliest": "2020-03",
-        "latest": "2020-04"
+        "earliest": "2020-03-01",
+        "latest": "2020-04-30"
       },
       "status": "reported",
       "evidenceIds": [
@@ -140,7 +140,7 @@
         "minimum": 186000,
         "maximum": 186000,
         "unit": "people",
-        "qualifier": "approximately"
+        "qualifier": "estimated"
       },
       "status": "reported",
       "evidenceIds": [
@@ -156,7 +156,7 @@
         "minimum": 104000,
         "maximum": 104000,
         "unit": "people",
-        "qualifier": "approximately"
+        "qualifier": "estimated"
       },
       "status": "reported",
       "evidenceIds": [
@@ -171,7 +171,7 @@
         "minimum": 103000,
         "maximum": 103000,
         "unit": "people",
-        "qualifier": "approximately"
+        "qualifier": "estimated"
       },
       "status": "reported",
       "evidenceIds": [
