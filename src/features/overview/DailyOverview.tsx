@@ -20,7 +20,7 @@ function RecordDate({ record }: { record: BriefRecord }) {
 }
 
 export function DailyOverview({ mode, asOf, records, view, onChange }: {
-  mode: 'pilot' | 'published';
+  mode: 'pilot' | 'published' | 'research';
   asOf: string | null;
   records: BriefRecord[];
   view: ViewState;
@@ -54,13 +54,13 @@ export function DailyOverview({ mode, asOf, records, view, onChange }: {
     <div className={styles.heading}>
       <div><p className={styles.kicker}>Australia &amp; New Zealand</p><h1 id="daily-heading">Daily cyber brief</h1>{mode === 'pilot' && <p className={styles.pilot}>Records are awaiting editorial review.</p>}</div>
       <a className={styles.snapshot} {...link({ appView: 'coverage' })}>
-        <span>{mode === 'pilot' ? 'Pilot snapshot' : 'Snapshot built'}</span>
+        <span>{mode === 'research' ? 'Draft loaded' : mode === 'pilot' ? 'Pilot snapshot' : 'Snapshot built'}</span>
         <strong>{asOf ? formatDay(asOf) : 'Loading snapshot'}</strong>
         {staleSnapshot && <small className={styles.pilot}>Over 3 days old</small>}
       </a>
     </div>
     <div className={styles.briefBar}>
-      <div><strong>{period ? countsAvailable ? recent.length : '—' : trackRecord.length}</strong><span>{period ? 'Exact-date disclosures' : 'Incidents in the archive'}</span></div>
+      <div><strong>{period ? countsAvailable ? recent.length : '—' : trackRecord.length}</strong><span>{period ? 'Exact-date disclosures' : mode === 'research' ? 'Draft records' : 'Incidents in the archive'}</span></div>
       {mode === 'published' && <div><strong>{countsAvailable ? developmentCount : '—'}</strong><span>{completeDevelopmentIndex ? 'Reviewed developments' : 'Incidents with a reviewed update'}</span></div>}
       <fieldset className={styles.period}><legend>Briefing period</legend>{([0, 7, 30] as const).map(days =>
         <button type="button" key={days} aria-pressed={period === days} onClick={() => { setPeriod(days); setVisible(20); }}>{days ? days + " days" : "All dates"}</button>)}</fieldset>
@@ -79,7 +79,7 @@ export function DailyOverview({ mode, asOf, records, view, onChange }: {
     </form>
     <div className={styles.grid}><div className={styles.intelligence}>
       <section className={styles.panel} aria-labelledby="track-record-heading">
-        <div className={styles.panelHead}><div><h2 id="track-record-heading">Incident track record</h2><p>One entry per incident, ordered by the latest reviewed activity.</p></div></div>
+        <div className={styles.panelHead}><div><h2 id="track-record-heading">Incident track record</h2><p>One entry per incident, ordered by {mode === 'research' ? 'the latest activity recorded in the draft' : 'the latest reviewed activity'}.</p></div></div>
         {trackRecord.length === 0 && <p className={styles.empty}>{countsAvailable ? 'No dated incident activity in this period.' : 'The incident snapshot predates this period.'} {period > 0 && <button className={styles.emptyAction} type="button" onClick={() => setPeriod(0)}>Show all incidents</button>}</p>}
         {trackRecord.length > 0 && <ol className={styles.trackRecord}>{trackRecord.slice(0, visible).map(({ item, updates }) => <li key={item.id} className={styles.trackEntry}>
           <div className={styles.trackHead}>

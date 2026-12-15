@@ -22,7 +22,7 @@ function impactValue(impact: Incident['impacts'][number]): string {
   if (maximum === null) return `At least ${format(minimum)}`;
   return minimum === maximum ? format(minimum) : `${format(minimum)}–${format(maximum)}`;
 }
-export function IncidentDetail({ incident, summary, details, guidance }: { incident: Incident; summary: Summary; details: PublishedDetails; guidance: ReactNode }) {
+export function IncidentDetail({ incident, summary, details, guidance, research = false }: { incident: Incident; summary: Summary; details: PublishedDetails; guidance: ReactNode; research?: boolean }) {
   const references = new Set([...incident.evidenceIds, ...incident.claims.flatMap(item => item.evidenceIds), ...incident.parties.flatMap(item => item.evidenceIds), ...incident.geographies.flatMap(item => item.evidenceIds), ...incident.impacts.flatMap(item => item.evidenceIds)]);
   const evidence = details.evidence.filter(item => references.has(item.id));
   const numbers = new Map(evidence.map((item, index) => [item.id, index + 1]));
@@ -33,18 +33,18 @@ export function IncidentDetail({ incident, summary, details, guidance }: { incid
   const sourceName = (item: Evidence) => details.sources.find(source => source.id === item.sourceId)?.name ?? 'Source';
   const statement = (claim: Incident['claims'][number]) => <>{claim.statement} <small>({claim.status.replaceAll('_', ' ')})</small>{links(claim.evidenceIds)}</>;
   return <>
-    <p className="eyebrow">EVIDENCE / SNAPSHOT RECORD</p><h3>{summary.organisations.map(org => org.name).join(' · ') || 'Incident'}</h3>
-    <dl><dt>Disclosure</dt><dd>{dateLabel(incident.disclosure)}{dateEvidence('disclosure')}</dd><dt>Occurrence</dt><dd>{dateLabel(incident.occurrence)}{dateEvidence('occurrence')}</dd><dt>Detection</dt><dd>{dateLabel(incident.detection)}{dateEvidence('detection')}</dd><dt>Status</dt><dd>{incident.status.replaceAll('_', ' ')}</dd></dl>
-    {developments.length > 0 && <><h4 id="reviewed-developments">Reviewed developments</h4><ol className={styles.list}>
+    <p className="eyebrow">EVIDENCE / {research ? 'DRAFT RECORD' : 'SNAPSHOT RECORD'}</p><h3>{summary.organisations.map(org => org.name).join(' · ') || 'Incident'}</h3>
+    <dl><dt>Disclosure</dt><dd>{dateLabel(incident.disclosure)}{dateEvidence('disclosure')}</dd><dt>Occurrence</dt><dd>{dateLabel(incident.occurrence)}{dateEvidence('occurrence')}</dd><dt>Detection</dt><dd>{dateLabel(incident.detection)}{dateEvidence('detection')}</dd><dt>{research ? 'Draft evidence status' : 'Status'}</dt><dd>{incident.status.replaceAll('_', ' ')}</dd></dl>
+    {developments.length > 0 && <><h4 id="reviewed-developments">{research ? 'Draft developments' : 'Reviewed developments'}</h4><ol className={styles.list}>
       {developments.map(item => <li key={item.id}><time dateTime={item.evidence.day}>{item.evidence.day}</time> · {developmentLabels[item.kind]}
         <p>{item.statement}{links([item.evidence.id])}</p>
       </li>)}
     </ol></>}
-    <h4>What is known</h4>
+    <h4>{research ? 'What the draft records' : 'What is known'}</h4>
     {knowledge.other.map(claim => <p key={claim.id}>{statement(claim)}</p>)}
     <dl className={styles.knowledge}>{knowledge.topics.map(topic => <div key={topic.subject}>
       <dt>{topic.label}</dt>
-      <dd>{topic.claims.map(claim => <p key={claim.id}>{statement(claim)}</p>)}{topic.inTimeline && <a href="#reviewed-developments">See reviewed developments</a>}{!topic.claims.length && !topic.inTimeline && undisclosedFinding}</dd>
+      <dd>{topic.claims.map(claim => <p key={claim.id}>{statement(claim)}</p>)}{topic.inTimeline && <a href="#reviewed-developments">{research ? 'See draft developments' : 'See reviewed developments'}</a>}{!topic.claims.length && !topic.inTimeline && (research ? 'No finding recorded in the draft.' : undisclosedFinding)}</dd>
     </div>)}</dl>
     {knowledge.history.length > 0 && <details><summary>Superseded claims</summary>{knowledge.history.map(claim => <p key={claim.id}>{statement(claim)}</p>)}</details>}
     <h4>Organisations and roles</h4>{incident.parties.length ? <ul className={styles.list}>{incident.parties.map((party, index) => <li key={`${party.organisationId}-${index}`}>{summary.organisations[index]?.name ?? 'Organisation not established'} · {party.role.replaceAll('_', ' ')}{links(party.evidenceIds)}<br />Sector: {party.sector ? <>{party.sector.category}{links(party.sector.evidenceIds)}</> : 'Not established'}</li>)}</ul> : <p>Not established.</p>}
