@@ -4,7 +4,7 @@
   "contributionId": "candidate-h05-hawera-2018",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h05-20261214",
-  "researchedAt": "2026-12-14T02:57:46.030Z",
+  "researchedAt": "2026-12-15T01:42:36Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Hāwera High School",
@@ -19,12 +19,12 @@
     },
     {
       "id": "candidate-h05-hawera-2018-s0",
-      "name": "www.1news.co.nz",
+      "name": "1News: Hacker demands money from Taranaki high school prompting police probe",
       "url": "https://www.1news.co.nz/"
     },
     {
       "id": "candidate-h05-hawera-2018-s1",
-      "name": "news.sky.com",
+      "name": "Sky News: Your money or your homework! School held to ransom in New Zealand",
       "url": "https://news.sky.com/"
     }
   ],
@@ -35,7 +35,7 @@
       "sourceRecordId": "a60166b7-a682-4427-915c-fe5b4bfacaee",
       "url": "https://github.com/vz-risk/VCDB/blob/2c5d47e91c646725835bc9f7bec5b810627561ad/data/json/validated/a60166b7-a682-4427-915c-fe5b4bfacaee.json",
       "published": null,
-      "observedAt": "2026-12-14T02:57:46.030Z"
+      "observedAt": "2026-12-15T01:42:36Z"
     },
     {
       "id": "candidate-h05-hawera-2018-e0",
@@ -46,7 +46,9 @@
         "earliest": "2018-08-02",
         "latest": "2018-08-02"
       },
-      "observedAt": "2026-12-14T02:57:46.030Z"
+      "observedAt": "2026-12-15T01:42:36Z",
+      "title": "1News: Hacker demands money from Taranaki high school prompting police probe",
+      "locator": "2 Aug 2018: Hawera High principal says method of entry was unknown; police Cybercrime Unit says a known ransomware variety encrypted files and the school network remained down."
     },
     {
       "id": "candidate-h05-hawera-2018-e1",
@@ -57,7 +59,9 @@
         "earliest": "2018-08-01",
         "latest": "2018-08-01"
       },
-      "observedAt": "2026-12-14T02:57:46.030Z"
+      "observedAt": "2026-12-15T01:42:36Z",
+      "title": "Sky News: Your money or your homework! School held to ransom in New Zealand",
+      "locator": "1 Aug 2018: reports a US$5,000 demand, encrypted student work and teaching resources, and the principal's statement that systems were taken offline; exact event date and payment outcome not stated."
     }
   ],
   "observations": [
@@ -83,8 +87,8 @@
       "id": "candidate-h05-hawera-2018-o2",
       "field": "disclosure",
       "value": {
-        "earliest": null,
-        "latest": "2018-08-01"
+        "earliest": "2018-08-01",
+        "latest": "2018-08-02"
       },
       "status": "reported",
       "evidenceIds": [
@@ -111,18 +115,21 @@
       "field": "claim",
       "value": {
         "subject": "Hāwera High School",
-        "statement": "Police confirmed encryption of school network files; school took network offline."
+        "statement": "1News quotes the principal saying the school did not know how the attacker entered. A police cybercrime detective said a known ransomware variety had encrypted server and network files. Sky reports the school took systems offline and that the ransom note demanded US$5,000; neither reviewed report establishes whether it was paid or whether data was copied."
       },
       "status": "reported",
       "evidenceIds": [
-        "candidate-h05-hawera-2018-e0"
+        "candidate-h05-hawera-2018-e0",
+        "candidate-h05-hawera-2018-e1"
       ]
     }
   ],
   "unresolvedQuestions": [
-    "Exact initial intrusion, recovery and payment unknown."
+    "Exact ransomware incident start, recovery date, whether any payment was made, and any data copying remain unknown."
   ],
   "concerns": [
+    "Disposition: ready for maintainer review. Treat 1News and Sky as reports of the same Hawera High School event; the ransom amount is a demand, not a loss.",
+    "Organisation spelling in the reporting varies between Hawera and Hāwera; confirm the directory identity before canonical linkage.",
     "VCDB discovery lead attributed under CC BY-SA 4.0; independent source observations require maintainer review."
   ]
 }
