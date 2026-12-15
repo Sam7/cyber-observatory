@@ -79,18 +79,6 @@
       "evidenceIds": [
         "candidate-h07-hl-australia-e0"
       ]
-    },
-    {
-      "id": "candidate-h07-hl-australia-o3",
-      "field": "occurrence",
-      "value": {
-        "earliest": null,
-        "latest": null
-      },
-      "status": "reported",
-      "evidenceIds": [
-        "candidate-h07-hl-australia-e0"
-      ]
     }
   ],
   "unresolvedQuestions": [
