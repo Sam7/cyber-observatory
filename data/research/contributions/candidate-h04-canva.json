@@ -4,7 +4,7 @@
   "contributionId": "candidate-h04-canva",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h04",
-  "researchedAt": "2026-12-14T02:37:34.761Z",
+  "researchedAt": "2026-12-15T01:49:23Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Canva",
@@ -24,8 +24,10 @@
       "sourceId": "canva-source",
       "sourceRecordId": "https://www.canva.com/help/incident-may24/",
       "url": "https://www.canva.com/help/incident-may24/",
+      "title": "Canva Security Incident – May 24 FAQs",
+      "locator": "June 1 2019 incident scope update and January 2020 status update",
       "published": null,
-      "observedAt": "2026-12-14T02:37:34.761Z"
+      "observedAt": "2026-12-15T01:49:23Z"
     }
   ],
   "observations": [
@@ -51,11 +53,40 @@
       ]
     },
     {
-      "id": "canva-claim",
+      "id": "canva-profile-access",
+      "field": "impact",
+      "value": {
+        "metric": "Users in profile database accessed",
+        "minimum": 0,
+        "maximum": 139000000,
+        "unit": "people",
+        "qualifier": "reported"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "canva-evidence"
+      ]
+    },
+    {
+      "id": "canva-password-hashes",
       "field": "claim",
       "value": {
-        "subject": "incident",
-        "statement": "Canva reports detecting an attack on 24 May 2019 and subsequently invalidating affected passwords."
+        "subject": "username/password accounts",
+        "statement": "Canva says the attacker accessed cryptographically protected, individually salted bcrypt password data for affected username/password accounts; Canva later reported that passwords for approximately 4 million accounts had been decrypted and shared online by January 2020.",
+        "development": "impact"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "canva-evidence"
+      ]
+    },
+    {
+      "id": "canva-payment-files",
+      "field": "claim",
+      "value": {
+        "subject": "partial payment data",
+        "statement": "Canva says the attacker briefly viewed files containing partial card and payment data and that it found no evidence these files were stolen; Canva also found no evidence that OAuth tokens were downloaded or their keys accessed.",
+        "development": "impact"
       },
       "status": "reported",
       "evidenceIds": [
@@ -64,9 +95,9 @@
     }
   ],
   "unresolvedQuestions": [
-    "Two assigned VCDB records appear to describe the same event; confirm exact scope."
+    "Crosswalk the two assigned VCDB source-record IDs before recording explicit source links; the official Canva account describes one attack detected on 24 May 2019 and the January 2020 password exposure as a later development of that breach."
   ],
   "concerns": [
-    "Historical archive lead; maintainer identity and publication review required."
+    "Disposition: linked. Treat the two May 2019 VCDB leads as one Canva incident unless their source-record contents establish a separate event; do not count the January 2020 password-list disclosure as a second intrusion. Up to 139 million profile records were accessed; the source does not establish that all were exfiltrated. Maintainer identity and publication review required."
   ]
 }

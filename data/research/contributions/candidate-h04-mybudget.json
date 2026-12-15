@@ -4,7 +4,7 @@
   "contributionId": "candidate-h04-mybudget",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h04",
-  "researchedAt": "2026-12-14T02:37:34.761Z",
+  "researchedAt": "2026-12-15T01:49:23Z",
   "method": "chatgpt",
   "organisation": {
     "name": "MyBudget Pty Ltd",
@@ -13,19 +13,71 @@
   },
   "sources": [
     {
-      "id": "mybudget-source",
-      "name": "ASIC",
+      "id": "mybudget-asic",
+      "name": "Australian Securities and Investments Commission",
       "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2021-releases/21-174mr-mybudget-applies-for-afs-licence-following-asic-investigation"
+    },
+    {
+      "id": "mybudget-abc",
+      "name": "ABC News",
+      "url": "https://www.abc.net.au/news/2020-05-15/mybudget-blames-ransomware-for-system-outage-amid-coronavirus/12252316"
+    },
+    {
+      "id": "mybudget-abc-followup",
+      "name": "ABC News",
+      "url": "https://www.abc.net.au/news/2020-06-03/hackers-threaten-to-release-data-stolen-in-mybudget-cyberattack/12313464"
+    },
+    {
+      "id": "mybudget-itwire",
+      "name": "iTWire",
+      "url": "https://itwire.com/security/ransomware-group-takes-mybudget-name-off-site,-reason-unknown"
     }
   ],
   "evidence": [
     {
       "id": "mybudget-evidence",
-      "sourceId": "mybudget-source",
+      "sourceId": "mybudget-asic",
       "sourceRecordId": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2021-releases/21-174mr-mybudget-applies-for-afs-licence-following-asic-investigation",
       "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2021-releases/21-174mr-mybudget-applies-for-afs-licence-following-asic-investigation",
+      "title": "MyBudget applies for AFS licence following ASIC investigation",
       "published": null,
-      "observedAt": "2026-12-14T02:37:34.761Z"
+      "observedAt": "2026-12-15T01:49:23Z"
+    },
+    {
+      "id": "mybudget-abc-may15",
+      "sourceId": "mybudget-abc",
+      "sourceRecordId": "https://www.abc.net.au/news/2020-05-15/mybudget-blames-ransomware-for-system-outage-amid-coronavirus/12252316",
+      "url": "https://www.abc.net.au/news/2020-05-15/mybudget-blames-ransomware-for-system-outage-amid-coronavirus/12252316",
+      "title": "MyBudget blames ransomware hack for system outage",
+      "published": {
+        "earliest": "2020-05-15",
+        "latest": "2020-05-15"
+      },
+      "observedAt": "2026-12-15T01:49:23Z"
+    },
+    {
+      "id": "mybudget-abc-jun03",
+      "sourceId": "mybudget-abc-followup",
+      "sourceRecordId": "https://www.abc.net.au/news/2020-06-03/hackers-threaten-to-release-data-stolen-in-mybudget-cyberattack/12313464",
+      "url": "https://www.abc.net.au/news/2020-06-03/hackers-threaten-to-release-data-stolen-in-mybudget-cyberattack/12313464",
+      "title": "Hackers threaten to release data they claim to have stolen",
+      "published": {
+        "earliest": "2020-06-03",
+        "latest": "2020-06-03"
+      },
+      "observedAt": "2026-12-15T01:49:23Z"
+    },
+    {
+      "id": "mybudget-itwire-jun03",
+      "sourceId": "mybudget-itwire",
+      "sourceRecordId": "https://itwire.com/security/ransomware-group-takes-mybudget-name-off-site,-reason-unknown",
+      "url": "https://itwire.com/security/ransomware-group-takes-mybudget-name-off-site,-reason-unknown",
+      "title": "Ransomware group takes MyBudget name off site, reason unknown",
+      "published": {
+        "earliest": "2020-06-03",
+        "latest": "2020-06-03"
+      },
+      "observedAt": "2026-12-15T01:49:23Z"
     }
   ],
   "observations": [
@@ -35,7 +87,8 @@
       "value": "ransomware",
       "status": "reported",
       "evidenceIds": [
-        "mybudget-evidence"
+        "mybudget-evidence",
+        "mybudget-abc-may15"
       ]
     },
     {
@@ -47,26 +100,58 @@
       },
       "status": "reported",
       "evidenceIds": [
-        "mybudget-evidence"
+        "mybudget-evidence",
+        "mybudget-abc-may15"
       ]
     },
     {
-      "id": "mybudget-claim",
+      "id": "mybudget-outage",
       "field": "claim",
       "value": {
-        "subject": "incident",
-        "statement": "ASIC reports 13,000 clients could not access online accounts for at least seven days in May 2020."
+        "subject": "service outage",
+        "statement": "ASIC reports that 13,000 clients could not access online accounts for at least seven days. iTWire reported the online systems were down from 9 May through 22 May 2020; ABC described the outage as lasting two weeks.",
+        "development": "impact"
       },
       "status": "reported",
       "evidenceIds": [
-        "mybudget-evidence"
+        "mybudget-evidence",
+        "mybudget-abc-may15",
+        "mybudget-itwire-jun03"
+      ]
+    },
+    {
+      "id": "mybudget-no-confirmed-theft",
+      "field": "claim",
+      "value": {
+        "subject": "data access or theft",
+        "statement": "MyBudget said on 15 May and 3 June 2020 that there was no credible evidence significant information had been accessed or stolen, while its investigation continued.",
+        "development": "impact"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "mybudget-abc-may15",
+        "mybudget-abc-jun03"
+      ]
+    },
+    {
+      "id": "mybudget-extortion-claim",
+      "field": "claim",
+      "value": {
+        "subject": "attacker data-theft claim",
+        "statement": "ABC reported that a criminal group threatened to publish data it claimed to have stolen; iTWire reported the group listed MyBudget without data files and later removed its name. These reports do not verify exfiltration, payment or deletion.",
+        "development": "impact"
+      },
+      "status": "claimed",
+      "evidenceIds": [
+        "mybudget-abc-jun03",
+        "mybudget-itwire-jun03"
       ]
     }
   ],
   "unresolvedQuestions": [
-    "Data exfiltration and exact onset remain uncertain."
+    "Whether any data was accessed or exfiltrated remains unresolved; no inspected source confirms theft. Exact ransomware start time is not established beyond May 2020. The reason MyBudget was removed from the extortion site and any payment or negotiation remain unknown."
   ],
   "concerns": [
-    "Historical archive lead; maintainer identity and publication review required."
+    "Disposition: ready for maintainer review. Confirm ransomware outage and 13,000-client access disruption; retain extortion and theft as unverified claims, not a confirmed data breach. Company statements are time-bounded and do not establish later forensic findings. Maintainer identity and publication review required."
   ]
 }
