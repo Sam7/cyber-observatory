@@ -23,4 +23,8 @@
 .activity button { background: #132333; color: #effaff; border: 1px solid #4a6878; border-radius: 4px; min-height: 44px; }
 .activity button[aria-pressed=true] { border-color: #8ae9dd; }
 .activityScale { width: 34px !important; background: linear-gradient(90deg, #254b56, #46b5bc, #fff0a8); }
+.impactScale { width: 34px !important; background: linear-gradient(90deg, #204c58, #2d7e88, #71c8ca); }
+.mapFrame[data-map-failed=true] { min-height: 0; padding: 14px; }
+.mapFrame[data-map-failed=true] .map { display: none; }
+.mapFrame[data-map-failed=true] .error { position: static; }
 @media (max-width: 700px) { .panel[data-published=true] .map { height: clamp(340px, 54svh, 470px); } .placeLabel { font-size: .58rem; } }

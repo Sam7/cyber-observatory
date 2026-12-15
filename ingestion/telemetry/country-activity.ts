@@ -14,7 +14,7 @@ export async function collectCountryActivity(now: Date, token: string, fetcher: 
   const { observations: [data] } = await collect(day, 7, token, fetcher, async () => {}, [targetMetric]);
   const [range] = data.meta.dateRange;
   if (data.meta.dateRange.length !== 1 || Date.parse(range.startTime) !== Date.parse(from) ||
-      Date.parse(range.endTime) < end - 15 * 60_000 || Date.parse(range.endTime) >= end) {
+      Date.parse(range.endTime) < end - 3_600_000 || Date.parse(range.endTime) >= end) {
     throw new Error('Radar did not return the requested closed UTC window: ' + JSON.stringify({
       requestedFrom: from, requestedTo: to, returned: data.meta.dateRange,
     }));
@@ -26,6 +26,6 @@ export async function collectCountryActivity(now: Date, token: string, fetcher: 
   });
   return ThreatActivitySchema.parse({
     version: 1, provider: 'cloudflare-radar', updatedAt: now.toISOString(),
-    distributions: [{ direction: 'target', days: 7, from, to, rows }],
+    distributions: [{ direction: 'target', days: 7, from, to, observedThrough: new Date(range.endTime).toISOString(), rows }],
   });
 }

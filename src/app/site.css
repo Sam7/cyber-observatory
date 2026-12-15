@@ -103,6 +103,18 @@ main[data-app-view=overview]>.notice{margin:16px 0 0}
 .map-modes { display: flex; gap: 6px; margin-bottom: 12px; }
 .map-modes button { background: #132333; color: #eafaff; border: 1px solid #4a6878; border-radius: 5px; min-height: 44px; padding-inline: 12px; }
 .map-modes button[aria-pressed=true] { color: #0c1c23; background: #a4e7dd; }
+.published-app .observatory-workspace[data-pane=map] .metrics { display: none; }
+.published-app .detail .mobile-back {
+  display: inline-block;
+  min-height: 44px;
+  margin-bottom: 16px;
+  padding-inline: 12px;
+  border: 1px solid #567285;
+  border-radius: 6px;
+  background: #142335;
+  color: #dbf1ff;
+  cursor: pointer;
+}
 @media(min-width:1200px) {
   .published-app .observatory-workspace[data-pane=map] { grid-template-columns: minmax(0, 1.65fr) minmax(315px, 1fr); }
   .published-app .observatory-workspace[data-pane=map] .columns { grid-template-columns: minmax(0, 1fr); }

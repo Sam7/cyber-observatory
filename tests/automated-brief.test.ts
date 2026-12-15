@@ -23,10 +23,14 @@ describe('automatic morning brief', () => {
     expect(first.recent).toEqual([]);
     expect(first.dated).toBe(0);
     expect(first.recentDevelopments.map(row => row.development.id)).toEqual(['recovery', 'response']);
+    expect(first.trackRecord).toHaveLength(1);
+    expect(first.trackRecord[0].updates).toHaveLength(2);
     const next = buildBrief([record], '2026-12-22', '2026-12-14', 7);
     expect(next.recentDevelopments).toEqual([]);
     expect(next.ordered).toEqual([record]);
     expect(next.countsAvailable).toBe(false);
+    expect(next.trackRecord).toEqual([]);
+    expect(buildBrief([record], '2026-12-22', '2026-12-14', 0).trackRecord).toHaveLength(1);
     expect(briefDay(new Date('2026-12-14T14:00:00Z'))).toBe('2026-12-15');
   });
 

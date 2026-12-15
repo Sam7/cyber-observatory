@@ -23,3 +23,9 @@ export const PublishedManifestSchema = z.strictObject({
 export type PublishedManifest = z.infer<typeof PublishedManifestSchema>;
 export type PublishedIndex = z.infer<typeof PublishedIndexSchema>;
 export type PublishedDetails = z.infer<typeof PublishedDetailsSchema>;
+
+export function incidentActivityDay(incident: Pick<PublishedIndex['incidents'][number], 'disclosure' | 'developments' | 'latestDevelopment'>): string {
+  const disclosure = incident.disclosure?.latest ?? incident.disclosure?.earliest ?? '';
+  const updates = incident.developments ?? (incident.latestDevelopment ? [incident.latestDevelopment] : []);
+  return updates.reduce((latest, update) => update.evidence.day > latest ? update.evidence.day : latest, disclosure);
+}

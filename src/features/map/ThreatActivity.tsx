@@ -44,7 +44,7 @@ export function ThreatActivity({ country, view, onViewChange, onCountryChange, o
       <p>Share of mitigated requests observed by Cloudflare. Top countries only.</p>
       <p>Release <time dateTime={data.updatedAt}>{data.updatedAt.slice(0, 10)} UTC</time>{Date.now() - Date.parse(data.updatedAt) > 48 * 3_600_000 && ' · stale'}</p>
       {selected ? <table>
-        <caption>{selected.from} to {selected.to} UTC</caption>
+        <caption>{selected.from} to {selected.to} UTC{selected.observedThrough && <> · Provider cutoff <time dateTime={selected.observedThrough}>{selected.observedThrough.slice(11, 16)} UTC</time></>}</caption>
         <thead><tr><th scope="col">Country</th><th scope="col">Share (%)</th></tr></thead>
         <tbody>{[...selected.rows].sort((a, b) => b.share - a.share || a.country.localeCompare(b.country)).map(row => <tr key={row.country}>
           <th scope="row">{countryNames.has(row.country)

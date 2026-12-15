@@ -1,4 +1,4 @@
-import type { PublishedIndex } from '../../domain/published-snapshot';
+import { incidentActivityDay, type PublishedIndex } from '../../domain/published-snapshot';
 
 type IndexIncident = PublishedIndex['incidents'][number];
 type Development = NonNullable<IndexIncident['latestDevelopment']>;
@@ -9,13 +9,12 @@ export type BriefRecord = {
   sectors: string[];
   unclassifiedSector?: boolean;
   disclosure: IndexIncident['disclosure'];
-  latestEvidence?: IndexIncident['latestEvidence'];
   latestDevelopment?: Development;
   developments?: Development[];
 };
 
 export function publishedBriefRecords(records: PublishedIndex['incidents'], mapCodes: Record<string, string>): BriefRecord[] {
-  return records.map(({ id, organisations, disclosure, geographies, latestEvidence, latestDevelopment, developments }) => {
+  return records.map(({ id, organisations, disclosure, geographies, latestDevelopment, developments }) => {
     const affected = organisations.filter(org => org.role === 'victim' || org.role === 'downstream');
     const affectedCountries = geographies.flatMap(geo => geo.role === 'affected_geography' && mapCodes[geo.country] ? [mapCodes[geo.country]] : []);
     return {
@@ -25,7 +24,7 @@ export function publishedBriefRecords(records: PublishedIndex['incidents'], mapC
       countries: [...new Set(affectedCountries)],
       sectors: [...new Set(affected.flatMap(org => org.sector ? [org.sector] : []))],
       unclassifiedSector: affected.some(org => !org.sector),
-      latestEvidence, latestDevelopment, developments,
+      latestDevelopment, developments,
     };
   });
 }
@@ -36,10 +35,10 @@ export const briefDay = (date: Date) => calendar.format(date);
 const exactDay = (record: BriefRecord) => record.disclosure?.earliest === record.disclosure?.latest ? record.disclosure?.earliest : null;
 const newest = (a: { date: string; key: string }, b: { date: string; key: string }) => b.date.localeCompare(a.date) || a.key.localeCompare(b.key);
 
-export function buildBrief(records: readonly BriefRecord[], evaluationDay: string, snapshotDay: string | null, days: 7 | 30) {
+export function buildBrief(records: readonly BriefRecord[], evaluationDay: string, snapshotDay: string | null, days: 0 | 7 | 30) {
   const from = new Date(Date.parse(evaluationDay) - (days - 1) * dayMs).toISOString().slice(0, 10);
   const cutoff = snapshotDay && snapshotDay < evaluationDay ? snapshotDay : evaluationDay;
-  const inWindow = (date: string) => date >= from && date <= cutoff;
+  const inWindow = (date: string) => (!days || date >= from) && date <= cutoff;
   const ordered = [...records].filter(item => !item.disclosure?.earliest || item.disclosure.earliest <= cutoff)
     .sort((a, b) => newest({ date: a.disclosure?.latest ?? a.disclosure?.earliest ?? '', key: a.id }, { date: b.disclosure?.latest ?? b.disclosure?.earliest ?? '', key: b.id }));
   const exact = ordered.flatMap(item => {
@@ -50,8 +49,19 @@ export function buildBrief(records: readonly BriefRecord[], evaluationDay: strin
   const developments = records.flatMap(item => (item.developments ?? (item.latestDevelopment ? [item.latestDevelopment] : []))
     .filter(development => development.evidence.day <= cutoff)
     .map(development => ({ item, development, date: development.evidence.day, key: item.id + ':' + development.id }))).sort(newest);
-  const evidence = records.flatMap(item => item.latestEvidence && item.latestEvidence.day <= cutoff
-    ? [{ item, evidence: item.latestEvidence, date: item.latestEvidence.day, key: item.id }] : []).sort(newest);
+  const recentDevelopments = developments.filter(row => inWindow(row.date));
+  const updatesByIncident = new Map<string, Development[]>();
+  for (const { item, development } of recentDevelopments) {
+    const updates = updatesByIncident.get(item.id) ?? [];
+    updates.push(development);
+    updatesByIncident.set(item.id, updates);
+  }
+  const recentIds = new Set(recent.map(item => item.id));
+  const trackRecord = ordered.flatMap(item => {
+    const updates = updatesByIncident.get(item.id) ?? [];
+    if (days && !recentIds.has(item.id) && !updates.length) return [];
+    return [{ item, updates, date: incidentActivityDay({ disclosure: item.disclosure, developments: updates }), key: item.id }];
+  }).sort(newest);
   const sectors = new Map<string, number>();
   for (const item of recent) {
     const itemSectors = new Set(item.sectors);
@@ -61,9 +71,9 @@ export function buildBrief(records: readonly BriefRecord[], evaluationDay: strin
     }
   }
   return {
-    recent, ordered, evidence, developments, recentDevelopments: developments.filter(row => inWindow(row.date)),
+    recent, ordered, trackRecord, recentDevelopments,
     range: { from, to: cutoff },
-    countsAvailable: Boolean(snapshotDay && from <= cutoff),
+    countsAvailable: Boolean(snapshotDay && (!days || from <= cutoff)),
     completeDevelopmentIndex: records.every(item => item.developments !== undefined),
     dated: exact.length,
     sectors: [...sectors].sort(([a, countA], [b, countB]) => countB - countA || a.localeCompare(b)),

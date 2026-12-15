@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
     "dev": "vite",
+    "dev:research": "vite --mode research --host 127.0.0.1 --port 5174 --strictPort",
     "test": "vitest run",
     "check": "npm run lint && npm run typecheck && npm run test && npm run data:validate && npm run research:validate && npm run build",
     "preview": "vite preview",

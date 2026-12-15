@@ -2,7 +2,13 @@
 
 ## Automated overview and globe
 
-The daily overview derives date ranges, counts, linked developments, sector summaries and the official-notices rail from validated sources. Source health runs independently of the reviewed incident release. Weekly or monthly disclosure counts describe exactly dated records, with known gaps and no automatic growth headline. Explore keeps incident geography and Cloudflare activity in separate modes. The MapLibre globe has optional low-resolution Earth relief and an imagery-free style. See the [UX delivery plan](UX-DELIVERY-PLAN.md) and [operations notes](AUTOMATED-BRIEF-OPERATIONS.md).
+The daily overview derives one incident track record from the reviewed snapshot. All dates shows older and unknown-date cases, ordered by their latest supported disclosure or reviewed development. Each incident has one entry with its date bounds, reviewed updates and evidence link. The seven- and 30-day views select incidents with an exact disclosure or a reviewed development in the window. Weekly or monthly disclosure counts describe exactly dated records, with known gaps and no automatic growth headline. Explore keeps incident geography and Cloudflare activity in separate modes. The MapLibre globe has optional low-resolution Earth relief and an imagery-free style. See the [UX delivery plan](UX-DELIVERY-PLAN.md) and [operations notes](AUTOMATED-BRIEF-OPERATIONS.md).
+
+Today shows a compact official-source freshness panel with last successful checks and a link to Coverage. The notice list lives under Coverage. Trends pairs a weekly or monthly table with disclosure-date coverage and sector counts. A gap has a dash, partial periods are labelled, and each sector count names its selection denominator. The date breakdown distinguishes exact dates, ranges, either open bound, and unknown dates.
+
+Explore uses separate shading scales for documented incident counts and Radar request shares. The Incident Impact inspector provides country counts, selected incident links and an archive entry point beside the globe on desktop and below it on mobile. The same selectors and inspector work if WebGL is unavailable. Country shading follows date, sector and search filters. Regional selections refine the incident list.
+
+The evidence inspector returns to the list or map that opened it. Closing it preserves the selection filters and restores keyboard focus to the originating record when it is still present.
 
 ## v0.1 daily overview
 

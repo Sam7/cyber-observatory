@@ -91,7 +91,12 @@ describe('local snapshot writer', () => {
     expect(manifest.datasetVersion).not.toBe(before.datasetVersion);
     const assets = Object.fromEntries(await Promise.all(Object.values(manifest.assets).map(async name => [name, await readFile(join(root, name), 'utf8')])));
     expect(validateSnapshot(manifest, assets).index.incidents[0].latestDevelopment).toMatchObject({ kind: 'recovery', evidence: { id: 'update', day: '2024-01-05' } });
-    expect(Object.values(buildIncidentPages(manifest, assets))[0]).toContain('Restoration notice');
+    const page = Object.values(buildIncidentPages(manifest, assets))[0];
+    expect(page).toContain('Restoration notice');
+    expect(page).toContain('Reviewed developments');
+    expect(page).toContain('<time datetime="2024-01-05">2024-01-05</time> · Recovery update');
+    expect(page.match(/The official notice reports restored service\./g)).toHaveLength(1);
+    expect(validateSnapshot(manifest, assets).index.incidents[0].disclosure).toEqual({ earliest: '2024-01-01', latest: '2024-01-01' });
     expect(await writeSnapshot(root, { ...input, generatedAt: '2024-01-07T00:00:00Z' })).toEqual(manifest);
     const changed = structuredClone(input);
     changed.dataset.incidents[0].claims[0].statement = 'Altered prior claim';

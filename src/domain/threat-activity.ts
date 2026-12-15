@@ -6,9 +6,11 @@ const distribution = z.strictObject({
   days: z.union([z.literal(7), z.literal(30)]),
   from: z.iso.date(),
   to: z.iso.date(),
+  observedThrough: z.iso.datetime().optional(),
   rows: z.array(z.strictObject({ country, share: z.number().min(0).max(100) })).min(1).max(250),
 }).refine(item =>
   Date.parse(item.to) - Date.parse(item.from) === (item.days - 1) * 86_400_000
+  && (!item.observedThrough || item.observedThrough.slice(0, 10) === item.to)
   && new Set(item.rows.map(row => row.country)).size === item.rows.length, 'Invalid country distribution');
 
 /** The first public contract represents HTTP DDoS shares of mitigated requests only. */

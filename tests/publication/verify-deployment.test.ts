@@ -13,7 +13,7 @@ it('rejects a pilot or a mismatched release before reporting live data', async (
 });
 
 it('checks the immutable assets and rejects a stale or wrong static incident page', async () => {
-  const { manifest, assets } = syntheticPublishedSnapshot();
+  const { manifest, assets } = syntheticPublishedSnapshot(undefined, '2024-01-02');
   const pages = buildIncidentPages(manifest, assets);
   const [slug] = Object.keys(pages);
   const hosted = new Map([
@@ -23,8 +23,12 @@ it('checks the immutable assets and rejects a stale or wrong static incident pag
   ]);
   const read = async (path: string) => hosted.get(path) ?? '';
   await expect(verifyDeployment(manifest, read)).resolves.toMatchObject({ incidents: 1, checkedIncidentPages: [slug] });
+  expect(pages[slug]).toContain('Reviewed developments');
+  await expect(verifyDeployment(manifest, read, ['example-incident'])).resolves.toMatchObject({ checkedIncidentPages: [slug] });
+  await expect(verifyDeployment(manifest, read, ['missing-incident'])).rejects.toThrow('Incident is absent from the verified snapshot');
+  await expect(verifyDeployment(manifest, read, ['../outside'])).rejects.toThrow('Invalid incident ID');
   hosted.set(`/incidents/${slug}/`, '<h1>Old deployment</h1>');
-  await expect(verifyDeployment(manifest, read)).rejects.toThrow('Hosted incident page differs');
+  await expect(verifyDeployment(manifest, read, ['example-incident'])).rejects.toThrow('Hosted incident page differs');
   hosted.set(`/data/${manifest.assets.details}`, '{}');
   await expect(verifyDeployment(manifest, read)).rejects.toThrow('Invalid details asset hash');
 });

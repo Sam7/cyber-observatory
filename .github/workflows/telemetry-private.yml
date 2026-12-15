@@ -6,6 +6,10 @@ on:
         description: Verify only the seven-day HTTP DDoS target-country projection privately
         type: boolean
         default: false
+      release_seed:
+        description: Export the approved noncommercial seven-day country projection to the run log for release staging
+        type: boolean
+        default: false
       annual:
         description: Validate the experimental 364-day window separately
         type: boolean
@@ -32,11 +36,14 @@ jobs:
         run: |
           node --input-type=module <<'JS'
           import { collectCountryActivity } from './ingestion/telemetry/country-activity.ts';
-          const { distributions: [data] } = await collectCountryActivity(new Date(), process.env.CLOUDFLARE_RADAR_API_TOKEN ?? '');
+          const release = await collectCountryActivity(new Date(), process.env.CLOUDFLARE_RADAR_API_TOKEN ?? '');
+          const [data] = release.distributions;
           console.log(JSON.stringify({ direction: data.direction, days: data.days, from: data.from, to: data.to, countryRows: data.rows.length }));
+          if (process.env.EXPORT_APPROVED_AGGREGATE === 'true') console.log('RADAR_RELEASE=' + JSON.stringify(release));
           JS
         env:
           CLOUDFLARE_RADAR_API_TOKEN: ${{ secrets.CLOUDFLARE_RADAR_API_TOKEN }}
+          EXPORT_APPROVED_AGGREGATE: ${{ inputs.release_seed }}
       - if: inputs.annual || !inputs.metric_only
         run: node scripts/telemetry-history.mjs ${{ inputs.annual && '--annual' || '' }}
         env:

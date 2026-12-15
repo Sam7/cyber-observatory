@@ -14,6 +14,9 @@ import { loadPublishedSnapshot, type LoadedSnapshot } from '../data/loadSnapshot
 import { PublishedApp } from './PublishedApp';
 import { incidentView, monthlyCounts, readView, selectRecords, writeView, type ViewState } from '../features/explore/view';
 const Geography = lazy(() => import('../features/map/Geography').then(module => ({ default: module.Geography })));
+const ResearchApp = import.meta.env.DEV && import.meta.env.MODE === 'research' &&
+  ['127.0.0.1', 'localhost', '[::1]'].includes(window.location.hostname)
+  ? lazy(() => import('./ResearchApp').then(module => ({ default: module.ResearchApp }))) : null;
 
 const statusLabels = { confirmed: 'Pilot: confirmed', claimed: 'Unverified claim', reported: 'Secondary report', disputed: 'Disputed', retracted: 'Retracted' } as const;
 
@@ -25,6 +28,11 @@ function displayDate(date: string) {
 }
 
 export function App() {
+  if (ResearchApp) return <Suspense fallback={<main><p role="status">Loading the research draft…</p></main>}><ResearchApp /></Suspense>;
+  return <PublicApp />;
+}
+
+function PublicApp() {
   const [mode, setMode] = useState<{ type: 'loading' } | { type: 'pilot' } | { type: 'published'; snapshot: LoadedSnapshot } | { type: 'error' }>({ type: 'loading' });
   useEffect(() => {
     const controller = new AbortController();
