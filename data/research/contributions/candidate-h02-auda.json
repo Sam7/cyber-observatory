@@ -4,7 +4,7 @@
   "contributionId": "candidate-h02-auda",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h02-20261214",
-  "researchedAt": "2026-12-14T02:36:53.433Z",
+  "researchedAt": "2026-12-15T01:58:01Z",
   "method": "chatgpt",
   "organisation": {
     "name": "auDA",
@@ -14,8 +14,8 @@
   "sources": [
     {
       "id": "candidate-h02-auda-s1",
-      "name": "www.auda.org.au",
-      "url": "https://www.auda.org.au/"
+      "name": "auDA",
+      "url": "https://www.auda.org.au/news-insights/statements/data-incident-related-to-domain-name-registrations/"
     }
   ],
   "evidence": [
@@ -24,11 +24,13 @@
       "sourceId": "candidate-h02-auda-s1",
       "sourceRecordId": "https://www.auda.org.au/news-insights/statements/data-incident-related-to-domain-name-registrations/",
       "url": "https://www.auda.org.au/news-insights/statements/data-incident-related-to-domain-name-registrations/",
+      "title": "Data incident related to domain name registrations",
+      "locator": "18 June 2026 statement",
       "published": {
         "earliest": "2026-06-18",
         "latest": "2026-06-18"
       },
-      "observedAt": "2026-12-14T02:36:53.433Z"
+      "observedAt": "2026-12-15T01:58:01Z"
     }
   ],
   "observations": [
@@ -45,8 +47,9 @@
       "id": "candidate-h02-auda-o2",
       "field": "claim",
       "value": {
-        "subject": "incident scope",
-        "statement": "Registrant identifiers were inadvertently entered into publicly visible registration fields; June notice predates July reporting."
+        "subject": "public WHOIS exposure",
+        "statement": "auDA says personal information, including some government-identifier information, was inadvertently entered into public WHOIS registration fields intended for business identifiers. An initial review found four affected fields and approximately 100 cases with values appearing to match government-identifier formats or postal addresses; auDA removed this information from public view.",
+        "development": "impact"
       },
       "status": "reported",
       "evidenceIds": [
@@ -57,8 +60,21 @@
       "id": "candidate-h02-auda-o3",
       "field": "disclosure",
       "value": {
-        "earliest": null,
+        "earliest": "2026-06-18",
         "latest": "2026-06-18"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-auda-e1"
+      ]
+    },
+    {
+      "id": "candidate-h02-auda-occurrence",
+      "field": "claim",
+      "value": {
+        "subject": "exposure duration",
+        "statement": "The source does not establish when the information first became publicly visible, how long it remained visible, or how many unique registrants were affected; it says cases of uncertain data type may also include personal information.",
+        "development": "impact"
       },
       "status": "reported",
       "evidenceIds": [
@@ -67,9 +83,9 @@
     }
   ],
   "unresolvedQuestions": [
-    "Exact earliest disclosure and full scope require review."
+    "What dates bound when affected WHOIS values were publicly visible, how many unique registrants were involved, and whether anyone queried or copied the information? The current statement reports an initial review, not final scope."
   ],
   "concerns": [
-    "Assigned VCDB prefix 94c8755c. Privacy incident; do not automatically count as malicious attack."
+    "Assigned VCDB lead prefix 94c8755c. Disposition: ready for maintainer review as an accidental public disclosure/privacy incident; do not describe it as malicious access or count approximately 100 candidate field cases as 100 people. No matching organisation ID was found in the current organisation directory; legal identity remains for maintainer confirmation."
   ]
 }
