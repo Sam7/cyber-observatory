@@ -90,6 +90,7 @@
     "Disputed mechanism; no confirmed system compromise; distinct from December 2026 events."
   ],
   "concerns": [
-    "VCDB discovery lead attributed under CC BY-SA 4.0; maintainer review required."
+    "VCDB discovery lead attributed under CC BY-SA 4.0; maintainer review required.",
+    "Disposition: deferred. The current evidence is secondary reporting and a VCDB discovery lead; the proposal itself records a company denial of an app security flaw and no confirmed system compromise. Specific evidence gap: an inspectable issuer, regulator or other primary source establishing an electronic compromise or exploitable system event. Next decision: resume only if such primary evidence is located; otherwise retain as an unconfirmed historical lead and exclude from confirmed counts."
   ]
 }

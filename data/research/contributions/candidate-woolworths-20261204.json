@@ -3,9 +3,9 @@
   "kind": "candidate",
   "contributionId": "candidate-woolworths-20261204",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
-  "runId": "manual-cycle-20261214",
-  "researchedAt": "2026-12-14T00:41:40.744Z",
-  "method": "chatgpt",
+  "runId": "codex-review-20261215-woolworths",
+  "researchedAt": "2026-12-15T00:41:41Z",
+  "method": "codex",
   "organisation": {
     "name": "Woolworths Group",
     "aliases": [
@@ -46,7 +46,7 @@
         "earliest": "2026-12-14",
         "latest": "2026-12-14"
       },
-      "observedAt": "2026-12-14T00:41:40.744Z"
+      "observedAt": "2026-12-15T00:41:41Z"
     }
   ],
   "observations": [
@@ -100,6 +100,7 @@
     "Actual affected record count; occurrence start; relationship to second incident; attribution."
   ],
   "concerns": [
-    "Do not equate database size with affected count. Review alongside 8 December candidate; do not merge solely on organisation."
+    "Do not equate database size with affected count. Review alongside 8 December candidate; do not merge solely on organisation.",
+    "Disposition: distinct from the 8 December incident, based on the issuer's 14 December statement identifying incidents reported on 4 and 8 December; shared organisation does not establish a duplicate. Ready for maintainer review. Next decision: confirm incident and organisation identity, assess item-level source rights, and decide whether to cross-link a shared response timeline."
   ]
 }
