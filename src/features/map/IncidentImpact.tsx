@@ -15,7 +15,7 @@ export function IncidentImpact({ counts, records, view, onChange }: {
     geo.role === 'affected_geography' && mappedCountries.has(geo.country))).length;
 
   function recordLink(selected: string | null) {
-    const next = { ...view, pane: 'list' as const, selected };
+    const next = { ...view, pane: selected ? view.pane : 'list' as const, selected };
     return {
       href: writeView(next),
       onClick: (event: React.MouseEvent<HTMLAnchorElement>) => {
@@ -43,7 +43,7 @@ export function IncidentImpact({ counts, records, view, onChange }: {
     <p>Country totals use the date, sector and search filters. An incident may affect both countries. Regional filters apply to the records below.</p>
     {outsideMap > 0 && <p>{outsideMap} {outsideMap === 1 ? 'record has' : 'records have'} no documented affected geography in the mapped countries.</p>}
     {records.length > 0 && <ul className={styles.impactRecords}>{records.slice(0, 4).map(record => <li key={record.id}>
-      <a {...recordLink(record.id)}>{record.organisations.map(org => org.name).join(' · ') || 'Organisation not established'}</a>
+      <a data-incident-id={record.id} {...recordLink(record.id)}>{record.organisations.map(org => org.name).join(' · ') || 'Organisation not established'}</a>
     </li>)}</ul>}
   </section>;
 }

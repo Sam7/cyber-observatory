@@ -8,6 +8,8 @@ Today shows a compact official-source freshness panel with last successful check
 
 Explore uses separate shading scales for documented incident counts and Radar request shares. The Incident Impact inspector provides country counts, selected incident links and an archive entry point beside the globe on desktop and below it on mobile. The same selectors and inspector work if WebGL is unavailable. Country shading follows date, sector and search filters. Regional selections refine the incident list.
 
+The evidence inspector returns to the list or map that opened it. Closing it preserves the selection filters and restores keyboard focus to the originating record when it is still present.
+
 ## v0.1 daily overview
 
 The home view is the daily brief. It places disclosures and reviewed developments together, with source dates, archived coverage and a six month disclosure count beside them. Archive search opens the Incidents view across both countries and all dates. Historical fallback rows have a separate label and the calendar chart gives way to a plain-language coverage statement when there is no dated data in its window. The shared navigation opens incidents, the interactive map, trends, coverage, briefings and help. Older explorer links keep their filters. On mobile, all navigation links remain discoverable and the brief leads with records and evidence.

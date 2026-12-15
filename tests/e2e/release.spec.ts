@@ -75,6 +75,10 @@ test('incident impact supports keyboard selection without WebGL', async ({ page 
   const impact = page.getByRole('region', { name: 'Incident impact', exact: true });
   await impact.getByRole('button', { name: 'New Zealand' }).press('Enter');
   await expect(page).toHaveURL(/country=NZL/);
-  await impact.getByRole('link', { name: 'Waikato District Health Board' }).press('Enter');
+  const incident = impact.getByRole('link', { name: 'Waikato District Health Board' });
+  await incident.press('Enter');
   await expect(page.locator('aside.detail').getByRole('heading', { name: 'Waikato District Health Board' })).toBeVisible();
+  await page.getByRole('button', { name: /Back to map/ }).press('Enter');
+  await expect(page).toHaveURL(/country=NZL&days=0&pane=map/);
+  await expect(incident).toBeFocused();
 });
