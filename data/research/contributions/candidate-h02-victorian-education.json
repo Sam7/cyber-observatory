@@ -4,23 +4,35 @@
   "contributionId": "candidate-h02-victorian-education",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h02-20261214",
-  "researchedAt": "2026-12-14T02:36:06.571Z",
+  "researchedAt": "2026-12-15T01:58:01Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Department of Education (Victoria)",
-    "aliases": [],
+    "aliases": [
+      "Victorian Department of Education"
+    ],
     "country": "AU"
   },
   "sources": [
     {
       "id": "candidate-h02-victorian-education-s0",
-      "name": "VCDB (CC BY-SA 4.0)",
+      "name": "VERIS Community Database (VCDB)",
       "url": "https://github.com/vz-risk/VCDB"
     },
     {
       "id": "candidate-h02-victorian-education-s1",
-      "name": "ovic.vic.gov.au",
-      "url": "https://ovic.vic.gov.au/"
+      "name": "Office of the Victorian Information Commissioner",
+      "url": "https://ovic.vic.gov.au/regulatory-action/investigation-into-the-data-breach-of-student-information-at-the-department-of-education/"
+    },
+    {
+      "id": "candidate-h02-victorian-education-s2",
+      "name": "Victorian Government",
+      "url": "https://www.vic.gov.au/cyber-incident-impacting-victorian-government-schools"
+    },
+    {
+      "id": "candidate-h02-victorian-education-s3",
+      "name": "Office of the Victorian Information Commissioner",
+      "url": "https://ovic.vic.gov.au/wp-content/uploads/2026/10/20261005-Investigation-report-DE-Student-Information-Breach.pdf"
     }
   ],
   "evidence": [
@@ -29,19 +41,49 @@
       "sourceId": "candidate-h02-victorian-education-s0",
       "sourceRecordId": "55571f07-ee0d-4753-8d61-d9bb17e71898",
       "url": "https://github.com/vz-risk/VCDB/blob/2c5d47e91c646725835bc9f7bec5b810627561ad/data/json/validated/55571F07-EE0D-4753-8D61-D9BB17E71898.json",
+      "title": "VCDB source record",
+      "locator": "Pinned revision 2c5d47e91c646725835bc9f7bec5b810627561ad",
       "published": null,
-      "observedAt": "2026-12-14T02:36:06.571Z"
+      "observedAt": "2026-12-15T01:58:01Z"
     },
     {
       "id": "candidate-h02-victorian-education-e1",
       "sourceId": "candidate-h02-victorian-education-s1",
       "sourceRecordId": "https://ovic.vic.gov.au/regulatory-action/investigation-into-the-data-breach-of-student-information-at-the-department-of-education/",
       "url": "https://ovic.vic.gov.au/regulatory-action/investigation-into-the-data-breach-of-student-information-at-the-department-of-education/",
+      "title": "Investigation into the data breach of student information at the Department of Education",
+      "locator": "Updated 7 October 2026",
       "published": {
         "earliest": "2026-10-07",
         "latest": "2026-10-07"
       },
-      "observedAt": "2026-12-14T02:36:06.571Z"
+      "observedAt": "2026-12-15T01:58:01Z"
+    },
+    {
+      "id": "candidate-h02-victorian-education-e2",
+      "sourceId": "candidate-h02-victorian-education-s2",
+      "sourceRecordId": "https://www.vic.gov.au/cyber-incident-impacting-victorian-government-schools",
+      "url": "https://www.vic.gov.au/cyber-incident-impacting-victorian-government-schools",
+      "title": "Cyber incident impacting Victorian government schools",
+      "locator": "Updated 5 October 2026",
+      "published": {
+        "earliest": "2026-10-05",
+        "latest": "2026-10-05"
+      },
+      "observedAt": "2026-12-15T01:58:01Z"
+    },
+    {
+      "id": "candidate-h02-victorian-education-report",
+      "sourceId": "candidate-h02-victorian-education-s3",
+      "sourceRecordId": "https://ovic.vic.gov.au/wp-content/uploads/2026/10/20261005-Investigation-report-DE-Student-Information-Breach.pdf",
+      "url": "https://ovic.vic.gov.au/wp-content/uploads/2026/10/20261005-Investigation-report-DE-Student-Information-Breach.pdf",
+      "title": "Investigation into the data breach of student information held by the Department of Education",
+      "locator": "October 2026 report, paragraphs 1–3 and 17–18",
+      "published": {
+        "earliest": "2026-10-05",
+        "latest": "2026-10-07"
+      },
+      "observedAt": "2026-12-15T01:58:01Z"
     }
   ],
   "observations": [
@@ -49,12 +91,14 @@
       "id": "candidate-h02-victorian-education-claim",
       "field": "claim",
       "value": {
-        "subject": "Department of Education (Victoria)",
-        "statement": "Regulator confirmed attacker copied information relating to hundreds of thousands of students; investigation commenced January 2026."
+        "subject": "affected student information",
+        "statement": "OVIC's final investigation reports that an attacker compromised one school's IT system and copied information for every Victorian government school student and hundreds of thousands of former students: names, school, year level, school email addresses and encrypted passwords. The exact number of affected former students is not stated in the inspected report.",
+        "development": "impact"
       },
       "status": "reported",
       "evidenceIds": [
-        "candidate-h02-victorian-education-e1"
+        "candidate-h02-victorian-education-e1",
+        "candidate-h02-victorian-education-report"
       ]
     },
     {
@@ -63,14 +107,76 @@
       "value": "data_theft",
       "status": "reported",
       "evidenceIds": [
-        "candidate-h02-victorian-education-e1"
+        "candidate-h02-victorian-education-report"
+      ]
+    },
+    {
+      "id": "candidate-h02-victorian-education-occurrence",
+      "field": "occurrence",
+      "value": {
+        "earliest": null,
+        "latest": "2025-11-06"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-victorian-education-report"
+      ]
+    },
+    {
+      "id": "candidate-h02-victorian-education-detection",
+      "field": "detection",
+      "value": {
+        "earliest": "2025-12-02",
+        "latest": "2025-12-02"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-victorian-education-report"
+      ]
+    },
+    {
+      "id": "candidate-h02-victorian-education-exfiltration",
+      "field": "claim",
+      "value": {
+        "subject": "exfiltration and later misuse",
+        "statement": "OVIC's timeline says forensic analysis identified exfiltration on 23 December 2025. It reports no evidence of further misuse or disclosure immediately after the attack; that does not establish later misuse status.",
+        "development": "impact"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-victorian-education-report"
+      ]
+    },
+    {
+      "id": "candidate-h02-victorian-education-disclosure",
+      "field": "disclosure",
+      "value": {
+        "earliest": "2026-01-14",
+        "latest": "2026-01-14"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-victorian-education-report"
+      ]
+    },
+    {
+      "id": "candidate-h02-victorian-education-regulatory",
+      "field": "claim",
+      "value": {
+        "subject": "OVIC finding",
+        "statement": "OVIC's October 2026 investigation found the Department had interfered with students' privacy because its security controls and record-management practices were inconsistent with IPP 4.1 and IPP 4.2.",
+        "development": "response"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-victorian-education-report"
       ]
     }
   ],
   "unresolvedQuestions": [
-    "Confirm earliest public disclosure, final scope and incident identity."
+    "The Department could not establish the exact attack start date; OVIC reports earliest observed malicious activity on 6 November 2025, with high confidence exploitation occurred earlier. The exact count of affected former students and whether any later misuse or disclosure occurred remain unknown. Confirm the exact legal organisation identity and crosswalk the assigned VCDB source record before import."
   ],
   "concerns": [
-    "VCDB discovery lead attributed under CC BY-SA 4.0; upstream evidence separately cited; maintainer review required."
+    "Assigned VCDB source record 55571F07-EE0D-4753-8D61-D9BB17E71898. Disposition: ready for maintainer review as a confirmed cyberattack/data theft; retain unknown start date, count of former students and later misuse. OVIC concluded its investigation in October 2026; its findings on privacy non-compliance are recorded as regulator findings, not criminal attribution. No exact organisation-name match was found in the current directory. VCDB attribution/licensing applies to the source lead; underlying sources remain separately governed."
   ]
 }
