@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "sources": {
+    "gdelt-australia": {
+      "2026-09-21T00:00:00.000Z/2026-09-28T00:00:00.000Z": {
+        "status": "complete",
+        "rawCount": 30,
+        "checkedAt": "2026-12-15T13:22:02.923Z"
+      },
+      "2026-09-28T00:00:00.000Z/2026-10-05T00:00:00.000Z": {
+        "status": "error",
+        "checkedAt": "2026-12-15T13:22:02.923Z",
+        "error": "Source returned HTTP 429"
+      },
+      "2026-10-05T00:00:00.000Z/2026-10-12T00:00:00.000Z": {
+        "status": "error",
+        "checkedAt": "2026-12-15T13:22:02.923Z",
+        "error": "Source returned HTTP 429"
+      },
+      "2026-10-12T00:00:00.000Z/2026-10-19T00:00:00.000Z": {
+        "status": "complete",
+        "rawCount": 3,
+        "checkedAt": "2026-12-15T13:22:02.923Z"
+      }
+    },
+    "gdelt-newzealand": {
+      "2026-09-21T00:00:00.000Z/2026-09-28T00:00:00.000Z": {
+        "status": "error",
+        "checkedAt": "2026-12-15T13:22:02.923Z",
+        "error": "fetch failed"
+      },
+      "2026-09-28T00:00:00.000Z/2026-10-05T00:00:00.000Z": {
+        "status": "error",
+        "checkedAt": "2026-12-15T13:22:02.923Z",
+        "error": "Source returned HTTP 429"
+      },
+      "2026-10-05T00:00:00.000Z/2026-10-12T00:00:00.000Z": {
+        "status": "error",
+        "checkedAt": "2026-12-15T13:22:02.923Z",
+        "error": "Source returned HTTP 429"
+      },
+      "2026-10-12T00:00:00.000Z/2026-10-19T00:00:00.000Z": {
+        "status": "error",
+        "checkedAt": "2026-12-15T13:22:02.923Z",
+        "error": "fetch failed"
+      }
+    }
+  }
+}

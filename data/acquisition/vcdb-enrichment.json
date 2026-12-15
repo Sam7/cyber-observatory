@@ -1,0 +1,3395 @@
+{
+  "sourceRevision": "2c5d47e91c646725835bc9f7bec5b810627561ad",
+  "archiveSha256": "2a5a68c120b87c8cf90ecb248d80cc8bf8359e65335bbcc19f40d65779340d3a",
+  "indexFingerprint": "af67b04b3d9208bbd4d11e8bdbe34bce284ff699b243b4c57a60812c2301c5cb",
+  "datasetFingerprint": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "indexedCandidates": 316,
+  "leads": [
+    {
+      "incidentId": "incident-latitude-2023",
+      "sourceRecordId": "06674ab6-b37d-4d29-910a-34256c29dee7",
+      "reviewStatus": "review_required"
+    },
+    {
+      "incidentId": "incident-oxfam-au-2021",
+      "sourceRecordId": "0ebf5ca5-c268-4528-aa96-ee0a2bb39bb3",
+      "reviewStatus": "review_required"
+    },
+    {
+      "incidentId": "incident-qantas-2025",
+      "sourceRecordId": "2fd00e97-711e-4b5d-ae8e-e8792b4f4850",
+      "reviewStatus": "review_required"
+    },
+    {
+      "incidentId": "incident-tu-ora-web-2019",
+      "sourceRecordId": "725f5972-2d91-4776-9f53-701ac30715f6",
+      "reviewStatus": "review_required"
+    },
+    {
+      "incidentId": "incident-waikato-dhb-2021",
+      "sourceRecordId": "29522eac-5cda-4fd4-917c-523a7bc9613f",
+      "reviewStatus": "review_required"
+    },
+    {
+      "incidentId": "incident-waikato-dhb-2021",
+      "sourceRecordId": "6288dab6-752a-4a2f-8e47-f762fb514294",
+      "reviewStatus": "review_required"
+    }
+  ],
+  "metadata": [
+    {
+      "sourceRecordId": "0090c11a-1761-42cc-b093-de291f9f1f19",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "71"
+    },
+    {
+      "sourceRecordId": "03296b10-ebae-490c-826f-fbe4e99a1101",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "620111"
+    },
+    {
+      "sourceRecordId": "035070a2-4c45-462a-8acd-98b49bb10a25",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "485112"
+    },
+    {
+      "sourceRecordId": "03f9d00c-be6c-4f68-8c98-88556eea4154",
+      "actions": [
+        "malware",
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "813319"
+    },
+    {
+      "sourceRecordId": "040a2937-fb99-45e0-b9a5-d35a34ea2143",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "921190"
+    },
+    {
+      "sourceRecordId": "041ba3d9-7972-4618-a4f7-67846d69f0fd",
+      "actions": [
+        "malware",
+        "unknown"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "325"
+    },
+    {
+      "sourceRecordId": "04490a97-be49-4880-a1be-63069237abd6",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "92"
+    },
+    {
+      "sourceRecordId": "05e8db48-d7d4-4118-9880-b6749d7507b3",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "812990"
+    },
+    {
+      "sourceRecordId": "0601cd9f-a16a-4468-8d86-c7e548640374",
+      "actions": [
+        "unknown"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "524114"
+    },
+    {
+      "sourceRecordId": "06674ab6-b37d-4d29-910a-34256c29dee7",
+      "actions": [
+        "hacking",
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "522291"
+    },
+    {
+      "sourceRecordId": "06ed2dcf-b3f7-4ca8-8f11-a70a38808d14",
+      "actions": [
+        "hacking",
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "711310"
+    },
+    {
+      "sourceRecordId": "078d63fa-b949-4357-8e4d-431d5252183d",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "availability"
+      ],
+      "industryCode": "921110"
+    },
+    {
+      "sourceRecordId": "084bcd77-beb2-4e4f-9a9e-66a1013e2621",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "54151"
+    },
+    {
+      "sourceRecordId": "08bb91e9-69b8-426e-98cf-19f5537718f4",
+      "actions": [
+        "unknown"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "517110"
+    },
+    {
+      "sourceRecordId": "08ebb221-6308-489d-a8e8-3ed46e587697",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "54133"
+    },
+    {
+      "sourceRecordId": "0b685211-665c-44c5-9246-386b23007039",
+      "actions": [
+        "hacking",
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "4411"
+    },
+    {
+      "sourceRecordId": "0c96b625-d1c1-4586-b482-fcab6535de06",
+      "actions": [
+        "physical"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "524113"
+    },
+    {
+      "sourceRecordId": "0de545fe-eb10-442e-9714-13174ef474ae",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "541711"
+    },
+    {
+      "sourceRecordId": "0e5dc770-7d87-445a-988f-f108c22589d2",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "2211"
+    },
+    {
+      "sourceRecordId": "0ebf5ca5-c268-4528-aa96-ee0a2bb39bb3",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "813319"
+    },
+    {
+      "sourceRecordId": "0f7dc1b2-fe96-481e-a2a8-3eea9d9c5259",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "511140"
+    },
+    {
+      "sourceRecordId": "0fe0c0f6-fc78-43da-b0cf-3980251cab9b",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "611310"
+    },
+    {
+      "sourceRecordId": "1017b49f-689d-41c9-a259-868a1fac33fe",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "926150"
+    },
+    {
+      "sourceRecordId": "105e4b67-ac51-439d-9fec-c0ac85f7dfa8",
+      "actions": [
+        "physical"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "621111"
+    },
+    {
+      "sourceRecordId": "10751c52-a272-496a-a493-3ef14cde5268",
+      "actions": [
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "81392"
+    },
+    {
+      "sourceRecordId": "12ef8409-22b2-44e0-8c6f-6d71c557ced0",
+      "actions": [
+        "malware"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "51919"
+    },
+    {
+      "sourceRecordId": "13356136-4997-4e4d-91d2-478d19b2fa28",
+      "actions": [
+        "hacking",
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "92"
+    },
+    {
+      "sourceRecordId": "133730de-213c-4555-8e03-5e1926a8347a",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "921110"
+    },
+    {
+      "sourceRecordId": "14461c92-c989-4dec-b67a-48504d42bc5a",
+      "actions": [
+        "hacking",
+        "social"
+      ],
+      "attributes": [
+        "integrity",
+        "unknown"
+      ],
+      "industryCode": "541840"
+    },
+    {
+      "sourceRecordId": "14d69fdb-e830-4829-b698-503bddb3fef4",
+      "actions": [
+        "malware"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "621340"
+    },
+    {
+      "sourceRecordId": "15d95d55-ca4d-4f98-a2d8-669c285341f5",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923110"
+    },
+    {
+      "sourceRecordId": "174fa23a-5f99-41c7-bc26-ec5c9e080a4f",
+      "actions": [
+        "hacking",
+        "malware"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "713210"
+    },
+    {
+      "sourceRecordId": "19d0d290-b4e9-4ba6-b97c-20431f441564",
+      "actions": [
+        "hacking",
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "722515"
+    },
+    {
+      "sourceRecordId": "1a4f8db9-4f95-4ec7-a68c-82f5e52be10c",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "000"
+    },
+    {
+      "sourceRecordId": "1a819c38-6123-4d0c-8a8c-3a1f35687baf",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "517210"
+    },
+    {
+      "sourceRecordId": "1a86dc3e-9217-41b4-83a3-9963d7629dda",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "611310"
+    },
+    {
+      "sourceRecordId": "1af4c472-b120-4c16-af61-9ae23ae3a230",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "212221"
+    },
+    {
+      "sourceRecordId": "1c43cf23-5d00-431b-aefb-f0b3ee86f5db",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "1d57a9b8-9261-4909-a210-609152ca1829",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "622110"
+    },
+    {
+      "sourceRecordId": "1ea35431-55b3-4bcf-8cde-666598391645",
+      "actions": [
+        "hacking",
+        "malware",
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "541110"
+    },
+    {
+      "sourceRecordId": "1ee17bb5-3445-4fc9-995f-f954de6b8526",
+      "actions": [
+        "physical"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "541611"
+    },
+    {
+      "sourceRecordId": "220b4696-c4ed-4f2d-a77f-7fc14d2d3400",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "2329ae17-57f7-4d56-a94d-d6a50845c549",
+      "actions": [
+        "misuse",
+        "physical"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "447110"
+    },
+    {
+      "sourceRecordId": "2356705a-5e51-4ab2-82fa-9bbced466344",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "21"
+    },
+    {
+      "sourceRecordId": "253f7278-d6af-4d12-b0d6-f61862562734",
+      "actions": [
+        "unknown"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "221118"
+    },
+    {
+      "sourceRecordId": "254cb432-214d-4964-ae40-0f7854acb2d1",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "622110"
+    },
+    {
+      "sourceRecordId": "2551ddd3-5090-4ad4-91df-80860e0107c9",
+      "actions": [
+        "hacking",
+        "malware"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "483111"
+    },
+    {
+      "sourceRecordId": "26854142-bf0d-4ac7-83c0-1b8c35f641e7",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "26fd66e9-c6b2-4a05-9b24-29ad3880f6dd",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "922120"
+    },
+    {
+      "sourceRecordId": "28162ea9-2e4d-4dd1-8cdd-8dd51f3aabf9",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "availability"
+      ],
+      "industryCode": "492110"
+    },
+    {
+      "sourceRecordId": "28f6a623-7831-4eb2-b0cb-2ddd777280a6",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "541511"
+    },
+    {
+      "sourceRecordId": "29522eac-5cda-4fd4-917c-523a7bc9613f",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "2aa876f5-73e2-4492-8ed2-959fe49a309c",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "622110"
+    },
+    {
+      "sourceRecordId": "2b035732-2a53-47ff-bdbc-961e541a20b4",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "2b427bc4-77a2-46ac-9865-133dd87d0659",
+      "actions": [
+        "hacking",
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "481111"
+    },
+    {
+      "sourceRecordId": "2bf5df47-4aee-409a-a944-ca20a6307613",
+      "actions": [
+        "malware"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "624110"
+    },
+    {
+      "sourceRecordId": "2c6ba3b8-3da5-48e4-8173-d2b99831ca4f",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "446110"
+    },
+    {
+      "sourceRecordId": "2d3147c5-9c62-4015-ab89-e26cbb3342d6",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "561510"
+    },
+    {
+      "sourceRecordId": "2e5670bf-dceb-47c2-89b5-dd386018389d",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "453998"
+    },
+    {
+      "sourceRecordId": "2e80c538-83f1-4e0e-891e-0e3929c6d275",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "922110"
+    },
+    {
+      "sourceRecordId": "2fd00e97-711e-4b5d-ae8e-e8792b4f4850",
+      "actions": [
+        "hacking",
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "481111"
+    },
+    {
+      "sourceRecordId": "3009282c-bc59-43a2-ad32-6385ecee5cd8",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "813990"
+    },
+    {
+      "sourceRecordId": "31bef383-e319-457d-b2e4-09b6db003940",
+      "actions": [
+        "hacking",
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "621111"
+    },
+    {
+      "sourceRecordId": "329dc598-fdef-440a-9655-6f4b34c0e95d",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "922120"
+    },
+    {
+      "sourceRecordId": "336449aa-a7aa-4582-98d3-432c86eb8a66",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "621111"
+    },
+    {
+      "sourceRecordId": "342fdd2c-fd90-48ca-94c8-6653849af23e",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "622110"
+    },
+    {
+      "sourceRecordId": "354150f4-050c-429d-827f-a365d4a01bb6",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "928110"
+    },
+    {
+      "sourceRecordId": "370ac548-21cf-411f-860e-ce648e93f53b",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "48111"
+    },
+    {
+      "sourceRecordId": "371736eb-083c-4e70-b908-c1d462f7f951",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "522110"
+    },
+    {
+      "sourceRecordId": "38c620df-b8fe-4554-8ab4-d10e35b42510",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "5231"
+    },
+    {
+      "sourceRecordId": "38cb7700-4f33-4af8-84c6-b2449286d07b",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "922120"
+    },
+    {
+      "sourceRecordId": "39ae175d-2b82-42bb-874a-201486cc9af3",
+      "actions": [
+        "social"
+      ],
+      "attributes": [
+        "integrity"
+      ],
+      "industryCode": "722211"
+    },
+    {
+      "sourceRecordId": "3a1db545-e41f-4c0b-99ae-d900b15be98a",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "3a6592f7-2296-485a-8494-00873850a210",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "621111"
+    },
+    {
+      "sourceRecordId": "3b33fce7-f4a6-4a04-9b9f-2347098845ad",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "9221"
+    },
+    {
+      "sourceRecordId": "3c4ef8b1-87ca-47cf-9bc1-7ff1aee7e784",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "62"
+    },
+    {
+      "sourceRecordId": "3c9b35ea-b0a8-4d2d-a757-52355005bebc",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "922120"
+    },
+    {
+      "sourceRecordId": "3fa37503-0808-4a1c-941e-4f54ffba42fd",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "921"
+    },
+    {
+      "sourceRecordId": "404dfc19-7eb7-478b-a75b-7fcf701dfffb",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "711211"
+    },
+    {
+      "sourceRecordId": "40b98e8c-a37a-4e8a-9024-abc317186d8b",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "541715"
+    },
+    {
+      "sourceRecordId": "41415a18-3ef9-465b-87d1-7b2ef9faa433",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "423"
+    },
+    {
+      "sourceRecordId": "42140ee2-60a2-4ddf-8eda-6bfb8c2dc357",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "611310"
+    },
+    {
+      "sourceRecordId": "42d99ee9-709a-4cb6-ad3d-c5c4e1fb59ef",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "438693ed-daa8-4969-bfeb-76c3dfe76d08",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "541199"
+    },
+    {
+      "sourceRecordId": "4434c0ac-ff96-45d1-9175-efc37255ed06",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "921110"
+    },
+    {
+      "sourceRecordId": "44acbb2b-880b-464a-ae23-dcd12a275c83",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "621"
+    },
+    {
+      "sourceRecordId": "47012c3d-89f6-4ba5-8079-b155118e12da",
+      "actions": [
+        "unknown"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "518210"
+    },
+    {
+      "sourceRecordId": "48d085f3-90d3-489b-bb3e-3c323ef5d580",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "541720"
+    },
+    {
+      "sourceRecordId": "48d172c9-7b85-4f18-a411-5aba8e6ae8a3",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "622110"
+    },
+    {
+      "sourceRecordId": "49e476bc-7b08-41c7-9864-b14a6b0d64ad",
+      "actions": [
+        "malware",
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "311314"
+    },
+    {
+      "sourceRecordId": "4b162a7b-43e7-4687-b726-5cc35e5e9d98",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "4b6ce41b-ead9-4380-82a6-c937f211be87",
+      "actions": [
+        "hacking",
+        "malware"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "513210"
+    },
+    {
+      "sourceRecordId": "4b8a0f36-987d-44b9-b540-72df2ff76ee0",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "522110"
+    },
+    {
+      "sourceRecordId": "4bc5c5dd-95d8-491f-9839-30cde7fd35a6",
+      "actions": [
+        "physical"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "621111"
+    },
+    {
+      "sourceRecordId": "4c9152cb-901c-4088-83a6-7d061c4c96c4",
+      "actions": [
+        "physical"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "622110"
+    },
+    {
+      "sourceRecordId": "4cfeea22-7865-4ea5-981b-e56f733b85b9",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "541870"
+    },
+    {
+      "sourceRecordId": "4d68cd7d-cf1e-421a-99af-e2a869fbbb6d",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "561621"
+    },
+    {
+      "sourceRecordId": "4db55278-9bcc-4dd9-835c-ce3f331a0491",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "4ddf61a5-1c5d-4e74-bd6b-ebcbf6005090",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "517110"
+    },
+    {
+      "sourceRecordId": "4e119ef6-4764-470d-a305-4e2bb7b68cf9",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "922120"
+    },
+    {
+      "sourceRecordId": "4e62dc08-71e6-46b0-ac56-8a9214826281",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "621111"
+    },
+    {
+      "sourceRecordId": "4edb50c9-d432-4901-adab-a59fd4fb40e9",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "4fa32e37-4c51-4995-bd80-6817a9ef92b0",
+      "actions": [
+        "physical"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "000"
+    },
+    {
+      "sourceRecordId": "4fa4790c-eca8-497c-afe3-4e01edce0e14",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "92"
+    },
+    {
+      "sourceRecordId": "4fb3c30a-c214-4790-b9c2-f979a5414259",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923140"
+    },
+    {
+      "sourceRecordId": "504548e1-30d8-4584-a108-503bb6b19473",
+      "actions": [
+        "hacking",
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "531"
+    },
+    {
+      "sourceRecordId": "50a6e6a8-7b60-4d3c-9ad7-f724fa2cea63",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "92"
+    },
+    {
+      "sourceRecordId": "50ef5f45-b628-44b0-9ded-697aa3a625c0",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "515120"
+    },
+    {
+      "sourceRecordId": "52ab6474-cd1f-4648-92f8-7d65e076de79",
+      "actions": [
+        "social",
+        "error"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "922140"
+    },
+    {
+      "sourceRecordId": "52d417e0-1fe0-4abe-82b0-5d5eaad580a0",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "813319"
+    },
+    {
+      "sourceRecordId": "52efd1ae-1a07-4f38-8eee-7b191dcae6aa",
+      "actions": [
+        "hacking",
+        "malware"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "522320"
+    },
+    {
+      "sourceRecordId": "52f1d91c-2d55-43bd-8587-f94abeee8cd2",
+      "actions": [
+        "hacking",
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "611110"
+    },
+    {
+      "sourceRecordId": "53b9b160-07a5-40b3-ae6c-27435ccd27c2",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "542b7732-ff31-41d9-9281-86f26b8d1350",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "622110"
+    },
+    {
+      "sourceRecordId": "5447f473-1fe3-4095-b721-8c5e90994b91",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "integrity"
+      ],
+      "industryCode": "561599"
+    },
+    {
+      "sourceRecordId": "5472b617-6d6d-48fd-b6ed-812a58be00fe",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "517210"
+    },
+    {
+      "sourceRecordId": "55571f07-ee0d-4753-8d61-d9bb17e71898",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923110"
+    },
+    {
+      "sourceRecordId": "57853e14-1fb0-4db0-94ee-11596bab5a0e",
+      "actions": [
+        "physical"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "922140"
+    },
+    {
+      "sourceRecordId": "57991851-e459-4801-ae79-c555dee6edfa",
+      "actions": [
+        "physical"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "922"
+    },
+    {
+      "sourceRecordId": "57a79629-6666-4602-ae09-46823531514b",
+      "actions": [
+        "hacking",
+        "malware",
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "541380"
+    },
+    {
+      "sourceRecordId": "57c49689-dc5a-4844-8c77-3646d35c3ceb",
+      "actions": [
+        "physical"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "53131"
+    },
+    {
+      "sourceRecordId": "59479089-d587-4a95-a1e2-b164fb99e23a",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "541512"
+    },
+    {
+      "sourceRecordId": "597150e7-c70c-418a-aac4-b0b523bb5d5b",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "9231"
+    },
+    {
+      "sourceRecordId": "5a3b22cb-4892-4587-9652-2ca14a888e0e",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "517110"
+    },
+    {
+      "sourceRecordId": "5b42241f-e673-429c-bcfc-8b5100a2b95d",
+      "actions": [
+        "hacking",
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "721110"
+    },
+    {
+      "sourceRecordId": "5b936108-a4c7-4d0a-a8d4-6dcb9d84de4d",
+      "actions": [
+        "malware"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "541511"
+    },
+    {
+      "sourceRecordId": "5c21444f-9269-4f1d-9a9f-b238f80180d5",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "522130"
+    },
+    {
+      "sourceRecordId": "5d858868-feff-4ab7-94e2-dcd9c5efafd4",
+      "actions": [
+        "physical"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "622110"
+    },
+    {
+      "sourceRecordId": "5e22c279-bb2c-422b-82f1-7b8d8eb6961d",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "621112"
+    },
+    {
+      "sourceRecordId": "5e595dee-f4a8-48e9-b75e-a2747386f95f",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "621111"
+    },
+    {
+      "sourceRecordId": "5e811c11-e539-4f06-8a3e-3867aac1b0b3",
+      "actions": [
+        "physical"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "611310"
+    },
+    {
+      "sourceRecordId": "5eae933c-9d4a-4aaa-8a58-4699197ff921",
+      "actions": [
+        "hacking",
+        "malware"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "483111"
+    },
+    {
+      "sourceRecordId": "616c7beb-4f4c-4673-8177-bad8dc5a9658",
+      "actions": [
+        "misuse",
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "921120"
+    },
+    {
+      "sourceRecordId": "62293fe7-e0f4-4167-a49b-a22d3643b97b",
+      "actions": [
+        "physical"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "522110"
+    },
+    {
+      "sourceRecordId": "6288dab6-752a-4a2f-8e47-f762fb514294",
+      "actions": [
+        "misuse",
+        "physical",
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "634d33c8-11ea-418d-b675-48aea72b9e79",
+      "actions": [
+        "hacking",
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "212221"
+    },
+    {
+      "sourceRecordId": "640c8021-fd12-4b54-99b6-6f1d41f76c65",
+      "actions": [
+        "malware"
+      ],
+      "attributes": [
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "677e6ac8-300a-4f1d-a867-351e09041239",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "518210"
+    },
+    {
+      "sourceRecordId": "68763e6a-8cbb-45a4-9e29-56ebd99fa592",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "69b1ab5c-0eac-4c7f-a6ca-d24da2fef934",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "622110"
+    },
+    {
+      "sourceRecordId": "6b77e69f-c41f-4e5c-acc3-007492fa4eed",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "621910"
+    },
+    {
+      "sourceRecordId": "6c859aad-1308-40a6-8780-d1d1c2783a72",
+      "actions": [
+        "misuse",
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "621330"
+    },
+    {
+      "sourceRecordId": "6ce0d5ad-94b5-40ef-9580-52b7e4871873",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "921"
+    },
+    {
+      "sourceRecordId": "6e9056de-3423-4329-9359-83ab1e5c813e",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "445110"
+    },
+    {
+      "sourceRecordId": "6f7c547c-4848-4eaf-a088-33448b4f4360",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "454110"
+    },
+    {
+      "sourceRecordId": "700a72df-9c84-4e16-95a0-f6e0e95583e6",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "541712"
+    },
+    {
+      "sourceRecordId": "7110882a-441f-45a6-a493-1fa86298110e",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "622110"
+    },
+    {
+      "sourceRecordId": "711b7710-630e-426f-bb1a-ae81c6bff150",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "541"
+    },
+    {
+      "sourceRecordId": "725f5972-2d91-4776-9f53-701ac30715f6",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "6221"
+    },
+    {
+      "sourceRecordId": "73289d25-cd84-4aef-ae01-0ab17f140b8c",
+      "actions": [
+        "hacking",
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "522310"
+    },
+    {
+      "sourceRecordId": "73a1f677-c856-4b67-aae8-fef4b4410e27",
+      "actions": [
+        "physical"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "622110"
+    },
+    {
+      "sourceRecordId": "740426b4-f2cd-42da-9c97-32c8a139e97f",
+      "actions": [
+        "misuse",
+        "physical",
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "561320"
+    },
+    {
+      "sourceRecordId": "7406963d-2307-47dc-a079-f55d385e3181",
+      "actions": [
+        "hacking",
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "525110"
+    },
+    {
+      "sourceRecordId": "7454f563-233d-4730-b19f-99c9e49e01e1",
+      "actions": [
+        "physical"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "812930"
+    },
+    {
+      "sourceRecordId": "749ce63c-e923-4ced-9a56-27091bee77b8",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "622"
+    },
+    {
+      "sourceRecordId": "75f64dec-5d69-4ab1-8b5a-3baa3163daa4",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "621112"
+    },
+    {
+      "sourceRecordId": "775d9f9b-7fd4-44cd-8246-13a693ef6d74",
+      "actions": [
+        "physical"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "622110"
+    },
+    {
+      "sourceRecordId": "7813056a-7108-44d1-9d88-888d839d1dd3",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "622110"
+    },
+    {
+      "sourceRecordId": "7977f68c-2aa3-4d19-99ba-9207a1fdaa24",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "621991"
+    },
+    {
+      "sourceRecordId": "79936763-d9e5-4507-83a0-5d4d8149861d",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "518"
+    },
+    {
+      "sourceRecordId": "7b80a37e-a4f2-4e5e-8e03-250136e1bff0",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "922140"
+    },
+    {
+      "sourceRecordId": "7b88f791-35fd-401c-800d-29f7f4300c7c",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "000"
+    },
+    {
+      "sourceRecordId": "7d176688-d6a5-4213-965b-0cbfb0fca2c9",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "922120"
+    },
+    {
+      "sourceRecordId": "7e573571-5da3-4e02-b042-114693e29ea6",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "7ffae650-692c-4f50-bec3-5880acd14c4a",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "621111"
+    },
+    {
+      "sourceRecordId": "80e107ed-1e0f-4fee-8f18-88ff7d834e86",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "926110"
+    },
+    {
+      "sourceRecordId": "833ee105-b76d-4c64-ab21-84104e405324",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "922120"
+    },
+    {
+      "sourceRecordId": "84af8cdd-5a9c-496e-8137-ceabd93b644c",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "922120"
+    },
+    {
+      "sourceRecordId": "8589b701-6ae8-4586-bbfc-d4d93f1c3606",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "524210"
+    },
+    {
+      "sourceRecordId": "85fd62ae-92e0-4fb7-b120-1b7591d07a55",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "624190"
+    },
+    {
+      "sourceRecordId": "869ea989-d3a2-4743-9440-dee24e8f525c",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "722320"
+    },
+    {
+      "sourceRecordId": "873f218d-d05a-4e3c-9a5f-4c9075d36f64",
+      "actions": [
+        "unknown"
+      ],
+      "attributes": [
+        "integrity"
+      ],
+      "industryCode": "53"
+    },
+    {
+      "sourceRecordId": "89a02785-3b57-4652-9ecd-02f7fb084ae2",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "624"
+    },
+    {
+      "sourceRecordId": "89af6c14-c427-4481-aaa6-e11b02f33f02",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "61"
+    },
+    {
+      "sourceRecordId": "8a4bf1ab-e889-40b6-b465-6a05eaff4775",
+      "actions": [
+        "hacking",
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "541219"
+    },
+    {
+      "sourceRecordId": "8a586304-1b91-4b2a-bb40-6c363d8160a9",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "622310"
+    },
+    {
+      "sourceRecordId": "8a81bbd2-02b9-4ca7-ba70-bf587b2dacce",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "611310"
+    },
+    {
+      "sourceRecordId": "8d091809-ed6d-413d-b095-ee6496bfa000",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "611710"
+    },
+    {
+      "sourceRecordId": "8d6ff53f-509d-44b1-9dfc-79e58a18bb96",
+      "actions": [
+        "physical"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "921190"
+    },
+    {
+      "sourceRecordId": "8e517982-e4cf-4cae-9a17-50e582f799ff",
+      "actions": [
+        "hacking",
+        "malware"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "611110"
+    },
+    {
+      "sourceRecordId": "8f6b1c8f-0502-464f-9a31-69b2235e9e54",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "90276f9c-ec9b-4859-9a4c-b9c315c2a7a1",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "517210"
+    },
+    {
+      "sourceRecordId": "9240064a-f12b-41bc-92a9-98d406cbe721",
+      "actions": [
+        "malware"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "44612"
+    },
+    {
+      "sourceRecordId": "925af669-7910-4e5a-a2fa-17b445e34804",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "926"
+    },
+    {
+      "sourceRecordId": "931d5210-46f9-4e8c-9001-e37bce36e945",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "622110"
+    },
+    {
+      "sourceRecordId": "93355071-8e52-49f8-9276-92ae669f0fed",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "622110"
+    },
+    {
+      "sourceRecordId": "93f33578-5f3e-4255-ad6b-73912a227de8",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "integrity"
+      ],
+      "industryCode": "315210"
+    },
+    {
+      "sourceRecordId": "943c0ef3-004f-42c3-b0bf-dca7b90180dd",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "94a5dea0-4538-43ee-a81a-c44cf3864768",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "523130"
+    },
+    {
+      "sourceRecordId": "94c8755c-1297-4953-863e-f2e5ca82fa34",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "518210"
+    },
+    {
+      "sourceRecordId": "94d79aaa-c3c1-484f-a52b-172cc0235b5a",
+      "actions": [
+        "physical"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "333318"
+    },
+    {
+      "sourceRecordId": "9577412f-7481-4753-a522-089dad775272",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "711211"
+    },
+    {
+      "sourceRecordId": "95d841be-717a-45ab-9e5a-de51a042a595",
+      "actions": [
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "611310"
+    },
+    {
+      "sourceRecordId": "976bc518-d332-42cc-877e-505facedc489",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "622110"
+    },
+    {
+      "sourceRecordId": "9871b25f-aaf9-48fc-85fb-d5c851604cd3",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "454100"
+    },
+    {
+      "sourceRecordId": "9921026b-55bb-4b09-a6a0-57aa5191a4fb",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "992e4d85-2ba1-4657-bf35-ff49e15256da",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "622110"
+    },
+    {
+      "sourceRecordId": "99800b97-2383-45ca-98ea-8dc3290d343d",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "611310"
+    },
+    {
+      "sourceRecordId": "9b96dd27-33b1-4578-89f7-0ea24a8098a3",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "513210"
+    },
+    {
+      "sourceRecordId": "9be99edb-4870-4447-bbaf-6f210ef15bda",
+      "actions": [
+        "physical"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "62111"
+    },
+    {
+      "sourceRecordId": "9c8e5c20-25e9-4765-b08d-dc0b907ad2c2",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "921"
+    },
+    {
+      "sourceRecordId": "9e2c87b6-5d7b-498f-b1fb-87985bd00a8d",
+      "actions": [
+        "hacking",
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "524126"
+    },
+    {
+      "sourceRecordId": "9e74e102-9743-4208-a9ed-b2e829f76e84",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "928"
+    },
+    {
+      "sourceRecordId": "9f24456d-0162-4e2e-8760-cc23c1f8b2b0",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "9f514849-50a4-48ec-9c16-88d562f70cb9",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "813110"
+    },
+    {
+      "sourceRecordId": "9f75b1bb-7a36-4a37-9f48-d81d4f47d0b8",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "451110"
+    },
+    {
+      "sourceRecordId": "9fcbfbf2-596e-4dbb-9df8-3f993bec5f83",
+      "actions": [
+        "hacking",
+        "malware",
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "000"
+    },
+    {
+      "sourceRecordId": "9fdc2b1d-8eb6-4409-9d6b-a6e22b0cab2f",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "9ff0e9e9-cb7f-40ae-8d82-1a05911a867f",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "519130"
+    },
+    {
+      "sourceRecordId": "9ffddad8-1fc8-4675-8598-ee972f0ec66a",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "000"
+    },
+    {
+      "sourceRecordId": "a230a7ad-2ff9-4660-9e73-89e17392bba8",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "62"
+    },
+    {
+      "sourceRecordId": "a2756f5c-5501-4f83-bbcd-5314c86d30eb",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "621399"
+    },
+    {
+      "sourceRecordId": "a2b3b10a-b081-4168-97f6-48b6f6c76dda",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "921110"
+    },
+    {
+      "sourceRecordId": "a2df80e7-5388-4b1f-a2f7-c2061bc32744",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "integrity"
+      ],
+      "industryCode": "51913"
+    },
+    {
+      "sourceRecordId": "a3163469-687c-403f-85aa-608dab8c7fe6",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "926150"
+    },
+    {
+      "sourceRecordId": "a5b4d2a7-6823-4afc-8e25-c2e7c5e0dcc4",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "928120"
+    },
+    {
+      "sourceRecordId": "a60166b7-a682-4427-915c-fe5b4bfacaee",
+      "actions": [
+        "malware"
+      ],
+      "attributes": [
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "611110"
+    },
+    {
+      "sourceRecordId": "a6c37c39-c276-4c2e-a92d-938c576e5696",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "921130"
+    },
+    {
+      "sourceRecordId": "a74c1818-2795-4973-8d45-9056591a2d42",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "928110"
+    },
+    {
+      "sourceRecordId": "a75c2a7a-d4bb-42eb-8770-4779f80779ca",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "a92e7691-61ce-4aa5-9e17-7e6bc603768f",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "926110"
+    },
+    {
+      "sourceRecordId": "a93df8a2-853c-4ea7-bfb3-9d3cf5be5e54",
+      "actions": [
+        "misuse",
+        "physical"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "524114"
+    },
+    {
+      "sourceRecordId": "a93e4696-57af-468b-b6c9-cadc2b7fbaed",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "424210"
+    },
+    {
+      "sourceRecordId": "aa1f27b5-250c-42b4-9f1c-5d3be4b58d2e",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "517210"
+    },
+    {
+      "sourceRecordId": "ab57f5d7-6568-4e9d-9680-9558a21fecc7",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "ab97bf7f-0c86-4614-9dce-faf32a1be721",
+      "actions": [
+        "social",
+        "misuse",
+        "unknown"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "517919"
+    },
+    {
+      "sourceRecordId": "b067072c-f6af-48f2-b30a-b4b172798477",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "5251"
+    },
+    {
+      "sourceRecordId": "b072227a-c7b1-4f83-9ace-6683ba835ade",
+      "actions": [
+        "malware",
+        "unknown"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "632"
+    },
+    {
+      "sourceRecordId": "b09f4c80-19aa-4c6d-b024-fd85179a6555",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "622110"
+    },
+    {
+      "sourceRecordId": "b0a1770c-8755-48c7-bf69-16dd16b63630",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "921110"
+    },
+    {
+      "sourceRecordId": "b16adda0-3c6d-491e-b64f-c9c56f1c0a5a",
+      "actions": [
+        "malware"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "622110"
+    },
+    {
+      "sourceRecordId": "b40e7463-d327-4df2-aed6-db6c8a8d90a9",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "621910"
+    },
+    {
+      "sourceRecordId": "b415b46a-e9a6-4b71-a798-ececb8ee28af",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "622110"
+    },
+    {
+      "sourceRecordId": "b4310e87-4b91-4d51-a35c-d9151fd47325",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "511110"
+    },
+    {
+      "sourceRecordId": "b5eecfbe-9ed8-4b5d-9ab1-1cc957b21c19",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "456110"
+    },
+    {
+      "sourceRecordId": "b6094c39-9874-496c-a79f-a50c08335304",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "921"
+    },
+    {
+      "sourceRecordId": "b64b656e-64ea-46dd-a7bc-8baab6595e8b",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "availability"
+      ],
+      "industryCode": "517210"
+    },
+    {
+      "sourceRecordId": "b77ad340-fc1e-4a10-aa24-877c7fe2c03e",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "512131"
+    },
+    {
+      "sourceRecordId": "b7ac3ef7-c8a1-441c-adc8-5aad052e1d7a",
+      "actions": [
+        "hacking",
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "523120"
+    },
+    {
+      "sourceRecordId": "b7b7a404-6677-4145-84c4-256cbb2eb1e3",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "811"
+    },
+    {
+      "sourceRecordId": "b8d3ee1d-2ada-418b-b454-12f2caad4c45",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "bbf65864-518f-4697-8468-3a2b830e682d",
+      "actions": [
+        "physical"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "921110"
+    },
+    {
+      "sourceRecordId": "bc4bae46-5cbc-41a1-81ba-e0f66a6d7a67",
+      "actions": [
+        "hacking",
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "511210"
+    },
+    {
+      "sourceRecordId": "bda17667-460a-4b6e-a6f4-42e2397b6dd9",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "bde30a8d-c01a-4b54-b7c6-c66e51235c68",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "availability"
+      ],
+      "industryCode": "519130"
+    },
+    {
+      "sourceRecordId": "bde4e885-4830-4d7f-a7dd-c794b625cbab",
+      "actions": [
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "813920"
+    },
+    {
+      "sourceRecordId": "c089bb71-80f5-44d0-b725-7ade50601dc1",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "integrity"
+      ],
+      "industryCode": "522110"
+    },
+    {
+      "sourceRecordId": "c0b60ba0-7383-471c-893a-c3453ce9c12a",
+      "actions": [
+        "social",
+        "misuse",
+        "error"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "621112"
+    },
+    {
+      "sourceRecordId": "c139e7b4-b45b-4498-8742-f9677e35c685",
+      "actions": [
+        "hacking",
+        "malware"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "561599"
+    },
+    {
+      "sourceRecordId": "c1eb836b-5ad7-4691-8c0d-c2f7a0ef5648",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "517"
+    },
+    {
+      "sourceRecordId": "c439cd1d-c3a0-49ca-97d3-5305c01b71f0",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "c5cc749d-f0c0-485f-a2aa-b5c4fcef954d",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "92"
+    },
+    {
+      "sourceRecordId": "c5d5a4b2-c21f-4ee7-a2db-2024a26fe7a4",
+      "actions": [
+        "physical"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "711211"
+    },
+    {
+      "sourceRecordId": "c69d77dd-89ec-47f4-bc31-cf946faacd78",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "518210"
+    },
+    {
+      "sourceRecordId": "c7aafa9e-2a8a-4efd-99ec-0980296eecfc",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "c8b6451f-91ed-4407-8f51-31a68a1c5636",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "921"
+    },
+    {
+      "sourceRecordId": "c8b7d0c0-baf9-4072-a67b-ead681ee408e",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "621910"
+    },
+    {
+      "sourceRecordId": "cb9b836c-587e-4081-be00-6fd0d9e4bff3",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "622110"
+    },
+    {
+      "sourceRecordId": "cc95ffd7-d5d0-48b6-9829-2e579836d7d6",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "622110"
+    },
+    {
+      "sourceRecordId": "cd6f364b-28c6-403a-927f-956e280eebda",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "522298"
+    },
+    {
+      "sourceRecordId": "cdb22f25-9c79-4129-8cc7-dce7f7e94dc5",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923140"
+    },
+    {
+      "sourceRecordId": "ceaf53f4-ce36-417c-86e4-dee37ba92884",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "522110"
+    },
+    {
+      "sourceRecordId": "cf661764-2268-4be8-bba7-3863f59a16bb",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "922120"
+    },
+    {
+      "sourceRecordId": "d034e728-5a8e-4e58-8f6f-8c14c747dfe2",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "622110"
+    },
+    {
+      "sourceRecordId": "d0cc2f4b-6a10-4078-832d-0aefa9beaa20",
+      "actions": [
+        "physical"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "621"
+    },
+    {
+      "sourceRecordId": "d187fdfd-b44f-493f-82ba-275893caff7d",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "443142"
+    },
+    {
+      "sourceRecordId": "d418df86-23de-45af-a114-72b205ffe0a3",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "620111"
+    },
+    {
+      "sourceRecordId": "d4f56269-e296-4714-8136-6e12a58f058c",
+      "actions": [
+        "hacking",
+        "malware",
+        "unknown"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "813410"
+    },
+    {
+      "sourceRecordId": "d546944b-7479-4d2a-8323-07c22ef77011",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "541512"
+    },
+    {
+      "sourceRecordId": "d62834dd-a6ab-4e17-90f1-dec6e5f9e109",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "519130"
+    },
+    {
+      "sourceRecordId": "d720cf7e-9b14-4533-a0a3-4dc42c9215c7",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "511210"
+    },
+    {
+      "sourceRecordId": "d888c1cd-8427-4df3-9a6f-b28a2e6c5c5c",
+      "actions": [
+        "malware"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "511210"
+    },
+    {
+      "sourceRecordId": "d926af5d-04e5-4c27-925b-c1d84eb50eaf",
+      "actions": [
+        "social",
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "331513"
+    },
+    {
+      "sourceRecordId": "da69dbba-edf2-425f-9bc3-bd52a1a7198a",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "dae1a88d-e74f-4589-8f64-1053e291e429",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "availability"
+      ],
+      "industryCode": "541922"
+    },
+    {
+      "sourceRecordId": "db32f684-1574-49da-921e-98a364064b02",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923110"
+    },
+    {
+      "sourceRecordId": "dcc6d6b7-8a14-419b-a965-ffdf282a25cb",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "92"
+    },
+    {
+      "sourceRecordId": "dd4b88c2-21a8-4861-b30b-f091504a94af",
+      "actions": [
+        "physical"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "813940"
+    },
+    {
+      "sourceRecordId": "dd7120f5-0679-4972-ba73-948fa1891958",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "541611"
+    },
+    {
+      "sourceRecordId": "de40ddf5-da97-4e82-8232-7a6caeb02355",
+      "actions": [
+        "hacking",
+        "malware"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "517810"
+    },
+    {
+      "sourceRecordId": "de47dd19-5371-4ad6-b4ee-08bebe6f4e2f",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "488119"
+    },
+    {
+      "sourceRecordId": "e0338f1e-4936-4509-a968-64ff21b0cc6f",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "921120"
+    },
+    {
+      "sourceRecordId": "e3407347-100d-4791-9257-3904be529e62",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "62"
+    },
+    {
+      "sourceRecordId": "e563ed93-2dfa-4ebe-aca5-52bdcda34b0c",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "423490"
+    },
+    {
+      "sourceRecordId": "e58b4add-251b-48d0-878d-1a70afc63ee0",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "621111"
+    },
+    {
+      "sourceRecordId": "e6264d27-9ad8-4e7f-93e5-3156d59f473a",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "521110"
+    },
+    {
+      "sourceRecordId": "e671ecba-e440-42c1-8040-766833cfa628",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "517919"
+    },
+    {
+      "sourceRecordId": "e6829e89-173c-46d8-9c3f-831622fac165",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "925110"
+    },
+    {
+      "sourceRecordId": "e7f306c0-2442-43c9-9704-6c93b34f3d6e",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "availability"
+      ],
+      "industryCode": "928110"
+    },
+    {
+      "sourceRecordId": "e8ab2aae-dc8b-469c-b7d8-a5411e9926c9",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "921110"
+    },
+    {
+      "sourceRecordId": "ea4e6f1b-02c3-4c9f-91a6-22b282ca17fa",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "ea7203d8-09a3-4ec1-910e-4c09d2bca182",
+      "actions": [
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "813110"
+    },
+    {
+      "sourceRecordId": "eacd464c-74b2-4796-84f7-8aa5df44bc34",
+      "actions": [
+        "physical"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "212210"
+    },
+    {
+      "sourceRecordId": "eb032555-3271-4826-8a11-0a19cf5b24b0",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "921110"
+    },
+    {
+      "sourceRecordId": "ec9d5987-24c8-4156-980c-768bd1c6694c",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923120"
+    },
+    {
+      "sourceRecordId": "eceff3c5-1a56-4ef0-9334-8ad1314ff476",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "availability"
+      ],
+      "industryCode": "000"
+    },
+    {
+      "sourceRecordId": "ed03624e-57a3-4b06-a518-0672277345c3",
+      "actions": [
+        "hacking",
+        "social"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "3357"
+    },
+    {
+      "sourceRecordId": "edd89e96-8ea3-4753-8e16-95f7a1aa4559",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "922130"
+    },
+    {
+      "sourceRecordId": "eecc6648-c090-4df8-87c7-f7cf000e6ff3",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "517"
+    },
+    {
+      "sourceRecordId": "ef0cf986-375a-4483-9b58-e6d62b21df39",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "522110"
+    },
+    {
+      "sourceRecordId": "ef360a0d-0464-42da-9a7c-1b62b71041f5",
+      "actions": [
+        "hacking",
+        "malware"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "523110"
+    },
+    {
+      "sourceRecordId": "f04d20b9-0557-4745-8788-ca8839d35df4",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "522110"
+    },
+    {
+      "sourceRecordId": "f08461c9-90bc-4e4f-b159-1cfb6e2d1ac4",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "522130"
+    },
+    {
+      "sourceRecordId": "f0ac7dbd-d985-430d-9ef5-1e0a2eb1b9f9",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "620111"
+    },
+    {
+      "sourceRecordId": "f2019ed1-ca5d-4a58-974c-f608fac9eb05",
+      "actions": [
+        "misuse"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "923140"
+    },
+    {
+      "sourceRecordId": "f3c3fda5-85cc-4ecc-9bd2-ee720822ba08",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "541611"
+    },
+    {
+      "sourceRecordId": "f405750a-bcfc-43bc-ad3d-4eb07d079350",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "921120"
+    },
+    {
+      "sourceRecordId": "f4c99384-b572-4eab-9113-66db42d28e48",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "622110"
+    },
+    {
+      "sourceRecordId": "f673e491-3c16-43b6-aa3a-673b8eff88a5",
+      "actions": [
+        "physical"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity"
+      ],
+      "industryCode": "522110"
+    },
+    {
+      "sourceRecordId": "f6f72c90-492c-49c8-aa3a-bde3e2ebaa10",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "921"
+    },
+    {
+      "sourceRecordId": "f925cea6-82ed-43e1-a1b2-b146b2e6392d",
+      "actions": [
+        "hacking"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "336611"
+    },
+    {
+      "sourceRecordId": "fb23ac5b-b8f6-4425-a0db-f785f1145592",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "517"
+    },
+    {
+      "sourceRecordId": "fbab13a7-0c26-4794-ade3-a25f84fee40d",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "446110"
+    },
+    {
+      "sourceRecordId": "fdddd990-779c-40c1-90bf-a25f9d128e98",
+      "actions": [
+        "error"
+      ],
+      "attributes": [
+        "confidentiality"
+      ],
+      "industryCode": "515120"
+    },
+    {
+      "sourceRecordId": "fe121f16-3a5d-4ebc-b686-636054e13ec6",
+      "actions": [
+        "hacking",
+        "physical",
+        "error"
+      ],
+      "attributes": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "industryCode": "611310"
+    },
+    {
+      "sourceRecordId": "ff7c1bb0-1fb6-403b-b675-af40d70ab176",
+      "actions": [
+        "physical"
+      ],
+      "attributes": [
+        "confidentiality",
+        "availability"
+      ],
+      "industryCode": "524114"
+    }
+  ],
+  "caveat": "Name matches are review leads, not incident identity or publication approval. Source names and references are withheld.",
+  "licence": "CC-BY-SA-4.0",
+  "sourceUrl": "https://github.com/vz-risk/VCDB",
+  "attribution": "VERIS Community Database / Verizon RISK Team"
+}
