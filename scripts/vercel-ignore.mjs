@@ -9,7 +9,7 @@ if (branch && branch !== 'main') {
   // Vercel builds when the previous deployment is unknown, outside its shallow clone,
   // or any input other than the research records and queue has changed.
   const exclusions = ['data/acquisition', 'data/generated/acquisition-research.json', 'data/generated/research-queue.json', 'data/generated/research-context', 'data/generated/source-review.json', 'data/research'];
-  if (process.env.VITE_OFFICIAL_NOTICES_URL) exclusions.push('public/data/source-leads.json');
+  exclusions.push('public/data/source-leads.json');
   const comparison = spawnSync('git', ['diff', '--quiet', previous, 'HEAD', '--', '.', ...exclusions.map(path => ':(exclude)' + path)], { stdio: 'ignore' });
   process.exitCode = comparison.status === 0 ? 0 : 1;
 } else {

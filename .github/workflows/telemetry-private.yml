@@ -2,6 +2,10 @@ name: Private telemetry validation
 on:
   workflow_dispatch:
     inputs:
+      metric_only:
+        description: Verify only the seven-day HTTP DDoS target-country projection privately
+        type: boolean
+        default: false
       annual:
         description: Validate the experimental 364-day window separately
         type: boolean
@@ -24,7 +28,17 @@ jobs:
           node-version: '24'
       - run: npm ci
       - run: npx vitest run tests/telemetry
-      - run: node scripts/telemetry-history.mjs ${{ inputs.annual && '--annual' || '' }}
+      - if: inputs.metric_only && !inputs.annual
+        run: |
+          node --input-type=module <<'JS'
+          import { collectCountryActivity } from './ingestion/telemetry/country-activity.ts';
+          const { distributions: [data] } = await collectCountryActivity(new Date(), process.env.CLOUDFLARE_RADAR_API_TOKEN ?? '');
+          console.log(JSON.stringify({ direction: data.direction, days: data.days, from: data.from, to: data.to, countryRows: data.rows.length }));
+          JS
+        env:
+          CLOUDFLARE_RADAR_API_TOKEN: ${{ secrets.CLOUDFLARE_RADAR_API_TOKEN }}
+      - if: inputs.annual || !inputs.metric_only
+        run: node scripts/telemetry-history.mjs ${{ inputs.annual && '--annual' || '' }}
         env:
           CLOUDFLARE_RADAR_API_TOKEN: ${{ secrets.CLOUDFLARE_RADAR_API_TOKEN }}
       - if: always()

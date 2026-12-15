@@ -1,6 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "git": { "deploymentEnabled": { "**": false, "main": true } },
+  "crons": [{ "path": "/api/refresh-feeds", "schedule": "0 18 * * *" }],
+  "functions": { "api/refresh-feeds.ts": { "maxDuration": 60, "includeFiles": "public/data/source-leads.json" } },
+  "rewrites": [{ "source": "/feeds/:feed/:file", "destination": "/api/feeds?feed=:feed&file=:file" }],
   "ignoreCommand": "node scripts/vercel-ignore.mjs",
   "headers": [
     {

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { loadOfficialNotices } from '../../data/loadOfficialNotices';
+import { productionFeed } from '../../data/loadProjection';
 import { officialNoticeLink, officialSources, type OfficialNotices } from '../../domain/official-notices';
 import styles from './DailyOverview.module.css';
 
@@ -11,7 +12,7 @@ export function OfficialSourceLeads({ now, healthOnly = false }: { now: number; 
   useEffect(() => {
     const controller = new AbortController();
     const base = import.meta.env.BASE_URL;
-    const endpoint = import.meta.env.VITE_OFFICIAL_NOTICES_URL as string | undefined;
+    const endpoint = productionFeed(import.meta.env.VITE_OFFICIAL_NOTICES_URL, 'notices');
     const withTimeout = () => AbortSignal.any([controller.signal, AbortSignal.timeout(8000)]);
     async function load() {
       try {

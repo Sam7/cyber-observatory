@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { metrics,query } from './registry.ts';
+import { metrics,query,type Metric } from './registry.ts';
 import { parseRadar } from './parse.ts';
 export class RadarCollectionError extends Error {
   readonly metricId:string;
@@ -15,10 +15,10 @@ export class RadarCollectionError extends Error {
     this.issues=issues;
   }
 }
-export async function collect(day:string,days:number,token:string,fetcher:typeof fetch=fetch,sleep=(ms:number)=>new Promise<void>(r=>setTimeout(r,ms))){
+export async function collect(day:string,days:number,token:string,fetcher:typeof fetch=fetch,sleep=(ms:number)=>new Promise<void>(r=>setTimeout(r,ms)),selected:readonly Metric[]=metrics()){
   if(!token.trim()) throw new Error('Missing Radar token');
   const observations=[];
-  for(const metric of metrics()){
+  for(const metric of selected){
     const url=query(metric,day,days);
     let response:Response;
     try{response=await fetcher(url,{headers:{Authorization:'Bearer '+token,Accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(20000)});}catch{throw new RadarCollectionError(metric.id,'transport');}

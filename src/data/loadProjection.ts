@@ -1,6 +1,10 @@
 import { ProjectionManifestSchema } from '../domain/projection-manifest';
 import { hash, readJson } from './loadSnapshot';
 
+export function productionFeed(configured: string | undefined, feed: 'notices' | 'activity') {
+  return configured || (window.location.hostname === 'cyber-observatory.vercel.app' ? '/feeds/' + feed + '/' : undefined);
+}
+
 export async function loadProjection(endpoint: string, prefix: 'notices' | 'activity', signal: AbortSignal) {
   const root = new URL(endpoint, window.location.origin);
   if ((root.protocol !== 'https:' && root.origin !== window.location.origin) || root.username || root.password || root.search || root.hash || !root.pathname.endsWith('/')) {

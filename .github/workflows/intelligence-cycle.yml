@@ -35,17 +35,7 @@ jobs:
       - name: Collect official sources
         id: collect
         continue-on-error: true
-        env:
-          OBSERVATORY_R2_ENDPOINT: ${{ vars.OBSERVATORY_R2_ENDPOINT }}
-          OBSERVATORY_R2_BUCKET: ${{ vars.OBSERVATORY_R2_BUCKET }}
-          AWS_ACCESS_KEY_ID: ${{ secrets.OBSERVATORY_R2_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.OBSERVATORY_R2_SECRET_ACCESS_KEY }}
-        run: |
-          if [ -n "$OBSERVATORY_R2_BUCKET" ]; then
-            node scripts/publish-source-leads.mjs --r2
-          else
-            node scripts/publish-source-leads.mjs
-          fi
+        run: node scripts/publish-source-leads.mjs
       - name: Resolve source leads and refresh research queue
         run: |
           node scripts/source-review.mjs

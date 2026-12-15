@@ -7,7 +7,7 @@
   },
   "scripts": {
     "build": "tsc --noEmit && vite build && node scripts/generate-incident-pages.mjs",
-    "lint": "eslint src ingestion tests",
+    "lint": "eslint api src ingestion tests",
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
     "dev": "vite",
@@ -39,6 +39,8 @@
   "author": "",
   "type": "module",
   "dependencies": {
+    "@vercel/blob": "2.4.0",
+    "i18n-iso-countries": "^7.14.0",
     "maplibre-gl": "^6.22.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
