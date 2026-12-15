@@ -60,7 +60,7 @@
         "minimum": 0,
         "maximum": 139000000,
         "unit": "people",
-        "qualifier": "up to"
+        "qualifier": "reported"
       },
       "status": "reported",
       "evidenceIds": [
