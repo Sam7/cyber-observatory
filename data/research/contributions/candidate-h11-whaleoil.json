@@ -4,7 +4,7 @@
   "contributionId": "candidate-h11-whaleoil",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h11-20261214",
-  "researchedAt": "2026-12-14T05:03:45.876Z",
+  "researchedAt": "2026-12-15T01:02:44Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Whale Oil",
@@ -30,7 +30,7 @@
         "earliest": "2014-01-28",
         "latest": "2014-01-28"
       },
-      "observedAt": "2026-12-14T05:03:45.876Z"
+      "observedAt": "2026-12-15T01:02:44Z"
     }
   ],
   "observations": [
@@ -39,7 +39,7 @@
       "field": "claim",
       "value": {
         "subject": "incident",
-        "statement": "Site operator reported a malicious denial-of-service outage beginning the previous morning. Technical confirmation of distributed origin is absent."
+        "statement": "The only contemporaneous evidence found is an Otago Daily Times report on 28 January 2014 relaying site operator Cameron Slater’s claim that Whale Oil had been offline since the prior morning (27 January) because of a malicious denial-of-service attack. The service outage is reported; a cyber cause and distributed origin are not independently corroborated."
       },
       "status": "claimed",
       "evidenceIds": [
@@ -69,10 +69,13 @@
     }
   ],
   "unresolvedQuestions": [
-    "Confirm earliest disclosure and final impact; reconcile any concurrent proposals."
+    "No independent technical or first-party evidence confirming malicious activity, denial-of-service cause, or distributed origin was located after a targeted search. Defer further research unless primary logs, a hosting-provider account, or independent contemporaneous reporting becomes available.",
+    "Keep this as an editorial lead and exclude the cyber incident from confirmed counts unless the event cause is independently established.",
+    "Reconcile only if another proposal about the 27 January 2014 Whale Oil outage is identified; the VCDB references reviewed concern unrelated events."
   ],
   "concerns": [
-    "Historical archive lead; do not treat as approved publication.",
-    "VCDB references concern unrelated Ellie Mae incident; independent contemporaneous report used instead."
+    "Deferred as an unconfirmed editorial lead: ODT reports the operator’s outage and DDoS claim but does not independently validate cyber cause or distributed origin. Do not count as a confirmed cyber incident.",
+    "Later public documents located concern a separately dated February 2014 episode or other incidents; do not merge those with the 27 January outage without evidence.",
+    "Generated organisation directory/current repository contains no matching Whale Oil organisation ID or canonical incident; identity review is only relevant if stronger event evidence emerges."
   ]
 }
