@@ -4,7 +4,7 @@
   "contributionId": "candidate-h01-ahpra-2026",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h01-20261214",
-  "researchedAt": "2026-12-14T02:33:48.056Z",
+  "researchedAt": "2026-12-15T02:20:48Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Australian Health Practitioner Regulation Agency",
@@ -15,7 +15,12 @@
     {
       "id": "candidate-h01-ahpra-2026-s1",
       "name": "ABC News",
-      "url": "https://www.abc.net.au/"
+      "url": "https://www.abc.net.au/news/2026-08-06/ahpra-apologises-for-mass-email-doctor-privacy-breach/107000392"
+    },
+    {
+      "id": "candidate-h01-ahpra-2026-s2",
+      "name": "Healthed",
+      "url": "https://www.healthed.com.au/clinical_articles/ahpra-privacy-breach-leaves-doctors-distressed/"
     }
   ],
   "evidence": [
@@ -28,7 +33,18 @@
         "earliest": "2026-08-06",
         "latest": "2026-08-06"
       },
-      "observedAt": "2026-12-14T02:33:48.056Z"
+      "observedAt": "2026-12-15T02:20:48Z"
+    },
+    {
+      "id": "candidate-h01-ahpra-2026-e2",
+      "sourceId": "candidate-h01-ahpra-2026-s2",
+      "sourceRecordId": "https://www.healthed.com.au/clinical_articles/ahpra-privacy-breach-leaves-doctors-distressed/",
+      "url": "https://www.healthed.com.au/clinical_articles/ahpra-privacy-breach-leaves-doctors-distressed/",
+      "published": {
+        "earliest": "2026-08-07",
+        "latest": "2026-08-07"
+      },
+      "observedAt": "2026-12-15T02:20:48Z"
     }
   ],
   "observations": [
@@ -58,7 +74,47 @@
       "field": "claim",
       "value": {
         "subject": "incident scope",
-        "statement": "Regulator acknowledged an email addressing error on July 29 involving 136 practitioners and notified the ombudsman. No malicious intrusion established."
+        "statement": "ABC reports that on 29 July 2026 Ahpra emailed a webinar invitation to 136 practitioners without hiding recipients' addresses; the webinar concerned addiction/recovery and health-related notifications. Ahpra's spokesperson said it alerted affected recipients, requested deletion, apologised and notified the National Health Practitioner Ombudsman on the same day. The invitation context does not establish that every recipient had an addiction or impairment notification. No malicious intrusion is reported."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h01-ahpra-2026-e1"
+      ]
+    },
+    {
+      "id": "candidate-h01-ahpra-2026-o4",
+      "field": "impact",
+      "value": {
+        "metric": "Practitioners included as visible recipients on the invitation email",
+        "minimum": 136,
+        "maximum": 136,
+        "unit": "recipients",
+        "qualifier": "reported"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h01-ahpra-2026-e1"
+      ]
+    },
+    {
+      "id": "candidate-h01-ahpra-2026-o5",
+      "field": "claim",
+      "value": {
+        "subject": "alleged repeated disclosure in follow-up email",
+        "statement": "Healthed reports, citing a source, that an apology follow-up email repeated the recipient-visibility error. This second disclosure is uncorroborated; its timing, recipients and scope are unknown and it is not counted as a separate confirmed event."
+      },
+      "status": "claimed",
+      "evidenceIds": [
+        "candidate-h01-ahpra-2026-e2"
+      ]
+    },
+    {
+      "id": "candidate-h01-ahpra-2026-o6",
+      "field": "claim",
+      "value": {
+        "subject": "response reported by Ahpra",
+        "statement": "Ahpra told ABC it alerted recipients, requested deletion, apologised directly and referred the matter to the National Health Practitioner Ombudsman on the day of the error; no public case-specific Ombudsman outcome was found in this review.",
+        "development": "response"
       },
       "status": "reported",
       "evidenceIds": [
@@ -67,10 +123,15 @@
     }
   ],
   "unresolvedQuestions": [
-    "Exact first public disclosure, full impact and any unverified incident details require further review."
+    "An inspectable Ahpra incident notice or original invitation was not found on the agency's public site; the confirmed event details are reported by ABC from the email and Ahpra spokesperson.",
+    "Confirm whether the alleged repeated exposure in the follow-up apology email occurred; Healthed attributes this to a source and no primary or independent corroboration was found. Keep it as an editorial lead, not a second confirmed event or count.",
+    "No public case-specific National Health Practitioner Ombudsman finding or later outcome was located.",
+    "Confirm the exact organisation identity and whether accidental recipient-list exposure fits project scope; no exact directory or canonical match was found."
   ],
   "concerns": [
-    "Assigned VCDB record prefix 1017b49f; independent source used, not archive summary.",
-    "Candidate only; publication eligibility and identity require maintainer review."
+    "Assigned VCDB record prefix 1017b49f; the stable candidate remains one accidental email disclosure, not a malicious intrusion.",
+    "136 is the reported number of visible invitation recipients, not proof that all were subject to an impairment or addiction notification.",
+    "Re-reviewed 2026-12-15; the alleged repeat disclosure remains claimed and outside confirmed counts.",
+    "Candidate only; maintainers must assess evidence sufficiency, identity and scope."
   ]
 }
