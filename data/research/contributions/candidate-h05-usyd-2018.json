@@ -66,6 +66,18 @@
       ]
     },
     {
+      "id": "candidate-h05-usyd-2018-o5",
+      "field": "occurrence",
+      "value": {
+        "earliest": "2018-07-10",
+        "latest": "2018-07-12"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h05-usyd-2018-e0"
+      ]
+    },
+    {
       "id": "candidate-h05-usyd-2018-o2",
       "field": "disclosure",
       "value": {
