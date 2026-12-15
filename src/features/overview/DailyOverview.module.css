@@ -36,9 +36,7 @@
 .grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; gap: 16px; }
 .intelligence, .context { display: grid; min-width: 0; gap: 16px; }
 .panel { --section-tone: var(--geography); background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; min-width: 0; overflow: hidden; }
-.disclosurePanel { --section-tone: var(--disclosure); }
-.developmentPanel, .trendPanel { --section-tone: var(--development); }
-.evidencePanel { --section-tone: var(--evidence); }
+.trendPanel { --section-tone: var(--development); }
 .panelHead { display: flex; align-items: start; justify-content: space-between; gap: 12px; padding: 17px 19px 13px; }
 .panelHead h2 { color: var(--section-tone); font-size: 1.17rem; letter-spacing: -.025em; }
 .panelHead p { color: var(--muted); font-size: .75rem; margin: 3px 0 0; }
@@ -52,12 +50,9 @@
 .records strong, .records small { display: block; overflow-wrap: anywhere; }
 .records strong { font-size: .9rem; }
 .records small { color: var(--muted); font-size: .72rem; margin-top: 2px; }
-.records .followUp { color: var(--signal); }
-.records .report { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .when { flex: 0 0 auto; max-width: 39%; display: flex; align-items: center; gap: 10px; color: #c8d9e8; font-variant-numeric: tabular-nums; font-size: .72rem; text-align: right; }
 .when > span:last-child { color: var(--signal); }
 .empty, .chartNote { color: var(--muted); padding: 0 19px 15px; font-size: .77rem; margin: 0; }
-.archiveLabel { background: #1a2536; color: #c7d3e2; padding: 6px 19px; margin: 0; font-size: .72rem; font-weight: 650; }
 .map { display: block; background: #0a1522; border-block: 1px solid var(--rule); }
 .map canvas { display: block; width: 100%; height: auto; max-height: 249px; object-fit: contain; }
 .map:hover { background: #0e1d2d; }
@@ -71,6 +66,22 @@
 .trend li div { display: flex; align-items: end; justify-content: center; background: #142336; border-bottom: 1px solid #3d5369; }
 .trend i { display: block; width: 72%; background: var(--development); }
 .overview :focus-visible { outline: 2px solid var(--signal); outline-offset: -2px; }
+.trackRecord, .trackUpdates { list-style: none; margin: 0; padding: 0; }
+.trackEntry { padding: 16px 19px; border-top: 1px solid var(--rule); }
+.trackHead { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.trackHead > div:first-child { min-width: 0; }
+.trackHead h3 { margin: 0; font-size: 1.03rem; overflow-wrap: anywhere; }
+.trackHead h3 a { color: #edf5fd; }
+.trackHead small, .trackDate span:first-child { color: var(--muted); }
+.trackDate { display: grid; gap: 2px; text-align: right; font-size: .78rem; font-variant-numeric: tabular-nums; }
+.trackUpdates { margin-top: 12px; padding-left: 12px; border-left: 2px solid var(--development); }
+.trackUpdates li { padding: 6px 0; }
+.trackUpdates li + li { border-top: 1px solid var(--rule); }
+.trackUpdates li > div { font-size: .76rem; color: #d2c0f6; }
+.trackUpdates p { margin: 4px 0 0; font-size: .87rem; color: #d7e4ee; }
+.emptyAction { background: transparent; border: 0; color: #b9eaf4; min-height: 44px; cursor: pointer; text-decoration: underline; }
+.sourceLink { padding: 12px 14px; border: 1px solid var(--rule); border-radius: 7px; font-size: .85rem; }
+.more { margin: 12px 19px; color: #e9f4fc; background: var(--panel-raised); border: 1px solid #597083; border-radius: 5px; min-height: 44px; padding-inline: 12px; cursor: pointer; }
 .heading h1 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; color: #fff4e7; }
 .briefBar { display: flex; align-items: stretch; flex-wrap: wrap; gap: 1px; margin-bottom: 16px; background: var(--rule); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
 .briefBar > div { flex: 1 1 120px; display: grid; gap: 3px; padding: 10px 16px; background: var(--panel); }
@@ -93,13 +104,12 @@
   .snapshot { min-width: 0; flex-shrink: 0; padding: 6px 9px; }
   .snapshot strong { font-size: .79rem; }
   .panelHead, .records a { padding-left: 13px; padding-right: 13px; }
-  .empty, .chartNote, .archiveLabel { padding-left: 13px; padding-right: 13px; }
+  .empty, .chartNote { padding-left: 13px; padding-right: 13px; }
   .when { font-size: .67rem; gap: 6px; }
   .search { margin-bottom: 12px; }
   .overview { display: flex; flex-direction: column; }
   .search { order: 1; margin-top: 12px; }
-  .disclosurePanel, .developmentPanel { order: -2; }
-  .officialPanel { order: -1; }
+  .trackEntry { padding-inline: 13px; }
 }
 @media (max-width: 360px) {
   .heading { flex-wrap: wrap; }

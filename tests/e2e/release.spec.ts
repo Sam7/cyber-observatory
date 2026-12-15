@@ -6,10 +6,14 @@ test('serves the real release, incident detail and source links without mocked d
   await expect(page.getByRole('heading', { name: 'Daily cyber brief' })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Regional coverage' })).toContainText('New Zealand');
   await expect(page.getByText('Pilot snapshot')).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: 'From the archive' })).toBeVisible();
-  await expect(page.getByRole('region', { name: 'Official notices' }).getByRole('link').first()).toHaveAttribute('href', /^https:\/\//);
+  const trackRecord = page.getByRole('region', { name: 'Incident track record' });
+  await expect(trackRecord.getByRole('heading', { name: 'MediSecure Ltd' })).toHaveCount(1);
+  await expect(trackRecord.getByRole('heading', { name: 'Waikato District Health Board' })).toHaveCount(1);
+  await expect(page.getByRole('region', { name: 'Official notices', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: /Official notices and source coverage/ })).toBeVisible();
   await page.getByRole('button', { name: '30 days' }).click();
   await expect(page.getByRole('button', { name: '30 days' })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Show all incidents' }).click();
   await page.screenshot({ path: testInfo.outputPath('real-release-overview.png'), fullPage: true, scale: 'css' });
   await page.getByRole('searchbox', { name: 'Search the incident archive' }).fill('Waikato');
   await page.getByRole('button', { name: 'Find incidents' }).click();

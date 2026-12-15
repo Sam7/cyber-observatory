@@ -1,6 +1,6 @@
 import { auState } from './auStates';
 import { nzRegionIso } from './nzRegionCodes';
-import type { PublishedIndex } from '../../domain/published-snapshot';
+import { incidentActivityDay, type PublishedIndex } from '../../domain/published-snapshot';
 import type { ViewState } from './view';
 
 type Incident = PublishedIndex['incidents'][number];
@@ -25,6 +25,7 @@ export function selectPublishedRecords(incidents: Incident[], generatedAt: strin
     const matchesSector = !view.sector || (view.sector === '__unknown__' ? !affected.length || affected.some(org => !org.sector) : affected.some(org => org.sector === view.sector));
     return matchesCountry && matchesRegion && matchesDate && matchesSector && (!needle || item.organisations.some(org => org.name.toLocaleLowerCase('en-AU').includes(needle)));
   }).sort((a, b) => {
+    if (!view.range && !view.year && !view.days) return incidentActivityDay(b).localeCompare(incidentActivityDay(a)) || a.id.localeCompare(b.id);
     const exactDate = (item: Incident) => item.disclosure?.earliest && item.disclosure.earliest === item.disclosure.latest ? item.disclosure.earliest : '';
     return exactDate(b).localeCompare(exactDate(a)) || a.id.localeCompare(b.id);
   });

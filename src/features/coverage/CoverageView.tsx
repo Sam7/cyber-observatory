@@ -30,7 +30,7 @@ export function CoverageView({ coverage }: { coverage: Coverage }) {
         <h3>What is not available yet</h3><p>A source-by-source health history, completeness estimate and independently verified coverage denominator are not provided in this snapshot.</p>
         {!pilot && <p className={styles.version}>Dataset version: {coverage.version}</p>}
       </div></div>
-      {!pilot && <OfficialSourceLeads now={Date.now()} healthOnly />}
+      {!pilot && <OfficialSourceLeads now={Date.now()} />}
     </>}
   </section>;
 }

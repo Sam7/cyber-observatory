@@ -7,7 +7,7 @@ import styles from './DailyOverview.module.css';
 type State = { feed: OfficialNotices; fallback: boolean } | 'loading' | 'unavailable';
 const staleAfter = 48 * 60 * 60 * 1000;
 
-export function OfficialSourceLeads({ now, healthOnly = false }: { now: number; healthOnly?: boolean }) {
+export function OfficialSourceLeads({ now }: { now: number }) {
   const [state, setState] = useState<State>('loading');
   useEffect(() => {
     const controller = new AbortController();
@@ -39,26 +39,26 @@ export function OfficialSourceLeads({ now, healthOnly = false }: { now: number; 
   const sources = typeof state === 'object' ? state.feed.sources : [];
   const notices = sources.flatMap(source => source.records.map(item => ({ ...item, source: source.id })))
     .sort((a, b) => b.day.localeCompare(a.day) || a.source.localeCompare(b.source) || a.id.localeCompare(b.id)).slice(0, 5);
-  return <section className={`${styles.panel} ${healthOnly ? '' : styles.officialPanel}`} aria-labelledby="official-source-heading">
+  return <section className={styles.panel} aria-labelledby="official-source-heading">
     <div className={styles.panelHead}><div>
-      <h2 id="official-source-heading">{healthOnly ? 'Official source freshness' : 'Official notices'}</h2>
-      <p>{healthOnly ? 'Collection health for discovery sources' : 'Source notices · separate from reviewed incident counts'}</p>
+      <h2 id="official-source-heading">Official notices</h2>
+      <p>Source notices · separate from reviewed incident counts</p>
     </div></div>
     {state === 'loading' && <p className={styles.empty} role="status">Loading official sources…</p>}
     {state === 'unavailable' && <p className={styles.empty} role="status">Official sources unavailable.</p>}
-    {!healthOnly && notices.length > 0 && <ul className={styles.records}>{notices.map(item => <li key={item.source + ':' + item.id}>
+    {notices.length > 0 && <ul className={styles.records}>{notices.map(item => <li key={item.source + ':' + item.id}>
       <a href={officialNoticeLink(item.url, item.source)}><div><strong>{item.label}</strong><small>{officialSources[item.source]}</small></div>
         <time className={styles.when} dateTime={item.day}>{item.day}</time></a>
     </li>)}</ul>}
     {typeof state === 'object' && <>
-      {!healthOnly && !notices.length && <p className={styles.empty}>No collected notices in this release.</p>}
+      {!notices.length && <p className={styles.empty}>No collected notices in this release.</p>}
       {state.fallback && <p className={styles.chartNote}>Live notices unavailable. Showing the bundled release.</p>}
       <dl className={styles.sourceHealth}>{sources.map(source => {
         const stale = source.lastSuccess && now - Date.parse(source.lastSuccess) > staleAfter;
         return <div key={source.id}><dt>{officialSources[source.id]}</dt><dd>
           {source.lastSuccess ? <>Last success <time dateTime={source.lastSuccess}>{source.lastSuccess.slice(0, 10)} UTC</time></> : 'No successful check'}
           {source.status === 'error' ? ' · latest check failed' : stale ? ' · stale' : ''}
-          {healthOnly && <> · checked <time dateTime={source.checkedAt}>{source.checkedAt.slice(0, 10)} UTC</time></>}
+          {' · checked '}<time dateTime={source.checkedAt}>{source.checkedAt.slice(0, 10)} UTC</time>
         </dd></div>;
       })}</dl>
     </>}

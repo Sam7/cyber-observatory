@@ -2,7 +2,7 @@
 
 ## Automated overview and globe
 
-The daily overview derives date ranges, counts, linked developments, sector summaries and the official-notices rail from validated sources. Source health runs independently of the reviewed incident release. Weekly or monthly disclosure counts describe exactly dated records, with known gaps and no automatic growth headline. Explore keeps incident geography and Cloudflare activity in separate modes. The MapLibre globe has optional low-resolution Earth relief and an imagery-free style. See the [UX delivery plan](UX-DELIVERY-PLAN.md) and [operations notes](AUTOMATED-BRIEF-OPERATIONS.md).
+The daily overview derives one incident track record from the reviewed snapshot. All dates shows older and unknown-date cases, ordered by their latest supported disclosure or reviewed development. Each incident has one entry with its date bounds, reviewed updates and evidence link. The seven- and 30-day views select incidents with an exact disclosure or a reviewed development in the window. Official discovery notices and their source health live under Coverage. Weekly or monthly disclosure counts describe exactly dated records, with known gaps and no automatic growth headline. Explore keeps incident geography and Cloudflare activity in separate modes. The MapLibre globe has optional low-resolution Earth relief and an imagery-free style. See the [UX delivery plan](UX-DELIVERY-PLAN.md) and [operations notes](AUTOMATED-BRIEF-OPERATIONS.md).
 
 ## v0.1 daily overview
 
