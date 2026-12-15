@@ -1,6 +1,6 @@
 # Automated daily brief operations
 
-Today renders from the validated incident snapshot plus official notices. Its seven- and 30-day windows use the Australia/Sydney calendar and preserve dates as recorded at the source. An older incident can appear as a recent development. An update never increases disclosure counts. Trend grouping uses exact disclosure dates, and weeks start on Monday. The known dates in a selected archive do not measure changes in attack incidence or disclosure latency. The ChatGPT research schedule can submit proposals independently. The brief renders without it.
+Today renders the incident track record from the validated incident snapshot. Coverage shows official notices and source health. Today's seven- and 30-day windows use the Australia/Sydney calendar and preserve dates as recorded at the source. An older incident can appear as a recent development. An update never increases disclosure counts. Trend grouping uses exact disclosure dates, and weeks start on Monday. The known dates in a selected archive do not measure changes in attack incidence or disclosure latency. The ChatGPT research schedule can submit proposals independently. The brief renders without it.
 
 ## Public notices delivery
 
@@ -10,7 +10,7 @@ Connect a **private** Vercel Blob store in the project's **Storage** tab. Vercel
 
 Vercel Blob retains immutable assets named by their SHA-256. The schedule writes the payload before conditionally replacing its manifest with the previous ETag. The browser validates the hash and schema. The manifest revalidates and allows at most a minute of CDN freshness, and immutable assets can be cached. Keep old blobs for the rollback and browser cache window. Keep raw evidence, Radar responses, research receipts and credentials outside the public feed paths.
 
-For first hosted verification, record the current Vercel deployment ID. Run the authenticated production cron route once or observe the daily run. Verify the live notice manifest and source dates advance with the deployment ID unchanged. Exercise a degraded refresh with an isolated store or fixture source. Confirm the healthy source advances, the failed source keeps its prior records, and Today reports the status. Never deliberately label a healthy production source as failed.
+For first hosted verification, record the current Vercel deployment ID. Run the authenticated production cron route once or observe the daily run. Verify the live notice manifest and source dates advance with the deployment ID unchanged. Exercise a degraded refresh with an isolated store or fixture source. Confirm the healthy source advances, the failed source keeps its prior records, and Coverage reports the status. Never deliberately label a healthy production source as failed.
 
 ## Reviewed developments
 
@@ -29,3 +29,7 @@ Validate an independently reviewed aggregate offline using `node scripts/stage-t
 Run `npm ci`, `npm run check`, and `npm run test:e2e` on Node 24. The test suite verifies that Function module imports resolve to emitted JavaScript. A local build with the Vercel Node builder can exercise the extracted Function handlers without spending a deployment. Verify 401 for unauthenticated refresh, 404 for an unknown feed, and presence of the bundled seed in the refresh package. Browser tests save the relief and vector treatments at desktop and mobile sizes and exercise transitions back to the incident map without a Radar feed. Measure touch interaction and rendering on a real mid-range phone before calling globe performance verified. A code or canonical asset release still requires the normal reviewed `main` merge and live smoke. The static site never requires generation of prose at a scheduled time.
 
 To exercise independent feeds with intercepted fixture assets, set `VITE_OFFICIAL_NOTICES_URL=/fixture/notices/` and `VITE_THREAT_ACTIVITY_URL=/fixture/activity/` for the local build and Playwright process. Run `npm run build` and `npm run test:e2e -- tests/e2e/independent-projections.spec.ts`. Clear both variables afterward and rebuild before normal release testing.
+
+## Production incident smoke check
+
+After Vercel promotes the release, run `npm run data:verify:live` from the matching release checkout, then set `PLAYWRIGHT_VERIFY_PRODUCTION=1` for `npm run test:e2e`. This mode runs only the incident smoke test against the public Vercel alias on desktop and mobile. It opens Today, checks one entry per baseline incident, searches the archive, and follows both incident permalinks to their evidence. It starts no local server and creates no deployment. Clear the variable before returning to local browser tests. Verify newly approved follow-ups and unchanged disclosure counts separately against the prior release.

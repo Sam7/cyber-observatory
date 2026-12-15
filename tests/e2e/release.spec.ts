@@ -7,6 +7,7 @@ test('serves the real release, incident detail and source links without mocked d
   await expect(page.getByRole('region', { name: 'Regional coverage' })).toContainText('New Zealand');
   await expect(page.getByText('Pilot snapshot')).toHaveCount(0);
   const trackRecord = page.getByRole('region', { name: 'Incident track record' });
+  await expect(trackRecord).toBeVisible();
   await expect(trackRecord.getByRole('heading', { name: 'MediSecure Ltd' })).toHaveCount(1);
   await expect(trackRecord.getByRole('heading', { name: 'Waikato District Health Board' })).toHaveCount(1);
   await expect(page.getByRole('region', { name: 'Official notices', exact: true })).toHaveCount(0);
