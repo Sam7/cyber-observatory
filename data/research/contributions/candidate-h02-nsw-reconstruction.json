@@ -51,7 +51,7 @@
       "value": {
         "subject": "incident mechanism",
         "statement": "The NSW Reconstruction Authority states this was not a cyber-attack: a former temporary employee uploaded a spreadsheet containing personal information to ChatGPT, an unauthorised third-party AI platform. The Authority says its internal security systems were not compromised.",
-        "development": "incident"
+        "development": "impact"
       },
       "status": "reported",
       "evidenceIds": [
