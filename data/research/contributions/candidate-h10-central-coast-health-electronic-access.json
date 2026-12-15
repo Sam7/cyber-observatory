@@ -4,7 +4,7 @@
   "contributionId": "candidate-h10-central-coast-health-electronic-access",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h10-20261214",
-  "researchedAt": "2026-12-14T05:02:54.658Z",
+  "researchedAt": "2026-12-15T01:05:11Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Central Coast Local Health District",
@@ -28,7 +28,8 @@
         "earliest": "2017-03-20",
         "latest": "2017-03-20"
       },
-      "observedAt": "2026-12-14T05:02:54.658Z"
+      "observedAt": "2026-12-15T01:05:11Z",
+      "locator": "ABC reported official documents described improper electronic access by a CCLHD staff member to a former partner’s and child’s records; the district reportedly issued a formal warning. It places related cases in FY2014/15 but gives no exact date, facility, record count or further disclosure."
     }
   ],
   "observations": [
@@ -45,8 +46,8 @@
       "id": "candidate-h10-central-coast-health-electronic-access-o2",
       "field": "disclosure",
       "value": {
-        "earliest": null,
-        "latest": "2017-03-20"
+        "earliest": "2014-07-01",
+        "latest": "2015-06-30"
       },
       "status": "reported",
       "evidenceIds": [
@@ -58,7 +59,19 @@
       "field": "claim",
       "value": {
         "subject": "mechanism and response",
-        "statement": "ABC reported improper staff access to electronic medical records and a formal disciplinary warning attributed to the health district."
+        "statement": "ABC reported that official documents described a CCLHD staff member improperly accessing the electronic medical records of a former partner and child; the district reportedly issued a formal disciplinary warning. The underlying documents were not located. The report does not establish the exact date, facility, number of records, or whether accessed information was further disclosed."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h10-central-coast-health-electronic-access-e1"
+      ]
+    },
+    {
+      "id": "candidate-h10-central-coast-health-electronic-access-o4",
+      "field": "claim",
+      "value": {
+        "subject": "research disposition",
+        "statement": "Deferred as an unconfirmed editorial lead pending inspection of the official disciplinary or district records; do not include in confirmed cyber incident counts on the single secondary report alone."
       },
       "status": "reported",
       "evidenceIds": [
@@ -67,11 +80,14 @@
     }
   ],
   "unresolvedQuestions": [
-    "Obtain underlying official documents; exact date, facility, scope and earliest public disclosure unknown.",
-    "Confirm eligibility and whether another campaign batch covers this incident."
+    "Retrieve and inspect the official disciplinary or CCLHD documents underlying the ABC report; until then exact occurrence date, facility, scope and any downstream disclosure remain unknown.",
+    "Establish whether this electronic-access event is independent of the assigned printed-records incident; do not merge without event-level evidence.",
+    "No event-specific primary document or independent contemporaneous confirmation was located in this review. Move on unless such evidence becomes available."
   ],
   "concerns": [
-    "Adjacent discovery from upstream evidence for H10 record 7813056a-7108-44d1-9d88-888d839d1dd3; NOT the assigned printed-document incident. Do not merge identities or count as resolution of that record.",
-    "Single media source reporting official documents; primary document not inspected."
+    "Deferred, labelled editorial lead: ABC attributes the finding to official documents and a CCLHD disciplinary warning, but the documents themselves were not located. Event facts remain reported, not independently verified; exclude from confirmed counts.",
+    "Distinct from the Gosford printed-records proposal: the ABC article describes separate electronic staff access and physical records found in public areas.",
+    "Do not infer that the employee disclosed, downloaded, or distributed records beyond the reported access; those outcomes are unknown.",
+    "No matching organisation ID or canonical incident was found in the current generated directory/repository; identity review remains open."
   ]
 }
