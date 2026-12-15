@@ -4,7 +4,7 @@
   "contributionId": "candidate-h02-petone-pharmacy",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h02-20261214",
-  "researchedAt": "2026-12-14T02:36:53.433Z",
+  "researchedAt": "2026-12-15T02:07:00Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Unichem Petone",
@@ -14,8 +14,13 @@
   "sources": [
     {
       "id": "candidate-h02-petone-pharmacy-s1",
-      "name": "dailytelegraph.co.nz",
-      "url": "https://dailytelegraph.co.nz/"
+      "name": "Daily Telegraph NZ (RCR Bites syndicated report)",
+      "url": "https://dailytelegraph.co.nz/news/pharmacys-ai-built-website-exposes-patients-private-medical-details/"
+    },
+    {
+      "id": "petone-rnz",
+      "name": "Radio New Zealand",
+      "url": "https://www.rnz.co.nz/news/health/616376/pharmacy-scrambles-to-scrub-internet-of-patients-private-messages"
     }
   ],
   "evidence": [
@@ -24,11 +29,22 @@
       "sourceId": "candidate-h02-petone-pharmacy-s1",
       "sourceRecordId": "https://dailytelegraph.co.nz/news/pharmacys-ai-built-website-exposes-patients-private-medical-details/",
       "url": "https://dailytelegraph.co.nz/news/pharmacys-ai-built-website-exposes-patients-private-medical-details/",
+      "title": "Pharmacy’s AI-built website exposes patients’ private medical details",
+      "locator": "24 June 2026 syndicated report quoting pharmacy owner",
       "published": {
         "earliest": "2026-06-24",
         "latest": "2026-06-24"
       },
-      "observedAt": "2026-12-14T02:36:53.433Z"
+      "observedAt": "2026-12-15T02:07:00Z"
+    },
+    {
+      "id": "petone-rnz-evidence",
+      "sourceId": "petone-rnz",
+      "sourceRecordId": "https://www.rnz.co.nz/news/health/616376/pharmacy-scrambles-to-scrub-internet-of-patients-private-messages",
+      "url": "https://www.rnz.co.nz/news/health/616376/pharmacy-scrambles-to-scrub-internet-of-patients-private-messages",
+      "title": "NZ pharmacy scrambles to scrub internet of patients’ private messages",
+      "published": null,
+      "observedAt": "2026-12-15T02:07:00Z"
     }
   ],
   "observations": [
@@ -38,19 +54,22 @@
       "value": "data_breach",
       "status": "reported",
       "evidenceIds": [
-        "candidate-h02-petone-pharmacy-e1"
+        "candidate-h02-petone-pharmacy-e1",
+        "petone-rnz-evidence"
       ]
     },
     {
       "id": "candidate-h02-petone-pharmacy-o2",
       "field": "claim",
       "value": {
-        "subject": "incident scope",
-        "statement": "Secondary report quotes owner attributing exposure of 29 patients' information to website configuration error; AI-assisted development reported, causal role not established."
+        "subject": "website exposure",
+        "statement": "Reporting that quotes the pharmacy owner says a website configuration error made messages submitted through the contact form publicly viewable online after the website provider changed. The reported window was early June through 22 June 2026; this was not described as a database breach or malicious intrusion.",
+        "development": "impact"
       },
       "status": "reported",
       "evidenceIds": [
-        "candidate-h02-petone-pharmacy-e1"
+        "candidate-h02-petone-pharmacy-e1",
+        "petone-rnz-evidence"
       ]
     },
     {
@@ -62,14 +81,58 @@
       },
       "status": "reported",
       "evidenceIds": [
-        "candidate-h02-petone-pharmacy-e1"
+        "candidate-h02-petone-pharmacy-e1",
+        "petone-rnz-evidence"
+      ]
+    },
+    {
+      "id": "candidate-h02-petone-pharmacy-occurrence",
+      "field": "occurrence",
+      "value": {
+        "earliest": "2026-06-01",
+        "latest": "2026-06-22"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-petone-pharmacy-e1",
+        "petone-rnz-evidence"
+      ]
+    },
+    {
+      "id": "candidate-h02-petone-pharmacy-impact",
+      "field": "impact",
+      "value": {
+        "metric": "Patients reported affected by website contact-message exposure",
+        "minimum": 29,
+        "maximum": 29,
+        "unit": "people",
+        "qualifier": "reported"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-petone-pharmacy-e1",
+        "petone-rnz-evidence"
+      ]
+    },
+    {
+      "id": "candidate-h02-petone-pharmacy-scope",
+      "field": "claim",
+      "value": {
+        "subject": "messages exposed and data accessed",
+        "statement": "The reports describe private contact messages as publicly viewable and say the information was removed after the pharmacy was alerted. No source establishes who accessed or copied the messages, how often the page was viewed, or later misuse.",
+        "development": "impact"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-petone-pharmacy-e1",
+        "petone-rnz-evidence"
       ]
     }
   ],
   "unresolvedQuestions": [
-    "Exact earliest disclosure and full scope require review."
+    "Confirm the first public disclosure date and the exact start of exposure. No inspectable first-party pharmacy notice was found; the available reports quote the owner. Confirm the legal operator of this individually licensed pharmacy location; Green Cross Health is described in reporting as separate from management of the local website."
   ],
   "concerns": [
-    "Assigned VCDB prefix b5eecfbe. Privacy incident; do not automatically count as malicious attack."
+    "Assigned VCDB lead prefix b5eecfbe. Disposition: ready for maintainer review as an accidental public disclosure/privacy incident. Keep it distinct from a malicious breach and do not infer patient-message access or misuse from public visibility. The 29-person figure and exposure window are reported, not independently enumerated. The role of AI-assisted website development is reported, but no source establishes it as the cause of the configuration error."
   ]
 }

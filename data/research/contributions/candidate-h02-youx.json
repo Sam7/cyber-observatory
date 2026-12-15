@@ -4,23 +4,40 @@
   "contributionId": "candidate-h02-youx",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h02-20261214",
-  "researchedAt": "2026-12-14T02:36:06.571Z",
+  "researchedAt": "2026-12-15T02:07:00Z",
   "method": "chatgpt",
   "organisation": {
     "name": "youX",
-    "aliases": [],
+    "aliases": [
+      "Drive IQ Technology Pty Ltd T/A youX Powered"
+    ],
     "country": "AU"
   },
   "sources": [
     {
       "id": "candidate-h02-youx-s0",
-      "name": "VCDB (CC BY-SA 4.0)",
+      "name": "VERIS Community Database (VCDB)",
       "url": "https://github.com/vz-risk/VCDB"
     },
     {
       "id": "candidate-h02-youx-s1",
-      "name": "www.youxpowered.com.au",
-      "url": "https://www.youxpowered.com.au/"
+      "name": "youX Powered",
+      "url": "https://www.youxpowered.com.au/cyber-incident"
+    },
+    {
+      "id": "youx-mto-asx",
+      "name": "MotorCycle Holdings Limited (ASX)",
+      "url": "https://company-announcements.afr.com/asx/mto/51e1f682-0c4e-11f1-bade-ca622cf181ba.pdf"
+    },
+    {
+      "id": "youx-assurance-update",
+      "name": "youX Powered",
+      "url": "https://www.youxpowered.com.au/trust/updates/q4-fy26"
+    },
+    {
+      "id": "youx-statement-report",
+      "name": "Insurance Business",
+      "url": "https://www.insurancebusinessmag.com/au/news/cyber/youx-confirms-breach-after-data-leak-565911.aspx"
     }
   ],
   "evidence": [
@@ -29,19 +46,56 @@
       "sourceId": "candidate-h02-youx-s0",
       "sourceRecordId": "73289d25-cd84-4aef-ae01-0ab17f140b8c",
       "url": "https://github.com/vz-risk/VCDB/blob/2c5d47e91c646725835bc9f7bec5b810627561ad/data/json/validated/73289D25-CD84-4AEF-AE01-0AB17F140B8C.json",
+      "title": "VCDB source record",
+      "locator": "Pinned revision 2c5d47e91c646725835bc9f7bec5b810627561ad",
       "published": null,
-      "observedAt": "2026-12-14T02:36:06.571Z"
+      "observedAt": "2026-12-15T02:07:00Z"
     },
     {
       "id": "candidate-h02-youx-e1",
       "sourceId": "candidate-h02-youx-s1",
       "sourceRecordId": "https://www.youxpowered.com.au/cyber-incident",
       "url": "https://www.youxpowered.com.au/cyber-incident",
+      "title": "Cyber Incident – Information & Support",
+      "locator": "9 February potential incident, updates through 4 April 2026",
       "published": {
-        "earliest": "2026-04-04",
+        "earliest": "2026-02-09",
         "latest": "2026-04-04"
       },
-      "observedAt": "2026-12-14T02:36:06.571Z"
+      "observedAt": "2026-12-15T02:07:00Z"
+    },
+    {
+      "id": "youx-mto-evidence",
+      "sourceId": "youx-mto-asx",
+      "sourceRecordId": "https://company-announcements.afr.com/asx/mto/51e1f682-0c4e-11f1-bade-ca622cf181ba.pdf",
+      "url": "https://company-announcements.afr.com/asx/mto/51e1f682-0c4e-11f1-bade-ca622cf181ba.pdf",
+      "title": "MotorCycle Holdings ASX announcement: youX Data Breach",
+      "locator": "18 February 2026",
+      "published": {
+        "earliest": "2026-02-18",
+        "latest": "2026-02-18"
+      },
+      "observedAt": "2026-12-15T02:07:00Z"
+    },
+    {
+      "id": "youx-assurance-evidence",
+      "sourceId": "youx-assurance-update",
+      "sourceRecordId": "https://www.youxpowered.com.au/trust/updates/q4-fy26",
+      "url": "https://www.youxpowered.com.au/trust/updates/q4-fy26",
+      "title": "Security & Data Management Update — Q4 FY26",
+      "locator": "July 2026 quarterly partner briefing",
+      "published": null,
+      "observedAt": "2026-12-15T02:07:00Z"
+    },
+    {
+      "id": "youx-insurance-evidence",
+      "sourceId": "youx-statement-report",
+      "sourceRecordId": "https://www.insurancebusinessmag.com/au/news/cyber/youx-confirms-breach-after-data-leak-565911.aspx",
+      "url": "https://www.insurancebusinessmag.com/au/news/cyber/youx-confirms-breach-after-data-leak-565911.aspx",
+      "title": "youX confirms breach after data leak",
+      "locator": "Company statement reproduced in report",
+      "published": null,
+      "observedAt": "2026-12-15T02:07:00Z"
     }
   ],
   "observations": [
@@ -49,8 +103,34 @@
       "id": "candidate-h02-youx-claim",
       "field": "claim",
       "value": {
-        "subject": "youX",
-        "statement": "Issuer lists initial potential incident update on 9 February and reports regulatory reviews closed by 4 April."
+        "subject": "unauthorised system access and response",
+        "statement": "youX initially described a potential incident on 9 February 2026. By 17 February it confirmed a third party had gained unauthorised access and that a threat actor had released data it claimed to have obtained; youX said personal information may have been compromised. Its July update describes access to a legacy hosted application, containment and credential rotation, no service interruption, and no lateral movement.",
+        "development": "impact"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-youx-e1",
+        "youx-assurance-evidence",
+        "youx-insurance-evidence"
+      ]
+    },
+    {
+      "id": "candidate-h02-youx-class",
+      "field": "classification",
+      "value": "unauthorised_access",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-youx-e1",
+        "youx-assurance-evidence",
+        "youx-insurance-evidence"
+      ]
+    },
+    {
+      "id": "candidate-h02-youx-date",
+      "field": "disclosure",
+      "value": {
+        "earliest": "2026-02-09",
+        "latest": "2026-04-04"
       },
       "status": "reported",
       "evidenceIds": [
@@ -58,20 +138,39 @@
       ]
     },
     {
-      "id": "candidate-h02-youx-class",
-      "field": "classification",
-      "value": "other",
+      "id": "candidate-h02-youx-mto-scope",
+      "field": "claim",
+      "value": {
+        "subject": "downstream customer scope",
+        "statement": "MotorCycle Holdings said vehicle-finance customers using youX from July 2023 onward might be affected, but it was not aware of specific customer data being compromised as of 18 February 2026. It suspended use of youX and said its own internal systems were not accessed.",
+        "development": "impact"
+      },
       "status": "reported",
       "evidenceIds": [
-        "candidate-h02-youx-e1"
+        "youx-mto-evidence"
       ]
     },
     {
-      "id": "candidate-h02-youx-date",
-      "field": "disclosure",
+      "id": "candidate-h02-youx-data-claim",
+      "field": "claim",
       "value": {
-        "earliest": null,
-        "latest": "2026-02-09"
+        "subject": "threat-actor data claim",
+        "statement": "The threat actor’s claim that released data came from youX is not independently verified in the inspected sources. No confirmed affected-person count or verified set of compromised personal records was located.",
+        "development": "impact"
+      },
+      "status": "claimed",
+      "evidenceIds": [
+        "youx-mto-evidence",
+        "youx-insurance-evidence"
+      ]
+    },
+    {
+      "id": "candidate-h02-youx-review-status",
+      "field": "claim",
+      "value": {
+        "subject": "regulatory review status",
+        "statement": "youX reported on 4 April 2026 that the OAIC and National Office of Cyber Security had closed their reviews with no further action required.",
+        "development": "response"
       },
       "status": "reported",
       "evidenceIds": [
@@ -80,9 +179,9 @@
     }
   ],
   "unresolvedQuestions": [
-    "Confirm earliest public disclosure, final scope and incident identity."
+    "Exact incident start and detection dates, verified data accessed or released, affected individuals and any findings behind the regulators' closure are not established by the reviewed sources. Do not equate the threat actor's claimed data volumes with confirmed affected records. Crosswalk the assigned VCDB lead; keep it distinct from the separate 2025 Vroom by youX public-database report unless evidence links them."
   ],
   "concerns": [
-    "VCDB discovery lead attributed under CC BY-SA 4.0; upstream evidence separately cited; maintainer review required."
+    "Disposition: ready for maintainer review as a confirmed unauthorised-access incident. The actor's data-theft claim and specific record counts remain unverified. youX is the platform operator; MotorCycle Holdings is a downstream customer, not the compromised organisation. The current organisation directory has no youX identity; confirm legal organisation mapping. VCDB attribution/licensing applies to its assigned lead; underlying evidence remains separately governed."
   ]
 }

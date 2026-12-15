@@ -4,7 +4,7 @@
   "contributionId": "candidate-h02-medimap",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h02-20261214",
-  "researchedAt": "2026-12-14T02:36:06.571Z",
+  "researchedAt": "2026-12-15T02:07:00Z",
   "method": "chatgpt",
   "organisation": {
     "name": "MediMap",
@@ -14,13 +14,33 @@
   "sources": [
     {
       "id": "candidate-h02-medimap-s0",
-      "name": "VCDB (CC BY-SA 4.0)",
+      "name": "VERIS Community Database (VCDB)",
       "url": "https://github.com/vz-risk/VCDB"
     },
     {
       "id": "candidate-h02-medimap-s1",
-      "name": "www.healthnz.govt.nz",
-      "url": "https://www.healthnz.govt.nz/"
+      "name": "Health New Zealand | Te Whatu Ora",
+      "url": "https://www.healthnz.govt.nz/news-and-updates/medimap-health-nz-statement-24-february-2026"
+    },
+    {
+      "id": "medimap-healthnz-feb25",
+      "name": "Health New Zealand | Te Whatu Ora",
+      "url": "https://www.healthnz.govt.nz/news-and-updates/medimap-health-nz-statement-25-february-2026"
+    },
+    {
+      "id": "medimap-oceania",
+      "name": "Oceania Healthcare",
+      "url": "https://oceaniahealthcare.co.nz/important-updates/"
+    },
+    {
+      "id": "medimap-hinz",
+      "name": "Health Informatics New Zealand",
+      "url": "https://www.hinz.org.nz/news/721334/medimap-begins-phased-restoration-after-security-incident.htm"
+    },
+    {
+      "id": "medimap-harbour",
+      "name": "Harbour Hospice",
+      "url": "https://harbourhospice.org.nz/medimap-update/"
     }
   ],
   "evidence": [
@@ -29,19 +49,73 @@
       "sourceId": "candidate-h02-medimap-s0",
       "sourceRecordId": "9b96dd27-33b1-4578-89f7-0ea24a8098a3",
       "url": "https://github.com/vz-risk/VCDB/blob/2c5d47e91c646725835bc9f7bec5b810627561ad/data/json/validated/9B96DD27-33B1-4578-89F7-0EA24A8098A3.json",
+      "title": "VCDB source record",
+      "locator": "Pinned revision 2c5d47e91c646725835bc9f7bec5b810627561ad",
       "published": null,
-      "observedAt": "2026-12-14T02:36:06.571Z"
+      "observedAt": "2026-12-15T02:07:00Z"
     },
     {
       "id": "candidate-h02-medimap-e1",
       "sourceId": "candidate-h02-medimap-s1",
       "sourceRecordId": "https://www.healthnz.govt.nz/news-and-updates/medimap-health-nz-statement-24-february-2026",
       "url": "https://www.healthnz.govt.nz/news-and-updates/medimap-health-nz-statement-24-february-2026",
+      "title": "MediMap: Health NZ statement 24 February 2026",
       "published": {
         "earliest": "2026-02-24",
         "latest": "2026-02-24"
       },
-      "observedAt": "2026-12-14T02:36:06.571Z"
+      "observedAt": "2026-12-15T02:07:00Z"
+    },
+    {
+      "id": "medimap-healthnz-feb25-evidence",
+      "sourceId": "medimap-healthnz-feb25",
+      "sourceRecordId": "https://www.healthnz.govt.nz/news-and-updates/medimap-health-nz-statement-25-february-2026",
+      "url": "https://www.healthnz.govt.nz/news-and-updates/medimap-health-nz-statement-25-february-2026",
+      "title": "MediMap: Health NZ statement 25 February 2026",
+      "published": {
+        "earliest": "2026-02-25",
+        "latest": "2026-02-25"
+      },
+      "observedAt": "2026-12-15T02:07:00Z"
+    },
+    {
+      "id": "medimap-oceania-evidence",
+      "sourceId": "medimap-oceania",
+      "sourceRecordId": "https://oceaniahealthcare.co.nz/important-updates/",
+      "url": "https://oceaniahealthcare.co.nz/important-updates/",
+      "title": "Oceania Healthcare Important Updates",
+      "locator": "27 February and 4 March 2026 MediMap notices",
+      "published": {
+        "earliest": "2026-02-27",
+        "latest": "2026-03-04"
+      },
+      "observedAt": "2026-12-15T02:07:00Z"
+    },
+    {
+      "id": "medimap-hinz-evidence",
+      "sourceId": "medimap-hinz",
+      "sourceRecordId": "https://www.hinz.org.nz/news/721334/medimap-begins-phased-restoration-after-security-incident.htm",
+      "url": "https://www.hinz.org.nz/news/721334/medimap-begins-phased-restoration-after-security-incident.htm",
+      "title": "MediMap begins phased restoration after security incident",
+      "locator": "2 March 2026",
+      "published": {
+        "earliest": "2026-03-02",
+        "latest": "2026-03-02"
+      },
+      "observedAt": "2026-12-15T02:07:00Z"
+    },
+    {
+      "id": "medimap-harbour-evidence",
+      "sourceId": "medimap-harbour",
+      "sourceRecordId": "https://harbourhospice.org.nz/medimap-update/",
+      "url": "https://harbourhospice.org.nz/medimap-update/",
+      "title": "MediMap now restored",
+      "locator": "11 March 2026 update",
+      "published": {
+        "earliest": "2026-03-11",
+        "latest": "2026-03-11"
+      },
+      "observedAt": "2026-12-15T02:07:00Z"
     }
   ],
   "observations": [
@@ -49,12 +123,14 @@
       "id": "candidate-h02-medimap-claim",
       "field": "claim",
       "value": {
-        "subject": "MediMap",
-        "statement": "Health NZ confirmed platform offline following unauthorised activity."
+        "subject": "platform incident",
+        "statement": "Health NZ said MediMap took its medication-management platform offline after detecting unauthorised activity. Oceania later reported that an unauthorised third party accessed and modified some of its residents’ information, with some information possibly copied. The overall number of affected people is not published in these sources.",
+        "development": "impact"
       },
       "status": "reported",
       "evidenceIds": [
-        "candidate-h02-medimap-e1"
+        "candidate-h02-medimap-e1",
+        "medimap-oceania-evidence"
       ]
     },
     {
@@ -63,26 +139,82 @@
       "value": "unauthorised_access",
       "status": "reported",
       "evidenceIds": [
-        "candidate-h02-medimap-e1"
+        "candidate-h02-medimap-e1",
+        "medimap-oceania-evidence"
       ]
     },
     {
       "id": "candidate-h02-medimap-date",
       "field": "disclosure",
       "value": {
-        "earliest": null,
+        "earliest": "2026-02-24",
         "latest": "2026-02-24"
       },
       "status": "reported",
       "evidenceIds": [
         "candidate-h02-medimap-e1"
       ]
+    },
+    {
+      "id": "candidate-h02-medimap-occurrence",
+      "field": "occurrence",
+      "value": {
+        "earliest": "2026-02-22",
+        "latest": "2026-02-22"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "medimap-healthnz-feb25-evidence",
+        "medimap-oceania-evidence"
+      ]
+    },
+    {
+      "id": "candidate-h02-medimap-impact",
+      "field": "claim",
+      "value": {
+        "subject": "healthcare service disruption",
+        "statement": "The platform outage required some providers to use manual medication-management processes and continuity plans. MediMap began phased restoration on 2 March; Harbour Hospice reported the system was operating again for its service by 11 March. These provider updates do not prove every customer had restored service on the same date.",
+        "development": "response"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h02-medimap-e1",
+        "medimap-hinz-evidence",
+        "medimap-harbour-evidence"
+      ]
+    },
+    {
+      "id": "candidate-h02-medimap-provider-scope",
+      "field": "claim",
+      "value": {
+        "subject": "provider-specific impact",
+        "statement": "Oceania Healthcare identified some of its residents as affected and said information may have been copied, while it was unaware of publication or misuse as of 4 March. Separately, Harbour Hospice reported that a very small number of its patient records had been accessed, with MediMap assuring it those records were not changed, deleted or extracted. These are provider-specific updates, not a global incident scope or contradiction.",
+        "development": "impact"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "medimap-oceania-evidence",
+        "medimap-harbour-evidence"
+      ]
+    },
+    {
+      "id": "candidate-h02-medimap-injunction",
+      "field": "claim",
+      "value": {
+        "subject": "response",
+        "statement": "Health NZ said on 25 February it supported MediMap's court injunction intended to protect information potentially affected by the unauthorised access; this does not confirm an amount or content of data copied.",
+        "development": "response"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "medimap-healthnz-feb25-evidence"
+      ]
     }
   ],
   "unresolvedQuestions": [
-    "Confirm earliest public disclosure, final scope and incident identity."
+    "The exact number of affected patients, access versus copying outside provider-specific notices, date of initial access, and final investigation outcome remain unknown. Confirm MediMap's legal operating identity and crosswalk the VCDB source record. Do not merge this 2026 vendor-platform incident with Manage My Health's separate 2025 breach."
   ],
   "concerns": [
-    "VCDB discovery lead attributed under CC BY-SA 4.0; upstream evidence separately cited; maintainer review required."
+    "Assigned VCDB source record 9B96DD27-33B1-4578-89F7-0EA24A8098A3. Disposition: distinct from the Manage My Health breach; ready for maintainer review as a separate unauthorised-access and data-modification event. Preserve provider-specific findings separately and do not infer a global count or data theft from them. No exact organisation match was found in the current directory; confirm legal identity before import. VCDB attribution/licensing applies to its assigned lead; underlying evidence remains separately governed."
   ]
 }
