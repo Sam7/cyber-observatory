@@ -4,7 +4,7 @@
   "contributionId": "candidate-h11-niwa",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h11-20261214",
-  "researchedAt": "2026-12-14T05:03:45.876Z",
+  "researchedAt": "2026-12-15T00:53:45Z",
   "method": "chatgpt",
   "organisation": {
     "name": "National Institute of Water and Atmospheric Research",
@@ -18,6 +18,16 @@
       "id": "candidate-h11-niwa-s",
       "name": "iTnews",
       "url": "https://www.itnews.com.au/"
+    },
+    {
+      "id": "candidate-h11-niwa-sw-source",
+      "name": "SecurityWeek",
+      "url": "https://www.securityweek.com/cyberattack-new-zealand-supercomputer-traced-chinese-ip/"
+    },
+    {
+      "id": "candidate-h11-niwa-primary-source",
+      "name": "NIWA statement (linked by SecurityWeek; page unavailable on review)",
+      "url": "https://www.niwa.co.nz/news/niwa-supercomputer-back-online"
     }
   ],
   "evidence": [
@@ -31,6 +41,29 @@
         "latest": "2014-05-26"
       },
       "observedAt": "2026-12-14T05:03:45.876Z"
+    },
+    {
+      "id": "candidate-h11-niwa-sw-e",
+      "sourceId": "candidate-h11-niwa-sw-source",
+      "sourceRecordId": "https://www.securityweek.com/cyberattack-new-zealand-supercomputer-traced-chinese-ip/",
+      "url": "https://www.securityweek.com/cyberattack-new-zealand-supercomputer-traced-chinese-ip/",
+      "title": "Cyberattack on New Zealand Supercomputer Traced to Chinese IP",
+      "locator": "Published 2014-05-26; reports that NIWA’s statement said breach attempts were unsuccessful and the system was offline until Saturday evening for testing.",
+      "published": {
+        "earliest": "2014-05-26",
+        "latest": "2014-05-26"
+      },
+      "observedAt": "2026-12-15T00:53:45Z"
+    },
+    {
+      "id": "candidate-h11-niwa-primary-e",
+      "sourceId": "candidate-h11-niwa-primary-source",
+      "sourceRecordId": "https://www.niwa.co.nz/news/niwa-supercomputer-back-online",
+      "url": "https://www.niwa.co.nz/news/niwa-supercomputer-back-online",
+      "title": "NIWA supercomputer back online",
+      "locator": "Linked as the original NIWA statement by SecurityWeek; the URL is unavailable during this review, so its publication date and wording were not independently inspected.",
+      "published": null,
+      "observedAt": "2026-12-15T00:53:45Z"
     }
   ],
   "observations": [
@@ -39,20 +72,24 @@
       "field": "claim",
       "value": {
         "subject": "incident",
-        "statement": "NIWA chief executive confirmed unauthorised access to the supercomputer; it was isolated and backup facilities used. The institute reported no sensitive data stored on that machine."
+        "statement": "Contemporaneous reporting attributes to NIWA CEO John Morgan a statement that an unauthorised person accessed FitzRoy and that the system was isolated with backup facilities used. A separate contemporaneous report links to NIWA's statement saying breach attempts were unsuccessful. Whether access succeeded remains disputed pending review of the original statement or other primary records."
       },
-      "status": "reported",
+      "status": "disputed",
       "evidenceIds": [
-        "candidate-h11-niwa-e"
+        "candidate-h11-niwa-e",
+        "candidate-h11-niwa-sw-e",
+        "candidate-h11-niwa-primary-e"
       ]
     },
     {
       "id": "candidate-h11-niwa-class",
       "field": "classification",
       "value": "unauthorised_access",
-      "status": "reported",
+      "status": "disputed",
       "evidenceIds": [
-        "candidate-h11-niwa-e"
+        "candidate-h11-niwa-e",
+        "candidate-h11-niwa-sw-e",
+        "candidate-h11-niwa-primary-e"
       ]
     },
     {
@@ -66,12 +103,29 @@
       "evidenceIds": [
         "candidate-h11-niwa-e"
       ]
+    },
+    {
+      "id": "candidate-h11-niwa-attempt",
+      "field": "claim",
+      "value": {
+        "subject": "cyberattack attempt",
+        "statement": "NIWA confirmed that FitzRoy was targeted; its statement, as reported by SecurityWeek, said attempts to breach the system were unsuccessful."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h11-niwa-sw-e",
+        "candidate-h11-niwa-primary-e"
+      ]
     }
   ],
   "unresolvedQuestions": [
-    "Confirm earliest disclosure and final impact; reconcile any concurrent proposals."
+    "Can NIWA’s 26 May 2014 statement be retrieved or independently confirmed to resolve whether access succeeded?",
+    "Did NCSC, GCSB, the Minister, or NIWA later publish a primary account of final impact and restoration?",
+    "Confirm the earliest NIWA disclosure and whether any concurrent proposals concern the same FitzRoy event."
   ],
   "concerns": [
-    "Historical archive lead; do not treat as approved publication."
+    "Historical event: retain the supported fact that NIWA confirmed a cyberattack attempt. Successful unauthorised access is disputed between contemporaneous reports; do not count a confirmed compromise or infer attribution.",
+    "NIWA’s statement URL is linked by SecurityWeek but was inaccessible during this review; the primary wording and publication date remain unverified.",
+    "Organisation identity proposal uses NIWA’s full historical name and NZ jurisdiction; no matching existing organisation ID was found in the generated directory."
   ]
 }
