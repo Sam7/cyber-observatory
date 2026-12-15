@@ -4,7 +4,7 @@
   "contributionId": "candidate-h01-go2-health-2026",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h01-20261214",
-  "researchedAt": "2026-12-14T02:33:48.056Z",
+  "researchedAt": "2026-12-15T02:34:53.000Z",
   "method": "chatgpt",
   "organisation": {
     "name": "GO2 Health",
@@ -16,6 +16,11 @@
       "id": "candidate-h01-go2-health-2026-s1",
       "name": "Cyber Daily",
       "url": "https://www.cyberdaily.au/"
+    },
+    {
+      "id": "candidate-h01-go2-health-2026-s2",
+      "name": "ABC News (interview with GO2 Health spokesperson)",
+      "url": "https://www.abc.net.au/"
     }
   ],
   "evidence": [
@@ -29,6 +34,17 @@
         "latest": "2026-07-22"
       },
       "observedAt": "2026-12-14T02:33:48.056Z"
+    },
+    {
+      "id": "candidate-h01-go2-health-2026-e2",
+      "sourceId": "candidate-h01-go2-health-2026-s2",
+      "sourceRecordId": "https://www.abc.net.au/news/2026-07-21/go2-health-everton-park-medical-clinic-data-breach/106940168",
+      "url": "https://www.abc.net.au/news/2026-07-21/go2-health-everton-park-medical-clinic-data-breach/106940168",
+      "published": {
+        "earliest": "2026-07-21",
+        "latest": "2026-07-21"
+      },
+      "observedAt": "2026-12-15T02:34:53.000Z"
     }
   ],
   "observations": [
@@ -37,11 +53,12 @@
       "field": "disclosure",
       "value": {
         "earliest": null,
-        "latest": "2026-07-22"
+        "latest": "2026-07-21"
       },
       "status": "reported",
       "evidenceIds": [
-        "candidate-h01-go2-health-2026-e1"
+        "candidate-h01-go2-health-2026-e1",
+        "candidate-h01-go2-health-2026-e2"
       ]
     },
     {
@@ -58,19 +75,22 @@
       "field": "claim",
       "value": {
         "subject": "incident scope",
-        "statement": "Clinic confirmed one mailbox was accessed via phishing; mailbox users were warned April 24. Some patient information was accessed."
+        "statement": "GO2 Health’s spokesperson told ABC that a phishing attack accessed the clinic’s main mailbox during April 2026; the exact date is unknown. The clinic notified the OAIC on 2026-05-18 and emailed affected patients on 2026-07-16. The spokesperson said some mailbox data may have been accessed, including some patients’ DVA ID numbers and other information sent to that inbox. The clinic said its primary patient-record system was not accessed and the mailbox’s auto-archive limited the data to emails from the preceding 12 months. No patient count or later outcome was reported."
       },
       "status": "reported",
       "evidenceIds": [
-        "candidate-h01-go2-health-2026-e1"
+        "candidate-h01-go2-health-2026-e1",
+        "candidate-h01-go2-health-2026-e2"
       ]
     }
   ],
   "unresolvedQuestions": [
-    "Exact first public disclosure, full impact and any unverified incident details require further review."
+    "ABC directly quotes a GO2 Health spokesperson, but no first-party public incident notice was located; source sufficiency is for maintainer review.",
+    "Affected-person count and investigation outcome remain unknown; no exact organisation-directory match was found."
   ],
   "concerns": [
     "Assigned VCDB record prefix 31bef383; independent source used, not archive summary.",
-    "Candidate only; publication eligibility and identity require maintainer review."
+    "Disposition: ready for maintainer review based on ABC's direct interview with the clinic; no first-party incident notice was located.",
+    "No exact organisation-directory match found; keep accessed mailbox information bounded to the reported prior 12 months."
   ]
 }

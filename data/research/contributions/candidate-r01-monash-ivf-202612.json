@@ -4,7 +4,7 @@
   "contributionId": "candidate-r01-monash-ivf-202612",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-r01-20261214",
-  "researchedAt": "2026-12-14T02:20:00Z",
+  "researchedAt": "2026-12-15T02:40:32.000Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Monash IVF Group Limited",
@@ -29,6 +29,18 @@
       "locator": "Statements dated 3, 4, 8 and 11 December 2026",
       "published": null,
       "observedAt": "2026-12-14T02:20:00Z"
+    },
+    {
+      "id": "monash-ivf-e2",
+      "sourceId": "monash-ivf-s1",
+      "sourceRecordId": "https://monashivf.com/statement-from-monash-ivf/",
+      "url": "https://monashivf.com/statement-from-monash-ivf/",
+      "locator": "13 December 2026 update",
+      "published": {
+        "earliest": "2026-12-13",
+        "latest": "2026-12-13"
+      },
+      "observedAt": "2026-12-15T02:40:32.000Z"
     }
   ],
   "observations": [
@@ -79,12 +91,13 @@
       "field": "claim",
       "value": {
         "subject": "data scope",
-        "statement": "Company reported copying of some sensitive health and treatment information, via two access pathways; total affected population remains under investigation.",
+        "statement": "Monash IVF reported unauthorised access and copying of personal and sensitive data through two pathways; on 2026-12-13 it confirmed that stolen data had been published online. Its investigation and patient notifications continued; the total affected population remained unknown. The company’s 8 December statement identified 53 patients whose financial information was affected; this is not a total incident count.",
         "development": "impact"
       },
       "status": "reported",
       "evidenceIds": [
-        "monash-ivf-e1"
+        "monash-ivf-e1",
+        "monash-ivf-e2"
       ]
     },
     {
@@ -114,12 +127,27 @@
       "evidenceIds": [
         "monash-ivf-e1"
       ]
+    },
+    {
+      "id": "monash-ivf-o8",
+      "field": "claim",
+      "value": {
+        "subject": "published data and response",
+        "statement": "On 2026-12-13, Monash IVF said patient data stolen in the incident had been published online and it had obtained an interim NSW Supreme Court injunction seeking to prevent further access, publication, distribution and promotion. It said direct patient notifications were ongoing and clinical treatment and stored reproductive material remained unaffected."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "monash-ivf-e2"
+      ]
     }
   ],
   "unresolvedQuestions": [
-    "Total affected population, exact access dates and relationship between the two pathways remain unresolved."
+    "The total affected population, information types and individual scope remain under investigation; 53 patients is the confirmed financial-information group reported on 8 December, not a total incident count.",
+    "The two reported access pathways remain one incident; no technical relationship or common access period is established.",
+    "The 13 December update confirms online publication but provides no count or item-level description; do not access or repeat leaked data."
   ],
   "concerns": [
-    "Treat the two pathways as one company-reported incident pending identity review. The rolling notice has multiple dated sections."
+    "Disposition: ready for maintainer review with the 13 December online-publication update added to the existing incident, not a new incident.",
+    "Keep the source-based 53 financial-information count separate from unknown total affected population."
   ]
 }

@@ -4,7 +4,7 @@
   "contributionId": "candidate-r01-albury-wodonga-health-202612",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-r01-20261214",
-  "researchedAt": "2026-12-14T02:20:00Z",
+  "researchedAt": "2026-12-15T02:40:32.000Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Albury Wodonga Health",
@@ -32,6 +32,18 @@
         "latest": "2026-12-03"
       },
       "observedAt": "2026-12-14T02:20:00Z"
+    },
+    {
+      "id": "albury-wodonga-health-e2",
+      "sourceId": "albury-wodonga-health-s1",
+      "sourceRecordId": "https://www.awh.org.au/news/cyber-security-incident-at-albury-wodonga-health-december-11-update/",
+      "url": "https://www.awh.org.au/news/cyber-security-incident-at-albury-wodonga-health-december-11-update/",
+      "locator": "December 11 update",
+      "published": {
+        "earliest": "2026-12-11",
+        "latest": "2026-12-11"
+      },
+      "observedAt": "2026-12-15T02:40:32.000Z"
     }
   ],
   "observations": [
@@ -80,10 +92,24 @@
       "evidenceIds": [
         "albury-wodonga-health-e1"
       ]
+    },
+    {
+      "id": "albury-wodonga-health-o5",
+      "field": "claim",
+      "value": {
+        "subject": "published data and response",
+        "statement": "On 2026-12-11, AWH said online monitoring confirmed an unauthorised external party had published data relating to AWH. The nature and extent remained under investigation; no affected people or data categories were yet confirmed. AWH said patient care and service delivery continued without disruption and it had notified ACSC, OVIC and HCC."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "albury-wodonga-health-e2"
+      ]
     }
   ],
   "unresolvedQuestions": [
-    "Affected people, data categories, occurrence dates and subsequent scope require verification."
+    "The nature and extent of data published online, affected patients/staff and any individual notifications remain unknown; no later first-party update was listed on the incident page when checked 2026-12-15."
   ],
-  "concerns": []
+  "concerns": [
+    "Disposition: ready for maintainer review as a confirmed unauthorised-access incident with first-party confirmation of online publication; data scope remains unknown."
+  ]
 }

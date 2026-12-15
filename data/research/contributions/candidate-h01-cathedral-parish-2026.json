@@ -4,7 +4,7 @@
   "contributionId": "candidate-h01-cathedral-parish-2026",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h01-20261214",
-  "researchedAt": "2026-12-14T02:33:48.056Z",
+  "researchedAt": "2026-12-15T02:34:53.000Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Catholic Cathedral Parish Christchurch",
@@ -28,7 +28,7 @@
         "earliest": "2026-06-17",
         "latest": "2026-06-17"
       },
-      "observedAt": "2026-12-14T02:33:48.056Z"
+      "observedAt": "2026-12-15T02:34:53.000Z"
     }
   ],
   "observations": [
@@ -58,7 +58,7 @@
       "field": "claim",
       "value": {
         "subject": "incident scope",
-        "statement": "Parish confirmed accidental transmission of parishioner contact information to a scam address on June 16 and regulator notification underway."
+        "statement": "The parish said human error caused all parishioners’ names and contact details to be accidentally sent on 2026-06-16 to an unauthorised scam email address. It attempted to recall the message and requested deletion, and said it was notifying New Zealand’s Office of the Privacy Commissioner. The number of recipients and whether the message was accessed or further shared were not stated."
       },
       "status": "reported",
       "evidenceIds": [
@@ -67,10 +67,12 @@
     }
   ],
   "unresolvedQuestions": [
-    "Exact first public disclosure, full impact and any unverified incident details require further review."
+    "Number of recipients, access or onward sharing, and regulator outcome are not stated in the parish notice; no later first-party incident update was located.",
+    "No exact organisation-directory match was found; maintainer to confirm the parish entity before publication."
   ],
   "concerns": [
     "Assigned VCDB record prefix ea7203d8; independent source used, not archive summary.",
-    "Candidate only; publication eligibility and identity require maintainer review."
+    "Disposition: ready for maintainer review as a first-party-confirmed accidental disclosure; recipient and onward-sharing scope remain unknown.",
+    "No exact organisation-directory match found; preserve stable proposal ID."
   ]
 }
