@@ -3,9 +3,9 @@
   "kind": "candidate",
   "contributionId": "candidate-r02-australia-post-202612",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
-  "runId": "campaign-001-r02-20261214",
-  "researchedAt": "2026-12-14T02:22:00Z",
-  "method": "chatgpt",
+  "runId": "codex-review-20261215-australia-post",
+  "researchedAt": "2026-12-15T00:46:34Z",
+  "method": "codex",
   "organisation": {
     "name": "Australia Post",
     "aliases": [],
@@ -45,6 +45,32 @@
         "latest": "2026-12-08"
       },
       "observedAt": "2026-12-14T02:22:00Z"
+    },
+    {
+      "id": "australia-post-evidence-2",
+      "sourceId": "australia-post-source-0",
+      "sourceRecordId": "https://auspost.com.au/cybersecurityincident",
+      "url": "https://auspost.com.au/cybersecurityincident",
+      "title": "Cyber security incident – Update 14 December 2026",
+      "locator": "Update 14 December 2026",
+      "published": {
+        "earliest": "2026-12-14",
+        "latest": "2026-12-14"
+      },
+      "observedAt": "2026-12-15T00:46:34Z"
+    },
+    {
+      "id": "australia-post-evidence-3",
+      "sourceId": "australia-post-source-0",
+      "sourceRecordId": "https://auspost.com.au/cybersecurityincident",
+      "url": "https://auspost.com.au/cybersecurityincident",
+      "title": "Cyber security incident – Update 11 December 2026",
+      "locator": "11 December 2026: Emails from Australia Post to impacted team members and customers",
+      "published": {
+        "earliest": "2026-12-11",
+        "latest": "2026-12-11"
+      },
+      "observedAt": "2026-12-15T00:46:34Z"
     }
   ],
   "observations": [
@@ -123,12 +149,40 @@
       "evidenceIds": [
         "australia-post-evidence-1"
       ]
+    },
+    {
+      "id": "australia-post-sale-report-20261214",
+      "field": "claim",
+      "value": {
+        "subject": "Reported online offer of data",
+        "statement": "On 14 December Australia Post said it was aware of reports that data relating to its customers and current and former team members was being offered for sale online. Australia Post did not confirm the offered data's authenticity in this update and said its investigation was ongoing.",
+        "development": "impact"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "australia-post-evidence-2"
+      ]
+    },
+    {
+      "id": "australia-post-no-new-incident-20261211",
+      "field": "claim",
+      "value": {
+        "subject": "Additional customer and staff notifications",
+        "statement": "Australia Post stated that the additional emails it began sending on 11 December to some customers and current or former team members were about the existing incident and did not represent a new cyber security incident.",
+        "development": "response"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "australia-post-evidence-3"
+      ]
     }
   ],
   "unresolvedQuestions": [
-    "Final population and whether subsequent sale reports are substantiated."
+    "Final affected population remains uncertain.",
+    "Has Australia Post or a regulator verified that any data offered for sale is authentic and connected to this incident?"
   ],
   "concerns": [
-    "Unreviewed research candidate; identity and evidence rights require maintainer review."
+    "Unreviewed research candidate; identity and evidence rights require maintainer review.",
+    "Disposition: linked follow-up to the same 4 December incident, not a new incident; Australia Post's 11 December update says the further notifications were not a new cyber security incident. The 14 December sale report is attributed and unverified; do not treat it as independently confirmed publication or additional exfiltration. Ready for maintainer review. Next decision: verify authenticity and connection to the incident, then assess source rights and any population correction."
   ]
 }
