@@ -95,8 +95,8 @@ export function DailyOverview({ mode, asOf, records, view, onChange }: {
         {visible < trackRecord.length && <button className={styles.more} type="button" onClick={() => setVisible(value => value + 20)}>Show more incidents</button>}
       </section>
       </div><div className={styles.context}>
-      {mode === 'published' && <OfficialSourceLeads now={now.getTime()} coverageLink={<a className={styles.sourceLink} {...link({ appView: 'coverage' })}>Official notices and source coverage <span aria-hidden="true">↗</span></a>} />}
-      {mode === 'published' && sectors.length > 0 && <section className={styles.panel} aria-labelledby="brief-sectors">
+      {mode !== 'pilot' && <OfficialSourceLeads now={now.getTime()} coverageLink={<a className={styles.sourceLink} {...link({ appView: 'coverage' })}>Official notices and source coverage <span aria-hidden="true">↗</span></a>} />}
+      {mode !== 'pilot' && sectors.length > 0 && <section className={styles.panel} aria-labelledby="brief-sectors">
         <div className={styles.panelHead}><div><h2 id="brief-sectors">Affected sectors</h2><p>{recent.length} dated disclosures · sectors can overlap</p></div></div>
         <ul className={styles.records}>{sectors.slice(0, 5).map(([sector, count]) => <li key={sector}>
           <a {...link({ ...archive, range: period ? range : null, sector })}><strong>{sector === '__unknown__' ? 'Sector not established' : sector}</strong><span>{count}</span></a>

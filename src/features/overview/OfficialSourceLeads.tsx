@@ -5,7 +5,7 @@ import { officialNoticeLink, officialSources, type OfficialNotices } from '../..
 import type { ReactNode } from 'react';
 import styles from './DailyOverview.module.css';
 
-type State = { feed: OfficialNotices; fallback: boolean } | 'loading' | 'unavailable';
+type State = { feed: OfficialNotices; delivery: 'live' | 'bundled' | 'fallback' } | 'loading' | 'unavailable';
 const staleAfter = 48 * 60 * 60 * 1000;
 
 export function OfficialSourceLeads({ now, coverageLink }: { now: number; coverageLink?: ReactNode }) {
@@ -18,13 +18,13 @@ export function OfficialSourceLeads({ now, coverageLink }: { now: number; covera
     async function load() {
       try {
         const feed = await loadOfficialNotices(base, endpoint, withTimeout());
-        if (!controller.signal.aborted) setState({ feed, fallback: false });
+        if (!controller.signal.aborted) setState({ feed, delivery: endpoint ? 'live' : 'bundled' });
       } catch {
         if (controller.signal.aborted) return;
         if (endpoint) {
           try {
             const feed = await loadOfficialNotices(base, undefined, withTimeout());
-            if (!controller.signal.aborted) setState({ feed, fallback: true });
+            if (!controller.signal.aborted) setState({ feed, delivery: 'fallback' });
             return;
           } catch {
             if (controller.signal.aborted) return;
@@ -53,7 +53,8 @@ export function OfficialSourceLeads({ now, coverageLink }: { now: number; covera
     </li>)}</ul>}
     {typeof state === 'object' && <>
       {!coverageLink && !notices.length && <p className={styles.empty}>No collected notices in this release.</p>}
-      {state.fallback && <p className={styles.chartNote}>Live notices unavailable. Showing the bundled release.</p>}
+      {state.delivery === 'bundled' && <p className={styles.chartNote}>Showing the bundled notice release.</p>}
+      {state.delivery === 'fallback' && <p className={styles.chartNote}>Live notices unavailable. Showing the bundled release.</p>}
       <dl className={styles.sourceHealth}>{sources.map(source => {
         const stale = source.lastSuccess && now - Date.parse(source.lastSuccess) > staleAfter;
         return <div key={source.id}><dt>{officialSources[source.id]}</dt><dd>
