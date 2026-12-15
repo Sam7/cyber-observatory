@@ -19,7 +19,7 @@ export async function collectOfficialNotices(previous: OfficialNotices, checkedA
   const results = await Promise.all(sources.map(async source => {
     const old = previous.sources.find(item => item.id === source.id);
     try {
-      const response = await retrieve(source.url, { allowedHosts: [source.host], allowedContentTypes: [source.type], maxBytes: source.maxBytes, timeoutMs: 15_000, maxRedirects: 0, maxRetries: 1 });
+      const response = await retrieve(source.url, { allowedHosts: [source.host], allowedContentTypes: [source.type], maxBytes: source.maxBytes, timeoutMs: 10_000, maxRedirects: 0, maxRetries: 1 });
       const records = new Map((old?.records ?? []).map(item => [item.id, item]));
       for (const item of source.parse(response.body)) records.set(item.id, item);
       const next = {

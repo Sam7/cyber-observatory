@@ -2,6 +2,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import ts from 'typescript';
+import * as blob from '@vercel/blob';
 import { loadFeed, publishFeed, readFeedAsset, vercelStore, type FeedStore } from '../ingestion/publication/vercel-feeds';
 import { collectCountryActivity } from '../ingestion/telemetry/country-activity';
 import { GET as refresh } from '../api/refresh-feeds';
@@ -10,6 +11,8 @@ import * as sourceHttp from '../ingestion/http/fetch';
 import { ProjectionManifestSchema } from '../src/domain/projection-manifest';
 import { OfficialNoticesSchema } from '../src/domain/official-notices';
 import { ThreatActivitySchema } from '../src/domain/threat-activity';
+
+vi.mock('@vercel/blob', { spy: true });
 
 function memoryStore(): FeedStore {
   const objects = new Map<string, { body: string; etag: string }>();
@@ -120,6 +123,15 @@ it('publishes an immutable feed before swapping the manifest and rejects a stale
   await expect(publishFeed(store, 'notices', { ...degraded, sources: [{ ...degraded.sources[0], checkedAt: '2026-12-17T00:00:00Z' }] }, current!)).rejects.toThrow('Conflict');
   expect((await loadFeed(store, 'notices'))?.sha256).toBe(second);
   expect(await readFeedAsset(store, 'notices', '../manifest.json')).toBeNull();
+});
+
+it('ends a slow Blob write even while the SDK is waiting to retry', async () => {
+  vi.useFakeTimers();
+  const put = vi.spyOn(blob, 'put').mockImplementation(() => new Promise(() => {}));
+  const write = expect(vercelStore.write('observatory/notices/manifest.json', '{}', 'previous')).rejects.toThrow('Blob write timed out');
+  await vi.advanceTimersByTimeAsync(5000);
+  await write;
+  expect(put.mock.calls[0][2]).toMatchObject({ ifMatch: 'previous', abortSignal: { aborted: true } });
 });
 
 it('retains an exact closed UTC target window and rejects incomplete provider coverage', async () => {

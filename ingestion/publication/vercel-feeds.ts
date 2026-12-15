@@ -5,6 +5,7 @@ import { ProjectionManifestSchema } from '../../src/domain/projection-manifest.t
 import { ThreatActivitySchema } from '../../src/domain/threat-activity.ts';
 
 const limit = 2_000_000;
+const blobTimeoutMs = 5_000;
 const options = { access: 'private' as const };
 const sha = (body: string) => createHash('sha256').update(body).digest('hex');
 export const feedTypes = { notices: OfficialNoticesSchema, activity: ThreatActivitySchema };
@@ -20,17 +21,27 @@ export interface FeedStore {
 
 export const vercelStore: FeedStore = {
   async read(key) {
-    const result = await get(key, { ...options, useCache: false, abortSignal: AbortSignal.timeout(8000) });
+    const result = await get(key, { ...options, useCache: false, abortSignal: AbortSignal.timeout(blobTimeoutMs) });
     if (!result) return null;
     if (result.statusCode !== 200 || result.blob.size > limit) throw new Error('Invalid feed object');
     if (result.blob.size < 1) throw new Error('Empty feed object');
     return { body: await new Response(result.stream).text(), etag: result.blob.etag };
   },
   async write(key, body, etag) {
-    await put(key, body, {
-      ...options, abortSignal: AbortSignal.timeout(8000), contentType: 'application/json',
-      addRandomSuffix: false, allowOverwrite: Boolean(etag), ifMatch: etag,
+    const controller = new AbortController();
+    // The SDK can be sleeping between retries when the request is aborted.
+    const deadline = new Promise<never>((_, reject) => {
+      controller.signal.addEventListener('abort', () => reject(new Error('Blob write timed out')), { once: true });
     });
+    const timer = setTimeout(() => controller.abort(), blobTimeoutMs);
+    try {
+      await Promise.race([deadline, put(key, body, {
+        ...options, abortSignal: controller.signal, contentType: 'application/json',
+        addRandomSuffix: false, allowOverwrite: Boolean(etag), ifMatch: etag,
+      })]);
+    } finally {
+      clearTimeout(timer);
+    }
   },
 };
 

@@ -10,6 +10,8 @@ Connect a **private** Vercel Blob store in the project's **Storage** tab. Vercel
 
 Vercel Blob retains immutable assets named by their SHA-256. The schedule writes the payload before conditionally replacing its manifest with the previous ETag. The browser validates the hash and schema. The manifest revalidates and allows at most a minute of CDN freshness, and immutable assets can be cached. Keep old blobs for the rollback and browser cache window. Keep raw evidence, Radar responses, research receipts and credentials outside the public feed paths.
 
+Notices and Radar run concurrently within the 60-second Function limit. Each notice source has two 10-second attempts with up to five seconds between attempts. Blob operations have five-second deadlines. The notices path budgets up to 50 seconds for network operations, including reading back an immutable asset when its write conflicts, so the Function has time to publish degraded health after a slow provider.
+
 For first hosted verification, record the current Vercel deployment ID. Run the authenticated production cron route once or observe the daily run. Verify the live notice manifest and source dates advance with the deployment ID unchanged. Exercise a degraded refresh with an isolated store or fixture source. Confirm the healthy source advances, the failed source keeps its prior records, and Coverage reports the status. Never deliberately label a healthy production source as failed.
 
 ## Reviewed developments
