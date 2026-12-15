@@ -4,7 +4,7 @@
   "contributionId": "candidate-h01-royal-darwin-2026",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h01-20261214",
-  "researchedAt": "2026-12-14T02:33:48.056Z",
+  "researchedAt": "2026-12-15T02:17:59Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Royal Darwin Hospital",
@@ -15,7 +15,17 @@
     {
       "id": "candidate-h01-royal-darwin-2026-s1",
       "name": "ABC News",
-      "url": "https://www.abc.net.au/"
+      "url": "https://www.abc.net.au/news/2026-10-28/nt-health-backtracks-rdh-privacy-breach-5-or-12-patients/107315472"
+    },
+    {
+      "id": "candidate-h01-royal-darwin-2026-s2",
+      "name": "Northern Territory Government statement republished by The National Tribune",
+      "url": "https://www.nationaltribune.com.au/statement-on-patient-information-breach/"
+    },
+    {
+      "id": "candidate-h01-royal-darwin-2026-s3",
+      "name": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-11-05/nt-health-issues-ban-on-meta-glasses-after-privacy-breach-at-rdh/107349740"
     }
   ],
   "evidence": [
@@ -28,7 +38,40 @@
         "earliest": "2026-10-28",
         "latest": "2026-10-28"
       },
-      "observedAt": "2026-12-14T02:33:48.056Z"
+      "observedAt": "2026-12-15T02:17:59Z"
+    },
+    {
+      "id": "candidate-h01-royal-darwin-2026-e2",
+      "sourceId": "candidate-h01-royal-darwin-2026-s2",
+      "sourceRecordId": "https://territorystories.nt.gov.au/10070/1052489/0/2",
+      "url": "https://www.nationaltribune.com.au/statement-on-patient-information-breach/",
+      "published": {
+        "earliest": "2026-10-26",
+        "latest": "2026-10-26"
+      },
+      "observedAt": "2026-12-15T02:17:59Z"
+    },
+    {
+      "id": "candidate-h01-royal-darwin-2026-e3",
+      "sourceId": "candidate-h01-royal-darwin-2026-s1",
+      "sourceRecordId": "https://www.abc.net.au/news/2026-10-28/nt-health-backtracks-rdh-privacy-breach-5-or-12-patients/107315472",
+      "url": "https://www.abc.net.au/news/2026-10-28/nt-health-backtracks-rdh-privacy-breach-5-or-12-patients/107315472",
+      "published": {
+        "earliest": "2026-10-28",
+        "latest": "2026-10-28"
+      },
+      "observedAt": "2026-12-15T02:17:59Z"
+    },
+    {
+      "id": "candidate-h01-royal-darwin-2026-e4",
+      "sourceId": "candidate-h01-royal-darwin-2026-s3",
+      "sourceRecordId": "https://www.abc.net.au/news/2026-11-05/nt-health-issues-ban-on-meta-glasses-after-privacy-breach-at-rdh/107349740",
+      "url": "https://www.abc.net.au/news/2026-11-05/nt-health-issues-ban-on-meta-glasses-after-privacy-breach-at-rdh/107349740",
+      "published": {
+        "earliest": "2026-11-05",
+        "latest": "2026-11-05"
+      },
+      "observedAt": "2026-12-15T02:17:59Z"
     }
   ],
   "observations": [
@@ -36,12 +79,13 @@
       "id": "candidate-h01-royal-darwin-2026-o1",
       "field": "disclosure",
       "value": {
-        "earliest": null,
+        "earliest": "2026-10-26",
         "latest": "2026-10-28"
       },
       "status": "reported",
       "evidenceIds": [
-        "candidate-h01-royal-darwin-2026-e1"
+        "candidate-h01-royal-darwin-2026-e2",
+        "candidate-h01-royal-darwin-2026-e3"
       ]
     },
     {
@@ -50,7 +94,8 @@
       "value": "data_breach",
       "status": "reported",
       "evidenceIds": [
-        "candidate-h01-royal-darwin-2026-e1"
+        "candidate-h01-royal-darwin-2026-e2",
+        "candidate-h01-royal-darwin-2026-e3"
       ]
     },
     {
@@ -58,19 +103,69 @@
       "field": "claim",
       "value": {
         "subject": "incident scope",
-        "statement": "NT Health revised its affected patient count from five to twelve following disclosure of medical information on social media. No system intrusion established."
+        "statement": "The NT Government's 26 October statement said a medical observer posted Royal Darwin Hospital patient details on social media during a placement from 12–14 October; the post was removed, the placement ended and the matter was referred to Ahpra. ABC reported on 28 October that specialist assistance unlocked files revealing seven additional patients, bringing the identified total to 12. The account had about 28,000 followers; this is potential reach, not a count of viewers. No system intrusion is established."
       },
       "status": "reported",
       "evidenceIds": [
-        "candidate-h01-royal-darwin-2026-e1"
+        "candidate-h01-royal-darwin-2026-e2",
+        "candidate-h01-royal-darwin-2026-e3"
+      ]
+    },
+    {
+      "id": "candidate-h01-royal-darwin-2026-o4",
+      "field": "impact",
+      "value": {
+        "metric": "Patients whose confidential medical information had been identified in posted material as of 2026-10-28",
+        "minimum": 12,
+        "maximum": null,
+        "unit": "patients",
+        "qualifier": "reported"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h01-royal-darwin-2026-e3"
+      ]
+    },
+    {
+      "id": "candidate-h01-royal-darwin-2026-o5",
+      "field": "detection",
+      "value": {
+        "earliest": "2026-10-13",
+        "latest": "2026-10-15"
+      },
+      "status": "disputed",
+      "evidenceIds": [
+        "candidate-h01-royal-darwin-2026-e2",
+        "candidate-h01-royal-darwin-2026-e3"
+      ]
+    },
+    {
+      "id": "candidate-h01-royal-darwin-2026-o6",
+      "field": "claim",
+      "value": {
+        "subject": "reported department response",
+        "statement": "On 26 October the NT Government reported the observer's placement was terminated, the post removed, five patients contacted, and the matter referred to Ahpra. By 28 October NT Health said it was contacting seven additional patients after unlocking files. On 5 November ABC reported a department-wide ban on smart glasses at clinical sites following a privacy review prompted by this incident; the report also said the medical observership program had been paused.",
+        "development": "response"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h01-royal-darwin-2026-e2",
+        "candidate-h01-royal-darwin-2026-e3",
+        "candidate-h01-royal-darwin-2026-e4"
       ]
     }
   ],
   "unresolvedQuestions": [
-    "Exact first public disclosure, full impact and any unverified incident details require further review."
+    "Exact times the images were posted, the length of public availability, and any view/download count are not established.",
+    "The final number of affected patients is unknown; 12 were identified by 28 October, and NT Health said it would review additional ward records.",
+    "NT Health's first-awareness date is disputed: an email to its legal team was reported on 13 October, NT Health said afternoon 14 October, and a hospital letter said 15 October.",
+    "Confirm the canonical organisation representation for Royal Darwin Hospital / NT Health; the organisation directory has no exact match.",
+    "Maintainer should decide whether this accidental patient-privacy disclosure fits the project's incident scope; no malicious cyber intrusion is established."
   ],
   "concerns": [
-    "Assigned VCDB record prefix cc95ffd7; independent source used, not archive summary.",
-    "Candidate only; publication eligibility and identity require maintainer review."
+    "Assigned VCDB prefix cc95ffd7; retain this as one accidental disclosure event, not an intrusion.",
+    "The 26 October NT Government statement is reproduced by The National Tribune and archived as an NT Government legal-deposit media release; the 28 October count revision is reported by ABC.",
+    "Re-reviewed 2026-12-15; all facts remain attribution-linked and the upper affected-person count and first-awareness date remain unresolved.",
+    "Candidate only; organisation identity and maintainer scope review required."
   ]
 }
