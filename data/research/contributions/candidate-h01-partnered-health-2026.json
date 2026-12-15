@@ -4,7 +4,7 @@
   "contributionId": "candidate-h01-partnered-health-2026",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h01-20261214",
-  "researchedAt": "2026-12-14T02:33:48.056Z",
+  "researchedAt": "2026-12-15T02:24:16Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Partnered Health",
@@ -15,7 +15,7 @@
     {
       "id": "candidate-h01-partnered-health-2026-s1",
       "name": "Partnered Health",
-      "url": "https://partneredhealth.com.au/"
+      "url": "https://partneredhealth.com.au/support/"
     }
   ],
   "evidence": [
@@ -29,6 +29,17 @@
         "latest": "2026-07-31"
       },
       "observedAt": "2026-12-14T02:33:48.056Z"
+    },
+    {
+      "id": "candidate-h01-partnered-health-2026-e2",
+      "sourceId": "candidate-h01-partnered-health-2026-s1",
+      "sourceRecordId": "https://partneredhealth.com.au/support/",
+      "url": "https://partneredhealth.com.au/support/",
+      "published": {
+        "earliest": "2026-12-14",
+        "latest": "2026-12-14"
+      },
+      "observedAt": "2026-12-15T02:24:16Z"
     }
   ],
   "observations": [
@@ -50,7 +61,8 @@
       "value": "data_theft",
       "status": "reported",
       "evidenceIds": [
-        "candidate-h01-partnered-health-2026-e1"
+        "candidate-h01-partnered-health-2026-e1",
+        "candidate-h01-partnered-health-2026-e2"
       ]
     },
     {
@@ -58,19 +70,78 @@
       "field": "claim",
       "value": {
         "subject": "incident scope",
-        "statement": "Company confirmed patient information including health information was taken from some clinics; detected access June 23 and obtained an interim injunction."
+        "statement": "Partnered Health's earlier notice said it became aware on 23 June 2026 that a malicious actor accessed some data and that personal information, including health information, had been taken from some clinics; it obtained an NSW Supreme Court injunction against use or publication. In its 14 December update, the company said investigation was complete, named 22 affected clinics in Categories A and B, and said that information types differ by clinic. It explicitly described this as the same incident, not a new one."
       },
       "status": "reported",
       "evidenceIds": [
-        "candidate-h01-partnered-health-2026-e1"
+        "candidate-h01-partnered-health-2026-e1",
+        "candidate-h01-partnered-health-2026-e2"
+      ]
+    },
+    {
+      "id": "candidate-h01-partnered-health-2026-o4",
+      "field": "impact",
+      "value": {
+        "metric": "Named clinics in Partnered Health's affected Categories A and B on 2026-12-14",
+        "minimum": 22,
+        "maximum": 22,
+        "unit": "clinics",
+        "qualifier": "reported"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h01-partnered-health-2026-e2"
+      ]
+    },
+    {
+      "id": "candidate-h01-partnered-health-2026-o5",
+      "field": "claim",
+      "value": {
+        "subject": "clinic-specific data types and patient scope",
+        "statement": "The 14 December company update says a significant number of patients at Joondalup City Medical Group and Rockingham City Family Practice were impacted, most with health/treatment information and Medicare or concession-card details. It says some patients at Champion Drive Medical Centre, Dromana Family Doctors and Kealba Family Practice were newly identified as impacted after earlier precautionary notices; for most of those patients, the listed types include health/treatment details, Medicare/concession, Veteran Card, private health insurance and BSB/account details. The 17 Category B clinics have personal information in healthcare records affected, with types varying by patient. The company publishes no affected-person count."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h01-partnered-health-2026-e2"
+      ]
+    },
+    {
+      "id": "candidate-h01-partnered-health-2026-o6",
+      "field": "claim",
+      "value": {
+        "subject": "completed investigation and notification status",
+        "statement": "As of 14 December 2026 Partnered Health says its investigation is complete, patients with affected information have been contacted directly where contact details are available, it does not expect further incident communications, and its dedicated support line is closed. The company says other listed clinics have no evidence of impact at present and Jobfit/Baseline fall in the unaffected Category C.",
+        "development": "response"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h01-partnered-health-2026-e2"
+      ]
+    },
+    {
+      "id": "candidate-h01-partnered-health-2026-o7",
+      "field": "claim",
+      "value": {
+        "subject": "unverified actor claims",
+        "statement": "Partnered Health says claims made by the malicious actor about accessed data are unverified and should not be assumed accurate; its own clinic-specific patient advice is based on the investigation."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h01-partnered-health-2026-e2"
       ]
     }
   ],
   "unresolvedQuestions": [
-    "Exact first public disclosure, full impact and any unverified incident details require further review."
+    "No numerical affected-person count is published. The company describes a significant number of patients at two clinics and some patients at three others, while stating information is affected at 17 more clinics; clinic counts are not patient counts.",
+    "The exact personal information affected differs among patients; the company gives general categories and says it did not describe each patient's data individually.",
+    "The December 14 update says no further communications are expected, but any later correction to clinic scope or impact remains possible.",
+    "Confirm the legal organization identity for Partnered Health and how the 22 clinic identities should be represented; no exact organisation-directory match was found.",
+    "Do not import the threat actor's unverified scope/count claims as facts."
   ],
   "concerns": [
-    "Assigned VCDB record prefix e58b4add; independent source used, not archive summary.",
-    "Candidate only; publication eligibility and identity require maintainer review."
+    "Assigned VCDB record prefix e58b4add; the December 14 update explicitly states this remains the same incident.",
+    "Preserve distinctions between 22 named impacted clinics, patient counts (not published), and information categories that vary by clinic/person.",
+    "Original access-awareness date and injunction remain linked to the July 31 evidence; later clinic-specific impact and completion status are separately linked to the 14 December update.",
+    "Re-reviewed 2026-12-15. Candidate only; publication eligibility and identity require maintainer review."
   ]
 }
