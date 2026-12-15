@@ -44,3 +44,5 @@ export async function GET(request: Request) {
   console.log('Observatory refresh', JSON.stringify(result));
   return Response.json(result, { status: degraded ? 503 : 200, headers });
 }
+
+export default { fetch: GET };

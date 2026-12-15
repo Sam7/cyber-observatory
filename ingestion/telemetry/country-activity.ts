@@ -15,7 +15,9 @@ export async function collectCountryActivity(now: Date, token: string, fetcher: 
   const [range] = data.meta.dateRange;
   if (data.meta.dateRange.length !== 1 || Date.parse(range.startTime) !== Date.parse(from) ||
       Date.parse(range.endTime) < end - 15 * 60_000 || Date.parse(range.endTime) >= end) {
-    throw new Error('Radar did not return the requested closed UTC window');
+    throw new Error('Radar did not return the requested closed UTC window: ' + JSON.stringify({
+      requestedFrom: from, requestedTo: to, returned: data.meta.dateRange,
+    }));
   }
   const rows = data.rows.flatMap(row => {
     if (!('targetCountryAlpha2' in row) || !row.targetCountryAlpha2) return [];

@@ -1,5 +1,7 @@
 {
   "name": "cyber-observatory",
+  "type": "module",
+  "engines": { "node": "24.x" },
   "version": "0.1.0",
   "description": "A dependency-free-to-run static dashboard of publicly reported cyber incidents, Australia first. Working name, not a live or complete registry. See [product and architecture specification](docs/PRODUCT.md).",
   "directories": {

@@ -20,3 +20,5 @@ export async function GET(request: Request) {
     return new Response(null, { status: 503, headers: { 'Cache-Control': 'no-store' } });
   }
 }
+
+export default { fetch: GET };
