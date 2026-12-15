@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate",
+  "contributionId": "candidate-afg-brokerengine-2026-12",
+  "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
+  "runId": "codex-research-20261215-afg",
+  "researchedAt": "2026-12-15T00:48:54Z",
+  "method": "codex",
+  "organisation": {
+    "name": "Australian Finance Group Ltd",
+    "aliases": [
+      "AFG"
+    ],
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "id": "afg-investor-centre",
+      "name": "Australian Finance Group Investor Centre",
+      "url": "https://investors.afgonline.com.au/"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "afg-brokerengine-asx-20261214",
+      "sourceId": "afg-investor-centre",
+      "sourceRecordId": "https://investors.afgonline.com.au/announcements/zX83vL-cyber-security-incident-brokerengine-platform",
+      "url": "https://investors.afgonline.com.au/announcements/zX83vL-cyber-security-incident-brokerengine-platform",
+      "title": "Cyber Security Incident - BrokerEngine Platform",
+      "locator": "14 December 2026 market release",
+      "published": {
+        "earliest": "2026-12-14",
+        "latest": "2026-12-14"
+      },
+      "observedAt": "2026-12-15T00:48:54Z"
+    }
+  ],
+  "observations": [
+    {
+      "id": "afg-brokerengine-disclosure",
+      "field": "disclosure",
+      "value": {
+        "earliest": "2026-12-14",
+        "latest": "2026-12-14"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "afg-brokerengine-asx-20261214"
+      ]
+    },
+    {
+      "id": "afg-brokerengine-detection",
+      "field": "detection",
+      "value": {
+        "earliest": "2026-12-12",
+        "latest": "2026-12-12"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "afg-brokerengine-asx-20261214"
+      ]
+    },
+    {
+      "id": "afg-brokerengine-classification",
+      "field": "classification",
+      "value": "service_disruption",
+      "status": "reported",
+      "evidenceIds": [
+        "afg-brokerengine-asx-20261214"
+      ]
+    },
+    {
+      "id": "afg-brokerengine-response-status",
+      "field": "claim",
+      "value": {
+        "subject": "BrokerEngine service and investigation status",
+        "statement": "AFG reported that suspicious activity affecting BrokerEngine was identified on 12 December, the affected system was taken offline, and the platform remained offline on 14 December while the investigation continued. AFG was supporting brokers through alternative application processes and expected the platform to remain offline that week.",
+        "development": "response"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "afg-brokerengine-asx-20261214"
+      ]
+    },
+    {
+      "id": "afg-brokerengine-data-status",
+      "field": "claim",
+      "value": {
+        "subject": "Personal information access status",
+        "statement": "As of its 14 December release, AFG said it had not identified evidence that broker or customer personal data was accessed or removed; the investigation into whether information was affected remained ongoing and AFG said its position could change.",
+        "development": "impact"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "afg-brokerengine-asx-20261214"
+      ]
+    }
+  ],
+  "unresolvedQuestions": [
+    "What suspicious activity occurred, and did it involve unauthorised access?",
+    "Was any broker or customer information accessed or affected after the 14 December update?",
+    "When was BrokerEngine restored, and what was the actual service impact?",
+    "Is this the same as or distinct from any other AFG cybersecurity record? No match was found in the current repository proposals; broader historical coverage is incomplete."
+  ],
+  "concerns": [
+    "The issuer calls this a cyber security incident but describes suspicious activity; do not infer data access, exfiltration, or a specific intrusion method from the service outage.",
+    "Disposition: ready for maintainer review as a new candidate. The organisation directory has no AFG entry; verify the legal entity and check for duplicate or related AFG events before assigning any stable incident identity."
+  ]
+}
