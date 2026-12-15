@@ -4,7 +4,7 @@
   "contributionId": "candidate-h04-service-nsw",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h04",
-  "researchedAt": "2026-12-14T02:37:34.761Z",
+  "researchedAt": "2026-12-15T01:49:23Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Service NSW",
@@ -13,19 +13,57 @@
   },
   "sources": [
     {
-      "id": "service-nsw-source",
+      "id": "service-nsw-audit",
       "name": "Audit Office of New South Wales",
       "url": "https://www.audit.nsw.gov.au/our-work/reports/service-nsws-handling-of-personal-information"
+    },
+    {
+      "id": "service-nsw-incident-page",
+      "name": "Service NSW",
+      "url": "https://www.service.nsw.gov.au/services/cyber-security/service-nsw-cyber-incident"
+    },
+    {
+      "id": "service-nsw-release",
+      "name": "Service NSW via The National Tribune",
+      "url": "https://www.nationaltribune.com.au/service-nsw-has-been-target-of-a-malicious-phishing-attack-of-data-held-within-staff-emails/"
     }
   ],
   "evidence": [
     {
       "id": "service-nsw-evidence",
-      "sourceId": "service-nsw-source",
+      "sourceId": "service-nsw-audit",
       "sourceRecordId": "https://www.audit.nsw.gov.au/our-work/reports/service-nsws-handling-of-personal-information",
       "url": "https://www.audit.nsw.gov.au/our-work/reports/service-nsws-handling-of-personal-information",
+      "title": "Service NSW’s handling of personal information",
+      "locator": "Section 1.1: March 2020 cyber security breach",
+      "published": {
+        "earliest": "2020-12-18",
+        "latest": "2020-12-18"
+      },
+      "observedAt": "2026-12-15T01:49:23Z"
+    },
+    {
+      "id": "service-nsw-agency-page",
+      "sourceId": "service-nsw-incident-page",
+      "sourceRecordId": "https://www.service.nsw.gov.au/services/cyber-security/service-nsw-cyber-incident",
+      "url": "https://www.service.nsw.gov.au/services/cyber-security/service-nsw-cyber-incident",
+      "title": "Service NSW cyber incident",
+      "locator": "Updates 5 February, 25 March and 20 May 2021",
       "published": null,
-      "observedAt": "2026-12-14T02:37:34.761Z"
+      "observedAt": "2026-12-15T01:49:23Z"
+    },
+    {
+      "id": "service-nsw-initial-release",
+      "sourceId": "service-nsw-release",
+      "sourceRecordId": "https://www.nationaltribune.com.au/service-nsw-has-been-target-of-a-malicious-phishing-attack-of-data-held-within-staff-emails/",
+      "url": "https://www.nationaltribune.com.au/service-nsw-has-been-target-of-a-malicious-phishing-attack-of-data-held-within-staff-emails/",
+      "title": "Service NSW announcement of phishing attack",
+      "locator": "14 May 2020 release",
+      "published": {
+        "earliest": "2020-05-14",
+        "latest": "2020-05-14"
+      },
+      "observedAt": "2026-12-15T01:49:23Z"
     }
   ],
   "observations": [
@@ -35,15 +73,16 @@
       "value": "unauthorised_access",
       "status": "reported",
       "evidenceIds": [
-        "service-nsw-evidence"
+        "service-nsw-evidence",
+        "service-nsw-initial-release"
       ]
     },
     {
       "id": "service-nsw-occurrence",
       "field": "occurrence",
       "value": {
-        "earliest": "2020-03-01",
-        "latest": "2020-04-30"
+        "earliest": "2020-03",
+        "latest": "2020-04"
       },
       "status": "reported",
       "evidenceIds": [
@@ -51,22 +90,127 @@
       ]
     },
     {
-      "id": "service-nsw-claim",
-      "field": "claim",
+      "id": "service-nsw-disclosure",
+      "field": "disclosure",
       "value": {
-        "subject": "incident",
-        "statement": "Audit identified two likely related email compromise events and 47 affected staff accounts; public disclosure was 14 May 2020."
+        "earliest": "2020-05-14",
+        "latest": "2020-05-14"
       },
       "status": "reported",
       "evidenceIds": [
-        "service-nsw-evidence"
+        "service-nsw-initial-release"
+      ]
+    },
+    {
+      "id": "service-nsw-mailboxes",
+      "field": "impact",
+      "value": {
+        "metric": "Staff email accounts accessed without authorisation",
+        "minimum": 47,
+        "maximum": 47,
+        "unit": "accounts",
+        "qualifier": "reported"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "service-nsw-evidence",
+        "service-nsw-agency-page"
+      ]
+    },
+    {
+      "id": "service-nsw-documents",
+      "field": "impact",
+      "value": {
+        "metric": "Documents exfiltrated",
+        "minimum": 3800000,
+        "maximum": 3800000,
+        "unit": "documents",
+        "qualifier": "reported"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "service-nsw-agency-page"
+      ]
+    },
+    {
+      "id": "service-nsw-people-original-estimate",
+      "field": "impact",
+      "value": {
+        "metric": "People initially identified with data in the breach",
+        "minimum": 186000,
+        "maximum": 186000,
+        "unit": "people",
+        "qualifier": "approximately"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "service-nsw-evidence",
+        "service-nsw-agency-page"
+      ]
+    },
+    {
+      "id": "service-nsw-people-revised-estimate",
+      "field": "impact",
+      "value": {
+        "metric": "Customers with data stolen after investigation",
+        "minimum": 104000,
+        "maximum": 104000,
+        "unit": "people",
+        "qualifier": "approximately"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "service-nsw-agency-page"
+      ]
+    },
+    {
+      "id": "service-nsw-people-latest-estimate",
+      "field": "impact",
+      "value": {
+        "metric": "Affected customers supported by Service NSW",
+        "minimum": 103000,
+        "maximum": 103000,
+        "unit": "people",
+        "qualifier": "approximately"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "service-nsw-agency-page"
+      ]
+    },
+    {
+      "id": "service-nsw-scope-boundary",
+      "field": "claim",
+      "value": {
+        "subject": "systems affected",
+        "statement": "Service NSW says the attack involved the contents of 47 employee inboxes; its app, MyServiceNSW Account and other agency databases were not compromised.",
+        "development": "impact"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "service-nsw-agency-page"
+      ]
+    },
+    {
+      "id": "service-nsw-related-events",
+      "field": "claim",
+      "value": {
+        "subject": "event grouping",
+        "statement": "The Audit Office describes two likely separate business email compromise instances in late March to early April 2020; they were associated with unauthorised access to 47 staff email accounts and the single May 2020 public disclosure and later impact estimates.",
+        "development": "response"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "service-nsw-evidence",
+        "service-nsw-agency-page",
+        "service-nsw-initial-release"
       ]
     }
   ],
   "unresolvedQuestions": [
-    "Original 186,000 estimate was revised; agency updates report approximately 103,000–104,000. Confirm event grouping."
+    "Canonical modeling decision: represent the two likely related BEC attacks as linked event components under one 47-mailbox disclosure, or as separate incidents only if evidence establishes separable impacts. The audited report says its customer-count update evidence was not provided and was not verified by the audit; the later agency figures remain agency-reported."
   ],
   "concerns": [
-    "Historical archive lead; maintainer identity and publication review required."
+    "Disposition: linked. Treat the late-March/early-April attack sequence as the event behind the single Service NSW breach of 47 mailboxes; keep both attack instances linked in review rather than counting the 47 accounts or customer estimates as separate incidents. Counts refer to different analysis dates and units: 3.8 million documents, initial approximately 186,000 people, revised approximately 104,000, later approximately 103,000. The 103,000 is the latest inspected agency figure, not a count of successfully notified people. Maintainer identity and publication review required."
   ]
 }
