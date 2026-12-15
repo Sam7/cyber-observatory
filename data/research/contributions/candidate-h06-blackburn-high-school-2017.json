@@ -29,13 +29,10 @@
       "sourceId": "3aw",
       "sourceRecordId": "https://www.3aw.com.au/podcast/rumour-file-update-blackburn-high-parent-tells-of-hack/",
       "url": "https://www.3aw.com.au/podcast/rumour-file-update-blackburn-high-parent-tells-of-hack/",
-      "published": {
-        "earliest": "2017-05-24",
-        "latest": "2017-05-24"
-      },
+      "published": null,
       "observedAt": "2026-12-15T01:37:15Z",
       "title": "3AW: Rumour File update: Blackburn High parent tells of 'hack'",
-      "locator": "Reproduces the school's statement: on Friday 19 May it discovered information had been illegally downloaded, contacted police and secured systems; emails purporting to be from the principal followed and the school issued a notice."
+      "locator": "3AW reproduces the school's statement: on Friday 19 May it discovered information had been illegally downloaded, contacted police and secured systems; emails purporting to be from the principal followed and the school issued a notice. The page has no publication date."
     },
     {
       "id": "candidate-h06-blackburn-high-school-2017-e1",
