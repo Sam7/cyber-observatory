@@ -3,9 +3,9 @@
   "kind": "candidate",
   "contributionId": "candidate-woolworths-20261208",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
-  "runId": "manual-cycle-20261214",
-  "researchedAt": "2026-12-14T00:41:40.744Z",
-  "method": "chatgpt",
+  "runId": "codex-review-20261215-woolworths",
+  "researchedAt": "2026-12-15T00:41:41Z",
+  "method": "codex",
   "organisation": {
     "name": "Woolworths Group",
     "aliases": [
@@ -30,7 +30,7 @@
         "earliest": "2026-12-08",
         "latest": "2026-12-08"
       },
-      "observedAt": "2026-12-14T00:41:40.744Z"
+      "observedAt": "2026-12-15T00:41:41Z"
     },
     {
       "id": "ev-wwg-20261214",
@@ -41,7 +41,7 @@
         "earliest": "2026-12-14",
         "latest": "2026-12-14"
       },
-      "observedAt": "2026-12-14T00:41:40.744Z"
+      "observedAt": "2026-12-15T00:41:41Z"
     }
   ],
   "observations": [
@@ -92,12 +92,26 @@
         "ev-wwg-20261214"
       ],
       "status": "reported"
+    },
+    {
+      "id": "wwg8-distribution-availability",
+      "field": "claim",
+      "value": {
+        "subject": "Distribution and store availability",
+        "statement": "Woolworths reported disruption to distribution centre and store operations in Australia and New Zealand since the 8 December incident, while all distribution centres remained open and stock continued flowing; it identified South East Queensland, Adelaide and metropolitan Melbourne as the most challenged Australian areas.",
+        "development": "impact"
+      },
+      "evidenceIds": [
+        "ev-wwg-20261214"
+      ],
+      "status": "reported"
     }
   ],
   "unresolvedQuestions": [
     "Relationship to first incident; attacker identity; exact recovery date."
   ],
   "concerns": [
-    "Same organisation as 4 December candidate; company explicitly describes a second incident. Identity review required. Sales impact is not total financial loss."
+    "Same organisation as 4 December candidate; company explicitly describes a second incident. Identity review required. Sales impact is not total financial loss.",
+    "Disposition: distinct from the 4 December incident, based on the issuer's 14 December statement identifying incidents reported on 4 and 8 December; shared organisation does not establish a duplicate. Ready for maintainer review. Next decision: confirm incident and organisation identity, assess item-level source rights, and decide how to cross-link the related but distinct 4 December disclosure."
   ]
 }
