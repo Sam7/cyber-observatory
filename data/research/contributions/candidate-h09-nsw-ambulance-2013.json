@@ -3,8 +3,8 @@
   "kind": "candidate",
   "contributionId": "candidate-h09-nsw-ambulance-2013",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
-  "runId": "campaign-001-h09-20261214",
-  "researchedAt": "2026-12-14T03:52:52.245Z",
+  "runId": "campaign-001-h09-20261215",
+  "researchedAt": "2026-12-15T01:11:05Z",
   "method": "chatgpt",
   "organisation": {
     "name": "NSW Ambulance",
@@ -17,22 +17,27 @@
     {
       "id": "court-notice",
       "name": "Supreme Court ordered opt-out notice hosted by Centennial Lawyers",
-      "url": "https://www.centenniallawyers.com.au/"
+      "url": "https://www.centenniallawyers.com.au/wp-content/uploads/2018/09/FINAL-Opt-Out-Notice-as-Agreed-between-the-parties-CLEAN_per-ORDERS.pdf"
     },
     {
       "id": "abc",
       "name": "ABC News",
-      "url": "https://www.abc.net.au/"
+      "url": "https://www.abc.net.au/news/2016-10-21/nsw-ambulance-contactor-stole-paramedics-workers-comp-files/7956046"
     },
     {
       "id": "centennial",
       "name": "Centennial Lawyers",
-      "url": "https://www.centenniallawyers.com.au/"
+      "url": "https://www.centenniallawyers.com.au/nsw-ambulance-class-action/"
     },
     {
       "id": "mallesons",
       "name": "Mallesons",
-      "url": "https://pulse.mallesons.com/"
+      "url": "https://pulse.mallesons.com/ip-whiteboard/australias-first-privacy-class-action-settles/"
+    },
+    {
+      "id": "nsw-caselaw",
+      "name": "NSW Caselaw — Evans v Health Administration Corporation [2019] NSWSC 1781",
+      "url": "https://www.caselaw.nsw.gov.au/decision/5df1a1c1e4b0ab0bf607493d"
     }
   ],
   "evidence": [
@@ -42,7 +47,7 @@
       "sourceRecordId": "https://www.centenniallawyers.com.au/wp-content/uploads/2018/09/FINAL-Opt-Out-Notice-as-Agreed-between-the-parties-CLEAN_per-ORDERS.pdf",
       "url": "https://www.centenniallawyers.com.au/wp-content/uploads/2018/09/FINAL-Opt-Out-Notice-as-Agreed-between-the-parties-CLEAN_per-ORDERS.pdf",
       "published": null,
-      "observedAt": "2026-12-14T03:52:52.245Z"
+      "observedAt": "2026-12-15T01:11:05Z"
     },
     {
       "id": "candidate-h09-nsw-ambulance-2013-e1",
@@ -53,7 +58,7 @@
         "earliest": "2016-10-21",
         "latest": "2016-10-21"
       },
-      "observedAt": "2026-12-14T03:52:52.245Z"
+      "observedAt": "2026-12-15T01:11:05Z"
     },
     {
       "id": "candidate-h09-nsw-ambulance-2013-e2",
@@ -61,7 +66,7 @@
       "sourceRecordId": "https://www.centenniallawyers.com.au/nsw-ambulance-class-action/",
       "url": "https://www.centenniallawyers.com.au/nsw-ambulance-class-action/",
       "published": null,
-      "observedAt": "2026-12-14T03:52:52.245Z"
+      "observedAt": "2026-12-15T01:11:05Z"
     },
     {
       "id": "candidate-h09-nsw-ambulance-2013-e3",
@@ -72,7 +77,18 @@
         "earliest": "2019-12-13",
         "latest": "2019-12-13"
       },
-      "observedAt": "2026-12-14T03:52:52.245Z"
+      "observedAt": "2026-12-15T01:11:05Z"
+    },
+    {
+      "id": "candidate-h09-nsw-ambulance-2013-e4",
+      "sourceId": "nsw-caselaw",
+      "sourceRecordId": "https://www.caselaw.nsw.gov.au/decision/5df1a1c1e4b0ab0bf607493d",
+      "url": "https://www.caselaw.nsw.gov.au/decision/5df1a1c1e4b0ab0bf607493d",
+      "published": {
+        "earliest": "2019-12-12",
+        "latest": "2019-12-12"
+      },
+      "observedAt": "2026-12-15T01:11:05Z"
     }
   ],
   "observations": [
@@ -99,18 +115,6 @@
         "candidate-h09-nsw-ambulance-2013-e0",
         "candidate-h09-nsw-ambulance-2013-e1",
         "candidate-h09-nsw-ambulance-2013-e2"
-      ]
-    },
-    {
-      "id": "candidate-h09-nsw-ambulance-2013-o2",
-      "field": "disclosure",
-      "value": {
-        "earliest": null,
-        "latest": "2016-10-21"
-      },
-      "status": "reported",
-      "evidenceIds": [
-        "candidate-h09-nsw-ambulance-2013-e1"
       ]
     },
     {
@@ -146,21 +150,53 @@
       "field": "claim",
       "value": {
         "subject": "settlement",
-        "statement": "Settlement approved on 9 December 2019; AUD 275000 allocated to 108 class members, separate from legal costs.",
+        "statement": "The Court approved settlement on 9 December 2019; secondary reporting says AUD 275000 was for 108 class members, with AUD 250000 in separate costs. The settlement was without admission of liability.",
         "development": "response"
       },
       "status": "reported",
       "evidenceIds": [
         "candidate-h09-nsw-ambulance-2013-e2",
-        "candidate-h09-nsw-ambulance-2013-e3"
+        "candidate-h09-nsw-ambulance-2013-e3",
+        "candidate-h09-nsw-ambulance-2013-e4"
+      ]
+    },
+    {
+      "id": "candidate-h09-nsw-ambulance-2013-o6",
+      "field": "claim",
+      "value": {
+        "subject": "disclosure scope",
+        "statement": "The Supreme Court's reasons record that the information disseminated was limited to a single recipient; it included a list of 130 employees and contained brief injury descriptions, not treatment or medical history. The exact disclosure date remains unknown.",
+        "development": "correction"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h09-nsw-ambulance-2013-e0",
+        "candidate-h09-nsw-ambulance-2013-e4"
+      ]
+    },
+    {
+      "id": "candidate-h09-nsw-ambulance-2013-o7",
+      "field": "claim",
+      "value": {
+        "subject": "access period",
+        "statement": "The court-ordered notice says NSW Ambulance engaged the coordinator between 14 January and 5 February 2013; the precise dates when records were accessed or collated within that period are not stated.",
+        "development": "correction"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h09-nsw-ambulance-2013-e0"
       ]
     }
   ],
   "unresolvedQuestions": [
-    "Exact dates of each disclosure and earliest public report remain unknown.",
-    "Determine whether the 2013 and 2014 breaches should be separate canonical incidents."
+    "Exact date(s) of disclosure and earliest public report remain unknown. The Court says the disclosure occurred about twelve months after the contractor left employment; the departure date is not specified in the reviewed sources.",
+    "ABC reports that NSW Ambulance referred '2013 and 2014 breaches' to police. Available sources do not establish whether these are separate incidents or stages of one contractor access/disclosure sequence; keep them grouped as one candidate pending source-level resolution.",
+    "Confirm canonical organisation identity: the Court names Health Administration Corporation as defendant and says it operates NSW Ambulance; preserve NSW Ambulance as the operational name pending registry review."
   ],
   "concerns": [
-    "VCDB b40e7463-d327-4df2-aed6-db6c8a8d90a9 lists 2016; sources distinguish earlier breach from later proceedings. Court notice describes allegations and conviction, not a finding of civil liability."
+    "VCDB b40e7463-d327-4df2-aed6-db6c8a8d90a9 lists 2016, which is a later reporting/proceedings reference rather than a supported occurrence date.",
+    "The Court-approved settlement resolved pleaded claims without admission of liability; settlement approval is not a finding that the first defendant was liable.",
+    "Court notice says information concerning 130 employees was collated and sold or offered for sale; later court reasons describe one known recipient and limited dissemination. No attribution beyond the named former contractor, and no exact exfiltration date, is established.",
+    "No match to an existing canonical incident or organisation was found in the reviewed directory snapshot; name similarity alone is not merge approval."
   ]
 }
