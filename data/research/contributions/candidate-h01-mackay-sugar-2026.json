@@ -4,7 +4,7 @@
   "contributionId": "candidate-h01-mackay-sugar-2026",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h01-20261214",
-  "researchedAt": "2026-12-14T02:33:48.056Z",
+  "researchedAt": "2026-12-15T02:30:49.000Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Mackay Sugar Limited",
@@ -16,6 +16,11 @@
       "id": "candidate-h01-mackay-sugar-2026-s1",
       "name": "Mackay Sugar",
       "url": "https://www.mkysugar.com.au/"
+    },
+    {
+      "id": "candidate-h01-mackay-sugar-2026-s2",
+      "name": "Mackay Sugar",
+      "url": "https://www.mkysugar.com.au/news-updates-circulars"
     }
   ],
   "evidence": [
@@ -29,6 +34,17 @@
         "latest": "2026-06-10"
       },
       "observedAt": "2026-12-14T02:33:48.056Z"
+    },
+    {
+      "id": "candidate-h01-mackay-sugar-2026-e2",
+      "sourceId": "candidate-h01-mackay-sugar-2026-s2",
+      "sourceRecordId": "https://www.mkysugar.com.au/news-updates-circulars/mackay-sugar-cyber-security-incident-akm6l-g5bpl-kfy3a-khz65-4sblm",
+      "url": "https://www.mkysugar.com.au/news-updates-circulars/mackay-sugar-cyber-security-incident-akm6l-g5bpl-kfy3a-khz65-4sblm",
+      "published": {
+        "earliest": "2026-06-26",
+        "latest": "2026-06-26"
+      },
+      "observedAt": "2026-12-15T02:30:49.000Z"
     }
   ],
   "observations": [
@@ -58,19 +74,34 @@
       "field": "claim",
       "value": {
         "subject": "incident scope",
-        "statement": "Company confirmed operational disruption and engagement of specialist responders; interim business processes were in place. Ransomware and theft not established by this notice."
+        "statement": "Company confirmed operational disruption and specialist response; ransomware or data theft were not established by the initial notice. By 2026-06-26, it said all three mills were operational and harvesting and crushing had resumed at all sites. Its investigation into the incident and any data impact was still underway."
       },
       "status": "reported",
       "evidenceIds": [
-        "candidate-h01-mackay-sugar-2026-e1"
+        "candidate-h01-mackay-sugar-2026-e1",
+        "candidate-h01-mackay-sugar-2026-e2"
+      ]
+    },
+    {
+      "id": "candidate-h01-mackay-sugar-2026-o4",
+      "field": "claim",
+      "value": {
+        "subject": "operational recovery and data impact",
+        "statement": "By 2026-06-26, all three mills were operational; the company said investigation into the incident and data impact continued. No data impact finding or final incident outcome is established in this update."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h01-mackay-sugar-2026-e2"
       ]
     }
   ],
   "unresolvedQuestions": [
-    "Exact first public disclosure, full impact and any unverified incident details require further review."
+    "Company had not published the investigation's findings on data impact by its 2026-06-26 update; no later first-party update was listed on its incident notices page when checked on 2026-12-15.",
+    "No exact organisation-directory match was found for Mackay Sugar Limited; maintainer to confirm whether this company already has a canonical organisation record."
   ],
   "concerns": [
     "Assigned VCDB record prefix 49e476bc; independent source used, not archive summary.",
-    "Candidate only; publication eligibility and identity require maintainer review."
+    "Disposition: ready for maintainer review as a confirmed incident with a bounded operational recovery update; data impact and final outcome remain unknown.",
+    "No exact organisation-directory match found; preserve the stable proposal ID and resolve identity before publication."
   ]
 }
