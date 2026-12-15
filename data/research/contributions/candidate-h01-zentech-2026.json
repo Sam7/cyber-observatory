@@ -4,7 +4,7 @@
   "contributionId": "candidate-h01-zentech-2026",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h01-20261214",
-  "researchedAt": "2026-12-14T02:33:48.056Z",
+  "researchedAt": "2026-12-15T02:11:53Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Zenith Technology Corporation Limited",
@@ -16,6 +16,11 @@
       "id": "candidate-h01-zentech-2026-s1",
       "name": "NZ Ministry of Justice",
       "url": "https://www.justice.govt.nz/"
+    },
+    {
+      "id": "candidate-h01-zentech-2026-s2",
+      "name": "Zenith Technology (ZenTech)",
+      "url": "https://www.zenithtechnology.co.nz/publicnotice/index.cfm"
     }
   ],
   "evidence": [
@@ -28,7 +33,18 @@
         "earliest": "2026-10-27",
         "latest": "2026-10-27"
       },
-      "observedAt": "2026-12-14T02:33:48.056Z"
+      "observedAt": "2026-12-15T02:11:53Z"
+    },
+    {
+      "id": "candidate-h01-zentech-2026-e2",
+      "sourceId": "candidate-h01-zentech-2026-s2",
+      "sourceRecordId": "https://www.zenithtechnology.co.nz/publicnotice/index.cfm",
+      "url": "https://www.zenithtechnology.co.nz/publicnotice/index.cfm",
+      "published": {
+        "earliest": null,
+        "latest": null
+      },
+      "observedAt": "2026-12-15T02:11:53Z"
     }
   ],
   "observations": [
@@ -58,19 +74,35 @@
       "field": "claim",
       "value": {
         "subject": "incident scope",
-        "statement": "Ministry confirmed coronial information was involved in the supplier incident; court systems were not targeted. An interim injunction was granted."
+        "statement": "The Ministry of Justice confirmed that some Otago/Southland Coroners Court information, largely concerning 2016–2022 cases, was involved in the ZenTech incident; exact cases remained under validation. It said Ministry/court systems were not targeted and that an interim injunction covered confidential information unlawfully taken from ZenTech servers."
       },
       "status": "reported",
       "evidenceIds": [
         "candidate-h01-zentech-2026-e1"
       ]
+    },
+    {
+      "id": "candidate-h01-zentech-2026-o4",
+      "field": "claim",
+      "value": {
+        "subject": "company-reported impact and response",
+        "statement": "ZenTech states that unauthorized access affected a limited number of individuals; some affected clinical-trial information likely included health-related and identifying data. It says the incident was promptly contained, an investigation was underway, and relevant agencies including the Privacy Commissioner and Health New Zealand were notified. The company notice does not give a publication date or a numerical count."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h01-zentech-2026-e2"
+      ]
     }
   ],
   "unresolvedQuestions": [
-    "Exact first public disclosure, full impact and any unverified incident details require further review."
+    "Exact intrusion and detection dates are not specified in the two primary notices; retain any August 2026 timing only if separately supported by a court record.",
+    "No numerical affected-person count or exact set of coronial cases is published in these notices; Ministry says validation is ongoing.",
+    "ZenTech's own notice footer identifies Zenith Technology Limited, while the assigned candidate uses Zenith Technology Corporation Limited. Confirm legal entity against a registry before linking an organisation identity.",
+    "ZenTech's notice is undated; publication bounds remain unknown."
   ],
   "concerns": [
     "Assigned VCDB record prefix 57a79629; independent source used, not archive summary.",
-    "Candidate only; publication eligibility and identity require maintainer review."
+    "Candidate only; publication eligibility and identity require maintainer review.",
+    "Re-reviewed 2026-12-15 against ZenTech's public notice and the Ministry of Justice's 2026-10-27 statement; preserve the legal-name discrepancy for identity review."
   ]
 }
