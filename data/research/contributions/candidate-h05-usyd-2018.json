@@ -4,7 +4,7 @@
   "contributionId": "candidate-h05-usyd-2018",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h05-20261214",
-  "researchedAt": "2026-12-14T02:57:46.030Z",
+  "researchedAt": "2026-12-15T01:42:36Z",
   "method": "chatgpt",
   "organisation": {
     "name": "University of Sydney",
@@ -19,7 +19,7 @@
     },
     {
       "id": "candidate-h05-usyd-2018-s0",
-      "name": "honisoit.com",
+      "name": "Honi Soit: USyd emails fall into mass phishing scam",
       "url": "https://honisoit.com/"
     }
   ],
@@ -41,7 +41,9 @@
         "earliest": "2018-07-14",
         "latest": "2018-07-14"
       },
-      "observedAt": "2026-12-14T02:57:46.030Z"
+      "observedAt": "2026-12-15T01:42:36Z",
+      "title": "Honi Soit: USyd emails fall into mass phishing scam",
+      "locator": "14 Jul 2018: reports about 3,000 students targeted; ICT was alerted on Tue 10 Jul, emails continued through late Thu 12 Jul and targeted students were warned Fri 13 Jul. University ICT support describes what would happen if credentials were entered; actual compromise count is not reported."
     }
   ],
   "observations": [
@@ -58,6 +60,18 @@
       "id": "candidate-h05-usyd-2018-o1",
       "field": "classification",
       "value": "credential_compromise",
+      "status": "claimed",
+      "evidenceIds": [
+        "candidate-h05-usyd-2018-e0"
+      ]
+    },
+    {
+      "id": "candidate-h05-usyd-2018-o5",
+      "field": "occurrence",
+      "value": {
+        "earliest": "2018-07-10",
+        "latest": "2018-07-12"
+      },
       "status": "reported",
       "evidenceIds": [
         "candidate-h05-usyd-2018-e0"
@@ -95,7 +109,7 @@
       "field": "claim",
       "value": {
         "subject": "University of Sydney",
-        "statement": "University ICT reported account compromise and subsequent phishing from affected accounts; number of compromised accounts not specified."
+        "statement": "Honi Soit reports University ICT support said anyone entering a UniKey username and password could have an account compromised and used to send further scams. The article reports about 3,000 students were targeted, but does not establish how many entered credentials or had accounts taken over."
       },
       "status": "reported",
       "evidenceIds": [
@@ -104,9 +118,11 @@
     }
   ],
   "unresolvedQuestions": [
-    "Distinct from December 2025 code-library incident; actual compromised population unknown."
+    "Number of credentials entered, accounts actually compromised, and any confirmed onward messages remain unknown. Decide whether the student-paper report and quoted University ICT support are sufficient for scope."
   ],
   "concerns": [
+    "Disposition: ready for maintainer review. Keep the reported 3,000 as students targeted, not compromised accounts or victims.",
+    "This July 2018 phishing campaign is distinct by date from later University of Sydney incidents; do not merge by organisation name alone.",
     "VCDB discovery lead attributed under CC BY-SA 4.0; independent source observations require maintainer review."
   ]
 }

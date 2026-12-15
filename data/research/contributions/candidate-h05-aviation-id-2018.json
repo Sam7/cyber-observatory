@@ -4,7 +4,7 @@
   "contributionId": "candidate-h05-aviation-id-2018",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h05-20261214",
-  "researchedAt": "2026-12-14T02:57:46.030Z",
+  "researchedAt": "2026-12-15T01:42:36Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Aviation ID Australia",
@@ -19,7 +19,7 @@
     },
     {
       "id": "candidate-h05-aviation-id-2018-s0",
-      "name": "www.abc.net.au",
+      "name": "ABC News: Airport security card company reveals data hack as AFP investigates",
       "url": "https://www.abc.net.au/"
     }
   ],
@@ -41,7 +41,9 @@
         "earliest": "2018-07-12",
         "latest": "2018-07-12"
       },
-      "observedAt": "2026-12-14T02:57:46.030Z"
+      "observedAt": "2026-12-15T01:42:36Z",
+      "title": "ABC News: Airport security card company reveals data hack as AFP investigates",
+      "locator": "12 Jul 2018: managing director says a localised website portion was intentionally accessed without authorisation; hundreds of ASIC applicants/renewers were warned on 11 Jul; exact accessed information not confirmed; AFP says it is investigating."
     }
   ],
   "observations": [
@@ -58,7 +60,7 @@
       "id": "candidate-h05-aviation-id-2018-o1",
       "field": "disclosure",
       "value": {
-        "earliest": null,
+        "earliest": "2018-07-11",
         "latest": "2018-07-12"
       },
       "status": "reported",
@@ -71,7 +73,7 @@
       "field": "claim",
       "value": {
         "subject": "Aviation ID Australia",
-        "statement": "Managing director confirmed unauthorised website access; identity document information potentially exposed, exact data accessed unknown."
+        "statement": "Aviation ID Australia's managing director told ABC that a localised website portion was intentionally accessed by an unauthorised entity. Hundreds of ASIC applicants or renewers received warning emails; the company could not confirm which records or fields were accessed. AFP said it was investigating a potential website breach, and CASA had been informed."
       },
       "status": "reported",
       "evidenceIds": [
@@ -80,9 +82,10 @@
     }
   ],
   "unresolvedQuestions": [
-    "Exact occurrence and number affected unknown."
+    "Exact access and disclosure window, number of people represented, whether any data was downloaded, and confirmed affected data fields are unknown. Decide identity linkage and whether the reported access is in scope."
   ],
   "concerns": [
+    "Disposition: ready for maintainer review. Reported data types are possibilities stated by the company, not confirmation of accessed or downloaded records.",
     "VCDB discovery lead attributed under CC BY-SA 4.0; independent source observations require maintainer review."
   ]
 }

@@ -4,7 +4,7 @@
   "contributionId": "candidate-h05-cyanweb-2018",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h05-20261214",
-  "researchedAt": "2026-12-14T02:57:46.030Z",
+  "researchedAt": "2026-12-15T01:42:36Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Cyanweb Solutions",
@@ -19,8 +19,13 @@
     },
     {
       "id": "candidate-h05-cyanweb-2018-s0",
-      "name": "cybersecurityhunter.com",
-      "url": "https://cybersecurityhunter.com/"
+      "name": "MSSP Alert: Australian Web Services Firm Cyanweb Breached",
+      "url": "https://www.msspalert.com/news/cyberterrorist-attack-australian-web-services-firm-cyanweb-breached"
+    },
+    {
+      "id": "candidate-h05-cyanweb-2018-s1",
+      "name": "Acronis: Cyanweb Solutions taken down in online attack",
+      "url": "https://www.acronis.com/en/blog/posts/cyanweb-solutions-taken-down-online-attack/"
     }
   ],
   "evidence": [
@@ -35,10 +40,25 @@
     {
       "id": "candidate-h05-cyanweb-2018-e0",
       "sourceId": "candidate-h05-cyanweb-2018-s0",
-      "sourceRecordId": "https://cybersecurityhunter.com/cyanweb-solutions-cyber-incident-july-2018/",
-      "url": "https://cybersecurityhunter.com/cyanweb-solutions-cyber-incident-july-2018/",
+      "sourceRecordId": "https://www.msspalert.com/news/cyberterrorist-attack-australian-web-services-firm-cyanweb-breached",
+      "url": "https://www.msspalert.com/news/cyberterrorist-attack-australian-web-services-firm-cyanweb-breached",
+      "published": {
+        "earliest": "2018-07-09",
+        "latest": "2018-07-09"
+      },
+      "observedAt": "2026-12-15T01:42:36Z",
+      "title": "MSSP Alert: Australian Web Services Firm Cyanweb Breached",
+      "locator": "9 Jul 2018: quotes a Cyanweb prepared statement reporting over 435 affected customer accounts, about 12% of data surviving, DDoS distraction, server intrusion, data/backup destruction and no evidence of data download."
+    },
+    {
+      "id": "candidate-h05-cyanweb-2018-e1",
+      "sourceId": "candidate-h05-cyanweb-2018-s1",
+      "sourceRecordId": "https://www.acronis.com/en/blog/posts/cyanweb-solutions-taken-down-online-attack/",
+      "url": "https://www.acronis.com/en/blog/posts/cyanweb-solutions-taken-down-online-attack/",
+      "title": "Acronis: Cyanweb Solutions taken down in online attack",
+      "locator": "Acronis reports the incident began 27 Jun 2018 and says the company explained the attack in a notice left on its remaining website; it describes DDoS distraction, server intrusion and data/backup destruction. This is secondary reporting from a security vendor.",
       "published": null,
-      "observedAt": "2026-12-14T02:57:46.030Z"
+      "observedAt": "2026-12-15T01:42:36Z"
     }
   ],
   "observations": [
@@ -56,18 +76,57 @@
       "field": "claim",
       "value": {
         "subject": "Cyanweb Solutions",
-        "statement": "Retrospective reporting citing a company advisory describes destruction of hosted data and backups; copying of data not established."
+        "statement": "MSSP Alert quotes a prepared Cyanweb statement describing a DDoS distraction followed by server intrusion and destructive payloads; it reports more than 435 customer accounts were affected and an estimated 12% of customer data survived. The company said there was no evidence data was downloaded. This is company-reported information relayed by media, not a directly inspected company advisory."
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h05-cyanweb-2018-e0",
+        "candidate-h05-cyanweb-2018-e1"
+      ]
+    },
+    {
+      "id": "candidate-h05-cyanweb-2018-o2",
+      "field": "impact",
+      "value": {
+        "metric": "Customer accounts affected (source says more than 435)",
+        "minimum": 436,
+        "maximum": null,
+        "unit": "accounts",
+        "qualifier": "reported"
       },
       "status": "reported",
       "evidenceIds": [
         "candidate-h05-cyanweb-2018-e0"
       ]
+    },
+    {
+      "id": "candidate-h05-cyanweb-2018-o3",
+      "field": "occurrence",
+      "value": {
+        "earliest": "2018-06-27",
+        "latest": "2018-06-27"
+      },
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h05-cyanweb-2018-e1"
+      ]
+    },
+    {
+      "id": "candidate-h05-cyanweb-2018-o4",
+      "field": "classification",
+      "value": "service_disruption",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h05-cyanweb-2018-e0",
+        "candidate-h05-cyanweb-2018-e1"
+      ]
     }
   ],
   "unresolvedQuestions": [
-    "Original CRN report inaccessible; date on retrospective page may be incident date rather than publication; final client impact unknown."
+    "Exact number of affected customer accounts, business recovery duration, and whether any data was downloaded remain unknown. The original company advisory and CRN report were not directly inspectable; MSSP Alert quotes a prepared company statement and Acronis summarizes the company's notice."
   ],
   "concerns": [
+    "Disposition: ready for maintainer review on company statements reported by MSSP Alert and Acronis. Keep the event as destructive server compromise/service disruption; do not label it a confirmed data theft or ransomware extortion event.",
     "VCDB discovery lead attributed under CC BY-SA 4.0; independent source observations require maintainer review."
   ]
 }

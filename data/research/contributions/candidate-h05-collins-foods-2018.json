@@ -4,7 +4,7 @@
   "contributionId": "candidate-h05-collins-foods-2018",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "runId": "campaign-001-h05-20261214",
-  "researchedAt": "2026-12-14T02:57:46.030Z",
+  "researchedAt": "2026-12-15T01:42:36Z",
   "method": "chatgpt",
   "organisation": {
     "name": "Collins Foods",
@@ -19,8 +19,8 @@
     },
     {
       "id": "candidate-h05-collins-foods-2018-s0",
-      "name": "www.itnews.com.au",
-      "url": "https://www.itnews.com.au/"
+      "name": "iTnews: When an IT manager falls victim to a phish",
+      "url": "https://www.itnews.com.au/news/when-an-it-manager-falls-victim-to-a-phish-487280"
     }
   ],
   "evidence": [
@@ -41,7 +41,9 @@
         "earliest": "2018-03-20",
         "latest": "2018-03-20"
       },
-      "observedAt": "2026-12-14T02:57:46.030Z"
+      "observedAt": "2026-12-15T01:42:36Z",
+      "title": "iTnews: When an IT manager falls victim to a phish",
+      "locator": "20 Mar 2018: says the IT manager clicked a malicious link on 'last Thursday' (15 Mar); attackers briefly controlled the email account and sent fake-invoice phishing to contacts; Collins Foods warned likely recipients on Friday and said there were no further implications."
     }
   ],
   "observations": [
@@ -92,7 +94,7 @@
       "field": "claim",
       "value": {
         "subject": "Collins Foods",
-        "statement": "Company IT head confirmed email account takeover and fraudulent invoice messages sent to contacts; company notified targets."
+        "statement": "iTnews reports Collins Foods' IT manager clicked a malicious link on 15 March 2018; unidentified attackers briefly controlled the manager's email account and sent fake-invoice phishing messages to contacts. The company warned people it believed were targeted the next day and its IT head reported no further implications. No data extraction is established."
       },
       "status": "reported",
       "evidenceIds": [
@@ -101,9 +103,10 @@
     }
   ],
   "unresolvedQuestions": [
-    "Number of contacts and any data extraction unknown."
+    "Number of contacted recipients and any data extraction remain unknown. The report records the company's statement of no further implications; it does not establish whether anyone acted on a fraudulent invoice."
   ],
   "concerns": [
+    "Disposition: ready for maintainer review. Keep this brief Collins Foods email-account takeover distinct from other corporate phishing events.",
     "VCDB discovery lead attributed under CC BY-SA 4.0; independent source observations require maintainer review."
   ]
 }
