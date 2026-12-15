@@ -89,7 +89,7 @@
       "field": "impact",
       "value": {
         "metric": "Customer accounts affected (source says more than 435)",
-        "minimum": 435,
+        "minimum": 436,
         "maximum": null,
         "unit": "accounts",
         "qualifier": "reported"
@@ -108,6 +108,16 @@
       },
       "status": "reported",
       "evidenceIds": [
+        "candidate-h05-cyanweb-2018-e1"
+      ]
+    },
+    {
+      "id": "candidate-h05-cyanweb-2018-o4",
+      "field": "classification",
+      "value": "service_disruption",
+      "status": "reported",
+      "evidenceIds": [
+        "candidate-h05-cyanweb-2018-e0",
         "candidate-h05-cyanweb-2018-e1"
       ]
     }
