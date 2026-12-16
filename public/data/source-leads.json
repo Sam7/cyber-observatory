@@ -3,8 +3,8 @@
   "sources": [
     {
       "id": "nz-ncsc-news",
-      "checkedAt": "2026-12-16T08:09:11.739Z",
-      "lastSuccess": "2026-12-16T08:09:11.739Z",
+      "checkedAt": "2026-12-16T23:30:51.611Z",
+      "lastSuccess": "2026-12-16T23:30:51.611Z",
       "status": "ok",
       "records": [
         {
@@ -53,9 +53,9 @@
     },
     {
       "id": "nsw-ipc-notices",
-      "checkedAt": "2026-12-16T08:09:11.739Z",
-      "lastSuccess": "2026-12-15T13:25:18.036Z",
-      "status": "error",
+      "checkedAt": "2026-12-16T23:30:51.611Z",
+      "lastSuccess": "2026-12-16T23:30:51.611Z",
+      "status": "ok",
       "records": [
         {
           "id": "2026-08-20:NSW Environment Protection Authority",

@@ -9,13 +9,13 @@
       },
       "2026-09-28T00:00:00.000Z/2026-10-05T00:00:00.000Z": {
         "status": "error",
-        "checkedAt": "2026-12-16T08:06:18.164Z",
-        "error": "fetch failed"
+        "checkedAt": "2026-12-16T23:28:00.030Z",
+        "error": "Source returned HTTP 429"
       },
       "2026-10-05T00:00:00.000Z/2026-10-12T00:00:00.000Z": {
         "status": "error",
-        "checkedAt": "2026-12-16T08:06:18.164Z",
-        "error": "fetch failed"
+        "checkedAt": "2026-12-16T23:28:00.030Z",
+        "error": "Source returned HTTP 429"
       },
       "2026-10-12T00:00:00.000Z/2026-10-19T00:00:00.000Z": {
         "status": "complete",
@@ -24,34 +24,34 @@
       },
       "2026-10-19T00:00:00.000Z/2026-10-26T00:00:00.000Z": {
         "status": "error",
-        "checkedAt": "2026-12-16T08:06:18.164Z",
-        "error": "fetch failed"
+        "checkedAt": "2026-12-16T23:28:00.030Z",
+        "error": "Source returned HTTP 429"
       },
       "2026-10-26T00:00:00.000Z/2026-11-02T00:00:00.000Z": {
         "status": "error",
-        "checkedAt": "2026-12-16T08:06:18.164Z",
-        "error": "fetch failed"
+        "checkedAt": "2026-12-16T23:28:00.030Z",
+        "error": "[\n  {\n    \"expected\": \"array\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"articles\"\n    ],\n    \"message\": \"Invalid input: expected array, received undefined\"\n  }\n]"
       }
     },
     "gdelt-newzealand": {
       "2026-09-21T00:00:00.000Z/2026-09-28T00:00:00.000Z": {
         "status": "error",
-        "checkedAt": "2026-12-16T08:06:18.164Z",
+        "checkedAt": "2026-12-16T23:28:00.030Z",
         "error": "Source returned HTTP 429"
       },
       "2026-09-28T00:00:00.000Z/2026-10-05T00:00:00.000Z": {
         "status": "error",
-        "checkedAt": "2026-12-16T08:06:18.164Z",
-        "error": "Source returned HTTP 429"
+        "checkedAt": "2026-12-16T23:28:00.030Z",
+        "error": "fetch failed"
       },
       "2026-10-05T00:00:00.000Z/2026-10-12T00:00:00.000Z": {
         "status": "error",
-        "checkedAt": "2026-12-16T08:06:18.164Z",
-        "error": "Source returned HTTP 429"
+        "checkedAt": "2026-12-16T23:28:00.030Z",
+        "error": "fetch failed"
       },
       "2026-10-12T00:00:00.000Z/2026-10-19T00:00:00.000Z": {
         "status": "error",
-        "checkedAt": "2026-12-16T08:06:18.164Z",
+        "checkedAt": "2026-12-16T23:28:00.030Z",
         "error": "fetch failed"
       }
     }

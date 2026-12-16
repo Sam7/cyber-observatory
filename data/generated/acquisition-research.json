@@ -3,13 +3,13 @@
   "asOf": "2026-12-16",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "counts": {
-    "due": 396,
+    "due": 397,
     "proposalPending": 0,
     "reviewedLinked": 0,
     "reviewedOutOfScope": 0,
-    "total": 396,
+    "total": 397,
     "historical": 316,
-    "news": 65,
+    "news": 66,
     "media": 8,
     "notices": 7
   },
@@ -13992,6 +13992,24 @@
         "title": "Cyber security incidents hit highest level in two years and financial losses surge",
         "url": "https://www.ncsc.govt.nz/news/cyber-security-incidents-hit-highest-level-in-two-years-and-financial-losses-surge/",
         "publishedAt": "2026-11-22T20:00:00.000Z"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 4,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "nz-ncsc-news",
+      "sourceRecordId": "ncsc-news-a97f6bc836a81593d50b6883ed6110cadd94cc6d79f069d04a5824d44cbfdde7",
+      "revision": "91158858b185d12502e45c841ebceb7ce844f1dfbed99f4d3a8836dd026baac6",
+      "observedAt": "2026-12-16T23:28:00.030Z",
+      "kind": "news",
+      "metadata": {
+        "title": "New Zealand Information Security Manual (NZISM) v4.0 released",
+        "url": "https://www.ncsc.govt.nz/news/new-zealand-information-security-manual-nzism-v4-0-released/",
+        "publishedAt": "2026-12-15T20:00:00.000Z"
       },
       "identityHints": [],
       "matchReasons": [],

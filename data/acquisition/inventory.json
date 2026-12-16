@@ -873,6 +873,23 @@
     },
     {
       "sourceId": "nz-ncsc-news",
+      "id": "ncsc-news-a97f6bc836a81593d50b6883ed6110cadd94cc6d79f069d04a5824d44cbfdde7",
+      "revisions": [
+        {
+          "hash": "91158858b185d12502e45c841ebceb7ce844f1dfbed99f4d3a8836dd026baac6",
+          "observedAt": "2026-12-16T23:28:00.030Z",
+          "metadata": {
+            "sourceRecordId": "ncsc-news-a97f6bc836a81593d50b6883ed6110cadd94cc6d79f069d04a5824d44cbfdde7",
+            "url": "https://www.ncsc.govt.nz/news/new-zealand-information-security-manual-nzism-v4-0-released/",
+            "title": "New Zealand Information Security Manual (NZISM) v4.0 released",
+            "publishedAt": "2026-12-15T20:00:00.000Z",
+            "descriptionHash": "795a98251c489b18ef8d62041fd50c73d6a7409ebae37f4b40b82c7cec410bc5"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "nz-ncsc-news",
       "id": "ncsc-news-aadedf02669e4eea5c12d0e2ccd3bf82521376059c1f14081fe0d93fc260c9c4",
       "revisions": [
         {
