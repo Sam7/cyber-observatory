@@ -54,6 +54,23 @@
     },
     {
       "sourceId": "gdelt-australia",
+      "id": "6de87b438327da2ced7dc31300aa5d35d3402663fd860dd8d77495ed5c4eb13b",
+      "revisions": [
+        {
+          "hash": "ab49cb174cc2ccdd9e82638ca51afcc6a3bdc157c6e6f7eec72d74689e7f2a09",
+          "observedAt": "2026-12-17T21:21:31.457Z",
+          "metadata": {
+            "url": "https://theconversation.com/as-baltic-states-face-russian-hybrid-aggression-our-research-shows-what-europe-can-do-292757",
+            "seenAt": "2026-10-01T16:45:00Z",
+            "domain": "theconversation.com",
+            "sourceCountry": "Australia",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-australia",
       "id": "8934161fdadac50a89a6ec7318e3768459040db45bf4845a42d64a314486cf9f",
       "revisions": [
         {
@@ -71,6 +88,23 @@
     },
     {
       "sourceId": "gdelt-australia",
+      "id": "8baa72d619d6b74c85a0914edc0262acd1e517cb21fe8cac2875885d9f72fe4d",
+      "revisions": [
+        {
+          "hash": "10b44bf57dca7fb7d65eb4084912d2b8450025cc5ba88bf3ff85d078d1713c71",
+          "observedAt": "2026-12-17T21:21:31.457Z",
+          "metadata": {
+            "url": "https://thebull.com.au/news/what-can-we-expect-from-the-rba-from-here/",
+            "seenAt": "2026-10-01T10:00:00Z",
+            "domain": "thebull.com.au",
+            "sourceCountry": "Australia",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-australia",
       "id": "a95d9d82722b56ccb3916491f62d9cd5c8f1b7d27d82ca9fee76f3b25f2594ef",
       "revisions": [
         {
@@ -80,6 +114,23 @@
             "url": "https://channellife.com.au/story/cohesity-launches-agent-resilience-for-ai-recovery",
             "seenAt": "2026-09-23T01:30:00Z",
             "domain": "channellife.com.au",
+            "sourceCountry": "Australia",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-australia",
+      "id": "c287ddd10f5a1469d6bc5dded9d5ca355383ace2eea535b018d0d2ccfeabbca9",
+      "revisions": [
+        {
+          "hash": "f8176a36ffd53e1d459389e33212e68ebee297499e7f49874093ef9c22422907",
+          "observedAt": "2026-12-17T21:21:31.457Z",
+          "metadata": {
+            "url": "https://itwire.com/it-people-news/enterprise-staff/october-cyber-security-awareness-month",
+            "seenAt": "2026-10-01T03:45:00Z",
+            "domain": "itwire.com",
             "sourceCountry": "Australia",
             "language": "English"
           }
@@ -115,6 +166,108 @@
             "seenAt": "2026-09-25T06:45:00Z",
             "domain": "ajp.com.au",
             "sourceCountry": "Australia",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-australia",
+      "id": "de332e3508d799d799a63438aff047ec6798601bdbdfee75d85e1cbe37369d73",
+      "revisions": [
+        {
+          "hash": "3c092c7f99c39349229e59c3a44c63f4e34365a2436dd67808913d4100ea3f5f",
+          "observedAt": "2026-12-17T21:21:31.457Z",
+          "metadata": {
+            "url": "https://itwire.com/business-it-news/security/six-cybersecurity-leaders-comment-on-openai-s-medicare-hack",
+            "seenAt": "2026-09-28T05:00:00Z",
+            "domain": "itwire.com",
+            "sourceCountry": "Australia",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-australia",
+      "id": "fdb04b92b5c38986b0e9aee76e1fae2ec41b3be1605229a6857aca2e303e470d",
+      "revisions": [
+        {
+          "hash": "062322226ce69e2b63a832e49da2198c60feca37277430334ce15113007b34bb",
+          "observedAt": "2026-12-17T21:21:31.457Z",
+          "metadata": {
+            "url": "https://itwire.com/business-it-news/security/john-kindervag-and-the-cybersecurity-leaders-who-helped-define-modern-zero-trust-release-new-book-for-the-ai-era",
+            "seenAt": "2026-10-02T03:15:00Z",
+            "domain": "itwire.com",
+            "sourceCountry": "Australia",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-newzealand",
+      "id": "702f519d1ebd349b66186ca44ddeee37890b47ff21f13a5fd0a9c524252b9c6d",
+      "revisions": [
+        {
+          "hash": "7686f3991772a993660828787d5d3e3eac422bcd97618b2680d0bf8ba7fcbff2",
+          "observedAt": "2026-12-17T21:21:31.457Z",
+          "metadata": {
+            "url": "https://channellife.co.nz/story/new-zealand-smes-face-rising-cyber-threats-study-finds",
+            "seenAt": "2026-09-22T00:30:00Z",
+            "domain": "channellife.co.nz",
+            "sourceCountry": "New Zealand",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-newzealand",
+      "id": "7693ea59f96b3d70c45a4b856fc1a0ed5de028daf3ded2fc3063970bdcaaeecc",
+      "revisions": [
+        {
+          "hash": "31787f4e9a8eddd8dca01233fadc2cec34b3cefbd690f488a9458997684ff8d7",
+          "observedAt": "2026-12-17T21:21:31.457Z",
+          "metadata": {
+            "url": "https://itbrief.co.nz/story/akira-exploits-two-year-old-sonicwall-flaw-threatdown-says",
+            "seenAt": "2026-09-22T23:30:00Z",
+            "domain": "itbrief.co.nz",
+            "sourceCountry": "New Zealand",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-newzealand",
+      "id": "892e56bede13526fa9d776a594bfef3c9efb479adfc0f613b7732cdee8d19261",
+      "revisions": [
+        {
+          "hash": "28003478ee881dedf74b3e4789ae2abed3edffcb977990976b4bbaa8b1c88620",
+          "observedAt": "2026-12-17T21:21:31.457Z",
+          "metadata": {
+            "url": "https://itbrief.co.nz/story/keepit-tops-usd-100-million-arr-on-ai-truth-cloud",
+            "seenAt": "2026-09-22T22:15:00Z",
+            "domain": "itbrief.co.nz",
+            "sourceCountry": "New Zealand",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-newzealand",
+      "id": "bcdbd919079919ac57b96ce82cddfc8e4c463ed0cf22849488c2f7700eef859f",
+      "revisions": [
+        {
+          "hash": "f3c4dc5e072167eb6bf991104f9eff8e394226fff986b74a588128cf7ace0c86",
+          "observedAt": "2026-12-17T21:21:31.457Z",
+          "metadata": {
+            "url": "https://itbrief.co.nz/story/two-thirds-of-us-telecoms-in-elevated-cyber-risk-band",
+            "seenAt": "2026-09-21T21:45:00Z",
+            "domain": "itbrief.co.nz",
+            "sourceCountry": "New Zealand",
             "language": "English"
           }
         }

@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-17",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "counts": {
-    "due": 397,
+    "due": 406,
     "proposalPending": 0,
     "reviewedLinked": 0,
     "reviewedOutOfScope": 0,
-    "total": 397,
+    "total": 406,
     "historical": 316,
     "news": 66,
-    "media": 8,
+    "media": 17,
     "notices": 7
   },
   "recommended": [
@@ -256,6 +256,106 @@
     },
     {
       "sourceId": "gdelt-australia",
+      "sourceRecordId": "fdb04b92b5c38986b0e9aee76e1fae2ec41b3be1605229a6857aca2e303e470d",
+      "revision": "062322226ce69e2b63a832e49da2198c60feca37277430334ce15113007b34bb",
+      "observedAt": "2026-12-17T21:21:31.457Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://itwire.com/business-it-news/security/john-kindervag-and-the-cybersecurity-leaders-who-helped-define-modern-zero-trust-release-new-book-for-the-ai-era",
+        "seenAt": "2026-10-02T03:15:00Z",
+        "domain": "itwire.com",
+        "sourceCountry": "Australia",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "gdelt-australia",
+      "sourceRecordId": "6de87b438327da2ced7dc31300aa5d35d3402663fd860dd8d77495ed5c4eb13b",
+      "revision": "ab49cb174cc2ccdd9e82638ca51afcc6a3bdc157c6e6f7eec72d74689e7f2a09",
+      "observedAt": "2026-12-17T21:21:31.457Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://theconversation.com/as-baltic-states-face-russian-hybrid-aggression-our-research-shows-what-europe-can-do-292757",
+        "seenAt": "2026-10-01T16:45:00Z",
+        "domain": "theconversation.com",
+        "sourceCountry": "Australia",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "gdelt-australia",
+      "sourceRecordId": "8baa72d619d6b74c85a0914edc0262acd1e517cb21fe8cac2875885d9f72fe4d",
+      "revision": "10b44bf57dca7fb7d65eb4084912d2b8450025cc5ba88bf3ff85d078d1713c71",
+      "observedAt": "2026-12-17T21:21:31.457Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://thebull.com.au/news/what-can-we-expect-from-the-rba-from-here/",
+        "seenAt": "2026-10-01T10:00:00Z",
+        "domain": "thebull.com.au",
+        "sourceCountry": "Australia",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "gdelt-australia",
+      "sourceRecordId": "c287ddd10f5a1469d6bc5dded9d5ca355383ace2eea535b018d0d2ccfeabbca9",
+      "revision": "f8176a36ffd53e1d459389e33212e68ebee297499e7f49874093ef9c22422907",
+      "observedAt": "2026-12-17T21:21:31.457Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://itwire.com/it-people-news/enterprise-staff/october-cyber-security-awareness-month",
+        "seenAt": "2026-10-01T03:45:00Z",
+        "domain": "itwire.com",
+        "sourceCountry": "Australia",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "gdelt-australia",
+      "sourceRecordId": "de332e3508d799d799a63438aff047ec6798601bdbdfee75d85e1cbe37369d73",
+      "revision": "3c092c7f99c39349229e59c3a44c63f4e34365a2436dd67808913d4100ea3f5f",
+      "observedAt": "2026-12-17T21:21:31.457Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://itwire.com/business-it-news/security/six-cybersecurity-leaders-comment-on-openai-s-medicare-hack",
+        "seenAt": "2026-09-28T05:00:00Z",
+        "domain": "itwire.com",
+        "sourceCountry": "Australia",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "gdelt-australia",
       "sourceRecordId": "cd6a96e2431dfdb7ecd0a6585f7f31936cae790b4734a38f177874e172c7d175",
       "revision": "fa6dfee55c94adaefad6c4f37d7b851f82b66b05484d1a19887b385abd1cdcc5",
       "observedAt": "2026-12-15T13:22:02.923Z",
@@ -284,66 +384,6 @@
         "url": "https://itwire.com/guest-articles/guest-research/barracuda-launches-industry-first-ai-security-and-governance-solution-to-accelerate-safe-ai-adoption-for-resource-constrained-businesses-and-msps",
         "seenAt": "2026-09-24T01:00:00Z",
         "domain": "itwire.com",
-        "sourceCountry": "Australia",
-        "language": "English"
-      },
-      "identityHints": [],
-      "matchReasons": [],
-      "priority": 1,
-      "research": {
-        "status": "due"
-      }
-    },
-    {
-      "sourceId": "gdelt-australia",
-      "sourceRecordId": "17d05ad2ef1ab9eefb8563a06f8519569715dd9868cb4571b8f7a1ea686663fd",
-      "revision": "6658aac3ec92568bada249add1c3a7791ea42a11576227d45a0221ae57aa2355",
-      "observedAt": "2026-12-15T13:22:02.923Z",
-      "kind": "media",
-      "metadata": {
-        "url": "https://channellife.com.au/story/huntress-urges-access-to-frontier-ai-for-cyber-defenders",
-        "seenAt": "2026-09-23T01:30:00Z",
-        "domain": "channellife.com.au",
-        "sourceCountry": "Australia",
-        "language": "English"
-      },
-      "identityHints": [],
-      "matchReasons": [],
-      "priority": 1,
-      "research": {
-        "status": "due"
-      }
-    },
-    {
-      "sourceId": "gdelt-australia",
-      "sourceRecordId": "a95d9d82722b56ccb3916491f62d9cd5c8f1b7d27d82ca9fee76f3b25f2594ef",
-      "revision": "26388a1a462e24e012684c198029918e3d567046af414c81516080b07be16779",
-      "observedAt": "2026-12-15T13:22:02.923Z",
-      "kind": "media",
-      "metadata": {
-        "url": "https://channellife.com.au/story/cohesity-launches-agent-resilience-for-ai-recovery",
-        "seenAt": "2026-09-23T01:30:00Z",
-        "domain": "channellife.com.au",
-        "sourceCountry": "Australia",
-        "language": "English"
-      },
-      "identityHints": [],
-      "matchReasons": [],
-      "priority": 1,
-      "research": {
-        "status": "due"
-      }
-    },
-    {
-      "sourceId": "gdelt-australia",
-      "sourceRecordId": "08d98913c2a6890965a018423e391fbb809116fcd414028b7d7b62bc9bbd0501",
-      "revision": "0032678023f1c7f240fcd97536c22c95a205c705edb6e9d699d2e526db2bce2c",
-      "observedAt": "2026-12-15T13:22:02.923Z",
-      "kind": "media",
-      "metadata": {
-        "url": "https://channellife.com.au/story/filigran-warns-boards-on-ageing-tech-cyber-controls",
-        "seenAt": "2026-09-22T02:15:00Z",
-        "domain": "channellife.com.au",
         "sourceCountry": "Australia",
         "language": "English"
       },
@@ -584,44 +624,6 @@
     },
     {
       "sourceId": "vcdb",
-      "sourceRecordId": "1a86dc3e-9217-41b4-83a3-9963d7629dda",
-      "revision": "002bcffa15d666bbdf8d7ed39b44a0af1e0208b44660649b79b2fa1059a07795",
-      "observedAt": "2026-12-15T13:22:02.923Z",
-      "kind": "historical",
-      "metadata": {
-        "sourceRecordId": "1a86dc3e-9217-41b4-83a3-9963d7629dda",
-        "incidentRecordId": "1a86dc3e-9217-41b4-83a3-9963d7629dda",
-        "countries": [
-          "NZ"
-        ],
-        "occurrence": {
-          "year": 2015,
-          "month": null,
-          "day": null
-        },
-        "hasNameField": true,
-        "hasReferenceField": true,
-        "sourceRevision": "2c5d47e91c646725835bc9f7bec5b810627561ad",
-        "structured": {
-          "sourceRecordId": "1a86dc3e-9217-41b4-83a3-9963d7629dda",
-          "actions": [
-            "error"
-          ],
-          "attributes": [
-            "confidentiality"
-          ],
-          "industryCode": "611310"
-        }
-      },
-      "identityHints": [],
-      "matchReasons": [],
-      "priority": 3,
-      "research": {
-        "status": "due"
-      }
-    },
-    {
-      "sourceId": "vcdb",
       "sourceRecordId": "1af4c472-b120-4c16-af61-9ae23ae3a230",
       "revision": "fdf329a63ce0e670250e813e09e2312b7238dc9c137d672c18f2cd9619744f89",
       "observedAt": "2026-12-15T13:22:02.923Z",
@@ -775,6 +777,45 @@
       "research": {
         "status": "due"
       }
+    },
+    {
+      "sourceId": "vcdb",
+      "sourceRecordId": "1ee17bb5-3445-4fc9-995f-f954de6b8526",
+      "revision": "b7a3df89b9b50391d4e719db3feff6e4177048331c4d79a6bf49baf136797c66",
+      "observedAt": "2026-12-15T13:22:02.923Z",
+      "kind": "historical",
+      "metadata": {
+        "sourceRecordId": "1ee17bb5-3445-4fc9-995f-f954de6b8526",
+        "incidentRecordId": "1ee17bb5-3445-4fc9-995f-f954de6b8526",
+        "countries": [
+          "NZ"
+        ],
+        "occurrence": {
+          "year": 2012,
+          "month": null,
+          "day": null
+        },
+        "hasNameField": true,
+        "hasReferenceField": true,
+        "sourceRevision": "2c5d47e91c646725835bc9f7bec5b810627561ad",
+        "structured": {
+          "sourceRecordId": "1ee17bb5-3445-4fc9-995f-f954de6b8526",
+          "actions": [
+            "physical"
+          ],
+          "attributes": [
+            "confidentiality",
+            "availability"
+          ],
+          "industryCode": "541611"
+        }
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 3,
+      "research": {
+        "status": "due"
+      }
     }
   ],
   "records": [
@@ -840,6 +881,26 @@
     },
     {
       "sourceId": "gdelt-australia",
+      "sourceRecordId": "6de87b438327da2ced7dc31300aa5d35d3402663fd860dd8d77495ed5c4eb13b",
+      "revision": "ab49cb174cc2ccdd9e82638ca51afcc6a3bdc157c6e6f7eec72d74689e7f2a09",
+      "observedAt": "2026-12-17T21:21:31.457Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://theconversation.com/as-baltic-states-face-russian-hybrid-aggression-our-research-shows-what-europe-can-do-292757",
+        "seenAt": "2026-10-01T16:45:00Z",
+        "domain": "theconversation.com",
+        "sourceCountry": "Australia",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "gdelt-australia",
       "sourceRecordId": "8934161fdadac50a89a6ec7318e3768459040db45bf4845a42d64a314486cf9f",
       "revision": "dfe590000aaf2cf144ae7c6370126bf59b597db31f7f80c9de2d812073e010c4",
       "observedAt": "2026-12-15T13:22:02.923Z",
@@ -860,6 +921,26 @@
     },
     {
       "sourceId": "gdelt-australia",
+      "sourceRecordId": "8baa72d619d6b74c85a0914edc0262acd1e517cb21fe8cac2875885d9f72fe4d",
+      "revision": "10b44bf57dca7fb7d65eb4084912d2b8450025cc5ba88bf3ff85d078d1713c71",
+      "observedAt": "2026-12-17T21:21:31.457Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://thebull.com.au/news/what-can-we-expect-from-the-rba-from-here/",
+        "seenAt": "2026-10-01T10:00:00Z",
+        "domain": "thebull.com.au",
+        "sourceCountry": "Australia",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "gdelt-australia",
       "sourceRecordId": "a95d9d82722b56ccb3916491f62d9cd5c8f1b7d27d82ca9fee76f3b25f2594ef",
       "revision": "26388a1a462e24e012684c198029918e3d567046af414c81516080b07be16779",
       "observedAt": "2026-12-15T13:22:02.923Z",
@@ -868,6 +949,26 @@
         "url": "https://channellife.com.au/story/cohesity-launches-agent-resilience-for-ai-recovery",
         "seenAt": "2026-09-23T01:30:00Z",
         "domain": "channellife.com.au",
+        "sourceCountry": "Australia",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "gdelt-australia",
+      "sourceRecordId": "c287ddd10f5a1469d6bc5dded9d5ca355383ace2eea535b018d0d2ccfeabbca9",
+      "revision": "f8176a36ffd53e1d459389e33212e68ebee297499e7f49874093ef9c22422907",
+      "observedAt": "2026-12-17T21:21:31.457Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://itwire.com/it-people-news/enterprise-staff/october-cyber-security-awareness-month",
+        "seenAt": "2026-10-01T03:45:00Z",
+        "domain": "itwire.com",
         "sourceCountry": "Australia",
         "language": "English"
       },
@@ -909,6 +1010,126 @@
         "seenAt": "2026-09-25T06:45:00Z",
         "domain": "ajp.com.au",
         "sourceCountry": "Australia",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "gdelt-australia",
+      "sourceRecordId": "de332e3508d799d799a63438aff047ec6798601bdbdfee75d85e1cbe37369d73",
+      "revision": "3c092c7f99c39349229e59c3a44c63f4e34365a2436dd67808913d4100ea3f5f",
+      "observedAt": "2026-12-17T21:21:31.457Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://itwire.com/business-it-news/security/six-cybersecurity-leaders-comment-on-openai-s-medicare-hack",
+        "seenAt": "2026-09-28T05:00:00Z",
+        "domain": "itwire.com",
+        "sourceCountry": "Australia",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "gdelt-australia",
+      "sourceRecordId": "fdb04b92b5c38986b0e9aee76e1fae2ec41b3be1605229a6857aca2e303e470d",
+      "revision": "062322226ce69e2b63a832e49da2198c60feca37277430334ce15113007b34bb",
+      "observedAt": "2026-12-17T21:21:31.457Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://itwire.com/business-it-news/security/john-kindervag-and-the-cybersecurity-leaders-who-helped-define-modern-zero-trust-release-new-book-for-the-ai-era",
+        "seenAt": "2026-10-02T03:15:00Z",
+        "domain": "itwire.com",
+        "sourceCountry": "Australia",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "gdelt-newzealand",
+      "sourceRecordId": "702f519d1ebd349b66186ca44ddeee37890b47ff21f13a5fd0a9c524252b9c6d",
+      "revision": "7686f3991772a993660828787d5d3e3eac422bcd97618b2680d0bf8ba7fcbff2",
+      "observedAt": "2026-12-17T21:21:31.457Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://channellife.co.nz/story/new-zealand-smes-face-rising-cyber-threats-study-finds",
+        "seenAt": "2026-09-22T00:30:00Z",
+        "domain": "channellife.co.nz",
+        "sourceCountry": "New Zealand",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "gdelt-newzealand",
+      "sourceRecordId": "7693ea59f96b3d70c45a4b856fc1a0ed5de028daf3ded2fc3063970bdcaaeecc",
+      "revision": "31787f4e9a8eddd8dca01233fadc2cec34b3cefbd690f488a9458997684ff8d7",
+      "observedAt": "2026-12-17T21:21:31.457Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://itbrief.co.nz/story/akira-exploits-two-year-old-sonicwall-flaw-threatdown-says",
+        "seenAt": "2026-09-22T23:30:00Z",
+        "domain": "itbrief.co.nz",
+        "sourceCountry": "New Zealand",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "gdelt-newzealand",
+      "sourceRecordId": "892e56bede13526fa9d776a594bfef3c9efb479adfc0f613b7732cdee8d19261",
+      "revision": "28003478ee881dedf74b3e4789ae2abed3edffcb977990976b4bbaa8b1c88620",
+      "observedAt": "2026-12-17T21:21:31.457Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://itbrief.co.nz/story/keepit-tops-usd-100-million-arr-on-ai-truth-cloud",
+        "seenAt": "2026-09-22T22:15:00Z",
+        "domain": "itbrief.co.nz",
+        "sourceCountry": "New Zealand",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "gdelt-newzealand",
+      "sourceRecordId": "bcdbd919079919ac57b96ce82cddfc8e4c463ed0cf22849488c2f7700eef859f",
+      "revision": "f3c4dc5e072167eb6bf991104f9eff8e394226fff986b74a588128cf7ace0c86",
+      "observedAt": "2026-12-17T21:21:31.457Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://itbrief.co.nz/story/two-thirds-of-us-telecoms-in-elevated-cyber-risk-band",
+        "seenAt": "2026-09-21T21:45:00Z",
+        "domain": "itbrief.co.nz",
+        "sourceCountry": "New Zealand",
         "language": "English"
       },
       "identityHints": [],

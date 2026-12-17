@@ -6,7 +6,7 @@
   "priority": "historical",
   "priorityScore": 4,
   "priorityReasons": [
-    "Disclosure upper bound is 345 days before the evaluation date",
+    "Disclosure upper bound is 346 days before the evaluation date",
     "Quantified impact is unknown in this dataset (+2)",
     "Incident classification is undocumented in this dataset (+1)",
     "Earliest disclosure date is unknown (+1)"
@@ -126,5 +126,5 @@
     "Use the contribution schema; do not change canonical or public data.",
     "Previous attempts are limited to the five most recent; stale attempts do not affect scheduling."
   ],
-  "generationId": "5490d1ebd35c163b08949e763073358bc95aad09d9489b5c482cff6842019a95"
+  "generationId": "9a66e0495955c009a37e90d82b1af5a13a876064f2073bd54f657b05f56f41b1"
 }
