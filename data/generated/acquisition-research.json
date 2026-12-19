@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-19",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "counts": {
     "due": 406,
@@ -624,44 +624,6 @@
     },
     {
       "sourceId": "vcdb",
-      "sourceRecordId": "1c43cf23-5d00-431b-aefb-f0b3ee86f5db",
-      "revision": "7e88a79f70d30d92531ed9681fa0e16807e9933df9f8df460b7ab0788ba92cf4",
-      "observedAt": "2026-12-15T13:22:02.923Z",
-      "kind": "historical",
-      "metadata": {
-        "sourceRecordId": "1c43cf23-5d00-431b-aefb-f0b3ee86f5db",
-        "incidentRecordId": "1c43cf23-5d00-431b-aefb-f0b3ee86f5db",
-        "countries": [
-          "NZ"
-        ],
-        "occurrence": {
-          "year": 2012,
-          "month": null,
-          "day": null
-        },
-        "hasNameField": true,
-        "hasReferenceField": true,
-        "sourceRevision": "2c5d47e91c646725835bc9f7bec5b810627561ad",
-        "structured": {
-          "sourceRecordId": "1c43cf23-5d00-431b-aefb-f0b3ee86f5db",
-          "actions": [
-            "error"
-          ],
-          "attributes": [
-            "confidentiality"
-          ],
-          "industryCode": "923120"
-        }
-      },
-      "identityHints": [],
-      "matchReasons": [],
-      "priority": 3,
-      "research": {
-        "status": "due"
-      }
-    },
-    {
-      "sourceId": "vcdb",
       "sourceRecordId": "1d57a9b8-9261-4909-a210-609152ca1829",
       "revision": "44cfd9d3f9fb579dd7c712b94156de98cc825b0de77cef232bf44036e9e88716",
       "observedAt": "2026-12-15T13:22:02.923Z",
@@ -808,6 +770,45 @@
             "confidentiality"
           ],
           "industryCode": "923120"
+        }
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 3,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "vcdb",
+      "sourceRecordId": "2329ae17-57f7-4d56-a94d-d6a50845c549",
+      "revision": "1ba0f94d9bed0ad9a0e29476735ccf647552b5ee48da8106d6662fa0fadd902d",
+      "observedAt": "2026-12-15T13:22:02.923Z",
+      "kind": "historical",
+      "metadata": {
+        "sourceRecordId": "2329ae17-57f7-4d56-a94d-d6a50845c549",
+        "incidentRecordId": "0b6a425b-255b-4b1d-a8e7-83877e822d14",
+        "countries": [
+          "NZ"
+        ],
+        "occurrence": {
+          "year": 2015,
+          "month": null,
+          "day": null
+        },
+        "hasNameField": true,
+        "hasReferenceField": true,
+        "sourceRevision": "2c5d47e91c646725835bc9f7bec5b810627561ad",
+        "structured": {
+          "sourceRecordId": "2329ae17-57f7-4d56-a94d-d6a50845c549",
+          "actions": [
+            "misuse",
+            "physical"
+          ],
+          "attributes": [
+            "confidentiality"
+          ],
+          "industryCode": "447110"
         }
       },
       "identityHints": [],
