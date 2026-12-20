@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "asOf": "2026-12-19",
+  "asOf": "2026-12-20",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "counts": {
     "due": 406,
@@ -624,44 +624,6 @@
     },
     {
       "sourceId": "vcdb",
-      "sourceRecordId": "1d57a9b8-9261-4909-a210-609152ca1829",
-      "revision": "44cfd9d3f9fb579dd7c712b94156de98cc825b0de77cef232bf44036e9e88716",
-      "observedAt": "2026-12-15T13:22:02.923Z",
-      "kind": "historical",
-      "metadata": {
-        "sourceRecordId": "1d57a9b8-9261-4909-a210-609152ca1829",
-        "incidentRecordId": "1d57a9b8-9261-4909-a210-609152ca1829",
-        "countries": [
-          "AU"
-        ],
-        "occurrence": {
-          "year": 2013,
-          "month": null,
-          "day": null
-        },
-        "hasNameField": true,
-        "hasReferenceField": true,
-        "sourceRevision": "2c5d47e91c646725835bc9f7bec5b810627561ad",
-        "structured": {
-          "sourceRecordId": "1d57a9b8-9261-4909-a210-609152ca1829",
-          "actions": [
-            "error"
-          ],
-          "attributes": [
-            "confidentiality"
-          ],
-          "industryCode": "622110"
-        }
-      },
-      "identityHints": [],
-      "matchReasons": [],
-      "priority": 3,
-      "research": {
-        "status": "due"
-      }
-    },
-    {
-      "sourceId": "vcdb",
       "sourceRecordId": "1ea35431-55b3-4bcf-8cde-666598391645",
       "revision": "2c6c52931e324069b19adb62829a550c07a46bba8c0306522f7ae51e979582b0",
       "observedAt": "2026-12-15T13:22:02.923Z",
@@ -809,6 +771,44 @@
             "confidentiality"
           ],
           "industryCode": "447110"
+        }
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 3,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "vcdb",
+      "sourceRecordId": "2356705a-5e51-4ab2-82fa-9bbced466344",
+      "revision": "6878aaeba09301fa56f5256f8f6f8e09d2ba022bfa44ad7dd107490a55d30fff",
+      "observedAt": "2026-12-15T13:22:02.923Z",
+      "kind": "historical",
+      "metadata": {
+        "sourceRecordId": "2356705a-5e51-4ab2-82fa-9bbced466344",
+        "incidentRecordId": "18254940-8ac4-11e8-aafc-8b374e4aa1f3",
+        "countries": [
+          "AU"
+        ],
+        "occurrence": {
+          "year": 2018,
+          "month": 7,
+          "day": null
+        },
+        "hasNameField": true,
+        "hasReferenceField": true,
+        "sourceRevision": "2c5d47e91c646725835bc9f7bec5b810627561ad",
+        "structured": {
+          "sourceRecordId": "2356705a-5e51-4ab2-82fa-9bbced466344",
+          "actions": [
+            "error"
+          ],
+          "attributes": [
+            "confidentiality"
+          ],
+          "industryCode": "21"
         }
       },
       "identityHints": [],
