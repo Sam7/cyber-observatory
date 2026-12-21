@@ -54,6 +54,23 @@
     },
     {
       "sourceId": "gdelt-australia",
+      "id": "528aab8be601cf75cb562a886291d4b6d04c696f0940ad84e411c7346b3285f6",
+      "revisions": [
+        {
+          "hash": "4d008228a811976cd1bdcbd2109f39868f60b64d59c61fe34af35b6f4811e3bf",
+          "observedAt": "2026-12-21T23:40:06.063Z",
+          "metadata": {
+            "url": "https://itwire.com/business-it-news/security/rubrik-expands-cyber-resilience-to-cover-unstructured-data",
+            "seenAt": "2026-11-06T03:30:00Z",
+            "domain": "itwire.com",
+            "sourceCountry": "Australia",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-australia",
       "id": "6de87b438327da2ced7dc31300aa5d35d3402663fd860dd8d77495ed5c4eb13b",
       "revisions": [
         {
@@ -190,6 +207,23 @@
     },
     {
       "sourceId": "gdelt-australia",
+      "id": "efaee619276d128858b3c1a33ef9c4f7a8832336a250270981e76031ecb6b7e0",
+      "revisions": [
+        {
+          "hash": "2639c46a6b34f5990ff6e2ddf7d26fe309b8e21cc3646f519d54a4a444ed5810",
+          "observedAt": "2026-12-21T23:40:06.063Z",
+          "metadata": {
+            "url": "https://itwire.com/guest-articles/guest-opinion/cybersecurity-services-in-calgary-how-to-protect-your-business-from-ransomware",
+            "seenAt": "2026-11-05T23:00:00Z",
+            "domain": "itwire.com",
+            "sourceCountry": "Australia",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-australia",
       "id": "fdb04b92b5c38986b0e9aee76e1fae2ec41b3be1605229a6857aca2e303e470d",
       "revisions": [
         {
@@ -200,6 +234,40 @@
             "seenAt": "2026-10-02T03:15:00Z",
             "domain": "itwire.com",
             "sourceCountry": "Australia",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-newzealand",
+      "id": "23cdf592bdbd21ef5c4cfb0ef3d6035194ce7654534f447ac2aea04af2252612",
+      "revisions": [
+        {
+          "hash": "77e847d604a59b11f25f57efc86a8e92e24d765311954d0bcaf4d4ec6ea3e35d",
+          "observedAt": "2026-12-21T23:40:06.063Z",
+          "metadata": {
+            "url": "https://business.scoop.co.nz/2026/10/19/nz-govt-leads-five-eyes-on-critical-email-security-measure-new-study/",
+            "seenAt": "2026-10-19T03:45:00Z",
+            "domain": "business.scoop.co.nz",
+            "sourceCountry": "New Zealand",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-newzealand",
+      "id": "428a642ea4c5f0c5ee868496ab06f595c72357280925f30f056585a32d8454fa",
+      "revisions": [
+        {
+          "hash": "5b9870e74cd585918826475751809e13a6fe34d05fc990613495c6b7d1560985",
+          "observedAt": "2026-12-21T23:40:06.063Z",
+          "metadata": {
+            "url": "https://itbrief.co.nz/story/cohesity-names-datacom-apj-msp-partner-of-the-year",
+            "seenAt": "2026-10-21T02:30:00Z",
+            "domain": "itbrief.co.nz",
+            "sourceCountry": "New Zealand",
             "language": "English"
           }
         }
@@ -241,6 +309,23 @@
     },
     {
       "sourceId": "gdelt-newzealand",
+      "id": "831c95c7bd4d0a195c3d15b9cd05b760ce6800de8f11c478fe1b00d83cc6ba23",
+      "revisions": [
+        {
+          "hash": "ef8be45219249672a92450e4caa97d18b4a5f69f28871c4c28f01a769d64e133",
+          "observedAt": "2026-12-21T23:40:06.063Z",
+          "metadata": {
+            "url": "https://itbrief.co.nz/story/australia-cyber-rules-tighten-as-reporting-deadlines-bite",
+            "seenAt": "2026-10-22T03:15:00Z",
+            "domain": "itbrief.co.nz",
+            "sourceCountry": "New Zealand",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-newzealand",
       "id": "892e56bede13526fa9d776a594bfef3c9efb479adfc0f613b7732cdee8d19261",
       "revisions": [
         {
@@ -249,6 +334,40 @@
           "metadata": {
             "url": "https://itbrief.co.nz/story/keepit-tops-usd-100-million-arr-on-ai-truth-cloud",
             "seenAt": "2026-09-22T22:15:00Z",
+            "domain": "itbrief.co.nz",
+            "sourceCountry": "New Zealand",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-newzealand",
+      "id": "91836b56c0a9bc45356db85da0bfa69c442b08b3ec2e5af1367d808ad8e1a2a5",
+      "revisions": [
+        {
+          "hash": "87c7fd188d5eb2708a6c19dc9345dce50d96a323682f0cc081e4c12d8892c30a",
+          "observedAt": "2026-12-21T23:40:06.063Z",
+          "metadata": {
+            "url": "https://itbrief.co.nz/story/php-flaws-trigger-outage-fears-retail-fraud-warnings",
+            "seenAt": "2026-10-23T08:45:00Z",
+            "domain": "itbrief.co.nz",
+            "sourceCountry": "New Zealand",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-newzealand",
+      "id": "a9c768c2a2d05bcf60fbd8317bfc832c6d1ea0d77e17bd879e2bb5494bc955be",
+      "revisions": [
+        {
+          "hash": "5dbe0c62e3e5a0c51061ec29a2b1af45afc921f8988e6cfd2f72b6bfc568bbe2",
+          "observedAt": "2026-12-21T23:40:06.063Z",
+          "metadata": {
+            "url": "https://itbrief.co.nz/story/human-hackers-drive-attacks-as-ai-use-stays-limited",
+            "seenAt": "2026-10-21T22:45:00Z",
             "domain": "itbrief.co.nz",
             "sourceCountry": "New Zealand",
             "language": "English"
