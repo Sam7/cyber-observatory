@@ -20,6 +20,23 @@
     },
     {
       "sourceId": "gdelt-australia",
+      "id": "07a15b72103558056256564db29c90c4d041af893d6c29d09128131caf2e25e8",
+      "revisions": [
+        {
+          "hash": "c54d6fd5286272ec390e2028337b68b8f962b3b538b2021de848d6f0f79fffd6",
+          "observedAt": "2026-12-22T22:10:55.202Z",
+          "metadata": {
+            "url": "https://itwire.com/guest-articles/guest-research/azul-2026-ai-vulnerability-gap-report-85-of-organisations-running-java-have-had-an-incident-suspected-incident-or-near-miss-due-to-slow-patching",
+            "seenAt": "2026-11-12T04:00:00Z",
+            "domain": "itwire.com",
+            "sourceCountry": "Australia",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-australia",
       "id": "08d98913c2a6890965a018423e391fbb809116fcd414028b7d7b62bc9bbd0501",
       "revisions": [
         {
@@ -29,6 +46,23 @@
             "url": "https://channellife.com.au/story/filigran-warns-boards-on-ageing-tech-cyber-controls",
             "seenAt": "2026-09-22T02:15:00Z",
             "domain": "channellife.com.au",
+            "sourceCountry": "Australia",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-australia",
+      "id": "13092e908c00b5ee94ef9a1229afcbbd2849a254a54e6fe232ef29065c6bd0d2",
+      "revisions": [
+        {
+          "hash": "20cd5e75812e466b1aab697bc18a87a4f60d7316e4271dbbe037c1d10cd8d091",
+          "observedAt": "2026-12-22T22:10:55.202Z",
+          "metadata": {
+            "url": "https://itwire.com/guest-articles/guest-research/watchguard-global-survey-reveals-employee-trust-rises-in-the-deepfake-era-but-verification-still-lags",
+            "seenAt": "2026-11-12T04:00:00Z",
+            "domain": "itwire.com",
             "sourceCountry": "Australia",
             "language": "English"
           }
@@ -54,6 +88,23 @@
     },
     {
       "sourceId": "gdelt-australia",
+      "id": "508a540c21e44dcff71175d34dec30d1cad9417d37c5c2149cfec7a27cb2873f",
+      "revisions": [
+        {
+          "hash": "8f097a627f8008ba784e69aec1d054e2e59691e3174e347e870ecca76b8e6b64",
+          "observedAt": "2026-12-22T22:10:55.202Z",
+          "metadata": {
+            "url": "https://itwire.com/business-it-news/security/cyber-attacks-remain-a-third-higher-than-last-year-as-ai-powered-extortion-group-breaks-into-the-top-three",
+            "seenAt": "2026-11-12T04:00:00Z",
+            "domain": "itwire.com",
+            "sourceCountry": "Australia",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-australia",
       "id": "528aab8be601cf75cb562a886291d4b6d04c696f0940ad84e411c7346b3285f6",
       "revisions": [
         {
@@ -62,6 +113,23 @@
           "metadata": {
             "url": "https://itwire.com/business-it-news/security/rubrik-expands-cyber-resilience-to-cover-unstructured-data",
             "seenAt": "2026-11-06T03:30:00Z",
+            "domain": "itwire.com",
+            "sourceCountry": "Australia",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-australia",
+      "id": "5fc2d61902481468191ce137d802957f750f60b50390f08ad702edca3b917a88",
+      "revisions": [
+        {
+          "hash": "4c1443775727ae0314d01ec537c8e1423f653416e1509754a0c26fc81a42c648",
+          "observedAt": "2026-12-22T22:10:55.202Z",
+          "metadata": {
+            "url": "https://itwire.com/guest-articles/guest-research/google-cloud-predicts-ai-agents-will-reshape-cyber-attack-and-defence-in-2027",
+            "seenAt": "2026-11-12T04:00:00Z",
             "domain": "itwire.com",
             "sourceCountry": "Australia",
             "language": "English"
@@ -80,6 +148,23 @@
             "url": "https://theconversation.com/as-baltic-states-face-russian-hybrid-aggression-our-research-shows-what-europe-can-do-292757",
             "seenAt": "2026-10-01T16:45:00Z",
             "domain": "theconversation.com",
+            "sourceCountry": "Australia",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-australia",
+      "id": "87f1d134bf4da30c6a5d0067865ff79f64b5c8abde49dd371e24ef4deb73db7b",
+      "revisions": [
+        {
+          "hash": "4c2b193e30b1a7f1fe63661172e772c09ee089c59c9aa8cd855d6d9458b4980b",
+          "observedAt": "2026-12-22T22:10:55.202Z",
+          "metadata": {
+            "url": "https://itwire.com/guest-articles/guest-opinion/how-the-platform-consolidation-shift-eliminates-software-sprawl",
+            "seenAt": "2026-11-12T04:00:00Z",
+            "domain": "itwire.com",
             "sourceCountry": "Australia",
             "language": "English"
           }
@@ -266,6 +351,23 @@
           "metadata": {
             "url": "https://itbrief.co.nz/story/cohesity-names-datacom-apj-msp-partner-of-the-year",
             "seenAt": "2026-10-21T02:30:00Z",
+            "domain": "itbrief.co.nz",
+            "sourceCountry": "New Zealand",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-newzealand",
+      "id": "5b5e5b3aa2919c21f1e53ee5a9910ff09ae0c2721916c544bc08e7ef75f4b356",
+      "revisions": [
+        {
+          "hash": "a765c58ff5bc4413e32d64e9de1ea62fb5f58f76952d89837c441dbbad693bee",
+          "observedAt": "2026-12-22T22:10:55.202Z",
+          "metadata": {
+            "url": "https://itbrief.co.nz/story/rockwell-finds-life-sciences-manufacturers-push-ai-cyber",
+            "seenAt": "2026-10-02T02:15:00Z",
             "domain": "itbrief.co.nz",
             "sourceCountry": "New Zealand",
             "language": "English"

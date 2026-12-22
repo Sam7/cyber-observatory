@@ -9,8 +9,8 @@
       },
       "2026-10-05T00:00:00.000Z/2026-10-12T00:00:00.000Z": {
         "status": "error",
-        "checkedAt": "2026-12-21T23:40:06.063Z",
-        "error": "fetch failed"
+        "checkedAt": "2026-12-22T22:10:55.202Z",
+        "error": "Source returned HTTP 429"
       },
       "2026-10-12T00:00:00.000Z/2026-10-19T00:00:00.000Z": {
         "status": "complete",
@@ -19,40 +19,50 @@
       },
       "2026-10-19T00:00:00.000Z/2026-10-26T00:00:00.000Z": {
         "status": "error",
-        "checkedAt": "2026-12-21T23:40:06.063Z",
+        "checkedAt": "2026-12-22T22:10:55.202Z",
         "error": "fetch failed"
       },
       "2026-10-26T00:00:00.000Z/2026-11-02T00:00:00.000Z": {
         "status": "error",
-        "checkedAt": "2026-12-21T23:40:06.063Z",
+        "checkedAt": "2026-12-22T22:10:55.202Z",
         "error": "Source returned HTTP 429"
       },
       "2026-11-02T00:00:00.000Z/2026-11-09T00:00:00.000Z": {
         "status": "complete",
         "rawCount": 26,
         "checkedAt": "2026-12-21T23:40:06.063Z"
+      },
+      "2026-11-09T00:00:00.000Z/2026-11-16T00:00:00.000Z": {
+        "status": "complete",
+        "rawCount": 18,
+        "checkedAt": "2026-12-22T22:10:55.202Z"
       }
     },
     "gdelt-newzealand": {
       "2026-09-28T00:00:00.000Z/2026-10-05T00:00:00.000Z": {
-        "status": "error",
-        "checkedAt": "2026-12-21T23:40:06.063Z",
-        "error": "Source returned HTTP 429"
+        "status": "complete",
+        "rawCount": 2,
+        "checkedAt": "2026-12-22T22:10:55.202Z"
       },
       "2026-10-05T00:00:00.000Z/2026-10-12T00:00:00.000Z": {
         "status": "error",
-        "checkedAt": "2026-12-21T23:40:06.063Z",
-        "error": "[\n  {\n    \"expected\": \"array\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"articles\"\n    ],\n    \"message\": \"Invalid input: expected array, received undefined\"\n  }\n]"
+        "checkedAt": "2026-12-22T22:10:55.202Z",
+        "error": "Source returned HTTP 429"
       },
       "2026-10-12T00:00:00.000Z/2026-10-19T00:00:00.000Z": {
         "status": "error",
-        "checkedAt": "2026-12-21T23:40:06.063Z",
+        "checkedAt": "2026-12-22T22:10:55.202Z",
         "error": "Source returned HTTP 429"
       },
       "2026-10-19T00:00:00.000Z/2026-10-26T00:00:00.000Z": {
         "status": "complete",
         "rawCount": 9,
         "checkedAt": "2026-12-21T23:40:06.063Z"
+      },
+      "2026-10-26T00:00:00.000Z/2026-11-02T00:00:00.000Z": {
+        "status": "error",
+        "checkedAt": "2026-12-22T22:10:55.202Z",
+        "error": "[\n  {\n    \"expected\": \"array\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"articles\"\n    ],\n    \"message\": \"Invalid input: expected array, received undefined\"\n  }\n]"
       }
     }
   }
