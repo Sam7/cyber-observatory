@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-22T22:10:55.202Z",
+  "checkedAt": "2026-12-23T21:59:38.574Z",
   "totalRecords": 419,
   "sources": [
     {
       "id": "au-oaic-media",
       "url": "https://www.oaic.gov.au/news/media-centre",
       "rights": "Office of the Australian Information Commissioner website – www.oaic.gov.au; © Commonwealth of Australia; CC BY 4.0 subject to exclusions",
-      "checkedAt": "2026-12-22T22:10:55.202Z",
+      "checkedAt": "2026-12-23T21:59:38.574Z",
       "status": "error",
       "bytes": 0,
       "counts": {
@@ -22,7 +22,7 @@
       "id": "nz-opc-news",
       "url": "https://www.privacy.org.nz/tuhono-connect/statements-media-releases/rss/",
       "rights": "Office of the Privacy Commissioner; CC BY for own material, third-party exclusions; no endorsement",
-      "checkedAt": "2026-12-22T22:10:55.202Z",
+      "checkedAt": "2026-12-23T21:59:38.574Z",
       "status": "error",
       "bytes": 380,
       "counts": {
@@ -37,33 +37,33 @@
       "id": "nz-ncsc-news",
       "url": "https://www.ncsc.govt.nz/rss/news/",
       "rights": "Crown copyright CC BY 4.0 subject to exclusions; metadata only",
-      "checkedAt": "2026-12-22T22:10:55.202Z",
-      "lastSuccess": "2026-12-22T22:10:55.202Z",
+      "checkedAt": "2026-12-23T21:59:38.574Z",
+      "lastSuccess": "2026-12-23T21:59:38.574Z",
       "status": "ok",
       "httpStatus": 200,
-      "bytes": 208531,
-      "bodyHash": "86f79f3bb0b80db4728bbcb71f4ef7393e74eb8ddaca5140c665df050e138f99",
-      "etag": "\"d16c069ca6d61056de48c689b451c5c7-gzip\"",
+      "bytes": 208530,
+      "bodyHash": "892fd67098e9001fa411601766643446cf6c7b08c92674c07cea92dc5f319396",
+      "etag": "\"6c961bcc42fbf62fde4b3bb7d1a0cc2c-gzip\"",
       "lastModified": null,
       "counts": {
         "retrieved": 66,
         "added": 0,
-        "changed": 0,
-        "unchanged": 66
+        "changed": 1,
+        "unchanged": 65
       }
     },
     {
       "id": "nsw-ipc-notices",
       "url": "https://www.ipc.nsw.gov.au/privacy/MNDB-scheme/public-notifications",
       "rights": "Public register metadata only; underlying notice rights require review",
-      "checkedAt": "2026-12-22T22:10:55.202Z",
-      "lastSuccess": "2026-12-22T22:10:55.202Z",
+      "checkedAt": "2026-12-23T21:59:38.574Z",
+      "lastSuccess": "2026-12-23T21:59:38.574Z",
       "status": "ok",
       "httpStatus": 200,
       "bytes": 55975,
-      "bodyHash": "fccdac5b1056606177287a8a36d1f2b8a14292d241ed1b17b85c5a833433d13c",
-      "etag": "\"1797976808\"",
-      "lastModified": "Tue, 22 Dec 2026 22:00:08 GMT",
+      "bodyHash": "1a0f55ae7521b31fc03c09ac832650480a51eeccf0ed88b92d25070052d42919",
+      "etag": "\"1798063181\"",
+      "lastModified": "Wed, 23 Dec 2026 21:59:41 GMT",
       "counts": {
         "retrieved": 7,
         "added": 0,
@@ -75,7 +75,7 @@
       "id": "gdelt-australia",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22cyber+attack%22+OR+cyberattack+OR+ransomware+OR+%22data+breach%22+OR+%22data+theft%22%29+sourcecountry%3Aaustralia&mode=ArtList&format=json&maxrecords=250&timespan=7d&sort=DateDesc",
       "rights": "GDELT attribution; discovery metadata only; publisher rights reserved",
-      "checkedAt": "2026-12-22T22:10:55.202Z",
+      "checkedAt": "2026-12-23T21:59:38.574Z",
       "lastSuccess": "2026-12-15T13:22:02.923Z",
       "status": "error",
       "httpStatus": 200,
@@ -96,7 +96,7 @@
       "id": "gdelt-newzealand",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22cyber+attack%22+OR+cyberattack+OR+ransomware+OR+%22data+breach%22+OR+%22data+theft%22%29+sourcecountry%3Anewzealand&mode=ArtList&format=json&maxrecords=250&timespan=7d&sort=DateDesc",
       "rights": "GDELT attribution; discovery metadata only; publisher rights reserved",
-      "checkedAt": "2026-12-22T22:10:55.202Z",
+      "checkedAt": "2026-12-23T21:59:38.574Z",
       "lastSuccess": "2026-12-15T13:22:02.923Z",
       "status": "error",
       "httpStatus": 200,
@@ -111,48 +111,48 @@
         "unchanged": 0
       },
       "coverage": "bounded_query_not_exhaustive",
-      "error": "Source returned HTTP 429"
+      "error": "fetch failed"
     },
     {
       "id": "gdelt-australia-history",
       "status": "error",
-      "checkedAt": "2026-12-22T22:10:55.202Z",
+      "checkedAt": "2026-12-23T21:59:38.574Z",
       "requests": 4,
-      "bytes": 9412,
-      "retrieved": 5,
-      "added": 5,
+      "bytes": 0,
+      "retrieved": 0,
+      "added": 0,
       "changed": 0,
       "unchanged": 0,
-      "errors": 3,
+      "errors": 4,
       "windows": {
         "complete": 4,
-        "error": 3
+        "error": 4
       },
       "rootWindows": 12,
-      "pendingRoots": 5
+      "pendingRoots": 4
     },
     {
       "id": "gdelt-newzealand-history",
       "status": "error",
-      "checkedAt": "2026-12-22T22:10:55.202Z",
+      "checkedAt": "2026-12-23T21:59:38.574Z",
       "requests": 4,
-      "bytes": 886,
-      "retrieved": 1,
-      "added": 1,
+      "bytes": 0,
+      "retrieved": 0,
+      "added": 0,
       "changed": 0,
       "unchanged": 0,
-      "errors": 3,
+      "errors": 4,
       "windows": {
         "complete": 2,
-        "error": 3
+        "error": 4
       },
       "rootWindows": 12,
-      "pendingRoots": 7
+      "pendingRoots": 6
     },
     {
       "id": "vcdb",
       "status": "staged_archive",
-      "checkedAt": "2026-12-22T22:10:55.202Z",
+      "checkedAt": "2026-12-23T21:59:38.574Z",
       "bytes": 0,
       "counts": {
         "retrieved": 316,

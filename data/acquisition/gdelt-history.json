@@ -9,8 +9,8 @@
       },
       "2026-10-05T00:00:00.000Z/2026-10-12T00:00:00.000Z": {
         "status": "error",
-        "checkedAt": "2026-12-22T22:10:55.202Z",
-        "error": "Source returned HTTP 429"
+        "checkedAt": "2026-12-23T21:59:38.574Z",
+        "error": "fetch failed"
       },
       "2026-10-12T00:00:00.000Z/2026-10-19T00:00:00.000Z": {
         "status": "complete",
@@ -19,13 +19,13 @@
       },
       "2026-10-19T00:00:00.000Z/2026-10-26T00:00:00.000Z": {
         "status": "error",
-        "checkedAt": "2026-12-22T22:10:55.202Z",
+        "checkedAt": "2026-12-23T21:59:38.574Z",
         "error": "fetch failed"
       },
       "2026-10-26T00:00:00.000Z/2026-11-02T00:00:00.000Z": {
         "status": "error",
-        "checkedAt": "2026-12-22T22:10:55.202Z",
-        "error": "Source returned HTTP 429"
+        "checkedAt": "2026-12-23T21:59:38.574Z",
+        "error": "fetch failed"
       },
       "2026-11-02T00:00:00.000Z/2026-11-09T00:00:00.000Z": {
         "status": "complete",
@@ -36,6 +36,11 @@
         "status": "complete",
         "rawCount": 18,
         "checkedAt": "2026-12-22T22:10:55.202Z"
+      },
+      "2026-11-16T00:00:00.000Z/2026-11-23T00:00:00.000Z": {
+        "status": "error",
+        "checkedAt": "2026-12-23T21:59:38.574Z",
+        "error": "fetch failed"
       }
     },
     "gdelt-newzealand": {
@@ -46,13 +51,13 @@
       },
       "2026-10-05T00:00:00.000Z/2026-10-12T00:00:00.000Z": {
         "status": "error",
-        "checkedAt": "2026-12-22T22:10:55.202Z",
-        "error": "Source returned HTTP 429"
+        "checkedAt": "2026-12-23T21:59:38.574Z",
+        "error": "fetch failed"
       },
       "2026-10-12T00:00:00.000Z/2026-10-19T00:00:00.000Z": {
         "status": "error",
-        "checkedAt": "2026-12-22T22:10:55.202Z",
-        "error": "Source returned HTTP 429"
+        "checkedAt": "2026-12-23T21:59:38.574Z",
+        "error": "fetch failed"
       },
       "2026-10-19T00:00:00.000Z/2026-10-26T00:00:00.000Z": {
         "status": "complete",
@@ -61,8 +66,13 @@
       },
       "2026-10-26T00:00:00.000Z/2026-11-02T00:00:00.000Z": {
         "status": "error",
-        "checkedAt": "2026-12-22T22:10:55.202Z",
-        "error": "[\n  {\n    \"expected\": \"array\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"articles\"\n    ],\n    \"message\": \"Invalid input: expected array, received undefined\"\n  }\n]"
+        "checkedAt": "2026-12-23T21:59:38.574Z",
+        "error": "fetch failed"
+      },
+      "2026-11-02T00:00:00.000Z/2026-11-09T00:00:00.000Z": {
+        "status": "error",
+        "checkedAt": "2026-12-23T21:59:38.574Z",
+        "error": "fetch failed"
       }
     }
   }

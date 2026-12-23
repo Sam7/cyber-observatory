@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-23",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "counts": {
     "due": 419,
@@ -624,44 +624,6 @@
     },
     {
       "sourceId": "vcdb",
-      "sourceRecordId": "220b4696-c4ed-4f2d-a77f-7fc14d2d3400",
-      "revision": "d6d3995bdd12ef03bd36cf28a38e1e1d676017684444ad418f3d77a73bf5c54b",
-      "observedAt": "2026-12-15T13:22:02.923Z",
-      "kind": "historical",
-      "metadata": {
-        "sourceRecordId": "220b4696-c4ed-4f2d-a77f-7fc14d2d3400",
-        "incidentRecordId": "bb6abeac-335b-4237-a0e8-b14a81ce1f1c",
-        "countries": [
-          "AU"
-        ],
-        "occurrence": {
-          "year": 2016,
-          "month": null,
-          "day": null
-        },
-        "hasNameField": true,
-        "hasReferenceField": true,
-        "sourceRevision": "2c5d47e91c646725835bc9f7bec5b810627561ad",
-        "structured": {
-          "sourceRecordId": "220b4696-c4ed-4f2d-a77f-7fc14d2d3400",
-          "actions": [
-            "error"
-          ],
-          "attributes": [
-            "confidentiality"
-          ],
-          "industryCode": "923120"
-        }
-      },
-      "identityHints": [],
-      "matchReasons": [],
-      "priority": 3,
-      "research": {
-        "status": "due"
-      }
-    },
-    {
-      "sourceId": "vcdb",
       "sourceRecordId": "2329ae17-57f7-4d56-a94d-d6a50845c549",
       "revision": "1ba0f94d9bed0ad9a0e29476735ccf647552b5ee48da8106d6662fa0fadd902d",
       "observedAt": "2026-12-15T13:22:02.923Z",
@@ -805,6 +767,47 @@
             "availability"
           ],
           "industryCode": "622110"
+        }
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 3,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "vcdb",
+      "sourceRecordId": "2551ddd3-5090-4ad4-91df-80860e0107c9",
+      "revision": "2b12b048ea41d567b26c64d5a4917e4b5bc249edc55cb6dc5436c0b5e5fb33d7",
+      "observedAt": "2026-12-15T13:22:02.923Z",
+      "kind": "historical",
+      "metadata": {
+        "sourceRecordId": "2551ddd3-5090-4ad4-91df-80860e0107c9",
+        "incidentRecordId": "47536bf0-66e8-11ef-bf5d-c7aac65e2994",
+        "countries": [
+          "AU"
+        ],
+        "occurrence": {
+          "year": 2023,
+          "month": 11,
+          "day": 10
+        },
+        "hasNameField": true,
+        "hasReferenceField": true,
+        "sourceRevision": "2c5d47e91c646725835bc9f7bec5b810627561ad",
+        "structured": {
+          "sourceRecordId": "2551ddd3-5090-4ad4-91df-80860e0107c9",
+          "actions": [
+            "hacking",
+            "malware"
+          ],
+          "attributes": [
+            "confidentiality",
+            "integrity",
+            "availability"
+          ],
+          "industryCode": "483111"
         }
       },
       "identityHints": [],
@@ -14823,11 +14826,11 @@
     {
       "sourceId": "nz-ncsc-news",
       "sourceRecordId": "ncsc-news-ec658f7695499b4974ece163869cfef1df7c32c1d26dfe4462bf39f08bb3fc83",
-      "revision": "2e7045377cbc9fedfba44d42eb343c4ef059371c9113919dd00361d04db42752",
-      "observedAt": "2026-12-15T13:22:02.923Z",
+      "revision": "02949ee1933dbb68e81d5aef4a2c23f00cb3ed1b78a89a82eb3a5e02460e9b93",
+      "observedAt": "2026-12-23T21:59:38.574Z",
       "kind": "news",
       "metadata": {
-        "title": "International guidance for organisations engaging with AI.",
+        "title": "International guidance for organisations engaging with AI",
         "url": "https://www.ncsc.govt.nz/news/international-guidance-for-organisations-engaging-with-ai/",
         "publishedAt": "2024-01-23T20:00:00.000Z"
       },

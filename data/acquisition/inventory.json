@@ -1616,6 +1616,17 @@
             "publishedAt": "2024-01-23T20:00:00.000Z",
             "descriptionHash": "4703e26e7d72409881afe2eab46312b86cf34e0e8cb2914d86185ec32d8da0e3"
           }
+        },
+        {
+          "hash": "02949ee1933dbb68e81d5aef4a2c23f00cb3ed1b78a89a82eb3a5e02460e9b93",
+          "observedAt": "2026-12-23T21:59:38.574Z",
+          "metadata": {
+            "sourceRecordId": "ncsc-news-ec658f7695499b4974ece163869cfef1df7c32c1d26dfe4462bf39f08bb3fc83",
+            "url": "https://www.ncsc.govt.nz/news/international-guidance-for-organisations-engaging-with-ai/",
+            "title": "International guidance for organisations engaging with AI",
+            "publishedAt": "2024-01-23T20:00:00.000Z",
+            "descriptionHash": "4703e26e7d72409881afe2eab46312b86cf34e0e8cb2914d86185ec32d8da0e3"
+          }
         }
       ]
     },
