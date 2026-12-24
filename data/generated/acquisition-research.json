@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "asOf": "2026-12-23",
+  "asOf": "2026-12-24",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "counts": {
-    "due": 419,
+    "due": 422,
     "proposalPending": 0,
     "reviewedLinked": 0,
     "reviewedOutOfScope": 0,
-    "total": 419,
+    "total": 422,
     "historical": 316,
     "news": 66,
-    "media": 30,
+    "media": 33,
     "notices": 7
   },
   "recommended": [
@@ -375,16 +375,16 @@
       }
     },
     {
-      "sourceId": "gdelt-newzealand",
-      "sourceRecordId": "831c95c7bd4d0a195c3d15b9cd05b760ce6800de8f11c478fe1b00d83cc6ba23",
-      "revision": "ef8be45219249672a92450e4caa97d18b4a5f69f28871c4c28f01a769d64e133",
-      "observedAt": "2026-12-21T23:40:06.063Z",
+      "sourceId": "gdelt-australia",
+      "sourceRecordId": "347e4ade17e91f668fe44776ae42192ee737379ec8efe00c6e2679af141fd176",
+      "revision": "97c3a9417f11c30ea8e01ecbbb40eba4e411fe996a06af3f530745cb389f8e79",
+      "observedAt": "2026-12-24T22:03:15.554Z",
       "kind": "media",
       "metadata": {
-        "url": "https://itbrief.co.nz/story/australia-cyber-rules-tighten-as-reporting-deadlines-bite",
-        "seenAt": "2026-10-22T03:15:00Z",
-        "domain": "itbrief.co.nz",
-        "sourceCountry": "New Zealand",
+        "url": "https://itwire.com/guest-articles/guest-research/rapid7-report-human-operators-still-drive-most-of-tracked-cyberattacks-but-exploitation-windows-are-narrow",
+        "seenAt": "2026-10-22T04:45:00Z",
+        "domain": "itwire.com",
+        "sourceCountry": "Australia",
         "language": "English"
       },
       "identityHints": [],
@@ -624,45 +624,6 @@
     },
     {
       "sourceId": "vcdb",
-      "sourceRecordId": "2329ae17-57f7-4d56-a94d-d6a50845c549",
-      "revision": "1ba0f94d9bed0ad9a0e29476735ccf647552b5ee48da8106d6662fa0fadd902d",
-      "observedAt": "2026-12-15T13:22:02.923Z",
-      "kind": "historical",
-      "metadata": {
-        "sourceRecordId": "2329ae17-57f7-4d56-a94d-d6a50845c549",
-        "incidentRecordId": "0b6a425b-255b-4b1d-a8e7-83877e822d14",
-        "countries": [
-          "NZ"
-        ],
-        "occurrence": {
-          "year": 2015,
-          "month": null,
-          "day": null
-        },
-        "hasNameField": true,
-        "hasReferenceField": true,
-        "sourceRevision": "2c5d47e91c646725835bc9f7bec5b810627561ad",
-        "structured": {
-          "sourceRecordId": "2329ae17-57f7-4d56-a94d-d6a50845c549",
-          "actions": [
-            "misuse",
-            "physical"
-          ],
-          "attributes": [
-            "confidentiality"
-          ],
-          "industryCode": "447110"
-        }
-      },
-      "identityHints": [],
-      "matchReasons": [],
-      "priority": 3,
-      "research": {
-        "status": "due"
-      }
-    },
-    {
-      "sourceId": "vcdb",
       "sourceRecordId": "2356705a-5e51-4ab2-82fa-9bbced466344",
       "revision": "6878aaeba09301fa56f5256f8f6f8e09d2ba022bfa44ad7dd107490a55d30fff",
       "observedAt": "2026-12-15T13:22:02.923Z",
@@ -816,6 +777,44 @@
       "research": {
         "status": "due"
       }
+    },
+    {
+      "sourceId": "vcdb",
+      "sourceRecordId": "26854142-bf0d-4ac7-83c0-1b8c35f641e7",
+      "revision": "5df2387e9da81b8a022db533bed68d8ee64f41d1990e8fde695596249797d763",
+      "observedAt": "2026-12-15T13:22:02.923Z",
+      "kind": "historical",
+      "metadata": {
+        "sourceRecordId": "26854142-bf0d-4ac7-83c0-1b8c35f641e7",
+        "incidentRecordId": "26854142-bf0d-4ac7-83c0-1b8c35f641e7",
+        "countries": [
+          "NZ"
+        ],
+        "occurrence": {
+          "year": 2015,
+          "month": null,
+          "day": null
+        },
+        "hasNameField": true,
+        "hasReferenceField": true,
+        "sourceRevision": "2c5d47e91c646725835bc9f7bec5b810627561ad",
+        "structured": {
+          "sourceRecordId": "26854142-bf0d-4ac7-83c0-1b8c35f641e7",
+          "actions": [
+            "error"
+          ],
+          "attributes": [
+            "confidentiality"
+          ],
+          "industryCode": "923120"
+        }
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 3,
+      "research": {
+        "status": "due"
+      }
     }
   ],
   "records": [
@@ -921,6 +920,26 @@
     },
     {
       "sourceId": "gdelt-australia",
+      "sourceRecordId": "347e4ade17e91f668fe44776ae42192ee737379ec8efe00c6e2679af141fd176",
+      "revision": "97c3a9417f11c30ea8e01ecbbb40eba4e411fe996a06af3f530745cb389f8e79",
+      "observedAt": "2026-12-24T22:03:15.554Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://itwire.com/guest-articles/guest-research/rapid7-report-human-operators-still-drive-most-of-tracked-cyberattacks-but-exploitation-windows-are-narrow",
+        "seenAt": "2026-10-22T04:45:00Z",
+        "domain": "itwire.com",
+        "sourceCountry": "Australia",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "gdelt-australia",
       "sourceRecordId": "508a540c21e44dcff71175d34dec30d1cad9417d37c5c2149cfec7a27cb2873f",
       "revision": "8f097a627f8008ba784e69aec1d054e2e59691e3174e347e870ecca76b8e6b64",
       "observedAt": "2026-12-22T22:10:55.202Z",
@@ -1001,6 +1020,26 @@
     },
     {
       "sourceId": "gdelt-australia",
+      "sourceRecordId": "835d23163153cfae454465544d1124acb9f71bbb3f04aadb0b9bd59e068335d6",
+      "revision": "08fc3df7f5da8f3737c9771513b82c1e548390fbf94318aac93ff5632ebca692",
+      "observedAt": "2026-12-24T22:03:15.554Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://itwire.com/business-it-news/security/teradata-introduces-new-privacy-security-and-resiliency-capabilities-as-ai-forces-change-in-enterprise-data-protection",
+        "seenAt": "2026-10-20T23:30:00Z",
+        "domain": "itwire.com",
+        "sourceCountry": "Australia",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "gdelt-australia",
       "sourceRecordId": "87f1d134bf4da30c6a5d0067865ff79f64b5c8abde49dd371e24ef4deb73db7b",
       "revision": "4c2b193e30b1a7f1fe63661172e772c09ee089c59c9aa8cd855d6d9458b4980b",
       "observedAt": "2026-12-22T22:10:55.202Z",
@@ -1049,6 +1088,26 @@
         "url": "https://thebull.com.au/news/what-can-we-expect-from-the-rba-from-here/",
         "seenAt": "2026-10-01T10:00:00Z",
         "domain": "thebull.com.au",
+        "sourceCountry": "Australia",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "gdelt-australia",
+      "sourceRecordId": "a13525ba6635b753eae6b76ffad8379777f61ddaf37d37d4387be39e7b167b9f",
+      "revision": "310ee1806ba06f36048be5003b8b906baae100f4c60afec27b590d0bfe87dcb5",
+      "observedAt": "2026-12-24T22:03:15.554Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://channellife.com.au/story/teradata-adds-privacy-resiliency-for-enterprise-ai",
+        "seenAt": "2026-10-21T00:30:00Z",
+        "domain": "channellife.com.au",
         "sourceCountry": "Australia",
         "language": "English"
       },
