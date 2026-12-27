@@ -411,6 +411,23 @@
     },
     {
       "sourceId": "gdelt-newzealand",
+      "id": "489e39da866ef3f4cca86f364a95a897c502787ffe012ec4c3aed2fe86d647d5",
+      "revisions": [
+        {
+          "hash": "af17f76b230760a4fdf8392ca5832d603fefa4b491f01a99139c32edfafb308a",
+          "observedAt": "2026-12-27T21:29:21.937Z",
+          "metadata": {
+            "url": "https://itbrief.co.nz/story/rubrik-launches-hosted-backup-for-on-premise-nas-data",
+            "seenAt": "2026-11-05T22:30:00Z",
+            "domain": "itbrief.co.nz",
+            "sourceCountry": "New Zealand",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-newzealand",
       "id": "5b5e5b3aa2919c21f1e53ee5a9910ff09ae0c2721916c544bc08e7ef75f4b356",
       "revisions": [
         {
@@ -513,6 +530,23 @@
     },
     {
       "sourceId": "gdelt-newzealand",
+      "id": "9c663ec1d8e136a4799f28b92e9a364238b67edcb445475b3e7df8d351824e88",
+      "revisions": [
+        {
+          "hash": "66e15e79325241870d105469381b6468d0f84ce3487b8270fdb1f02a3ac97a1d",
+          "observedAt": "2026-12-27T21:29:21.937Z",
+          "metadata": {
+            "url": "https://itbrief.co.nz/story/android-bug-can-trap-phones-in-crash-loop-bitdefender-warns",
+            "seenAt": "2026-11-06T02:30:00Z",
+            "domain": "itbrief.co.nz",
+            "sourceCountry": "New Zealand",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-newzealand",
       "id": "a9c768c2a2d05bcf60fbd8317bfc832c6d1ea0d77e17bd879e2bb5494bc955be",
       "revisions": [
         {
@@ -555,6 +589,23 @@
           "metadata": {
             "url": "https://itbrief.co.nz/story/identity-threat-detection-rises-as-ai-widens-risks",
             "seenAt": "2026-12-09T23:45:00Z",
+            "domain": "itbrief.co.nz",
+            "sourceCountry": "New Zealand",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-newzealand",
+      "id": "fbd36747617015e008db3500862aa5b0b5ff68087b412feb0031198c5dbe9b27",
+      "revisions": [
+        {
+          "hash": "14def24445a42ad05046acb5f447d04b6d31a7c95bdcfdbf996c9d60588185d7",
+          "observedAt": "2026-12-27T21:29:21.937Z",
+          "metadata": {
+            "url": "https://itbrief.co.nz/story/web-hole-attack-targets-ai-agents-via-abandoned-sites",
+            "seenAt": "2026-11-06T09:30:00Z",
             "domain": "itbrief.co.nz",
             "sourceCountry": "New Zealand",
             "language": "English"

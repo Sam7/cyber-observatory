@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "asOf": "2026-12-26",
+  "asOf": "2026-12-27",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "counts": {
-    "due": 422,
+    "due": 425,
     "proposalPending": 0,
     "reviewedLinked": 0,
     "reviewedOutOfScope": 0,
-    "total": 422,
+    "total": 425,
     "historical": 316,
     "news": 66,
-    "media": 33,
+    "media": 36,
     "notices": 7
   },
   "recommended": [
@@ -315,6 +315,26 @@
       }
     },
     {
+      "sourceId": "gdelt-newzealand",
+      "sourceRecordId": "fbd36747617015e008db3500862aa5b0b5ff68087b412feb0031198c5dbe9b27",
+      "revision": "14def24445a42ad05046acb5f447d04b6d31a7c95bdcfdbf996c9d60588185d7",
+      "observedAt": "2026-12-27T21:29:21.937Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://itbrief.co.nz/story/web-hole-attack-targets-ai-agents-via-abandoned-sites",
+        "seenAt": "2026-11-06T09:30:00Z",
+        "domain": "itbrief.co.nz",
+        "sourceCountry": "New Zealand",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
       "sourceId": "gdelt-australia",
       "sourceRecordId": "528aab8be601cf75cb562a886291d4b6d04c696f0940ad84e411c7346b3285f6",
       "revision": "4d008228a811976cd1bdcbd2109f39868f60b64d59c61fe34af35b6f4811e3bf",
@@ -335,34 +355,14 @@
       }
     },
     {
-      "sourceId": "gdelt-australia",
-      "sourceRecordId": "efaee619276d128858b3c1a33ef9c4f7a8832336a250270981e76031ecb6b7e0",
-      "revision": "2639c46a6b34f5990ff6e2ddf7d26fe309b8e21cc3646f519d54a4a444ed5810",
-      "observedAt": "2026-12-21T23:40:06.063Z",
-      "kind": "media",
-      "metadata": {
-        "url": "https://itwire.com/guest-articles/guest-opinion/cybersecurity-services-in-calgary-how-to-protect-your-business-from-ransomware",
-        "seenAt": "2026-11-05T23:00:00Z",
-        "domain": "itwire.com",
-        "sourceCountry": "Australia",
-        "language": "English"
-      },
-      "identityHints": [],
-      "matchReasons": [],
-      "priority": 1,
-      "research": {
-        "status": "due"
-      }
-    },
-    {
       "sourceId": "gdelt-newzealand",
-      "sourceRecordId": "91836b56c0a9bc45356db85da0bfa69c442b08b3ec2e5af1367d808ad8e1a2a5",
-      "revision": "87c7fd188d5eb2708a6c19dc9345dce50d96a323682f0cc081e4c12d8892c30a",
-      "observedAt": "2026-12-21T23:40:06.063Z",
+      "sourceRecordId": "9c663ec1d8e136a4799f28b92e9a364238b67edcb445475b3e7df8d351824e88",
+      "revision": "66e15e79325241870d105469381b6468d0f84ce3487b8270fdb1f02a3ac97a1d",
+      "observedAt": "2026-12-27T21:29:21.937Z",
       "kind": "media",
       "metadata": {
-        "url": "https://itbrief.co.nz/story/php-flaws-trigger-outage-fears-retail-fraud-warnings",
-        "seenAt": "2026-10-23T08:45:00Z",
+        "url": "https://itbrief.co.nz/story/android-bug-can-trap-phones-in-crash-loop-bitdefender-warns",
+        "seenAt": "2026-11-06T02:30:00Z",
         "domain": "itbrief.co.nz",
         "sourceCountry": "New Zealand",
         "language": "English"
@@ -376,13 +376,13 @@
     },
     {
       "sourceId": "gdelt-australia",
-      "sourceRecordId": "347e4ade17e91f668fe44776ae42192ee737379ec8efe00c6e2679af141fd176",
-      "revision": "97c3a9417f11c30ea8e01ecbbb40eba4e411fe996a06af3f530745cb389f8e79",
-      "observedAt": "2026-12-24T22:03:15.554Z",
+      "sourceRecordId": "efaee619276d128858b3c1a33ef9c4f7a8832336a250270981e76031ecb6b7e0",
+      "revision": "2639c46a6b34f5990ff6e2ddf7d26fe309b8e21cc3646f519d54a4a444ed5810",
+      "observedAt": "2026-12-21T23:40:06.063Z",
       "kind": "media",
       "metadata": {
-        "url": "https://itwire.com/guest-articles/guest-research/rapid7-report-human-operators-still-drive-most-of-tracked-cyberattacks-but-exploitation-windows-are-narrow",
-        "seenAt": "2026-10-22T04:45:00Z",
+        "url": "https://itwire.com/guest-articles/guest-opinion/cybersecurity-services-in-calgary-how-to-protect-your-business-from-ransomware",
+        "seenAt": "2026-11-05T23:00:00Z",
         "domain": "itwire.com",
         "sourceCountry": "Australia",
         "language": "English"
@@ -624,45 +624,6 @@
     },
     {
       "sourceId": "vcdb",
-      "sourceRecordId": "254cb432-214d-4964-ae40-0f7854acb2d1",
-      "revision": "54d99c52ffad803be589b84cd6852a9574626c3caad528af2657c6c06693565e",
-      "observedAt": "2026-12-15T13:22:02.923Z",
-      "kind": "historical",
-      "metadata": {
-        "sourceRecordId": "254cb432-214d-4964-ae40-0f7854acb2d1",
-        "incidentRecordId": "cf35341a-aa79-47d0-a3e3-47629657aa1d",
-        "countries": [
-          "AU"
-        ],
-        "occurrence": {
-          "year": 2016,
-          "month": null,
-          "day": null
-        },
-        "hasNameField": true,
-        "hasReferenceField": true,
-        "sourceRevision": "2c5d47e91c646725835bc9f7bec5b810627561ad",
-        "structured": {
-          "sourceRecordId": "254cb432-214d-4964-ae40-0f7854acb2d1",
-          "actions": [
-            "error"
-          ],
-          "attributes": [
-            "confidentiality",
-            "availability"
-          ],
-          "industryCode": "622110"
-        }
-      },
-      "identityHints": [],
-      "matchReasons": [],
-      "priority": 3,
-      "research": {
-        "status": "due"
-      }
-    },
-    {
-      "sourceId": "vcdb",
       "sourceRecordId": "2551ddd3-5090-4ad4-91df-80860e0107c9",
       "revision": "2b12b048ea41d567b26c64d5a4917e4b5bc249edc55cb6dc5436c0b5e5fb33d7",
       "observedAt": "2026-12-15T13:22:02.923Z",
@@ -807,6 +768,44 @@
             "availability"
           ],
           "industryCode": "492110"
+        }
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 3,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "vcdb",
+      "sourceRecordId": "28f6a623-7831-4eb2-b0cb-2ddd777280a6",
+      "revision": "343ebbc5fae4f3075408642ad8559f22f5c5984d5313cbb6b91a8a5b30ef3fea",
+      "observedAt": "2026-12-15T13:22:02.923Z",
+      "kind": "historical",
+      "metadata": {
+        "sourceRecordId": "28f6a623-7831-4eb2-b0cb-2ddd777280a6",
+        "incidentRecordId": "fc1b11c8-46b7-4e97-93f7-c36b64a80f52",
+        "countries": [
+          "AU"
+        ],
+        "occurrence": {
+          "year": 2016,
+          "month": 7,
+          "day": null
+        },
+        "hasNameField": true,
+        "hasReferenceField": true,
+        "sourceRevision": "2c5d47e91c646725835bc9f7bec5b810627561ad",
+        "structured": {
+          "sourceRecordId": "28f6a623-7831-4eb2-b0cb-2ddd777280a6",
+          "actions": [
+            "hacking"
+          ],
+          "attributes": [
+            "confidentiality"
+          ],
+          "industryCode": "541511"
         }
       },
       "identityHints": [],
@@ -1300,6 +1299,26 @@
     },
     {
       "sourceId": "gdelt-newzealand",
+      "sourceRecordId": "489e39da866ef3f4cca86f364a95a897c502787ffe012ec4c3aed2fe86d647d5",
+      "revision": "af17f76b230760a4fdf8392ca5832d603fefa4b491f01a99139c32edfafb308a",
+      "observedAt": "2026-12-27T21:29:21.937Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://itbrief.co.nz/story/rubrik-launches-hosted-backup-for-on-premise-nas-data",
+        "seenAt": "2026-11-05T22:30:00Z",
+        "domain": "itbrief.co.nz",
+        "sourceCountry": "New Zealand",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "gdelt-newzealand",
       "sourceRecordId": "5b5e5b3aa2919c21f1e53ee5a9910ff09ae0c2721916c544bc08e7ef75f4b356",
       "revision": "a765c58ff5bc4413e32d64e9de1ea62fb5f58f76952d89837c441dbbad693bee",
       "observedAt": "2026-12-22T22:10:55.202Z",
@@ -1420,6 +1439,26 @@
     },
     {
       "sourceId": "gdelt-newzealand",
+      "sourceRecordId": "9c663ec1d8e136a4799f28b92e9a364238b67edcb445475b3e7df8d351824e88",
+      "revision": "66e15e79325241870d105469381b6468d0f84ce3487b8270fdb1f02a3ac97a1d",
+      "observedAt": "2026-12-27T21:29:21.937Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://itbrief.co.nz/story/android-bug-can-trap-phones-in-crash-loop-bitdefender-warns",
+        "seenAt": "2026-11-06T02:30:00Z",
+        "domain": "itbrief.co.nz",
+        "sourceCountry": "New Zealand",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "gdelt-newzealand",
       "sourceRecordId": "a9c768c2a2d05bcf60fbd8317bfc832c6d1ea0d77e17bd879e2bb5494bc955be",
       "revision": "5dbe0c62e3e5a0c51061ec29a2b1af45afc921f8988e6cfd2f72b6bfc568bbe2",
       "observedAt": "2026-12-21T23:40:06.063Z",
@@ -1467,6 +1506,26 @@
       "metadata": {
         "url": "https://itbrief.co.nz/story/identity-threat-detection-rises-as-ai-widens-risks",
         "seenAt": "2026-12-09T23:45:00Z",
+        "domain": "itbrief.co.nz",
+        "sourceCountry": "New Zealand",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "gdelt-newzealand",
+      "sourceRecordId": "fbd36747617015e008db3500862aa5b0b5ff68087b412feb0031198c5dbe9b27",
+      "revision": "14def24445a42ad05046acb5f447d04b6d31a7c95bdcfdbf996c9d60588185d7",
+      "observedAt": "2026-12-27T21:29:21.937Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://itbrief.co.nz/story/web-hole-attack-targets-ai-agents-via-abandoned-sites",
+        "seenAt": "2026-11-06T09:30:00Z",
         "domain": "itbrief.co.nz",
         "sourceCountry": "New Zealand",
         "language": "English"
