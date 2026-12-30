@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-29T22:45:11.298Z",
+  "checkedAt": "2026-12-30T22:49:04.528Z",
   "totalRecords": 425,
   "sources": [
     {
       "id": "au-oaic-media",
       "url": "https://www.oaic.gov.au/news/media-centre",
       "rights": "Office of the Australian Information Commissioner website – www.oaic.gov.au; © Commonwealth of Australia; CC BY 4.0 subject to exclusions",
-      "checkedAt": "2026-12-29T22:45:11.298Z",
+      "checkedAt": "2026-12-30T22:49:04.528Z",
       "status": "error",
       "bytes": 0,
       "counts": {
@@ -22,7 +22,7 @@
       "id": "nz-opc-news",
       "url": "https://www.privacy.org.nz/tuhono-connect/statements-media-releases/rss/",
       "rights": "Office of the Privacy Commissioner; CC BY for own material, third-party exclusions; no endorsement",
-      "checkedAt": "2026-12-29T22:45:11.298Z",
+      "checkedAt": "2026-12-30T22:49:04.528Z",
       "status": "error",
       "bytes": 380,
       "counts": {
@@ -37,8 +37,8 @@
       "id": "nz-ncsc-news",
       "url": "https://www.ncsc.govt.nz/rss/news/",
       "rights": "Crown copyright CC BY 4.0 subject to exclusions; metadata only",
-      "checkedAt": "2026-12-29T22:45:11.298Z",
-      "lastSuccess": "2026-12-29T22:45:11.298Z",
+      "checkedAt": "2026-12-30T22:49:04.528Z",
+      "lastSuccess": "2026-12-30T22:49:04.528Z",
       "status": "ok",
       "httpStatus": 200,
       "bytes": 208530,
@@ -56,14 +56,14 @@
       "id": "nsw-ipc-notices",
       "url": "https://www.ipc.nsw.gov.au/privacy/MNDB-scheme/public-notifications",
       "rights": "Public register metadata only; underlying notice rights require review",
-      "checkedAt": "2026-12-29T22:45:11.298Z",
-      "lastSuccess": "2026-12-29T22:45:11.298Z",
+      "checkedAt": "2026-12-30T22:49:04.528Z",
+      "lastSuccess": "2026-12-30T22:49:04.528Z",
       "status": "ok",
       "httpStatus": 200,
-      "bytes": 55974,
-      "bodyHash": "c87c8ba5f8d1088679a18b18049ed2cb0586dd539ba20a1ec6f4bdd9317c4e06",
-      "etag": "\"1798584009\"",
-      "lastModified": "Tue, 29 Dec 2026 22:40:09 GMT",
+      "bytes": 55975,
+      "bodyHash": "70421dc2618c5e192b5677395a628743832f1bf18bbdcc10b259c1cf8c47850c",
+      "etag": "\"1798670948\"",
+      "lastModified": "Wed, 30 Dec 2026 22:49:08 GMT",
       "counts": {
         "retrieved": 7,
         "added": 0,
@@ -75,7 +75,7 @@
       "id": "gdelt-australia",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22cyber+attack%22+OR+cyberattack+OR+ransomware+OR+%22data+breach%22+OR+%22data+theft%22%29+sourcecountry%3Aaustralia&mode=ArtList&format=json&maxrecords=250&timespan=7d&sort=DateDesc",
       "rights": "GDELT attribution; discovery metadata only; publisher rights reserved",
-      "checkedAt": "2026-12-29T22:45:11.298Z",
+      "checkedAt": "2026-12-30T22:49:04.528Z",
       "lastSuccess": "2026-12-25T21:59:24.612Z",
       "status": "error",
       "httpStatus": 200,
@@ -90,13 +90,13 @@
         "unchanged": 0
       },
       "coverage": "bounded_query_not_exhaustive",
-      "error": "fetch failed"
+      "error": "Source returned HTTP 429"
     },
     {
       "id": "gdelt-newzealand",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22cyber+attack%22+OR+cyberattack+OR+ransomware+OR+%22data+breach%22+OR+%22data+theft%22%29+sourcecountry%3Anewzealand&mode=ArtList&format=json&maxrecords=250&timespan=7d&sort=DateDesc",
       "rights": "GDELT attribution; discovery metadata only; publisher rights reserved",
-      "checkedAt": "2026-12-29T22:45:11.298Z",
+      "checkedAt": "2026-12-30T22:49:04.528Z",
       "lastSuccess": "2026-12-24T22:03:15.554Z",
       "status": "error",
       "httpStatus": 200,
@@ -116,7 +116,7 @@
     {
       "id": "gdelt-australia-history",
       "status": "error",
-      "checkedAt": "2026-12-29T22:45:11.298Z",
+      "checkedAt": "2026-12-30T22:49:04.528Z",
       "requests": 4,
       "bytes": 0,
       "retrieved": 0,
@@ -134,9 +134,9 @@
     {
       "id": "gdelt-newzealand-history",
       "status": "error",
-      "checkedAt": "2026-12-29T22:45:11.298Z",
+      "checkedAt": "2026-12-30T22:49:04.528Z",
       "requests": 4,
-      "bytes": 2,
+      "bytes": 0,
       "retrieved": 0,
       "added": 0,
       "changed": 0,
@@ -152,7 +152,7 @@
     {
       "id": "vcdb",
       "status": "staged_archive",
-      "checkedAt": "2026-12-29T22:45:11.298Z",
+      "checkedAt": "2026-12-30T22:49:04.528Z",
       "bytes": 0,
       "counts": {
         "retrieved": 316,
