@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "asOf": "2026-12-31",
+  "asOf": "2027-01-01",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
   "counts": {
-    "due": 425,
+    "due": 429,
     "proposalPending": 0,
     "reviewedLinked": 0,
     "reviewedOutOfScope": 0,
-    "total": 425,
+    "total": 429,
     "historical": 316,
     "news": 66,
-    "media": 36,
+    "media": 40,
     "notices": 7
   },
   "recommended": [
@@ -195,6 +195,86 @@
       }
     },
     {
+      "sourceId": "gdelt-australia",
+      "sourceRecordId": "6180b8aa10c8cb17699b7051f761fcbd8c3242eac4cb36e3790d7f42d6cd9875",
+      "revision": "78959d793ee74fd7ae8fee98978b22243433084a45f905a9e5d02bf021ec1fb8",
+      "observedAt": "2027-01-01T22:48:28.231Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://itwire.com/business-it-news/security/pyjamas-pills-and-private-meetings-the-peter-alexander-chemist-warehouse-and-plaud-hacks-carry-australias-breach-wave-into-2027",
+        "seenAt": "2027-01-01T13:15:00Z",
+        "domain": "itwire.com",
+        "sourceCountry": "Australia",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "gdelt-australia",
+      "sourceRecordId": "c010c29d63c4837a0323b97df96107b8d635031cf9a3fcdc8ccd18bcad0318b4",
+      "revision": "2261c7423683e1079f63ba2e8acb7e4a43340a00e496ce368836519dd0e82380",
+      "observedAt": "2027-01-01T22:48:28.231Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://itwire.com/business-it-news/security/googles-gemini-4-code-was-stolen-over-christmas-and-one-unanswered-question-decides-how-much-trouble-were-in",
+        "seenAt": "2026-12-31T00:15:00Z",
+        "domain": "itwire.com",
+        "sourceCountry": "Australia",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "gdelt-australia",
+      "sourceRecordId": "d8455412d46478824848e0763fb4b2d3f8e183e4a562b583230b83b7dd894aa8",
+      "revision": "fdd5a7456b84ab6d23917822234c1ff518ceb53bce460fdf038efc2472d47fd6",
+      "observedAt": "2027-01-01T22:48:28.231Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://itwire.com/business-it-news/security/supr-warns-32-462-shoppers-after-christmas-checkout-cyberattack",
+        "seenAt": "2026-12-29T15:00:00Z",
+        "domain": "itwire.com",
+        "sourceCountry": "Australia",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "gdelt-australia",
+      "sourceRecordId": "1234b70d823267a6822e570fd669ede5fa4fa74b9edb607bd3e2bef867fe9b07",
+      "revision": "e6ac7703278745252106d80132b15edeea7cc67b059c5b30d1829495cdc1e36e",
+      "observedAt": "2027-01-01T22:48:28.231Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://itwire.com/business-it-news/security/electrolux-restores-australian-online-stores-as-18-000-shoppers-face-potential-card-breach",
+        "seenAt": "2026-12-27T15:30:00Z",
+        "domain": "itwire.com",
+        "sourceCountry": "Australia",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
       "sourceId": "gdelt-newzealand",
       "sourceRecordId": "d2cca9d56b8996867c82e4b199290bc6c51b794c0b9de1def43826d39946852b",
       "revision": "7378e8685b6d37e2ffcfa588492cf0bc46ebce95d46a7f128ab4b7bd5b240cc1",
@@ -303,86 +383,6 @@
       "metadata": {
         "url": "https://itwire.com/guest-articles/guest-opinion/how-the-platform-consolidation-shift-eliminates-software-sprawl",
         "seenAt": "2026-11-12T04:00:00Z",
-        "domain": "itwire.com",
-        "sourceCountry": "Australia",
-        "language": "English"
-      },
-      "identityHints": [],
-      "matchReasons": [],
-      "priority": 1,
-      "research": {
-        "status": "due"
-      }
-    },
-    {
-      "sourceId": "gdelt-newzealand",
-      "sourceRecordId": "fbd36747617015e008db3500862aa5b0b5ff68087b412feb0031198c5dbe9b27",
-      "revision": "14def24445a42ad05046acb5f447d04b6d31a7c95bdcfdbf996c9d60588185d7",
-      "observedAt": "2026-12-27T21:29:21.937Z",
-      "kind": "media",
-      "metadata": {
-        "url": "https://itbrief.co.nz/story/web-hole-attack-targets-ai-agents-via-abandoned-sites",
-        "seenAt": "2026-11-06T09:30:00Z",
-        "domain": "itbrief.co.nz",
-        "sourceCountry": "New Zealand",
-        "language": "English"
-      },
-      "identityHints": [],
-      "matchReasons": [],
-      "priority": 1,
-      "research": {
-        "status": "due"
-      }
-    },
-    {
-      "sourceId": "gdelt-australia",
-      "sourceRecordId": "528aab8be601cf75cb562a886291d4b6d04c696f0940ad84e411c7346b3285f6",
-      "revision": "4d008228a811976cd1bdcbd2109f39868f60b64d59c61fe34af35b6f4811e3bf",
-      "observedAt": "2026-12-21T23:40:06.063Z",
-      "kind": "media",
-      "metadata": {
-        "url": "https://itwire.com/business-it-news/security/rubrik-expands-cyber-resilience-to-cover-unstructured-data",
-        "seenAt": "2026-11-06T03:30:00Z",
-        "domain": "itwire.com",
-        "sourceCountry": "Australia",
-        "language": "English"
-      },
-      "identityHints": [],
-      "matchReasons": [],
-      "priority": 1,
-      "research": {
-        "status": "due"
-      }
-    },
-    {
-      "sourceId": "gdelt-newzealand",
-      "sourceRecordId": "9c663ec1d8e136a4799f28b92e9a364238b67edcb445475b3e7df8d351824e88",
-      "revision": "66e15e79325241870d105469381b6468d0f84ce3487b8270fdb1f02a3ac97a1d",
-      "observedAt": "2026-12-27T21:29:21.937Z",
-      "kind": "media",
-      "metadata": {
-        "url": "https://itbrief.co.nz/story/android-bug-can-trap-phones-in-crash-loop-bitdefender-warns",
-        "seenAt": "2026-11-06T02:30:00Z",
-        "domain": "itbrief.co.nz",
-        "sourceCountry": "New Zealand",
-        "language": "English"
-      },
-      "identityHints": [],
-      "matchReasons": [],
-      "priority": 1,
-      "research": {
-        "status": "due"
-      }
-    },
-    {
-      "sourceId": "gdelt-australia",
-      "sourceRecordId": "efaee619276d128858b3c1a33ef9c4f7a8832336a250270981e76031ecb6b7e0",
-      "revision": "2639c46a6b34f5990ff6e2ddf7d26fe309b8e21cc3646f519d54a4a444ed5810",
-      "observedAt": "2026-12-21T23:40:06.063Z",
-      "kind": "media",
-      "metadata": {
-        "url": "https://itwire.com/guest-articles/guest-opinion/cybersecurity-services-in-calgary-how-to-protect-your-business-from-ransomware",
-        "seenAt": "2026-11-05T23:00:00Z",
         "domain": "itwire.com",
         "sourceCountry": "Australia",
         "language": "English"
@@ -624,44 +624,6 @@
     },
     {
       "sourceId": "vcdb",
-      "sourceRecordId": "28f6a623-7831-4eb2-b0cb-2ddd777280a6",
-      "revision": "343ebbc5fae4f3075408642ad8559f22f5c5984d5313cbb6b91a8a5b30ef3fea",
-      "observedAt": "2026-12-15T13:22:02.923Z",
-      "kind": "historical",
-      "metadata": {
-        "sourceRecordId": "28f6a623-7831-4eb2-b0cb-2ddd777280a6",
-        "incidentRecordId": "fc1b11c8-46b7-4e97-93f7-c36b64a80f52",
-        "countries": [
-          "AU"
-        ],
-        "occurrence": {
-          "year": 2016,
-          "month": 7,
-          "day": null
-        },
-        "hasNameField": true,
-        "hasReferenceField": true,
-        "sourceRevision": "2c5d47e91c646725835bc9f7bec5b810627561ad",
-        "structured": {
-          "sourceRecordId": "28f6a623-7831-4eb2-b0cb-2ddd777280a6",
-          "actions": [
-            "hacking"
-          ],
-          "attributes": [
-            "confidentiality"
-          ],
-          "industryCode": "541511"
-        }
-      },
-      "identityHints": [],
-      "matchReasons": [],
-      "priority": 3,
-      "research": {
-        "status": "due"
-      }
-    },
-    {
-      "sourceId": "vcdb",
       "sourceRecordId": "29522eac-5cda-4fd4-917c-523a7bc9613f",
       "revision": "1a63240b453b90632e24711389f4e82f9d3088f4b9c2d798d5601a1744d49b78",
       "observedAt": "2026-12-15T13:22:02.923Z",
@@ -813,6 +775,46 @@
       "research": {
         "status": "due"
       }
+    },
+    {
+      "sourceId": "vcdb",
+      "sourceRecordId": "2bf5df47-4aee-409a-a944-ca20a6307613",
+      "revision": "804d48f7d533de7c57fdaacdccd77ea1bd06caaf69c0cf2fc29a3b23c4af720b",
+      "observedAt": "2026-12-15T13:22:02.923Z",
+      "kind": "historical",
+      "metadata": {
+        "sourceRecordId": "2bf5df47-4aee-409a-a944-ca20a6307613",
+        "incidentRecordId": "bc3fc080-019d-11eb-b177-5f49668a9776",
+        "countries": [
+          "AU"
+        ],
+        "occurrence": {
+          "year": 2020,
+          "month": 8,
+          "day": 31
+        },
+        "hasNameField": true,
+        "hasReferenceField": true,
+        "sourceRevision": "2c5d47e91c646725835bc9f7bec5b810627561ad",
+        "structured": {
+          "sourceRecordId": "2bf5df47-4aee-409a-a944-ca20a6307613",
+          "actions": [
+            "malware"
+          ],
+          "attributes": [
+            "confidentiality",
+            "integrity",
+            "availability"
+          ],
+          "industryCode": "624110"
+        }
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 3,
+      "research": {
+        "status": "due"
+      }
     }
   ],
   "records": [
@@ -866,6 +868,26 @@
         "url": "https://channellife.com.au/story/filigran-warns-boards-on-ageing-tech-cyber-controls",
         "seenAt": "2026-09-22T02:15:00Z",
         "domain": "channellife.com.au",
+        "sourceCountry": "Australia",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "gdelt-australia",
+      "sourceRecordId": "1234b70d823267a6822e570fd669ede5fa4fa74b9edb607bd3e2bef867fe9b07",
+      "revision": "e6ac7703278745252106d80132b15edeea7cc67b059c5b30d1829495cdc1e36e",
+      "observedAt": "2027-01-01T22:48:28.231Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://itwire.com/business-it-news/security/electrolux-restores-australian-online-stores-as-18-000-shoppers-face-potential-card-breach",
+        "seenAt": "2026-12-27T15:30:00Z",
+        "domain": "itwire.com",
         "sourceCountry": "Australia",
         "language": "English"
       },
@@ -985,6 +1007,26 @@
       "metadata": {
         "url": "https://itwire.com/guest-articles/guest-research/google-cloud-predicts-ai-agents-will-reshape-cyber-attack-and-defence-in-2027",
         "seenAt": "2026-11-12T04:00:00Z",
+        "domain": "itwire.com",
+        "sourceCountry": "Australia",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "gdelt-australia",
+      "sourceRecordId": "6180b8aa10c8cb17699b7051f761fcbd8c3242eac4cb36e3790d7f42d6cd9875",
+      "revision": "78959d793ee74fd7ae8fee98978b22243433084a45f905a9e5d02bf021ec1fb8",
+      "observedAt": "2027-01-01T22:48:28.231Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://itwire.com/business-it-news/security/pyjamas-pills-and-private-meetings-the-peter-alexander-chemist-warehouse-and-plaud-hacks-carry-australias-breach-wave-into-2027",
+        "seenAt": "2027-01-01T13:15:00Z",
         "domain": "itwire.com",
         "sourceCountry": "Australia",
         "language": "English"
@@ -1138,6 +1180,26 @@
     },
     {
       "sourceId": "gdelt-australia",
+      "sourceRecordId": "c010c29d63c4837a0323b97df96107b8d635031cf9a3fcdc8ccd18bcad0318b4",
+      "revision": "2261c7423683e1079f63ba2e8acb7e4a43340a00e496ce368836519dd0e82380",
+      "observedAt": "2027-01-01T22:48:28.231Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://itwire.com/business-it-news/security/googles-gemini-4-code-was-stolen-over-christmas-and-one-unanswered-question-decides-how-much-trouble-were-in",
+        "seenAt": "2026-12-31T00:15:00Z",
+        "domain": "itwire.com",
+        "sourceCountry": "Australia",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "gdelt-australia",
       "sourceRecordId": "c287ddd10f5a1469d6bc5dded9d5ca355383ace2eea535b018d0d2ccfeabbca9",
       "revision": "f8176a36ffd53e1d459389e33212e68ebee297499e7f49874093ef9c22422907",
       "observedAt": "2026-12-17T21:21:31.457Z",
@@ -1186,6 +1248,26 @@
         "url": "https://ajp.com.au/news/pharmacy-issues-apology-over-data-breach/",
         "seenAt": "2026-09-25T06:45:00Z",
         "domain": "ajp.com.au",
+        "sourceCountry": "Australia",
+        "language": "English"
+      },
+      "identityHints": [],
+      "matchReasons": [],
+      "priority": 1,
+      "research": {
+        "status": "due"
+      }
+    },
+    {
+      "sourceId": "gdelt-australia",
+      "sourceRecordId": "d8455412d46478824848e0763fb4b2d3f8e183e4a562b583230b83b7dd894aa8",
+      "revision": "fdd5a7456b84ab6d23917822234c1ff518ceb53bce460fdf038efc2472d47fd6",
+      "observedAt": "2027-01-01T22:48:28.231Z",
+      "kind": "media",
+      "metadata": {
+        "url": "https://itwire.com/business-it-news/security/supr-warns-32-462-shoppers-after-christmas-checkout-cyberattack",
+        "seenAt": "2026-12-29T15:00:00Z",
+        "domain": "itwire.com",
         "sourceCountry": "Australia",
         "language": "English"
       },

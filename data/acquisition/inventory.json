@@ -54,6 +54,23 @@
     },
     {
       "sourceId": "gdelt-australia",
+      "id": "1234b70d823267a6822e570fd669ede5fa4fa74b9edb607bd3e2bef867fe9b07",
+      "revisions": [
+        {
+          "hash": "e6ac7703278745252106d80132b15edeea7cc67b059c5b30d1829495cdc1e36e",
+          "observedAt": "2027-01-01T22:48:28.231Z",
+          "metadata": {
+            "url": "https://itwire.com/business-it-news/security/electrolux-restores-australian-online-stores-as-18-000-shoppers-face-potential-card-breach",
+            "seenAt": "2026-12-27T15:30:00Z",
+            "domain": "itwire.com",
+            "sourceCountry": "Australia",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-australia",
       "id": "13092e908c00b5ee94ef9a1229afcbbd2849a254a54e6fe232ef29065c6bd0d2",
       "revisions": [
         {
@@ -147,6 +164,23 @@
           "metadata": {
             "url": "https://itwire.com/guest-articles/guest-research/google-cloud-predicts-ai-agents-will-reshape-cyber-attack-and-defence-in-2027",
             "seenAt": "2026-11-12T04:00:00Z",
+            "domain": "itwire.com",
+            "sourceCountry": "Australia",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-australia",
+      "id": "6180b8aa10c8cb17699b7051f761fcbd8c3242eac4cb36e3790d7f42d6cd9875",
+      "revisions": [
+        {
+          "hash": "78959d793ee74fd7ae8fee98978b22243433084a45f905a9e5d02bf021ec1fb8",
+          "observedAt": "2027-01-01T22:48:28.231Z",
+          "metadata": {
+            "url": "https://itwire.com/business-it-news/security/pyjamas-pills-and-private-meetings-the-peter-alexander-chemist-warehouse-and-plaud-hacks-carry-australias-breach-wave-into-2027",
+            "seenAt": "2027-01-01T13:15:00Z",
             "domain": "itwire.com",
             "sourceCountry": "Australia",
             "language": "English"
@@ -275,6 +309,23 @@
     },
     {
       "sourceId": "gdelt-australia",
+      "id": "c010c29d63c4837a0323b97df96107b8d635031cf9a3fcdc8ccd18bcad0318b4",
+      "revisions": [
+        {
+          "hash": "2261c7423683e1079f63ba2e8acb7e4a43340a00e496ce368836519dd0e82380",
+          "observedAt": "2027-01-01T22:48:28.231Z",
+          "metadata": {
+            "url": "https://itwire.com/business-it-news/security/googles-gemini-4-code-was-stolen-over-christmas-and-one-unanswered-question-decides-how-much-trouble-were-in",
+            "seenAt": "2026-12-31T00:15:00Z",
+            "domain": "itwire.com",
+            "sourceCountry": "Australia",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-australia",
       "id": "c287ddd10f5a1469d6bc5dded9d5ca355383ace2eea535b018d0d2ccfeabbca9",
       "revisions": [
         {
@@ -318,6 +369,23 @@
             "url": "https://ajp.com.au/news/pharmacy-issues-apology-over-data-breach/",
             "seenAt": "2026-09-25T06:45:00Z",
             "domain": "ajp.com.au",
+            "sourceCountry": "Australia",
+            "language": "English"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "gdelt-australia",
+      "id": "d8455412d46478824848e0763fb4b2d3f8e183e4a562b583230b83b7dd894aa8",
+      "revisions": [
+        {
+          "hash": "fdd5a7456b84ab6d23917822234c1ff518ceb53bce460fdf038efc2472d47fd6",
+          "observedAt": "2027-01-01T22:48:28.231Z",
+          "metadata": {
+            "url": "https://itwire.com/business-it-news/security/supr-warns-32-462-shoppers-after-christmas-checkout-cyberattack",
+            "seenAt": "2026-12-29T15:00:00Z",
+            "domain": "itwire.com",
             "sourceCountry": "Australia",
             "language": "English"
           }

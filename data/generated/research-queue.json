@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-31",
+  "asOf": "2027-01-01",
   "baseSnapshot": "5bace0cb0cc7368e68c0b3217cf09fbe25eb6872d8274ab424e52c25c660cad8",
-  "generationId": "9352a67a297534d21b1ce02bfa98f7f0d9aaa256ff7e95323eb68de3da68e342",
+  "generationId": "c529ac725f667c8d14e2ea0c6e1dec1bf49b163c17844de6365c297807b53883",
   "status": "research_draft_only",
   "totalTasks": 14,
   "dueTasks": 0,
